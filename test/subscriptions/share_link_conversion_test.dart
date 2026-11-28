@@ -7,6 +7,13 @@ import 'package:yaml/yaml.dart';
 const _uuid = '11111111-1111-4111-8111-111111111111';
 final _realityKey = base64Url.encode(List.filled(32, 1)).replaceAll('=', '');
 final _mldsaKey = base64Url.encode(List.filled(1952, 7)).replaceAll('=', '');
+const _masqueKey =
+    'MHcCAQEEILI1eOtnbEIh89Fj4yNDuFR6UjayCKI3NdLl3DhetimWoAoGCCqGSM49'
+    'AwEHoUQDQgAEgyXrE8v+hHsHy3ewSb3WcRjYgCrM9T9hiE0Uv6k2DZ1+4kefrDT'
+    '9v1Q/8wdRigTf6t6gGNUV8W+IUMdrfUt+9g==';
+const _masquePeer =
+    'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG'
+    '7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w==';
 
 String _description(String text) => base64.encode(utf8.encode(text));
 
@@ -158,6 +165,40 @@ void main() {
     });
   });
 
+  group('MASQUE links', () {
+    test('maps the Hiddify masque:// query form', () {
+      final proxy = _one(
+        'masque://?'
+        'key=${Uri.encodeComponent(_masqueKey)}&'
+        'peer=${Uri.encodeComponent(_masquePeer)}&'
+        'addr=172.16.0.2&addr6=2606:4700:110:8b8a:71e9:89b4:f73c:2605&'
+        'endpoint=162.159.198.2:443&transport=h2'
+        '&sni=consumer-masque.cloudflareclient.com&mtu=1280#WARP',
+      );
+      expect(proxy['name'], 'WARP');
+      expect(proxy['type'], 'masque');
+      expect(proxy['server'], '162.159.198.2');
+      expect(proxy['port'], 443);
+      expect(proxy['private-key'], _masqueKey);
+      expect(proxy['public-key'], _masquePeer);
+      expect(proxy['ip'], '172.16.0.2');
+      expect(proxy['ipv6'], '2606:4700:110:8b8a:71e9:89b4:f73c:2605');
+      expect(proxy['network'], 'h2');
+      expect(proxy['mtu'], 1280);
+      expect(proxy['sni'], 'consumer-masque.cloudflareclient.com');
+    });
+
+    test('does not emit MASQUE without a peer public key', () {
+      expect(
+        tryConvertShareLinks(
+          'masque://?key=${Uri.encodeComponent(_masqueKey)}'
+          '&addr=172.16.0.2&endpoint=162.159.198.2:443',
+        ),
+        isNull,
+      );
+    });
+  });
+
   group('TLS fingerprints', () {
     test('defaults a missing fp to chrome on TLS', () {
       final proxy = _one(
@@ -249,6 +290,23 @@ void main() {
       final proxy = _one('vmess://$vmess');
       expect(proxy['tls'], isTrue);
       expect(proxy['servername'], 'cdn.example');
+    });
+
+    test('maps VMess none to auto', () {
+      final vmess = base64.encode(
+        utf8.encode(
+          jsonEncode({
+            'v': '2',
+            'ps': 'vm',
+            'add': 'vm.example',
+            'port': '443',
+            'id': _uuid,
+            'net': 'tcp',
+            'scy': 'none',
+          }),
+        ),
+      );
+      expect(_one('vmess://$vmess')['cipher'], 'auto');
     });
 
     test('keeps VMess KCP options', () {

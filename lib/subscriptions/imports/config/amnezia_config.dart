@@ -57,9 +57,10 @@ Map<String, Object?>? parseAwgConf(String conf, {String? name}) {
   final peerMap = <String, Object?>{
     'server': server,
     'port': port,
-    if ((publicKey ?? '').isNotEmpty) 'public-key': _normalizeKey(publicKey!),
+    if ((publicKey ?? '').isNotEmpty)
+      'public-key': normalizeWireGuardKey(publicKey!),
     if ((presharedKey ?? '').isNotEmpty)
-      'pre-shared-key': _normalizeKey(presharedKey!),
+      'pre-shared-key': normalizeWireGuardKey(presharedKey!),
     'allowed-ips': _splitAllowedIps(peer['allowedips']),
   };
 
@@ -68,7 +69,7 @@ Map<String, Object?>? parseAwgConf(String conf, {String? name}) {
     'type': 'wireguard',
     'server': server,
     'port': port,
-    'private-key': _normalizeKey(privateKey),
+    'private-key': normalizeWireGuardKey(privateKey),
     'ip': '',
     'ipv6': '',
     if ((interface['address'] ?? '').isNotEmpty)
@@ -201,7 +202,7 @@ Map<String, Object?>? _amneziaOption(Map<String, String> fields) {
     }
     final hpk = fields['headerprotectionkey'];
     if (hpk != null && hpk.isNotEmpty) {
-      option['header-protection-key'] = _normalizeKey(hpk);
+      option['header-protection-key'] = normalizeWireGuardKey(hpk);
     }
   }
   return option.isEmpty ? null : option;
@@ -225,13 +226,17 @@ bool? _parseBool(String? value) {
 
 final _hexKey = RegExp(r'^[0-9a-fA-F]{64}$');
 
-String _normalizeKey(String value) {
-  if (!_hexKey.hasMatch(value)) return value;
-  final bytes = <int>[
-    for (var i = 0; i < value.length; i += 2)
-      int.parse(value.substring(i, i + 2), radix: 16),
-  ];
-  return base64.encode(bytes);
+String normalizeWireGuardKey(String value) {
+  final text = value.trim();
+  if (_hexKey.hasMatch(text)) {
+    final bytes = <int>[
+      for (var i = 0; i < text.length; i += 2)
+        int.parse(text.substring(i, i + 2), radix: 16),
+    ];
+    return base64.encode(bytes);
+  }
+  final bytes = _tryBase64Bytes(text);
+  return bytes != null && bytes.length == 32 ? base64.encode(bytes) : text;
 }
 
 String? awgConfFromLinkParams({

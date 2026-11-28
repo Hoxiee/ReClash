@@ -327,6 +327,16 @@ void main() {
       expect(result.format, SubscriptionFormat.clash);
     });
 
+    test('reports unsupported Xray transports instead of a generic error', () {
+      const source =
+          '{"remarks":"Unsupported","outbounds":[{"tag":"ss","protocol":"shadowsocks","settings":{"servers":[{"address":"ss.example","port":443,"method":"aes-128-gcm","password":"secret"}]},"streamSettings":{"network":"tcp","security":"tls","tlsSettings":{}}}]}';
+      final result = convertSubscriptionImport(_bytes(source));
+      expect(result.format, SubscriptionFormat.xray);
+      expect(result.summary.nodes, 0);
+      expect(result.summary.hasLosses, isTrue);
+      expect(result.summary.skippedNodes.single.kind, 'shadowsocks');
+    });
+
     test('does not expose source credentials in conversion errors', () {
       const source =
           '{"outbounds":[{"protocol":"vless","settings":{"password":"secret-token"}}]}';
