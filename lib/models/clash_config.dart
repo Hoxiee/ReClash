@@ -435,7 +435,7 @@ extension CustomProxyExt on CustomProxy {
     'ssh' => const {'server', 'port', 'username'},
     'mieru' => const {'server', 'transport', 'username', 'password'},
     'sudoku' => const {'server', 'port', 'key'},
-    'masque' => const {'server', 'port', 'private-key', 'public-key'},
+    'masque' => const {'server', 'port'},
     'openvpn' => const {'server', 'port', 'ca'},
     'zerotier' => const {'network'},
     'socks5' ||
@@ -1026,6 +1026,7 @@ abstract class Sniffer with _$Sniffer {
     @Default(true) @JsonKey(name: 'override-destination') bool overrideDest,
     @Default(true) @JsonKey(name: 'force-dns-mapping') bool forceDnsMapping,
     @Default(true) @JsonKey(name: 'parse-pure-ip') bool parsePureIp,
+    @Default(5) @JsonKey(name: 'skip-threshold') int skipThreshold,
     @Default([]) @JsonKey(name: 'force-domain') List<String> forceDomain,
     @Default([]) @JsonKey(name: 'skip-domain') List<String> skipDomain,
     @Default([]) @JsonKey(name: 'skip-src-address') List<String> skipSrcAddress,

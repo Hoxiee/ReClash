@@ -1577,10 +1577,10 @@ Map<String, Object?>? _convertMasque(
   }
 
   final masque = _asMap(stream['masqueSettings']);
+  final tls = _asMap(stream['tlsSettings']);
   final warp = _asMap(masque?['warp']);
-  if (warp == null) {
-    // mihomo's MASQUE client cannot request server-assigned addresses; it
-    // needs the WARP device address and key pair.
+  final hasWarp = warp != null;
+  if (_present(masque?['warp']) && !hasWarp) {
     throw _UnsupportedOutbound(
       SkippedNode(
         name: name.isEmpty ? server : name,
@@ -1589,14 +1589,16 @@ Map<String, Object?>? _convertMasque(
       ),
     );
   }
-  final privateKey = normalizeMasquePrivateKey(
-    warp['privateKey'] ?? warp['private_key'],
-  );
-  final publicKey = normalizeMasquePublicKey(
-    warp['publicKey'] ?? warp['public_key'],
-  );
-  final addresses = masqueWarpAddresses(warp['address']);
-  if (privateKey == null || publicKey == null || addresses == null) {
+
+  final privateKey = hasWarp
+      ? normalizeMasquePrivateKey(warp['privateKey'] ?? warp['private_key'])
+      : null;
+  final publicKey = hasWarp
+      ? normalizeMasquePublicKey(warp['publicKey'] ?? warp['public_key'])
+      : null;
+  final addresses = hasWarp ? masqueWarpAddresses(warp['address']) : null;
+  if (hasWarp &&
+      (privateKey == null || publicKey == null || addresses == null)) {
     throw _UnsupportedOutbound(
       SkippedNode(
         name: name.isEmpty ? server : name,
@@ -1606,20 +1608,54 @@ Map<String, Object?>? _convertMasque(
       security: true,
     );
   }
-  if (_present(masque?['user']) ||
-      _present(masque?['pass']) ||
-      _present(masque?['headers'])) {
-    // mihomo's MASQUE adapter has no HTTP auth or custom request headers.
-    throw _UnsupportedOutbound(
-      SkippedNode(
-        name: name.isEmpty ? server : name,
-        kind: 'masque-auth',
-        reason: SkippedNodeReason.transport,
-      ),
-    );
+
+  final headers = <String, String>{};
+  final rawHeaders = masque?['headers'];
+  if (rawHeaders != null) {
+    if (rawHeaders is! Map) {
+      throw _UnsupportedOutbound(
+        SkippedNode(
+          name: name.isEmpty ? server : name,
+          kind: 'masque-auth',
+          reason: SkippedNodeReason.transport,
+        ),
+      );
+    }
+    for (final entry in rawHeaders.entries) {
+      final key = entry.key.toString();
+      final value = entry.value;
+      if (value is! String ||
+          !_validMasqueHeaderName(key) ||
+          !_validMasqueHeaderValue(value) ||
+          const {'host', 'capsule-protocol'}.contains(key.toLowerCase())) {
+        throw _UnsupportedOutbound(
+          SkippedNode(
+            name: name.isEmpty ? server : name,
+            kind: 'masque-auth',
+            reason: SkippedNodeReason.transport,
+          ),
+        );
+      }
+      headers[key] = value;
+    }
+  }
+  final user = _nonEmpty(masque?['user']);
+  final pass = _nonEmpty(masque?['pass']);
+  if (user != null || pass != null) {
+    if (hasWarp ||
+        headers.keys.any((key) => key.toLowerCase() == 'authorization')) {
+      throw _UnsupportedOutbound(
+        SkippedNode(
+          name: name.isEmpty ? server : name,
+          kind: 'masque-auth',
+          reason: SkippedNodeReason.transport,
+        ),
+      );
+    }
+    headers['Authorization'] =
+        'Basic ${base64.encode(utf8.encode('${user ?? ''}:${pass ?? ''}'))}';
   }
 
-  final tls = _asMap(stream['tlsSettings']);
   if (!xrayEchConfigValid(tls?['echConfigList']) ||
       _present(tls?['echConfigList']) ||
       _present(tls?['certificates']) ||
@@ -1637,9 +1673,16 @@ Map<String, Object?>? _convertMasque(
     );
   }
 
-  final host = _nonEmpty(masque?['host']) ?? 'cloudflareaccess.com';
-  final rawPath = _nonEmpty(masque?['path']) ?? '/';
-  if (rawPath.contains('{') || !rawPath.startsWith('/')) {
+  final host =
+      _nonEmpty(masque?['host']) ??
+      (hasWarp
+          ? 'cloudflareaccess.com'
+          : _nonEmpty(tls?['serverName']) ?? server);
+  final rawPath = _xrayMasquePath(
+    _nonEmpty(masque?['path']) ??
+        (hasWarp ? '/' : '/.well-known/masque/ip/*/*/'),
+  );
+  if (rawPath == null) {
     throw _UnsupportedOutbound(
       SkippedNode(
         name: name.isEmpty ? server : name,
@@ -1666,19 +1709,23 @@ Map<String, Object?>? _convertMasque(
     'type': 'masque',
     'server': server,
     'port': port,
-    'private-key': privateKey,
-    'public-key': publicKey,
-    'ip': addresses.ip,
-    'ipv6': addresses.ipv6,
     'uri': uri,
     'udp': true,
     'remote-dns-resolve': true,
     'dns': _masqueRemoteDns(settings['remoteDNS']),
   };
+  if (hasWarp) {
+    proxy['private-key'] = privateKey;
+    proxy['public-key'] = publicKey;
+    proxy['ip'] = addresses!.ip;
+    proxy['ipv6'] = addresses.ipv6;
+  }
+  if (headers.isNotEmpty) proxy['headers'] = headers;
+
   final sni = _nonEmpty(tls?['serverName']);
   if (sni != null) {
     proxy['sni'] = sni;
-  } else if (host != 'cloudflareaccess.com') {
+  } else if (hasWarp && host != 'cloudflareaccess.com') {
     proxy['sni'] = _masqueSniHost(host);
   }
   if (tls?['allowInsecure'] == true) proxy['skip-cert-verify'] = true;
@@ -1750,6 +1797,18 @@ Map<String, Object?>? _convertMasque(
   return proxy;
 }
 
+String? _xrayMasquePath(String path) {
+  final normalized = path
+      .replaceAll('{target}', '*')
+      .replaceAll('{ipproto}', '*')
+      .replaceAll('{?target,ipproto}', '?target=*&ipproto=*')
+      .replaceAll('{?ipproto,target}', '?ipproto=*&target=*')
+      .replaceAll('{&target,ipproto}', '&target=*&ipproto=*')
+      .replaceAll('{&ipproto,target}', '&ipproto=*&target=*');
+  if (normalized.contains('{') || !normalized.startsWith('/')) return null;
+  return normalized;
+}
+
 String? _masqueAuthority(String host, int port) {
   final value = host.trim();
   if (value.isEmpty ||
@@ -1781,6 +1840,12 @@ String _masqueSniHost(String host) {
       ? host.substring(0, colon)
       : host;
 }
+
+bool _validMasqueHeaderName(String value) =>
+    RegExp(r"^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$").hasMatch(value);
+
+bool _validMasqueHeaderValue(String value) =>
+    !value.contains('\r') && !value.contains('\n');
 
 List<String> _masqueRemoteDns(Object? value) {
   if (value is List && value.isNotEmpty) {

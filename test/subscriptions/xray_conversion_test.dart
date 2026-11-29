@@ -1969,6 +1969,49 @@ void main() {
       expect(proxy['type'], 'masque');
     });
 
+    test('maps generic MASQUE with server-assigned addresses and headers', () {
+      final result = tryConvertXrayConfigValue(
+        config(
+          settings: const {
+            'host': 'edge.example',
+            'path': '/.well-known/masque/ip/{target}/{ipproto}/',
+            'headers': {'Authorization': 'Basic dTpw', 'X-Token': 'token'},
+          },
+          tls: const {
+            'serverName': 'edge.example',
+            'alpn': ['h2'],
+          },
+        ),
+      );
+      expect(result, isNotNull);
+      final proxy = _proxy(loadYaml(result!.config) as YamlMap, 'warp');
+      expect(proxy['type'], 'masque');
+      expect(proxy.containsKey('private-key'), isFalse);
+      expect(proxy.containsKey('public-key'), isFalse);
+      expect(proxy.containsKey('ip'), isFalse);
+      expect(proxy['uri'], 'https://edge.example/.well-known/masque/ip/*/*/');
+      expect(proxy['network'], 'h2');
+      expect(proxy['sni'], 'edge.example');
+      expect(proxy['headers'], {
+        'Authorization': 'Basic dTpw',
+        'X-Token': 'token',
+      });
+      expect((result as LossyConversion).hasOtherLosses, isFalse);
+    });
+
+    test('maps generic MASQUE user and pass to a Basic header', () {
+      final result = tryConvertXrayConfigValue(
+        config(
+          settings: const {'user': 'u', 'pass': 'p', 'path': '/tunnel'},
+          tls: const {'serverName': 'edge.example'},
+        ),
+      );
+      expect(result, isNotNull);
+      final proxy = _proxy(loadYaml(result!.config) as YamlMap, 'warp');
+      expect(proxy['headers'], {'Authorization': 'Basic dTpw'});
+      expect(proxy['uri'], 'https://edge.example/tunnel');
+    });
+
     test('maps a custom MASQUE authority and path', () {
       final result = tryConvertXrayConfigValue(
         config(
@@ -2002,9 +2045,8 @@ void main() {
       expect((result! as LossyConversion).hasOtherLosses, isTrue);
     });
 
-    test('skips MASQUE without WARP addresses or with unsupported auth', () {
+    test('skips WARP MASQUE without addresses or with unsupported auth', () {
       for (final input in [
-        config(settings: const {}),
         config(privateKey: 'not-a-key'),
         config(
           settings: const {
@@ -2022,6 +2064,17 @@ void main() {
         expect(skipped, isNotEmpty);
         expect(skipped.first.reason.name, 'transport');
       }
+    });
+
+    test('skips reserved generic MASQUE headers', () {
+      final input = config(
+        settings: const {
+          'headers': {'Host': 'edge.example'},
+        },
+        tls: const {'serverName': 'edge.example'},
+      );
+      expect(tryConvertXrayConfigValue(input), isNull);
+      expect(probeUnsupportedXrayConfigValue(input).single.kind, 'masque-auth');
     });
 
     test('skips MASQUE when certificate verification changes', () {
