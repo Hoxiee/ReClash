@@ -31,18 +31,25 @@ class DetailTabs extends StatefulWidget {
     this.header,
   });
 
-  /// Turns the [DetailTabs] around [context] to the tab at [index].
-  static void select(BuildContext context, int index) =>
-      context.findAncestorStateOfType<_DetailTabsState>()?._select(index);
-
   @override
   State<DetailTabs> createState() => _DetailTabsState();
 }
 
-class _DetailTabsState extends State<DetailTabs> {
-  late var _index = widget.initialIndex;
+class _DetailTabsState extends State<DetailTabs> with TickerProviderStateMixin {
+  late final _pager = TabPager(
+    vsync: this,
+    pageCount: widget.tabs.length,
+    initial: widget.initialIndex,
+    onChanged: () => setState(() {}),
+  );
 
-  void _select(int index) => setState(() => _index = index);
+  void _select(int index) => _pager.select(context, index);
+
+  @override
+  void dispose() {
+    _pager.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +58,7 @@ class _DetailTabsState extends State<DetailTabs> {
     if (tabs.length == 1 && header == null) {
       return tabs.single.$2(context);
     }
-    final index = _index.clamp(0, tabs.length - 1);
+    final index = _pager.index;
     final margin = context.listInsets.margin;
     final compact = ViewScope.listInsetsOf(context) == null
         ? MediaQuery.sizeOf(context).width <= maxMobileWidth
@@ -97,9 +104,23 @@ class _DetailTabsState extends State<DetailTabs> {
                 Expanded(
                   child: ClipRect(
                     clipper: const _BelowClearance(),
-                    child: KeyedSubtree(
-                      key: ValueKey(index),
-                      child: Builder(builder: tabs[index].$2),
+                    child: Listener(
+                      onPointerDown: (event) =>
+                          _pager.handlePointerDown(context, event),
+                      behavior: HitTestBehavior.translucent,
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          for (final page in _pager.order)
+                            TabPagerPage(
+                              key: ValueKey(page),
+                              pager: _pager,
+                              page: page,
+                              active: PageActivityScope.isActiveOf(context),
+                              child: Builder(builder: tabs[page].$2),
+                            ),
+                        ],
+                      ),
                     ),
                   ),
                 ),

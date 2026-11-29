@@ -250,6 +250,69 @@ void main() {
     await teardownView(tester);
   });
 
+  testWidgets('a sideways swipe moves between connections and DNS', (
+    tester,
+  ) async {
+    seed(
+      [_tracker(id: 'a')],
+      dns: [_dnsQuery(domain: 'resolved.test')],
+    );
+
+    await pumpRequests(tester, size: _phone);
+    expect(find.textContaining('example.com'), findsWidgets);
+
+    await tester.timedDragFrom(
+      tester.getCenter(find.textContaining('example.com').first),
+      const Offset(-320, 0),
+      const Duration(milliseconds: 300),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('resolved.test'), findsOneWidget);
+    expect(find.textContaining('example.com'), findsNothing);
+
+    await tester.timedDragFrom(
+      tester.getCenter(find.text('resolved.test')),
+      const Offset(320, 0),
+      const Duration(milliseconds: 300),
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining('example.com'), findsWidgets);
+    expect(find.text('resolved.test'), findsNothing);
+    expect(tester.takeException(), isNull);
+
+    await teardownView(tester);
+  });
+
+  testWidgets('a sideways swipe moves between the detail tabs', (tester) async {
+    final request = _tracker(id: 'a');
+    seed([request]);
+
+    await pumpRequests(tester, size: _phone, open: [request]);
+    await tester.tap(find.textContaining('example.com').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Traffic'), findsNothing);
+
+    await tester.timedDragFrom(
+      tester.getCenter(find.textContaining('DOMAIN').first),
+      const Offset(-320, 0),
+      const Duration(milliseconds: 300),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Traffic'), findsOneWidget);
+
+    await tester.timedDragFrom(
+      tester.getCenter(find.text('Traffic')),
+      const Offset(320, 0),
+      const Duration(milliseconds: 300),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Traffic'), findsNothing);
+    expect(find.textContaining('DOMAIN'), findsWidgets);
+    expect(tester.takeException(), isNull);
+
+    await teardownView(tester);
+  });
+
   testWidgets('a wide page shows the selected row in a pane beside the list', (
     tester,
   ) async {

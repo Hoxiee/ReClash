@@ -1,8 +1,6 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:flutter/foundation.dart';
-import 'package:flutter/gestures.dart';
 import 'package:reclash/l10n/l10n.dart';
 import 'package:reclash/models/tool_route.dart';
 import 'package:reclash/views/dashboard/simple/simplest.dart';
@@ -30,24 +28,13 @@ class ThemeView extends ConsumerStatefulWidget {
 
 class _ThemeViewState extends ConsumerState<ThemeView>
     with TickerProviderStateMixin {
-  late final AnimationController _transition = AnimationController(
+  late final _pager = TabPager(
     vsync: this,
-    value: 1,
-    duration: slideTabDuration,
-  )..addStatusListener(_onTransitionStatus);
-  late final _position = AnimationController.unbounded(vsync: this);
-  late final _swipe = _AppearanceSwipeRecognizer(debugOwner: this)
-    ..onlyAcceptDragOnThreshold = true
-    ..onStart = _startSwipe
-    ..onUpdate = _updateSwipe
-    ..onEnd = _endSwipe
-    ..onCancel = () => _finishSwipe(0, cancelled: true);
-
-  int _tab = 0;
-  int? _swipeTarget;
-  double _swipeDistance = 0;
-  final _visited = <int>{};
-  final _plan = TabMotionPlan<int>();
+    pageCount: 3,
+    initial: 0,
+    onChanged: () => setState(() {}),
+    onSelected: (_) => _saveTab(),
+  );
   bool _restored = false;
   (String?, int)? _handledReveal;
 
@@ -60,13 +47,11 @@ class _ThemeViewState extends ConsumerState<ThemeView>
       final saved = PageStorage.maybeOf(
         context,
       )?.readState(context, identifier: 'appearance-category');
-      if (saved is int && saved >= 0 && saved < 3) _tab = saved;
-      _position.value = _tab.toDouble();
-      _visited.add(_tab);
+      if (saved is int && saved >= 0 && saved < 3) _pager.jumpTo(saved);
     }
     final active = PageActivityScope.isActiveOf(context);
-    if ((!active || context.disableAnimations) && _plan.isActive) {
-      _settleTransition();
+    if ((!active || context.disableAnimations) && _pager.isTransitioning) {
+      _pager.settle();
     }
     final reveal = SettingsRevealScope.maybeOf(context);
     final target = reveal?.targetId;
@@ -80,7 +65,7 @@ class _ThemeViewState extends ConsumerState<ThemeView>
     final index = _tabOf(target);
     if (index == null) return;
     _handledReveal = (target, reveal.nonce);
-    _changeTab(index, animate: !initial);
+    _select(index, animate: !initial);
   }
 
   int? _tabOf(String target) {
@@ -100,154 +85,44 @@ class _ThemeViewState extends ConsumerState<ThemeView>
     };
   }
 
-  void _select(int index) {
-    if (_tab == index) return;
-    setState(() => _changeTab(index));
-  }
-
-  TabFrame _frameOf(int index) =>
-      _plan.frameOf(index, current: _tab, value: _transition.value);
-
-  double _logical(double value) =>
-      Directionality.of(context) == TextDirection.rtl ? -value : value;
-
-  void _addSwipe(PointerDownEvent event) {
-    if (!PageActivityScope.isActiveOf(context) || _swipeTarget != null) return;
-    _swipe
-      ..canGoPrevious = _tab > 0
-      ..canGoNext = _tab < 2
-      ..direction = Directionality.of(context)
-      ..gestureSettings = MediaQuery.gestureSettingsOf(context)
-      ..addPointer(event);
-  }
-
-  void _startSwipe(DragStartDetails details) {
-    final target = _tab + (_logical(_swipe.globalDistanceMoved) < 0 ? 1 : -1);
-    setState(() {
-      _settleTransition();
-      _swipeTarget = target;
-      _swipeDistance = 0;
-      _visited.add(target);
-      _plan.beginDrag(target, current: _tab, forward: target > _tab);
-      _transition.value = 0;
-    });
-  }
-
-  void _updateSwipe(DragUpdateDetails details) {
-    final target = _swipeTarget;
-    if (target == null) return;
-    final direction = target > _tab ? -1.0 : 1.0;
-    _swipeDistance += _logical(details.primaryDelta!);
-    final progress = (_swipeDistance * direction / context.size!.width).clamp(
-      0.0,
-      1.0,
+  void _select(int index, {bool animate = true}) {
+    if (_pager.index == index) return;
+    setState(
+      () => _pager.select(
+        context,
+        index,
+        animate: animate,
+        fade: ref.read(tabAnimationProvider) == TabAnimation.fade,
+      ),
     );
-    _transition.value = progress;
-    _position.value = _tab + (target - _tab) * progress;
   }
 
-  void _endSwipe(DragEndDetails details) =>
-      _finishSwipe(_logical(details.velocity.pixelsPerSecond.dx));
-
-  void _finishSwipe(double velocity, {bool cancelled = false}) {
-    final target = _swipeTarget;
-    if (target == null) return;
-    final forwardVelocity = velocity * (target > _tab ? -1 : 1);
-    final commit =
-        !cancelled &&
-        (forwardVelocity.abs() >= context.size!.width
-            ? forwardVelocity > 0
-            : _transition.value > 0.5);
-    setState(() {
-      _swipeTarget = null;
-      if (commit) {
-        _tab = target;
-        _saveTab();
-      }
-      springToSegment(_position, _tab, instant: context.disableAnimations);
-      if (context.disableAnimations || _transition.value == (commit ? 1 : 0)) {
-        _settleTransition();
-      } else {
-        _transition.animateTo(
-          commit ? 1 : 0,
-          duration: slideTabDuration,
-          curve: slideTabCurve,
-        );
-      }
-    });
-  }
+  void _addSwipe(PointerDownEvent event) =>
+      _pager.handlePointerDown(context, event);
 
   void _saveTab() => PageStorage.maybeOf(
     context,
-  )?.writeState(context, _tab, identifier: 'appearance-category');
-
-  void _changeTab(int index, {bool animate = true}) {
-    if (_tab == index) return;
-    final previous = _tab;
-    final instant =
-        !animate ||
-        context.disableAnimations ||
-        !PageActivityScope.isActiveOf(context);
-    if (!instant) {
-      _plan.retarget(
-        index,
-        current: previous,
-        value: _transition.value,
-        forward: index > previous,
-        fade: ref.read(tabAnimationProvider) == TabAnimation.fade,
-      );
-    }
-    _swipeTarget = null;
-    _transition.stop();
-    springToSegment(_position, index, instant: instant);
-    _tab = index;
-    _visited.add(index);
-    _saveTab();
-    if (instant) {
-      _settleTransition();
-      return;
-    }
-    _transition.duration = _plan.duration;
-    _transition.forward(from: 0);
-  }
-
-  void _onTransitionStatus(AnimationStatus status) {
-    if (status == AnimationStatus.completed &&
-        _swipeTarget == null &&
-        _plan.isActive) {
-      setState(_plan.clear);
-    }
-  }
-
-  void _settleTransition() {
-    _swipeTarget = null;
-    springToSegment(_position, _tab, instant: true);
-    _transition.stop();
-    _plan.clear();
-    _transition.value = 1;
-  }
+  )?.writeState(context, _pager.index, identifier: 'appearance-category');
 
   Widget _buildPages(SettingsRevealScope? reveal) {
     final active = PageActivityScope.isActiveOf(context);
-    final transitioning = _plan.isActive;
-    final order = [..._visited.where((index) => index != _tab), _tab];
+    final transitioning = _pager.isTransitioning;
     return ClipRect(
       child: Stack(
         fit: StackFit.expand,
         children: [
-          for (final index in order)
-            _AppearancePage(
+          for (final index in _pager.order)
+            TabPagerPage(
               key: ValueKey(index),
-              animation: _transition,
-              frame: () => _frameOf(index),
-              visible: index == _tab || _plan.contains(index),
-              active: active && index == _tab,
+              pager: _pager,
+              page: index,
+              active: active,
               child: SettingsRevealScope(
                 targetId: reveal?.targetId,
                 nonce: reveal?.nonce ?? 0,
                 active:
                     active &&
-                    index == _tab &&
+                    index == _pager.index &&
                     !transitioning &&
                     (reveal?.active ?? true),
                 child: PageFocusScope(child: _page(index)),
@@ -260,9 +135,7 @@ class _ThemeViewState extends ConsumerState<ThemeView>
 
   @override
   void dispose() {
-    _swipe.dispose();
-    _transition.dispose();
-    _position.dispose();
+    _pager.dispose();
     super.dispose();
   }
 
@@ -286,12 +159,12 @@ class _ThemeViewState extends ConsumerState<ThemeView>
     ];
     final tabTitle = RollingTitle(
       labels: [for (final segment in segments) segment.label],
-      position: _position,
+      position: _pager.position,
     );
     return CommonScaffold(
       title: split
-          ? '${l.theme} • ${segments[_tab].label}'
-          : segments[_tab].label,
+          ? '${l.theme} • ${segments[_pager.index].label}'
+          : segments[_pager.index].label,
       titleWidget: split
           ? Row(
               mainAxisSize: MainAxisSize.min,
@@ -304,8 +177,8 @@ class _ThemeViewState extends ConsumerState<ThemeView>
       animateTrailingPress: false,
       trailing: GlyphSegmentedControl<int>(
         segments: segments,
-        value: _tab,
-        position: _position,
+        value: _pager.index,
+        position: _pager.position,
         onChanged: _select,
       ),
       body: Listener(
@@ -395,80 +268,6 @@ class _ThemeViewState extends ConsumerState<ThemeView>
       ),
     };
   }
-}
-
-class _AppearanceSwipeRecognizer extends HorizontalDragGestureRecognizer {
-  _AppearanceSwipeRecognizer({super.debugOwner});
-
-  bool canGoPrevious = false;
-  bool canGoNext = false;
-  TextDirection direction = TextDirection.ltr;
-
-  @override
-  bool hasSufficientGlobalDistanceToAccept(
-    PointerDeviceKind pointerDeviceKind,
-    double? deviceTouchSlop,
-  ) {
-    final sufficient = switch (defaultTargetPlatform) {
-      TargetPlatform.linux || TargetPlatform.macOS || TargetPlatform.windows =>
-        globalDistanceMoved.abs() >
-            computePanSlop(pointerDeviceKind, gestureSettings),
-      _ => super.hasSufficientGlobalDistanceToAccept(
-        pointerDeviceKind,
-        deviceTouchSlop,
-      ),
-    };
-    if (!sufficient) return false;
-    final delta = direction == TextDirection.rtl
-        ? -globalDistanceMoved
-        : globalDistanceMoved;
-    if (delta < 0 ? canGoNext : canGoPrevious) return true;
-    resolve(GestureDisposition.rejected);
-    return false;
-  }
-}
-
-class _AppearancePage extends StatelessWidget {
-  const _AppearancePage({
-    super.key,
-    required this.animation,
-    required this.frame,
-    required this.visible,
-    required this.active,
-    required this.child,
-  });
-
-  final Animation<double> animation;
-  final TabFrame Function() frame;
-  final bool visible;
-  final bool active;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => Offstage(
-    offstage: !visible,
-    child: TickerMode(
-      enabled: active,
-      child: PageActivityScope(
-        isActive: active,
-        child: ExcludeFocus(
-          excluding: !active,
-          child: ExcludeSemantics(
-            excluding: !active,
-            child: IgnorePointer(
-              ignoring: !active,
-              child: TabMotionTransition(
-                animation: animation,
-                frame: frame,
-                axis: Axis.horizontal,
-                child: child,
-              ),
-            ),
-          ),
-        ),
-      ),
-    ),
-  );
 }
 
 class _ThemeSettingsPage extends StatefulWidget {

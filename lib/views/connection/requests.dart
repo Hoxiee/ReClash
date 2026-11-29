@@ -6,6 +6,7 @@ import 'package:reclash/core/method.dart';
 import 'package:reclash/enum/enum.dart';
 import 'package:reclash/features/features.dart';
 import 'package:reclash/models/models.dart';
+import 'package:reclash/ui/icons/icons.dart';
 import 'package:reclash/providers/providers.dart';
 import 'package:reclash/widgets/widgets.dart';
 import 'package:flutter/widgets.dart';
@@ -41,6 +42,7 @@ class RequestsView extends ConsumerStatefulWidget {
 class _RequestsViewState extends ConsumerState<RequestsView>
     with
         WidgetsBindingObserver,
+        TickerProviderStateMixin,
         ActivePollingMixin<RequestsView>,
         RouteMotionHoldMixin<RequestsView> {
   final _rows = ConnectionRows();
@@ -49,10 +51,16 @@ class _RequestsViewState extends ConsumerState<RequestsView>
   final _filters = connectionFilters();
   final _selected = ValueNotifier<String?>(null);
   late var _segment = widget.segment;
+  late final _pager = TabPager(
+    vsync: this,
+    pageCount: RequestsSegment.values.length,
+    initial: _segment.index,
+    onSelected: (index) => _segmentChanged(RequestsSegment.values[index]),
+    onChanged: () => setState(() {}),
+  );
 
   /// Each segment shown so far, kept as it was left while another shows.
   final _bodies = <RequestsSegment, Widget>{};
-  final _kept = <RequestsSegment, Offstage>{};
   final _scrollControllers = <RequestsSegment, ScrollController>{};
 
   /// Hidden segments that missed a change, brought up to date when shown.
@@ -154,6 +162,7 @@ class _RequestsViewState extends ConsumerState<RequestsView>
     _dnsFeed.dispose();
     _dnsFilters.dispose();
     _dnsSelected.dispose();
+    _pager.dispose();
     super.dispose();
   }
 
@@ -221,11 +230,16 @@ class _RequestsViewState extends ConsumerState<RequestsView>
     return appLocalizations.details(appLocalizations.connection);
   }
 
-  void _setSegment(RequestsSegment segment) {
+  void _setSegment(RequestsSegment segment, {bool animate = true}) {
     if (segment == _segment) {
       return;
     }
-    setState(() => _segment = segment);
+    _pager.select(context, segment.index, animate: animate);
+  }
+
+  /// A tap or swipe settled on [segment]: the header and a hidden feed follow.
+  void _segmentChanged(RequestsSegment segment) {
+    _segment = segment;
     _searchShown();
     final behind = _behind.remove(segment);
     switch (segment) {
@@ -239,7 +253,7 @@ class _RequestsViewState extends ConsumerState<RequestsView>
   }
 
   void _openConnection(TrackerInfo trackerInfo) {
-    _setSegment(RequestsSegment.connections);
+    _setSegment(RequestsSegment.connections, animate: false);
     _selected.value = trackerInfo.id;
   }
 
@@ -433,12 +447,20 @@ class _RequestsViewState extends ConsumerState<RequestsView>
     final hasActive = ref.watch(
       requestsProvider.select((log) => log.activeCount > 0),
     );
+    final active = PageActivityScope.isActiveOf(context);
     final body = Stack(
-      fit: StackFit.passthrough,
+      fit: StackFit.expand,
       children: [
-        for (final segment in RequestsSegment.values)
-          if (segment == _segment || _bodies.containsKey(segment))
-            _keptSegment(segment),
+        for (final index in _pager.order)
+          TabPagerPage(
+            key: ValueKey(RequestsSegment.values[index]),
+            pager: _pager,
+            page: index,
+            active: active,
+            child: _bodies[RequestsSegment.values[index]] ??= _buildSegment(
+              RequestsSegment.values[index],
+            ),
+          ),
       ],
     );
     final mobile = ViewScope.isMobileOf(context);
@@ -456,26 +478,6 @@ class _RequestsViewState extends ConsumerState<RequestsView>
             }
             return _buildPage(body, split: split, hasActive: hasActive);
           },
-        ),
-      ),
-    );
-  }
-
-  /// A hidden segment's list keeps its place and does no work: its clock
-  /// stops and the changes it misses wait for it to show.
-  Widget _keptSegment(RequestsSegment segment) {
-    final shown = segment == _segment;
-    if (_kept[segment] case final kept? when kept.offstage != shown) {
-      return kept;
-    }
-    return _kept[segment] = Offstage(
-      key: ValueKey(segment),
-      offstage: !shown,
-      child: ExcludeFocus(
-        excluding: !shown,
-        child: TickerMode(
-          enabled: shown,
-          child: _bodies[segment] ??= _buildSegment(segment),
         ),
       ),
     );
@@ -522,15 +524,44 @@ class _RequestsViewState extends ConsumerState<RequestsView>
     required bool hasActive,
   }) {
     final mobile = ViewScope.isMobileOf(context);
-    final list = mobile
-        ? body
-        : TrackerSelection(selected: _selected, onSelect: _select, child: body);
+    final l = context.appLocalizations;
+    final list = Builder(
+      builder: (context) => Listener(
+        onPointerDown: (event) => _pager.handlePointerDown(context, event),
+        behavior: HitTestBehavior.translucent,
+        child: mobile
+            ? body
+            : TrackerSelection(
+                selected: _selected,
+                onSelect: _select,
+                child: body,
+              ),
+      ),
+    );
     final header = _buildHeader();
     return CommonScaffold(
       title: PageLabel.requests.label,
       searchState: AppBarSearchState(onSearch: _search),
       header: split ? null : header,
       menuItems: _buildMenuItems(hasActive: hasActive),
+      animateTrailingPress: false,
+      trailing: GlyphSegmentedControl<RequestsSegment>(
+        segments: [
+          GlyphSegment(
+            value: RequestsSegment.connections,
+            glyph: AppGlyphs.connections,
+            label: l.connections,
+          ),
+          const GlyphSegment(
+            value: RequestsSegment.dns,
+            glyph: AppGlyphs.dns,
+            label: 'DNS',
+          ),
+        ],
+        value: _segment,
+        position: _pager.position,
+        onChanged: _setSegment,
+      ),
       body: split ? _buildSplit(header, list) : list,
     );
   }
@@ -586,34 +617,10 @@ class _RequestsViewState extends ConsumerState<RequestsView>
   Widget _buildHeader() {
     return Padding(
       padding: const EdgeInsets.only(top: _headerTop, bottom: 4),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 12,
-        children: [
-          Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: context.listInsets.margin,
-            ),
-            child: SegmentedControl<RequestsSegment>(
-              segments: [
-                (
-                  RequestsSegment.connections,
-                  context.appLocalizations.connections,
-                ),
-                (RequestsSegment.dns, 'DNS'),
-              ],
-              value: _segment,
-              onChanged: _setSegment,
-            ),
-          ),
-          switch (_segment) {
-            RequestsSegment.connections => ConditionFilterRow(
-              controller: _filters,
-            ),
-            RequestsSegment.dns => ConditionFilterRow(controller: _dnsFilters),
-          },
-        ],
-      ),
+      child: switch (_segment) {
+        RequestsSegment.connections => ConditionFilterRow(controller: _filters),
+        RequestsSegment.dns => ConditionFilterRow(controller: _dnsFilters),
+      },
     );
   }
 
