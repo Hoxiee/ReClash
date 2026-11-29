@@ -127,6 +127,30 @@ class SiteLocks extends _$SiteLocks with AutoDisposeNotifierMixin {
 }
 
 @riverpod
+class ProfileSiteLocks extends _$ProfileSiteLocks
+    with AutoDisposeNotifierMixin {
+  @override
+  Map<String, List<SiteLock>> build() => const {};
+
+  void setFor(int id, List<SiteLock> locks) => state = {...state, '$id': locks};
+
+  void remove(int id) {
+    if (state.containsKey('$id')) state = Map.of(state)..remove('$id');
+  }
+}
+
+@riverpod
+List<SiteLock> locksForProfile(Ref ref, int? id) =>
+    ref.watch(
+      profileSiteLocksProvider.select((lists) => lists[id?.toString()]),
+    ) ??
+    ref.watch(siteLocksProvider);
+
+@riverpod
+List<SiteLock> activeSiteLocks(Ref ref) =>
+    ref.watch(locksForProfileProvider(ref.watch(currentProfileIdProvider)));
+
+@riverpod
 class ProviderSettings extends _$ProviderSettings
     with AutoDisposeNotifierMixin {
   @override
@@ -167,6 +191,7 @@ Config _config(Ref ref) {
     excludeSSIDs: excludeSSIDs,
     rcxProfiles: rcxProfiles,
     siteLocks: siteLocks,
+    profileSiteLocks: ref.watch(profileSiteLocksProvider),
     providerSettings: providerSettings,
   );
 }
@@ -189,6 +214,7 @@ void writeConfig(Ref ref, Config config) {
   ref.read(excludeSSIDsProvider.notifier).value = config.excludeSSIDs;
   ref.read(rcxProfilesProvider.notifier).value = config.rcxProfiles;
   ref.read(siteLocksProvider.notifier).value = config.siteLocks;
+  ref.read(profileSiteLocksProvider.notifier).value = config.profileSiteLocks;
   ref.read(providerSettingsProvider.notifier).value = config.providerSettings;
 }
 
@@ -216,6 +242,9 @@ List<Override> buildConfigOverrides(Config config) {
     excludeSSIDsProvider.overrideWithBuild((_, _) => config.excludeSSIDs),
     rcxProfilesProvider.overrideWithBuild((_, _) => config.rcxProfiles),
     siteLocksProvider.overrideWithBuild((_, _) => config.siteLocks),
+    profileSiteLocksProvider.overrideWithBuild(
+      (_, _) => config.profileSiteLocks,
+    ),
     providerSettingsProvider.overrideWithBuild(
       (_, _) => config.providerSettings,
     ),

@@ -5,6 +5,17 @@ import 'package:reclash/enum/enum.dart';
 import 'package:reclash/models/models.dart';
 import 'package:test/test.dart';
 
+/// Only the tree prepared by tool/prepare.dart contains the rain-core keys.
+String _coreFile(String path) {
+  final patched = File('core/.mihomo/$path');
+  if (!patched.existsSync()) {
+    throw StateError(
+      'core/.mihomo is not prepared; run dart tool/prepare.dart',
+    );
+  }
+  return patched.readAsStringSync();
+}
+
 ProfileOverrides _decode(Map<String, Object?> json) {
   return ProfileOverrides.fromJson(
     jsonDecode(jsonEncode(json)) as Map<String, Object?>,
@@ -13,14 +24,12 @@ ProfileOverrides _decode(Map<String, Object?> json) {
 
 void main() {
   test('SnifferOverrideKey names every current key of the core sniffer', () {
-    final source = File('core/mihomo/config/config.go').readAsStringSync();
+    final source = _coreFile('config/config.go');
     final body = RegExp(
       'type RawSniffer struct {([^}]*)}',
     ).firstMatch(source)!.group(1)!;
     final protocols = RegExp(r'List = \[\]Type\{([^}]*)\}')
-        .firstMatch(
-          File('core/mihomo/constant/sniffer/sniffer.go').readAsStringSync(),
-        )!
+        .firstMatch(_coreFile('constant/sniffer/sniffer.go'))!
         .group(1)!
         .split(',')
         .map((name) => name.trim());
@@ -37,7 +46,7 @@ void main() {
   });
 
   test('the model defaults match the ones the core parses', () {
-    final source = File('core/mihomo/config/config.go').readAsStringSync();
+    final source = _coreFile('config/config.go');
     final body = RegExp(
       r'Sniffer: RawSniffer\{([\s\S]*?)\n\s*\},',
     ).firstMatch(source)!.group(1)!;
@@ -48,18 +57,27 @@ void main() {
     expect(valueOf('OverrideDest'), '${defaultSniffer.overrideDest}');
     expect(valueOf('ForceDnsMapping'), '${defaultSniffer.forceDnsMapping}');
     expect(valueOf('ParsePureIp'), '${defaultSniffer.parsePureIp}');
+    final threshold = RegExp(
+      r'DefaultSkipThreshold\s*=\s*(\d+)',
+    ).firstMatch(_coreFile('component/sniffer/dispatcher.go'))!.group(1)!;
+    expect('${defaultSniffer.skipThreshold}', threshold);
   });
 
   group('Sniffer.overrideJson', () {
     test('emits only the selected keys in model order', () {
-      const sniffer = Sniffer(skipDomain: ['+.push.apple.com']);
+      const sniffer = Sniffer(
+        skipDomain: ['+.push.apple.com'],
+        skipThreshold: 3,
+      );
       final json = sniffer.overrideJson({
         SnifferOverrideKey.skipDomain,
         SnifferOverrideKey.enable,
+        SnifferOverrideKey.skipThreshold,
       });
 
-      expect(json.keys.toList(), ['enable', 'skip-domain']);
+      expect(json.keys.toList(), ['enable', 'skip-threshold', 'skip-domain']);
       expect(json['skip-domain'], ['+.push.apple.com']);
+      expect(json['skip-threshold'], 3);
     });
 
     test('groups the selected protocols under sniff as plain maps', () {
@@ -153,6 +171,17 @@ void main() {
         '443',
         '8443',
       ]);
+    });
+
+    test('reads the skip threshold and rejects a non-integer', () {
+      final result = sniffer.applyOverrideYaml('skip-threshold: 12\n');
+
+      expect(result.keys, {SnifferOverrideKey.skipThreshold});
+      expect(result.sniffer.skipThreshold, 12);
+      expect(
+        () => sniffer.applyOverrideYaml('skip-threshold: many'),
+        throwsA(anything),
+      );
     });
 
     test('reads protocols in any case and ports as strings', () {

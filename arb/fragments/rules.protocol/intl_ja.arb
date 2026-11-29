@@ -1,0 +1,3 @@
+{
+  "ruleActionProtocolDesc": "スニッファーが検出したプロトコル（http、tls、quic、bittorrent）に一致します。"
+}

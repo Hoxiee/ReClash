@@ -350,5 +350,6 @@
   "rcxStrategyPreferNames": "Adynda bu ýazgy bolanlary ileri tut",
   "rcxStrategyHold": "Işleýän serweri sakla",
   "rcxStrategyYaml": "YAML redaktirle",
-  "rcxStrategyNotApplied": "Strategiýany ulanyp bolmady"
+  "rcxStrategyNotApplied": "Strategiýany ulanyp bolmady",
+  "rcxEditScriptedGroups": "Täze toparlara skript sazlamaga rugsat ber"
 }

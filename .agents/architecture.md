@@ -1985,15 +1985,15 @@ All subscription entrypoints, route selection, cancellation, failure handling an
 
 ## Site Lock
 
-A site lock (`SiteLock` in `lib/models/site_lock.dart`, stored globally in `Config.siteLocks`) holds mihomo rule
+A site lock (`SiteLock` in `lib/models/site_lock.dart`, stored per profile ID in `Config.profileSiteLocks`, inheriting legacy `Config.siteLocks` until first edited) holds mihomo rule
 entries without a target to exits named by their definition without the name (the ReClash patch's `RouteFingerprint`), with
 the proxy name as the fallback once a refresh changes it: one address can serve many exits that differ only in
 credentials. `CoreManager` pushes the whole list through
 `setSiteLocks` on every change and to each newly connected Core; a rejected list keeps the previous one in force and the
 report carries every problem. In the Core, `core/sitelock` compiles the list and a hook in the patched
 `resolveMetadata` claims a matching connection before mode and rules: it leaves through a live exit, else the first
-one, else is refused. Groups and built-ins never qualify as exits because they could lead back to DIRECT.
-`siteLockExits` lists the servers of the running config for the editor.
+one, else is refused. A named group exit keeps its own selection and marks the connection for a final health, remote-adapter and UDP check at dial time.
+`siteLockExits` lists servers and groups of the active profile. An individually protected rule target uses the same dial check, but only explicit site entries supply the OS firewall policy.
 
 On Linux the Core also mirrors what the host can enforce: `siteLockPolicy` returns the TUN device, the locked prefixes,
 the fake-ip ranges apart as `fakeRanges` (only while names are locked), and the locked names (geosite expanded; entries the host cannot mirror, such as negated geosite or

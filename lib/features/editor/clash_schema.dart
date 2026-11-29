@@ -89,6 +89,7 @@ enum EditorSchema {
   sniffer(_sniffer, 'sniffer'),
   proxy(_proxy),
   proxyGroup(_customProxyGroup, 'proxy-groups'),
+  groupStrategy(_groupStrategy),
   rules(_rules),
   shareLinks(_str),
   provider(_providerFile);
@@ -108,6 +109,34 @@ const _strList = YamlSchema.list(_str);
 const _policy = YamlSchema.of(YamlScalar.policy);
 const _outbound = YamlSchema.of(YamlScalar.outbound);
 const _headers = YamlSchema.dict(_strList);
+
+const _strategyMatch = YamlSchema.map({
+  'members': _strList,
+  'name-contains': _str,
+  'countries': _strList,
+});
+const _groupStrategy = YamlSchema.map({
+  'version': YamlSchema.scalar(['1']),
+  'exclude': _strategyMatch,
+  'levels': YamlSchema.list(
+    YamlSchema.map({
+      'match': _strategyMatch,
+      'pick': YamlSchema.scalar([
+        'manual',
+        'first',
+        'hold',
+        'latency',
+        'round-robin',
+        'weighted',
+        'sticky',
+        'sticky-session',
+      ]),
+      'weights': YamlSchema.dict(_str),
+      'return-after': _str,
+      'tolerance-ms': _str,
+    }),
+  ),
+});
 
 const ruleTypes = {
   'DOMAIN': 'example.com',

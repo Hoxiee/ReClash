@@ -1,0 +1,5 @@
+{
+  "skipThreshold": "Skip threshold",
+  "skipThresholdDesc": "Skip a destination after more than this many failed sniffs. -1 never skips; the core default is 5.",
+  "bittorrentSnifferDesc": "Detects BitTorrent handshakes, uTP and UDP tracker packets on the listed ports."
+}

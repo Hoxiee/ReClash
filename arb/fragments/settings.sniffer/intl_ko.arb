@@ -1,0 +1,5 @@
+{
+  "skipThreshold": "건너뛰기 임계값",
+  "skipThresholdDesc": "실패한 스니핑 횟수가 이 값을 초과하면 대상을 건너뜁니다. -1은 건너뛰지 않으며, 코어 기본값은 5입니다.",
+  "bittorrentSnifferDesc": "지정한 포트에서 BitTorrent 핸드셰이크, uTP 및 UDP 트래커 패킷을 감지합니다."
+}

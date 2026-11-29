@@ -1170,5 +1170,6 @@
   "rcxStrategyPreferNames": "Prefer names containing",
   "rcxStrategyHold": "Keep the working server",
   "rcxStrategyYaml": "Edit YAML",
-  "rcxStrategyNotApplied": "Could not apply the strategy"
+  "rcxStrategyNotApplied": "Could not apply the strategy",
+  "rcxEditScriptedGroups": "Allow scripting new groups"
 }

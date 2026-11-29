@@ -8,7 +8,6 @@ enum ToolPage {
   dns,
   onDemand,
   telegram,
-  siteLock,
   lovense,
   appRegion,
   notifications,
@@ -47,7 +46,6 @@ extension ToolPageHierarchy on ToolPage {
     ToolPage.network ||
     ToolPage.dns ||
     ToolPage.telegram ||
-    ToolPage.siteLock ||
     ToolPage.rules ||
     ToolPage.routing ||
     ToolPage.scriptedGroups ||

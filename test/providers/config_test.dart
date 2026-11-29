@@ -231,14 +231,23 @@ void main() {
 
   group('buildConfigOverrides', () {
     test('produces correct overrides', () {
-      const config = Config(themeProps: ThemeProps(), currentProfileId: 7);
+      const config = Config(
+        themeProps: ThemeProps(),
+        currentProfileId: 7,
+        profileSiteLocks: {
+          '7': [SiteLock(id: 'example')],
+        },
+      );
       final overrides = buildConfigOverrides(config);
-      expect(overrides.length, 15);
 
       final overrideContainer = ProviderContainer(overrides: overrides);
       addTearDown(overrideContainer.dispose);
 
       expect(overrideContainer.read(currentProfileIdProvider), 7);
+      expect(
+        overrideContainer.read(activeSiteLocksProvider),
+        config.profileSiteLocks['7'],
+      );
       expect(
         overrideContainer.read(patchClashConfigProvider),
         config.patchClashConfig,

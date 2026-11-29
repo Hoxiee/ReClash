@@ -317,12 +317,28 @@ class ScriptedGroupsView extends ConsumerWidget {
       body: _HubList(
         id: 'scripted-groups',
         children: [
+          generateSection(
+            items: [
+              ConfigToggleItem(
+                title: (l) => l.rcxEditScriptedGroups,
+                selector: appSettingProvider.select(
+                  (s) => s.editScriptedGroups,
+                ),
+                onChanged: (ref, value) => ref
+                    .read(appSettingProvider.notifier)
+                    .update((s) => s.copyWith(editScriptedGroups: value)),
+              ),
+            ],
+          ),
           if (status == null)
             ListFooter(text: l.rcxHubNeedsCore)
           else ...[
             generateSection(
               items: [
-                if (ref.watch(canScriptGroupsProvider))
+                if (ref.watch(canScriptGroupsProvider) &&
+                    ref.watch(
+                      appSettingProvider.select((s) => s.editScriptedGroups),
+                    ))
                   ListItem(
                     title: Text(l.rcxAddGroup),
                     leading: const GlyphIcon(AppGlyphs.add),

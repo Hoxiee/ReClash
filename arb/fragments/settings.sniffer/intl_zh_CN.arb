@@ -1,0 +1,5 @@
+{
+  "skipThreshold": "跳过阈值",
+  "skipThresholdDesc": "失败嗅探次数超过此值时跳过目标。-1 表示永不跳过；内核默认值为 5。",
+  "bittorrentSnifferDesc": "在指定端口检测 BitTorrent 握手、uTP 和 UDP tracker 数据包。"
+}

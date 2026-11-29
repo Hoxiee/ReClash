@@ -1,21 +1,31 @@
 # Site lock
 
-Site lock pins chosen sites to the exit servers you pick: their traffic leaves only through one of those servers or not at all, whatever the mode, rules or selected proxy. Everything else keeps its usual route.
+Site lock lets you choose which servers or proxy groups a site may use. It applies before the profile’s rules and routing mode.
+
+## Protected proxy groups
+
+Open **Profiles → profile menu → Site lock → Protected proxy groups** with the profile running and select a group. In Rule mode, when a rule sends a new TCP connection or UDP session to that group, its selector or balancing strategy chooses the server as usual. A direct exit, a failed health check, or a server that cannot carry the protocol blocks the connection. A later rule such as `MATCH,DIRECT` cannot take it.
+
+For example, given `DOMAIN-SUFFIX,youtube.com,Video`, protecting **Video** covers that rule and every other rule targeting **Video**. Changing the selected server takes effect on new connections. Protection is saved per subscription. Site entries still take precedence. Group protection depends on the running rule set and operates inside the core.
 
 ## How a lock works
 
 The core checks every new connection against the enabled locks before the mode and the rules. A connection that matches a lock goes to the first of its exit servers that passed its last delay check, or to the first one when all of them failed it. When the running profile has none of the lock's servers, the connection is refused. A locked site never goes DIRECT, not even in Direct mode.
 
-An exit server is remembered by its whole definition except its name, so renaming a server keeps the lock, and servers that share one address but differ in credentials stay apart. When a subscription refresh changes the definition, the lock finds the server by its name instead, but only at the same address and port, so a server moved under its old name is not an exit and the lock refuses until you choose a server again. Proxy groups and the built-in DIRECT and REJECT never count as exits.
+An exit server is remembered by its whole definition except its name, so renaming a server keeps the lock, and servers that share one address but differ in credentials stay apart. When a subscription refresh changes the definition, the lock finds the server by its name instead, but only at the same address and port, so a server moved under its old name is not an exit and the lock refuses until you choose a server again. A group exit is identified by its exact name in this profile. If the group disappears or a server replaces it under the same name, that exit is unavailable. DIRECT and REJECT cannot be chosen as exits.
+
+For example, choose the Claude preset and select **AI** as its only allowed exit. Claude follows the group even in Direct mode. A direct, down or incompatible selection blocks the connection. Other sites using **AI** keep their normal routing unless you also protect the group. A balancing group can change the public IP between connections.
 
 ## Create a lock
 
-Open **Tools → Advanced configuration → Site lock** and tap **+**.
+Open **Profiles → profile menu → Site lock** and tap **+**.
+
+Profiles inherit any site locks saved before this feature. The first edit saves a separate list for that profile, including an empty list if you remove the last lock.
 
 - **Name** is optional; without one the list shows the first site.
 - **Sites** takes one entry per line.
 - **Except** takes entries that stay outside the lock even when they match **Sites**.
-- **Exit servers** shows the chosen servers; **Choose servers** opens the servers of the running profile with a search by country or name. Identical servers under several names are one row. The list loads only while the core runs; saved servers stay in the lock either way, and a long press or right click removes one.
+- **Allowed exits → Choose exits** lists proxy groups and servers when this profile is active and the core is running. Search by name or country. Servers with the same definition share a row. Long press or right-click a saved exit to remove it.
 
 | You type | Saved as |
 | --- | --- |
@@ -28,7 +38,7 @@ Open **Tools → Advanced configuration → Site lock** and tap **+**.
 
 Domains in national scripts, such as `пример.рф`, also match their punycode form. An `IP-CIDR` entry typed without `no-resolve` makes the core resolve the name of every new connection to compare its address, which slows down connections that have nothing to do with the lock; keep `no-resolve` unless the lock must catch names that resolve into the range.
 
-A lock holds up to 128 entries and 16 exit servers, and you can keep up to 32 locks. While the core runs, it checks the whole list when you save a lock: if it rejects an entry, the editor stays open and shows the entry and why, and the previous locks stay in force. A lock saved while the core is stopped is checked when the core starts; a lock it rejects then is shown with the reason and is not enforced.
+A lock holds up to 128 entries and 16 exits, and you can keep up to 32 locks. While the core runs, it checks the whole list when you save a lock: if it rejects an entry, the editor stays open and shows the entry and why, and the previous locks stay in force. A lock saved while the core is stopped is checked when the core starts; a lock it rejects then is shown with the reason and is not enforced.
 
 ## Presets
 
@@ -38,9 +48,9 @@ The page header has **From preset** with Claude, ChatGPT, Gemini, Grok, Perplexi
 
 | Status | Meaning |
 | --- | --- |
-| Through *server* | Locked connections leave through this server. |
+| Through *exit* | Shows the chosen server or group. A group checks its actual exit for each connection. |
 | All exits are down | Every exit failed its last delay check; connections still try the first one. |
-| No exit server in the profile | The running profile has none of the lock's servers, so locked connections are refused. |
+| No allowed exit in this profile | The running profile has none of the lock's servers, so locked connections are refused. |
 | Off | The lock is disabled. |
 | Waiting for the core | The core has not reported this lock yet. |
 

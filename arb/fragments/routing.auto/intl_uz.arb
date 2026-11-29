@@ -350,5 +350,6 @@
   "rcxStrategyPreferNames": "Nomida shu matn borlarini afzal ko‘rish",
   "rcxStrategyHold": "Ishlayotgan serverni saqlash",
   "rcxStrategyYaml": "YAML tahrirlash",
-  "rcxStrategyNotApplied": "Strategiyani qo‘llab bo‘lmadi"
+  "rcxStrategyNotApplied": "Strategiyani qo‘llab bo‘lmadi",
+  "rcxEditScriptedGroups": "Yangi guruhlarga skript sozlashga ruxsat berish"
 }

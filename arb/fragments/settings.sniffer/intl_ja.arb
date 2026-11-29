@@ -1,0 +1,5 @@
+{
+  "skipThreshold": "スキップしきい値",
+  "skipThresholdDesc": "失敗したスニッフがこの値を超えた宛先をスキップします。-1 で無効、コアの既定値は 5 です。",
+  "bittorrentSnifferDesc": "指定したポートで BitTorrent のハンドシェイク、uTP、UDP トラッカーのパケットを検出します。"
+}

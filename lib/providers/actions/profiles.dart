@@ -87,6 +87,7 @@ class ProfilesAction extends _$ProfilesAction {
         unawaited(ref.read(setupActionProvider.notifier).setRunning(false));
       }
     }
+    ref.read(profileSiteLocksProvider.notifier).remove(id);
   }
 
   Future<void> _cleanupDeletedProfile(int id) async {

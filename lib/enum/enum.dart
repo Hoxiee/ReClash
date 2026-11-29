@@ -329,13 +329,15 @@ enum SnifferOverrideKey with OverrideKey {
   overrideDest('override-destination'),
   forceDnsMapping('force-dns-mapping'),
   parsePureIp('parse-pure-ip'),
+  skipThreshold('skip-threshold'),
   forceDomain('force-domain'),
   skipDomain('skip-domain'),
   skipSrcAddress('skip-src-address'),
   skipDstAddress('skip-dst-address'),
   sniffHttp('sniff.HTTP'),
   sniffTls('sniff.TLS'),
-  sniffQuic('sniff.QUIC');
+  sniffQuic('sniff.QUIC'),
+  sniffBittorrent('sniff.BITTORRENT');
 
   const SnifferOverrideKey(this.path);
 
@@ -616,6 +618,7 @@ enum RuleAction {
   PROCESS_NAME_WILDCARD('PROCESS-NAME-WILDCARD'),
   UID('UID'),
   NETWORK('NETWORK'),
+  PROTOCOL('PROTOCOL'),
   DSCP('DSCP'),
   RULE_SET('RULE-SET'),
   AND('AND'),
@@ -666,6 +669,7 @@ extension RuleActionExt on RuleAction {
     RuleAction.DOMAIN_REGEX,
     RuleAction.PROCESS_NAME_REGEX,
     RuleAction.PROCESS_PATH_REGEX,
+    RuleAction.PROTOCOL,
   ].contains(this);
 
   String getDesc(BuildContext context) {
@@ -706,6 +710,7 @@ extension RuleActionExt on RuleAction {
         appLocalizations.ruleActionProcessNameWildcardDesc,
       RuleAction.UID => appLocalizations.ruleActionUidDesc,
       RuleAction.NETWORK => appLocalizations.ruleActionNetworkDesc,
+      RuleAction.PROTOCOL => appLocalizations.ruleActionProtocolDesc,
       RuleAction.DSCP => appLocalizations.ruleActionDscpDesc,
       RuleAction.RULE_SET => appLocalizations.ruleActionRuleSetDesc,
       RuleAction.AND => appLocalizations.ruleActionAndDesc,

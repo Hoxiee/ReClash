@@ -198,6 +198,24 @@ void main() {
     expect(_text(l.rcxHubAuto), findsNothing);
   });
 
+  testWidgets('new group creation requires opting in and can be hidden again', (
+    tester,
+  ) async {
+    await pumpHub(
+      tester,
+      view: const ScriptedGroupsView(),
+      status: const RcxStatus(strategySupport: true),
+    );
+    final toggle = find.text(l.rcxEditScriptedGroups);
+    expect(find.text(l.rcxAddGroup), findsNothing);
+    await tester.tap(toggle);
+    await _pumpFrames(tester);
+    expect(find.text(l.rcxAddGroup), findsOneWidget);
+    await tester.tap(toggle);
+    await _pumpFrames(tester);
+    expect(find.text(l.rcxAddGroup), findsNothing);
+  });
+
   testWidgets('scripted groups name the missing core', (tester) async {
     await pumpHub(tester, view: const ScriptedGroupsView(), status: null);
 

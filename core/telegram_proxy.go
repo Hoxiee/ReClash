@@ -217,7 +217,8 @@ func telegramProxyStateLocked() TelegramProxyState {
 	status := p.relay.Status()
 	state.Running = true
 	state.Status = &status
-	if proxy, err := telegramOutbound(p.outbound, telegramProbeAddress); err == nil {
+	metadata, _ := probeMetadata(telegramProbeAddress)
+	if proxy, err := telegramOutbound(p.outbound, metadata); err == nil {
 		state.OutboundName = proxy.Name()
 	}
 	return state
@@ -259,7 +260,7 @@ const telegramOutboundRules = "@rules"
 // range answer for all of them through this address.
 const telegramProbeAddress = "91.108.56.130:443"
 
-func telegramOutbound(name, address string) (constant.Proxy, error) {
+func telegramOutbound(name string, metadata *constant.Metadata) (constant.Proxy, error) {
 	if name == "" || len(tunnel.AllProxies()) == 0 {
 		return nil, telegram.ErrNoOutbound
 	}
@@ -270,10 +271,6 @@ func telegramOutbound(name, address string) (constant.Proxy, error) {
 		}
 		return proxy, nil
 	}
-	metadata, err := probeMetadata(address)
-	if err != nil {
-		return nil, err
-	}
 	return tunnel.ResolveRoute(metadata)
 }
 
@@ -282,11 +279,11 @@ func dialTelegramOutbound(name string) telegram.OutboundFunc {
 		return nil
 	}
 	return func(ctx context.Context, address string) (net.Conn, error) {
-		proxy, err := telegramOutbound(name, address)
+		metadata, err := probeMetadata(address)
 		if err != nil {
 			return nil, err
 		}
-		metadata, err := probeMetadata(address)
+		proxy, err := telegramOutbound(name, metadata)
 		if err != nil {
 			return nil, err
 		}

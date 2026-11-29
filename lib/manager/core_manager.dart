@@ -108,7 +108,7 @@ class _CoreContainerState extends ConsumerState<CoreManager>
         unawaited(_syncTelegramProxy(afterCoreStart: true));
       }
     }, fireImmediately: true);
-    ref.listenManual(siteLocksProvider, (prev, next) {
+    ref.listenManual(activeSiteLocksProvider, (prev, next) {
       if (prev == next ||
           ref.read(coreStatusProvider) != CoreStatus.connected ||
           ref.read(siteLockReportStateProvider.notifier).holds(next)) {
@@ -146,7 +146,7 @@ class _CoreContainerState extends ConsumerState<CoreManager>
       locksEnabled: ref.read(siteLockActiveProvider),
       coreConnected: ref.read(coreStatusProvider) == CoreStatus.connected,
     );
-    ref.listenManual(siteLocksProvider, (_, _) => sync());
+    ref.listenManual(activeSiteLocksProvider, (_, _) => sync());
     ref.listenManual(coreStatusProvider, (_, _) => sync());
     sync();
   }

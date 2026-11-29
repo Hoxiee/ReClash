@@ -1,0 +1,5 @@
+{
+  "skipThreshold": "Oʻtkazib yuborish chegarasi",
+  "skipThresholdDesc": "Muvaffaqiyatsiz snifflar soni bu qiymatdan oshsa, manzilni oʻtkazib yuborish. -1 — hech qachon oʻtkazmaslik; yadro uchun standart 5.",
+  "bittorrentSnifferDesc": "Koʻrsatilgan portlarda BitTorrent qoʻl berishini, uTP va UDP treker paketlarini aniqlaydi."
+}

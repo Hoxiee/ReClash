@@ -67,6 +67,15 @@ void main() {
         );
   }
 
+  void setSniffer(Sniffer sniffer) {
+    container
+        .read(profilesProvider.notifier)
+        .updateProfile(
+          _profileId,
+          (profile) => profile.copyWith.overrides(sniffer: sniffer),
+        );
+  }
+
   String emptyLabel() =>
       currentAppLocalizations.nullTip(currentAppLocalizations.settingEntries);
 
@@ -86,6 +95,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(currentAppLocalizations.sniffProtocols), findsOneWidget);
 
+    await Scrollable.ensureVisible(
+      tester.element(find.text('QUIC')),
+      alignment: 0.5,
+    );
+    await tester.pumpAndSettle();
     await tester.tap(find.text('QUIC'));
     await tester.pumpAndSettle();
 
@@ -116,6 +130,86 @@ void main() {
     expect(find.text(emptyLabel()), findsOneWidget);
   });
 
+  testWidgets('adds the skip threshold at the core default', (tester) async {
+    await pumpView(tester);
+    setSniffer(const Sniffer(skipThreshold: 9));
+    await tester.pump();
+
+    await tester.tap(find.text(currentAppLocalizations.addSettingEntry));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(currentAppLocalizations.skipThreshold));
+    await tester.pumpAndSettle();
+
+    expect(config().snifferOverrideKeys, {SnifferOverrideKey.skipThreshold});
+    expect(config().sniffer.skipThreshold, 5);
+  });
+
+  testWidgets('a skip threshold entry writes the integer it is given', (
+    tester,
+  ) async {
+    await pumpView(tester);
+    setKeys({SnifferOverrideKey.skipThreshold});
+    await tester.pump();
+
+    await tester.tap(find.text(currentAppLocalizations.skipThreshold));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<TextField>(find.byType(TextField)).keyboardType,
+      const TextInputType.numberWithOptions(signed: true),
+    );
+    await tester.enterText(find.byType(TextField), '-1');
+    await tester.tap(find.text(currentAppLocalizations.submit));
+    await tester.pumpAndSettle();
+
+    expect(config().sniffer.skipThreshold, -1);
+    expect(find.text('-1'), findsOneWidget);
+  });
+
+  testWidgets('rejects a skip threshold above the core maximum', (
+    tester,
+  ) async {
+    await pumpView(tester);
+    setKeys({SnifferOverrideKey.skipThreshold});
+    await tester.pump();
+
+    await tester.tap(find.text(currentAppLocalizations.skipThreshold));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), '255');
+    await tester.tap(find.text(currentAppLocalizations.submit));
+    await tester.pumpAndSettle();
+
+    expect(config().sniffer.skipThreshold, 5);
+    expect(
+      find.text(
+        currentAppLocalizations.numberRangeTip(
+          currentAppLocalizations.skipThreshold,
+          '-1',
+          '$maxSnifferSkipThreshold',
+        ),
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('an emptied skip threshold is taken off and reset', (
+    tester,
+  ) async {
+    await pumpView(tester);
+    setSniffer(const Sniffer(skipThreshold: 9));
+    setKeys({SnifferOverrideKey.skipThreshold});
+    await tester.pump();
+
+    await tester.tap(find.text(currentAppLocalizations.skipThreshold));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), ' ');
+    await tester.tap(find.text(currentAppLocalizations.submit));
+    await tester.pumpAndSettle();
+
+    expect(config().snifferOverrideKeys, isEmpty);
+    expect(config().sniffer, defaultSniffer);
+    expect(find.text(currentAppLocalizations.skipThreshold), findsNothing);
+  });
+
   testWidgets('a protocol page sets its own override destination', (
     tester,
   ) async {
@@ -138,6 +232,36 @@ void main() {
       const SnifferConfig(overrideDest: false),
     );
     expect(find.text(currentAppLocalizations.disabled), findsOneWidget);
+  });
+
+  testWidgets('a BITTORRENT page edits ports without a destination override', (
+    tester,
+  ) async {
+    await pumpView(tester);
+    setKeys({SnifferOverrideKey.sniffBittorrent});
+    await tester.pump();
+
+    await tester.tap(find.text('BITTORRENT'));
+    await tester.pumpAndSettle();
+    expect(find.text(currentAppLocalizations.ports), findsOneWidget);
+    expect(
+      find.text(currentAppLocalizations.overrideDestination),
+      findsNothing,
+    );
+
+    final ports = find.ancestor(
+      of: find.text(currentAppLocalizations.ports),
+      matching: find.byType(ConfigListEditItem),
+    );
+    tester.widget<ConfigListEditItem>(ports).onChanged(
+      tester.element(ports) as WidgetRef,
+      const ['6881'],
+    );
+    await tester.pumpAndSettle();
+
+    expect(config().sniffer.sniffOf(SnifferOverrideKey.sniffBittorrent).ports, [
+      '6881',
+    ]);
   });
 
   testWidgets('a protocol keeps its entry once its ports are emptied', (

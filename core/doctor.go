@@ -311,7 +311,7 @@ func handleReach(params *ReachParams) *ReachResult {
 				}
 			}
 			node, direct := reachLeaf(proxy, metadata)
-			return node, direct, nil
+			return node, direct, checkGroupLockDial(node, metadata)
 		},
 		resolveNode: resolveProxyServer,
 		dialTCP:     dialDirect,

@@ -289,7 +289,7 @@ class NumberOverrideField<M> extends ValueOverrideField<M, int> {
         (model, value) => update(model, int.parse(value)),
       ),
       maxLength: maxLength,
-      keyboardType: TextInputType.number,
+      keyboardType: TextInputType.numberWithOptions(signed: min < 0),
       normalize: (value) => value.trim(),
       validator: (value, _) => _validate(value, title),
       allowEmpty: model.emptyCancels,

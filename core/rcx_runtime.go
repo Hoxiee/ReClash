@@ -666,6 +666,10 @@ func rcxSetUser(layer rcx.UserLayer, sequence uint64) error {
 	if sequence != 0 {
 		latestRCXPolicyCall = sequence
 	}
+	if currentConfig != nil {
+		locks := groupLocksFor(layer.LockedGroups, currentConfig.Proxies)
+		activeGroupLocks.Store(&locks)
+	}
 	updateLiveGroupStrategies(layer)
 	rcxMu.Lock()
 	rcxUser = layer
