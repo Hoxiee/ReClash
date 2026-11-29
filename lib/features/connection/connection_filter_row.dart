@@ -34,13 +34,18 @@ class ConditionFilterRow<T extends Object, S extends Enum>
                 Flexible(child: _StatusMenuButton(controller: controller)),
                 SizedBox(
                   height: TonalButtonSize.section.button,
-                  child: AppBarActionButton(
-                    data: IconButtonData(
-                      glyph: AppGlyphs.add,
-                      tooltip: context.appLocalizations.addCondition,
-                      onPressed: () => showConditionDialog<T>(
-                        context,
-                        controller: controller,
+                  child: TonalButtonTheme(
+                    size: TonalButtonSize.section,
+                    child: ElasticPress(
+                      child: AppBarActionButton(
+                        data: IconButtonData(
+                          glyph: AppGlyphs.add,
+                          tooltip: context.appLocalizations.addCondition,
+                          onPressed: () => showConditionDialog<T>(
+                            context,
+                            controller: controller,
+                          ),
+                        ),
                       ),
                     ),
                   ),

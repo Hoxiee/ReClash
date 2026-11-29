@@ -39,9 +39,11 @@ class SurfaceScope extends StatelessWidget {
   final SurfaceLevel level;
   final Widget child;
 
+  /// A shared surface wraps its child in prism's scope rather than this one,
+  /// so what sits in [prism.Card] still finds the level the card took.
   static SurfaceLevel of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<_SurfaceLevelScope>()?.level ??
-      SurfaceLevel.page;
+      SurfaceLevel.values[prism.SurfaceScope.of(context).index];
 
   @override
   Widget build(BuildContext context) {
