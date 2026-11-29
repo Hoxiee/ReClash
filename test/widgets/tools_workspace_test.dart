@@ -12,7 +12,7 @@ import 'package:reclash/core/controller.dart';
 import 'package:reclash/core/desktop/model.dart';
 import 'package:reclash/core/interface.dart';
 import 'package:reclash/core/method.dart';
-import 'package:reclash/features/connection/tracker_info_list.dart';
+import 'package:reclash/widgets/widgets.dart';
 import 'package:reclash/pages/editor.dart';
 import 'package:reclash/views/tools/core.dart';
 import 'package:reclash/enum/enum.dart';
@@ -36,7 +36,6 @@ import 'package:reclash/providers/wallpaper.dart';
 import 'package:reclash/ui/wallpaper_image.dart';
 import 'package:reclash/state.dart';
 import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/ui/ui.dart';
 import 'package:prism_ui/split_workspace.dart';
 import 'package:reclash/views/tools.dart';
 import 'package:reclash/views/proxies/routing_scenario.dart';
@@ -1471,7 +1470,6 @@ void main() {
         .read(toolsSessionProvider.notifier)
         .open(const ToolRoute(ToolPage.general));
     await tester.pumpAndSettle();
-    final width = tester.getSize(find.byType(SettingsPageScroll)).width;
     container
         .read(requestsProvider.notifier)
         .addRequest(
@@ -1489,8 +1487,8 @@ void main() {
         .open(const ToolRoute(ToolPage.requests));
     await tester.pumpAndSettle();
     expect(
-      tester.getSize(find.byType(TrackerInfoList)).width,
-      closeTo(width, 0.5),
+      find.byWidgetPredicate((widget) => widget is RecordMinuteList),
+      findsOneWidget,
     );
     expect(find.textContaining('example.test'), findsWidgets);
     expect(tester.takeException(), isNull);
@@ -1601,21 +1599,27 @@ void main() {
           )) {
         failures.add('${page.name}: no rows');
       }
+      final splitPage =
+          page == ToolPage.requests ||
+          page == ToolPage.connections ||
+          page == ToolPage.dnsQueries;
       final column = Rect.fromCenter(
         center: pane.center,
         width: 840,
         height: pane.height,
       ).inflate(0.5);
-      for (final text
-          in find
-              .descendant(of: view, matching: find.byType(RichText))
-              .evaluate()) {
-        if (text.findAncestorWidgetOfExactType<AppBar>() != null) continue;
-        final box = text.renderObject! as RenderBox;
-        final rect = box.localToGlobal(Offset.zero) & box.size;
-        if (rect.left < column.left || rect.right > column.right) {
-          failures.add('${page.name}: ${text.widget} at $rect');
-          break;
+      if (!splitPage) {
+        for (final text
+            in find
+                .descendant(of: view, matching: find.byType(RichText))
+                .evaluate()) {
+          if (text.findAncestorWidgetOfExactType<AppBar>() != null) continue;
+          final box = text.renderObject! as RenderBox;
+          final rect = box.localToGlobal(Offset.zero) & box.size;
+          if (rect.left < column.left || rect.right > column.right) {
+            failures.add('${page.name}: ${text.widget} at $rect');
+            break;
+          }
         }
       }
       final scrollables = find
@@ -1627,7 +1631,7 @@ void main() {
                 element.findAncestorWidgetOfExactType<AppBar>() == null &&
                 element.findAncestorWidgetOfExactType<NullStatus>() == null,
           );
-      if (scrollables.isNotEmpty) {
+      if (scrollables.isNotEmpty && !splitPage) {
         final width = tester.getSize(find.byWidget(scrollables.first.widget));
         if ((width.width - pane.width).abs() > 0.5) {
           failures.add('${page.name}: scroll view $width in a $pane pane');

@@ -1,5 +1,4 @@
-import 'package:reclash/features/connection/tracker_info_item.dart';
-import 'package:reclash/features/connection/tracker_info_table.dart';
+import 'package:reclash/features/features.dart';
 import 'package:reclash/models/models.dart';
 import 'package:reclash/widgets/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -66,6 +65,7 @@ void main() {
   ) async {
     await tester.pumpWidget(
       TestApp(
+        wrapInProviderScope: true,
         child: Scaffold(
           body: SheetProvider(
             type: SheetType.page,
@@ -75,10 +75,15 @@ void main() {
       ),
     );
     await tester.pump();
+    await tester.tap(find.text('Info'));
+    await tester.pumpAndSettle();
 
     expect(find.text(_rawHost), findsOneWidget);
     expect(find.textContaining('яндекс'), findsNothing);
     expect(tester.takeException(), isNull);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 2));
   });
 
   testWidgets('a rejected IDN stays raw in the connection table', (

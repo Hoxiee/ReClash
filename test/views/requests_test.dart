@@ -1,47 +1,56 @@
 import 'package:reclash/common/common.dart';
-import 'package:reclash/features/features.dart';
+import 'package:reclash/enum/enum.dart';
 import 'package:reclash/models/models.dart';
 import 'package:reclash/providers/providers.dart';
 import 'package:reclash/state.dart';
-import 'package:reclash/ui/chip.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/null_status.dart';
-import 'package:reclash/ui/scroll.dart';
 import 'package:reclash/views/connection/requests.dart';
-import 'package:flutter/gestures.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:reclash/widgets/widgets.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../helpers/scrollbar.dart';
 import '../helpers/test_app.dart';
 import '../helpers/test_profiles.dart';
 
-const _tableSize = Size(1400, 1000);
-const _listSize = Size(600, 1000);
+const _wide = Size(1400, 1000);
+const _phone = Size(420, 900);
 
 TrackerInfo _tracker({
   required String id,
   String host = 'example.com',
-  List<String> chains = const ['Proxy'],
+  String process = 'curl',
+  DateTime? start,
+  DateTime? closedAt,
+  ConnectionFailure? failure,
   int download = 0,
 }) {
   return TrackerInfo(
     id: id,
     download: download,
-    start: DateTime.utc(2026),
+    start: start ?? DateTime.utc(2026),
+    closedAt: closedAt,
+    failure: failure,
     metadata: Metadata(
       network: 'tcp',
       host: host,
       destinationIP: '1.1.1.1',
       destinationPort: '443',
-      process: 'curl',
+      process: process,
     ),
-    chains: chains,
+    chains: const ['Proxy'],
     rule: 'DOMAIN',
     rulePayload: host,
   );
 }
+
+DnsQuery _dnsQuery({required String domain}) => DnsQuery(
+  domain: domain,
+  type: 'A',
+  upstream: 'system',
+  answers: const ['1.1.1.1'],
+  delay: 12,
+  time: DateTime.utc(2026),
+);
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -60,11 +69,16 @@ void main() {
 
   tearDown(() => container.dispose());
 
-  void seedRequests(List<TrackerInfo> requests) {
+  void seed(List<TrackerInfo> requests, {List<DnsQuery> dns = const []}) {
     final notifier = container.read(requestsProvider.notifier);
-    notifier.value = FixedList<TrackerInfo>(500);
+    notifier.value = ConnectionLog(500);
     for (final request in requests) {
       notifier.addRequest(request);
+    }
+    final dnsNotifier = container.read(dnsQueriesProvider.notifier);
+    dnsNotifier.value = FixedList(maxDnsQueriesLength);
+    for (final query in dns) {
+      dnsNotifier.addQuery(query);
     }
   }
 
@@ -74,7 +88,9 @@ void main() {
 
   Future<void> pumpRequests(
     WidgetTester tester, {
-    Size size = _tableSize,
+    Size size = _wide,
+    RequestsSegment segment = RequestsSegment.connections,
+    List<TrackerInfo> open = const [],
   }) async {
     container.read(viewSizeProvider.notifier).update((_) => size);
     tester.view.physicalSize = size;
@@ -85,11 +101,16 @@ void main() {
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container,
-        child: const TestApp(child: RequestsView()),
+        child: TestApp(
+          child: RequestsView(
+            segment: segment,
+            connectionsReader: () async => open,
+          ),
+        ),
       ),
     );
     await tester.pump();
-    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
   }
 
   Future<void> teardownView(WidgetTester tester) async {
@@ -98,10 +119,12 @@ void main() {
   }
 
   testWidgets('shows the empty state without any request', (tester) async {
+    seed(const []);
+
     await pumpRequests(tester);
 
-    expect(find.byType(NullStatus), findsOneWidget);
-    expect(tester.takeException(), null);
+    expect(find.byType(NullStatus), findsWidgets);
+    expect(tester.takeException(), isNull);
 
     await teardownView(tester);
   });
@@ -109,16 +132,13 @@ void main() {
   testWidgets('renders the requests already in the store on mount', (
     tester,
   ) async {
-    seedRequests([
-      _tracker(id: 'a', host: 'alpha.test'),
-      _tracker(id: 'b', host: 'beta.test'),
-    ]);
+    final request = _tracker(id: 'a');
+    seed([request]);
 
-    await pumpRequests(tester);
+    await pumpRequests(tester, open: [request]);
 
-    expect(find.byType(NullStatus), findsNothing);
-    expect(find.textContaining('alpha.test'), findsWidgets);
-    expect(find.textContaining('beta.test'), findsWidgets);
+    expect(find.textContaining('example.com'), findsWidgets);
+    expect(tester.takeException(), isNull);
 
     await teardownView(tester);
   });
@@ -126,361 +146,123 @@ void main() {
   testWidgets('a request arriving after mount reaches the list', (
     tester,
   ) async {
-    seedRequests([_tracker(id: 'a', host: 'alpha.test')]);
-
+    seed(const []);
     await pumpRequests(tester);
-    expect(find.textContaining('gamma.test'), findsNothing);
 
-    addRequest(_tracker(id: 'c', host: 'gamma.test'));
-    await tester.pump(const Duration(seconds: 1));
-    await tester.pump();
+    addRequest(_tracker(id: 'new', host: 'arrived.test'));
+    await tester.pump(const Duration(milliseconds: 300));
     await tester.pump();
 
-    expect(find.textContaining('gamma.test'), findsWidgets);
+    expect(find.textContaining('arrived.test'), findsWidgets);
+    expect(tester.takeException(), isNull);
 
     await teardownView(tester);
   });
 
   testWidgets('traffic after a request opened reaches its row', (tester) async {
-    seedRequests([_tracker(id: 'a', host: 'alpha.test')]);
+    final request = _tracker(id: 'a');
+    seed([request]);
+    final open = [request];
+    await pumpRequests(tester, open: open);
 
-    await pumpRequests(tester);
-    expect(find.text('251.8KB'), findsNothing);
-
-    container.read(requestsProvider.notifier).updateTraffic({
-      'a': (upload: 460, download: 257835),
-    });
+    const traffic = (upload: 512, download: 1024);
+    open[0] = request.copyWith(upload: 512, download: 1024);
+    container.read(requestsProvider.notifier).updateTraffic({'a': traffic});
     await tester.pump(const Duration(seconds: 1));
     await tester.pump();
-    await tester.pump();
 
-    expect(find.text('251.8KB'), findsOneWidget);
+    final lines = tester
+        .widgetList<PlainTextLines>(find.byType(PlainTextLines))
+        .expand((lines) => lines.lines)
+        .map((line) => line.text)
+        .toList();
+    expect(lines.join('|'), contains('KB'));
+    expect(tester.takeException(), isNull);
 
     await teardownView(tester);
   });
 
-  testWidgets('holding the scrollbar thumb floats the start time beside it', (
+  testWidgets('the status menu counts each state and filters to it', (
     tester,
   ) async {
-    final requests = List.generate(
-      200,
-      (i) => TrackerInfo(
-        id: '$i',
-        start: DateTime.utc(2026, 1, 1, 0, 0, i),
-        metadata: Metadata(
-          network: 'tcp',
-          host: 'host-$i.test',
-          destinationIP: '1.1.1.1',
-          destinationPort: '443',
-          process: 'curl',
-        ),
-        chains: const ['Proxy'],
-        rule: 'DOMAIN',
-        rulePayload: 'host-$i.test',
-      ),
+    final active = _tracker(id: 'active');
+    final failed = _tracker(
+      id: 'failed',
+      host: 'failed.test',
+      closedAt: DateTime.utc(2026),
+      failure: const ConnectionFailure(kind: ConnectionFailureKind.timeout),
     );
-    seedRequests(requests);
+    seed([active, failed]);
+    await pumpRequests(tester, open: [active]);
 
-    await pumpRequests(tester, size: _listSize);
-
-    const hintKey = ValueKey('scrollbarHintPill');
-    expect(find.byKey(hintKey), findsNothing);
-
-    final thumb = await revealScrollbarThumb(tester);
-    final gesture = await tester.startGesture(thumb);
-    await gesture.moveBy(const Offset(0, -1));
-    await tester.pump();
-
-    expect(find.byKey(hintKey), findsOneWidget);
-    final label = tester.widget<Text>(
-      find.descendant(of: find.byKey(hintKey), matching: find.byType(Text)),
-    );
-    expect(label.data, requests.last.start.showFull);
-    // The hint is pinned to the thumb: at the newest end the thumb center
-    // rests 24 dp (half the 48 dp minimum thumb) below the track's top edge,
-    // which the list running under the bar leaves at the bar's foot.
-    expect(
-      tester.getCenter(find.byKey(hintKey)).dy,
-      closeTo(tester.getRect(find.byType(AppBar)).bottom + 24, 6),
-    );
-
-    await gesture.up();
-    await tester.pump(const Duration(milliseconds: 100));
-    expect(find.byKey(hintKey), findsOneWidget);
-    await tester.pump(const Duration(milliseconds: 500));
+    await tester.tap(find.text('All'));
     await tester.pumpAndSettle();
-    expect(find.byKey(hintKey), findsNothing);
-
-    await teardownView(tester);
-  });
-
-  testWidgets('tapping a column header sorts the table by it, then the '
-      'other way, then back to newest first', (tester) async {
-    seedRequests([
-      _tracker(id: 'a', host: 'gamma.test', download: 10),
-      _tracker(id: 'b', host: 'alpha.test', download: 30),
-      _tracker(id: 'c', host: 'beta.test', download: 20),
-    ]);
-
-    await pumpRequests(tester);
-
-    List<String> hostsTopDown() {
-      final rows = tester
-          .widgetList<TrackerInfoTableRow>(find.byType(TrackerInfoTableRow))
-          .toList();
-      rows.sort(
-        (a, b) => tester
-            .getTopLeft(find.byWidget(a))
-            .dy
-            .compareTo(tester.getTopLeft(find.byWidget(b)).dy),
-      );
-      return [for (final row in rows) row.trackerInfo.metadata.host];
-    }
-
-    Finder sortArrow(Glyph glyph) => find.byWidgetPredicate(
-      (widget) => widget is GlyphIcon && widget.glyph == glyph,
-    );
-
-    Future<void> tapHeader(String label) async {
-      await tester.tap(find.text(label));
-      await tester.pumpAndSettle();
-    }
-
-    expect(hostsTopDown(), ['beta.test', 'alpha.test', 'gamma.test']);
-
-    await tapHeader('Download');
-    expect(hostsTopDown(), ['alpha.test', 'beta.test', 'gamma.test']);
-    expect(sortArrow(AppGlyphs.arrowDown), findsOneWidget);
-
-    await tapHeader('Download');
-    expect(hostsTopDown(), ['gamma.test', 'beta.test', 'alpha.test']);
-    expect(sortArrow(AppGlyphs.arrowUp), findsOneWidget);
-
-    await tapHeader('Download');
-    expect(hostsTopDown(), ['beta.test', 'alpha.test', 'gamma.test']);
-    expect(sortArrow(AppGlyphs.arrowDown), findsNothing);
-    expect(sortArrow(AppGlyphs.arrowUp), findsNothing);
-
-    await tapHeader('Target');
-    expect(hostsTopDown(), ['alpha.test', 'beta.test', 'gamma.test']);
-
-    await teardownView(tester);
-  });
-
-  testWidgets('dragging a column edge widens it into the columns after it, '
-      'keeps the widths and a double click gives them back', (tester) async {
-    container.listen(appSettingProvider, (_, _) {});
-    seedRequests([_tracker(id: 'a', host: 'alpha.test')]);
-
-    await pumpRequests(tester);
-
-    final handles = find.byWidgetPredicate(
-      (widget) =>
-          widget is MouseRegion &&
-          widget.cursor == SystemMouseCursors.resizeColumn,
-    );
-    double leftOf(String text) => tester.getTopLeft(find.text(text)).dx;
-    final protocol = leftOf('Protocol');
-    final rule = leftOf('Rule');
-    final exit = leftOf('Exit');
-    final tcp = leftOf('TCP');
-
-    await tester.drag(
-      handles.at(2),
-      const Offset(100, 0),
-      kind: PointerDeviceKind.mouse,
-    );
-    await tester.pump();
-
-    final moved = leftOf('Protocol') - protocol;
-    expect(moved, greaterThan(50));
-    expect(leftOf('TCP'), closeTo(tcp + moved, 0.01));
-    expect(
-      leftOf('Rule'),
-      closeTo(rule + moved - (rule - protocol - 48), 0.01),
-    );
-    expect(leftOf('Exit'), exit);
-    expect(
-      container.read(appSettingProvider).tableColumnWidths['requests']?.keys,
-      unorderedEquals(['target', 'protocol', 'rule']),
-    );
-
-    await tester.tap(handles.at(2), kind: PointerDeviceKind.mouse);
-    await tester.pump(const Duration(milliseconds: 50));
-    await tester.tap(handles.at(2), kind: PointerDeviceKind.mouse);
+    expect(find.text('Failed'), findsWidgets);
+    await tester.tap(find.text('Failed').last);
     await tester.pumpAndSettle();
 
-    expect(leftOf('Protocol'), protocol);
-    expect(container.read(appSettingProvider).tableColumnWidths, isEmpty);
+    expect(find.textContaining('failed.test'), findsWidgets);
+    expect(find.textContaining('example.com'), findsNothing);
+    expect(tester.takeException(), isNull);
 
     await teardownView(tester);
   });
 
-  testWidgets('the table opens at the widths kept from before', (tester) async {
-    container.listen(appSettingProvider, (_, _) {});
-    seedRequests([_tracker(id: 'a', host: 'alpha.test')]);
+  testWidgets('the DNS segment lists queries and opens one', (tester) async {
+    seed(const [], dns: [_dnsQuery(domain: 'resolved.test')]);
 
-    await pumpRequests(tester);
-    final target = tester.getTopLeft(find.text('Target')).dx;
-    await teardownView(tester);
+    await pumpRequests(tester, segment: RequestsSegment.dns);
 
-    container
-        .read(appSettingProvider.notifier)
-        .update(
-          (state) => state.copyWith(
-            tableColumnWidths: {
-              'requests': {'target': 400},
-            },
-          ),
-        );
-    await pumpRequests(tester);
-
-    expect(
-      tester.getTopLeft(find.text('Protocol')).dx,
-      closeTo(target + 400, 0.01),
-    );
+    expect(find.text('resolved.test'), findsOneWidget);
+    expect(tester.takeException(), isNull);
 
     await teardownView(tester);
   });
 
-  testWidgets('a wide page builds only the rows in view', (tester) async {
-    seedRequests([for (var i = 0; i < 500; i++) _tracker(id: '$i')]);
+  testWidgets('a phone DNS query opens its detail', (tester) async {
+    seed(const [], dns: [_dnsQuery(domain: 'resolved.test')]);
 
-    await pumpRequests(tester);
+    await pumpRequests(tester, size: _phone, segment: RequestsSegment.dns);
+    await tester.tap(find.text('resolved.test'));
+    await tester.pumpAndSettle();
 
-    final built = find.byType(TrackerInfoTableRow).evaluate().length;
-    expect(built, greaterThan(0));
-    expect(built, lessThan(60));
-
-    await teardownView(tester);
-  });
-
-  testWidgets('a narrow page keeps the stacked rows', (tester) async {
-    seedRequests([_tracker(id: 'a', host: 'alpha.test')]);
-
-    await pumpRequests(tester, size: _listSize);
-
-    expect(find.byType(TrackerInfoItem), findsOneWidget);
-    expect(find.byType(TrackerInfoTableRow), findsNothing);
-    expect(find.text('Target'), findsNothing);
+    expect(find.text('Answers 1'), findsOneWidget);
+    expect(find.text('1.1.1.1'), findsWidgets);
+    expect(tester.takeException(), isNull);
 
     await teardownView(tester);
   });
 
-  testWidgets('a wide page lays the requests out under a column header', (
+  testWidgets('a phone row opens the connection detail in a sheet', (
     tester,
   ) async {
-    seedRequests([
-      _tracker(id: 'a', host: 'alpha.test'),
-      _tracker(id: 'b', host: 'beta.test', chains: const ['Tokyo', 'Proxy']),
-    ]);
+    final request = _tracker(id: 'a');
+    seed([request]);
 
-    await pumpRequests(tester);
+    await pumpRequests(tester, size: _phone, open: [request]);
+    await tester.tap(find.textContaining('example.com').first);
+    await tester.pumpAndSettle();
 
-    for (final label in [
-      'Time',
-      'Process',
-      'Target',
-      'Protocol',
-      'Rule',
-      'Exit',
-      'Download',
-      'Upload',
-    ]) {
-      expect(find.text(label), findsOneWidget);
-    }
-    expect(find.byType(TrackerInfoTableRow), findsNWidgets(2));
-    expect(find.byType(Divider), findsNothing);
-    expect(
-      tester
-          .widgetList<TrackerInfoTableRow>(find.byType(TrackerInfoTableRow))
-          .map((row) => row.striped)
-          .toSet(),
-      {true, false},
-    );
-    expect(find.byType(TrackerInfoItem), findsNothing);
-    expect(find.text('TCP'), findsNWidgets(2));
-    final rowHeights = tester
-        .widgetList(find.byType(TrackerInfoTableRow))
-        .map((row) => tester.getSize(find.byWidget(row)).height)
-        .toSet();
-    expect(rowHeights, hasLength(1));
-    expect(
-      tester.getTopLeft(find.textContaining('beta.test').first).dy,
-      greaterThan(tester.getBottomLeft(find.text('Target')).dy),
-    );
-    expect(tester.takeException(), null);
+    expect(find.text('Timeline'), findsOneWidget);
+    expect(find.text('Info'), findsOneWidget);
+    expect(tester.takeException(), isNull);
 
     await teardownView(tester);
   });
 
-  testWidgets('tapping an exit in the table keeps only the requests using it', (
+  testWidgets('a wide page shows the selected row in a pane beside the list', (
     tester,
   ) async {
-    seedRequests([
-      _tracker(id: 'a', host: 'alpha.test'),
-      _tracker(id: 'b', host: 'beta.test', chains: const ['Tokyo', 'Proxy']),
-    ]);
+    final request = _tracker(id: 'a');
+    seed([request]);
 
-    await pumpRequests(tester);
-
-    await tester.tap(find.widgetWithText(TonalChip, 'Tokyo'));
+    await pumpRequests(tester, open: [request]);
+    await tester.tap(find.textContaining('example.com').first);
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('alpha.test'), findsNothing);
-    expect(find.textContaining('beta.test'), findsWidgets);
-
-    await teardownView(tester);
-  });
-
-  testWidgets('tapping a table row opens its details', (tester) async {
-    seedRequests([_tracker(id: 'a', host: 'alpha.test')]);
-
-    await pumpRequests(tester);
-
-    await tester.tap(find.text('curl'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Request details'), findsOneWidget);
-    expect(find.byType(TrackerInfoDetailView), findsOneWidget);
-
-    await teardownView(tester);
-  });
-
-  testWidgets('the table scrollbar leaves no room for the bar above it', (
-    tester,
-  ) async {
-    seedRequests([for (var i = 0; i < 200; i++) _tracker(id: '$i')]);
-
-    await pumpRequests(tester);
-
-    await revealScrollbarThumb(tester);
-    expect(scrollbarPainter(tester).padding.resolve(TextDirection.ltr).top, 0);
-
-    await teardownView(tester);
-  });
-
-  testWidgets('following pauses when the list is scrolled off its head and '
-      'resumes when it is scrolled back', (tester) async {
-    seedRequests([for (var i = 0; i < 60; i++) _tracker(id: '$i')]);
-
-    await pumpRequests(tester);
-    await tester.pumpAndSettle();
-
-    final box = find.byType(ScrollToEndBox);
-    bool following() => tester.widget<ScrollToEndBox>(box).enable;
-    expect(find.byType(FloatingActionButton), findsNothing);
-    expect(following(), isTrue);
-
-    // The list is reversed, so its head is the end of the scroll extent and
-    // an upward drag moves away from it.
-    await tester.drag(box, const Offset(0, -300));
-    await tester.pumpAndSettle();
-    expect(following(), isFalse);
-
-    await tester.drag(box, const Offset(0, 600));
-    await tester.pumpAndSettle();
-    expect(following(), isTrue);
+    expect(find.text('Timeline'), findsOneWidget);
+    expect(find.byType(RequestsDetailPane), findsOneWidget);
+    expect(tester.takeException(), isNull);
 
     await teardownView(tester);
   });

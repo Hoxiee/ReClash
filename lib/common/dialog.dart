@@ -8,6 +8,7 @@ import 'package:reclash/subscriptions/transport/transport.dart';
 import 'package:reclash/ui/icons/icons.dart';
 import 'package:reclash/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class Dialogs {
@@ -236,6 +237,14 @@ class Dialogs {
       text,
       level: level,
       actionState: actionState,
+    );
+  }
+
+  Future<void> copy(String text) async {
+    await Clipboard.setData(ClipboardData(text: text));
+    showNotifier(
+      currentAppLocalizations.copySuccess,
+      level: MessageLevel.success,
     );
   }
 

@@ -8,11 +8,9 @@ import 'package:reclash/features/features.dart';
 import 'package:reclash/models/models.dart';
 import 'package:reclash/providers/app.dart';
 import 'package:reclash/providers/core.dart';
-import 'package:reclash/views/connection/connections.dart';
 import 'package:reclash/views/connection/requests.dart';
 import 'package:reclash/views/dashboard/layout.dart';
 import 'package:reclash/views/dashboard/style.dart';
-import 'package:reclash/views/dns_queries.dart';
 import 'package:reclash/widgets/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -67,11 +65,15 @@ void openDashboardFeed(BuildContext context, DashboardFeed feed) {
         : double.maxFinite,
     builder: (_, controller) => NestedPagedSheet(
       builder: (_) => switch (feed) {
-        DashboardFeed.connections => ConnectionsView(
+        DashboardFeed.connections => RequestsView(
           scrollController: controller,
+          status: ConnectionStatus.active,
         ),
         DashboardFeed.requests => RequestsView(scrollController: controller),
-        DashboardFeed.dns => DnsQueriesView(scrollController: controller),
+        DashboardFeed.dns => RequestsView(
+          scrollController: controller,
+          segment: RequestsSegment.dns,
+        ),
       },
     ),
   );

@@ -19,11 +19,10 @@ import 'package:reclash/views/config/routing.dart';
 import 'package:reclash/views/config/rules.dart';
 import 'package:reclash/views/config/scripts.dart';
 import 'package:reclash/views/config/user_agents.dart';
-import 'package:reclash/views/connection/connections.dart';
+import 'package:reclash/features/features.dart';
 import 'package:reclash/views/connection/requests.dart';
 import 'package:reclash/views/developer.dart';
 import 'package:reclash/views/disclaimer.dart';
-import 'package:reclash/views/dns_queries.dart';
 import 'package:reclash/views/hotkey.dart';
 import 'package:reclash/views/hotkey_desktop.dart';
 import 'package:reclash/views/language.dart';
@@ -69,8 +68,6 @@ ToolPage? toolPageOf(Widget widget) => switch (widget) {
   DisclaimerView() => ToolPage.disclaimer,
   DeveloperView() => ToolPage.developer,
   RequestsView() => ToolPage.requests,
-  ConnectionsView() => ToolPage.connections,
-  DnsQueriesView() => ToolPage.dnsQueries,
   LogsView() => ToolPage.logs,
   AddedRulesView() => ToolPage.rules,
   ScriptsView() => ToolPage.scripts,
@@ -111,8 +108,8 @@ Widget buildToolPage(ToolPage page, BuildContext context) => switch (page) {
   ToolPage.disclaimer => const DisclaimerView(),
   ToolPage.developer => const DeveloperView(),
   ToolPage.requests => const RequestsView(),
-  ToolPage.connections => const ConnectionsView(),
-  ToolPage.dnsQueries => const DnsQueriesView(),
+  ToolPage.connections => const RequestsView(status: ConnectionStatus.active),
+  ToolPage.dnsQueries => const RequestsView(segment: RequestsSegment.dns),
   ToolPage.logs => const LogsView(),
   ToolPage.rules => const AddedRulesView(),
   ToolPage.scripts => const ScriptsView(),
