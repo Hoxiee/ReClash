@@ -1989,7 +1989,10 @@ void main() {
       expect(proxy.containsKey('private-key'), isFalse);
       expect(proxy.containsKey('public-key'), isFalse);
       expect(proxy.containsKey('ip'), isFalse);
-      expect(proxy['uri'], 'https://edge.example/.well-known/masque/ip/*/*/');
+      expect(
+        proxy['uri'],
+        'https://edge.example/.well-known/masque/ip/%2A/%2A/',
+      );
       expect(proxy['network'], 'h2');
       expect(proxy['sni'], 'edge.example');
       expect(proxy['headers'], {
@@ -2053,6 +2056,24 @@ void main() {
             'warp': {
               'privateKey': _masquePrivateKey,
               'publicKey': _masquePublicKey,
+              'address': ['not-an-ip'],
+            },
+          },
+        ),
+        config(
+          settings: const {
+            'warp': {
+              'privateKey': _masquePrivateKey,
+              'publicKey': _masquePublicKey,
+              'address': ['172.16.0.2/33'],
+            },
+          },
+        ),
+        config(
+          settings: const {
+            'warp': {
+              'privateKey': _masquePrivateKey,
+              'publicKey': _masquePublicKey,
               'address': ['172.16.0.2'],
             },
             'user': 'u',
@@ -2086,6 +2107,105 @@ void main() {
       );
       expect(tryConvertXrayConfigValue(input), isNull);
       expect(probeUnsupportedXrayConfigValue(input).single.kind, 'masque-tls');
+    });
+
+    test('percent-encodes wildcard URI template values', () {
+      for (final path in const [
+        '/.well-known/masque/ip/{target}/{ipproto}/',
+        '/.well-known/masque/ip/*/*/',
+        '/masque?target={target}&ipproto={ipproto}',
+      ]) {
+        final result = tryConvertXrayConfigValue(
+          config(
+            settings: {'path': path},
+            tls: const {'serverName': 'edge.example'},
+          ),
+        );
+        expect(result, isNotNull, reason: path);
+        final proxy = _proxy(loadYaml(result!.config) as YamlMap, 'warp');
+        expect(proxy['uri'], contains('%2A'), reason: path);
+        expect(proxy['uri'], isNot(contains('/*')), reason: path);
+      }
+    });
+
+    test('uses the RFC default path for generic MASQUE', () {
+      final result = tryConvertXrayConfigValue(
+        config(settings: const {}, tls: const {'serverName': 'edge.example'}),
+      );
+      expect(result, isNotNull);
+      final proxy = _proxy(loadYaml(result!.config) as YamlMap, 'warp');
+      expect(
+        proxy['uri'],
+        'https://edge.example/.well-known/masque/ip/%2A/%2A/',
+      );
+    });
+
+    test('skips malformed MASQUE paths and authorities', () {
+      for (final settings in const [
+        {'path': '/tunnel#fragment'},
+        {'path': '/tunnel with space'},
+        {'path': '/tunnel{unknown}'},
+        {'host': 'edge.example/path'},
+        {'host': 'edge.example@evil.example'},
+        {'host': 'edge.example:bad'},
+        {'host': 'edge.example?x'},
+      ]) {
+        final input = config(
+          settings: settings,
+          tls: const {'serverName': 'edge.example'},
+        );
+        expect(tryConvertXrayConfigValue(input), isNull, reason: '$settings');
+        expect(probeUnsupportedXrayConfigValue(input), isNotEmpty);
+      }
+    });
+
+    test('skips reserved and hop-by-hop MASQUE headers', () {
+      for (final name in const [
+        'Connection',
+        'Proxy-Connection',
+        'Keep-Alive',
+        'Transfer-Encoding',
+        'Upgrade',
+        'TE',
+        'Trailer',
+        'Content-Length',
+        ':protocol',
+      ]) {
+        final input = config(
+          settings: {
+            'headers': {name: 'value'},
+          },
+          tls: const {'serverName': 'edge.example'},
+        );
+        expect(tryConvertXrayConfigValue(input), isNull, reason: name);
+        expect(
+          probeUnsupportedXrayConfigValue(input).single.kind,
+          'masque-auth',
+        );
+      }
+    });
+
+    test('skips TLS policy and unsupported ALPN changes', () {
+      for (final tls in const [
+        {'serverName': 'edge.example', 'disableSystemRoot': true},
+        {'serverName': 'edge.example', 'minVersion': '1.2'},
+        {'serverName': 'edge.example', 'maxVersion': '1.2'},
+        {
+          'serverName': 'edge.example',
+          'cipherSuites': ['TLS_AES_128_GCM_SHA256'],
+        },
+        {
+          'serverName': 'edge.example',
+          'alpn': ['http/1.1'],
+        },
+      ]) {
+        final input = config(settings: const {}, tls: tls);
+        expect(tryConvertXrayConfigValue(input), isNull, reason: '$tls');
+        expect(
+          probeUnsupportedXrayConfigValue(input).single.kind,
+          'masque-tls',
+        );
+      }
     });
   });
 

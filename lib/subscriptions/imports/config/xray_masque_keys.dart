@@ -1,6 +1,7 @@
 library;
 
 import 'dart:convert';
+import 'dart:io';
 
 /// Xray accepts PEM, PKCS#8, or SEC1; mihomo needs SEC1 DER.
 String? normalizeMasquePrivateKey(Object? value) {
@@ -46,6 +47,8 @@ String? normalizeMasquePublicKey(Object? value) {
   for (final entry in entries) {
     final address = entry.trim();
     if (address.isEmpty) continue;
+    final normalized = _masqueAddress(address);
+    if (normalized == null) return null;
     if (address.contains(':')) {
       if (ipv6.isNotEmpty) return null;
       ipv6 = address;
@@ -55,6 +58,19 @@ String? normalizeMasquePublicKey(Object? value) {
     }
   }
   return ip.isEmpty && ipv6.isEmpty ? null : (ip: ip, ipv6: ipv6);
+}
+
+String? _masqueAddress(String value) {
+  final slash = value.indexOf('/');
+  final raw = slash < 0 ? value : value.substring(0, slash);
+  final address = InternetAddress.tryParse(raw);
+  if (address == null) return null;
+  if (slash < 0) return value;
+  final bits = int.tryParse(value.substring(slash + 1));
+  if (bits == null || bits < 0 || bits > address.rawAddress.length * 8) {
+    return null;
+  }
+  return value;
 }
 
 List<int>? _decodePemOrBase64(String text, Set<String> labels) {

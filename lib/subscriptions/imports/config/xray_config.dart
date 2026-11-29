@@ -1627,7 +1627,7 @@ Map<String, Object?>? _convertMasque(
       if (value is! String ||
           !_validMasqueHeaderName(key) ||
           !_validMasqueHeaderValue(value) ||
-          const {'host', 'capsule-protocol'}.contains(key.toLowerCase())) {
+          _reservedMasqueHeader(key)) {
         throw _UnsupportedOutbound(
           SkippedNode(
             name: name.isEmpty ? server : name,
@@ -1660,9 +1660,15 @@ Map<String, Object?>? _convertMasque(
       _present(tls?['echConfigList']) ||
       _present(tls?['certificates']) ||
       _present(tls?['pinnedPeerCertSha256']) ||
-      _present(tls?['verifyPeerCertByName'])) {
-    // These change certificate verification or client authentication, and
-    // mihomo's MASQUE transport cannot enforce them.
+      _present(tls?['verifyPeerCertByName']) ||
+      tls?['disableSystemRoot'] == true ||
+      tls?['useSystemCA'] == false ||
+      _present(tls?['minVersion']) ||
+      _present(tls?['maxVersion']) ||
+      _present(tls?['cipherSuites']) ||
+      _present(tls?['curvePreferences'])) {
+    // These change certificate verification, trust roots, or the TLS policy,
+    // and mihomo's MASQUE transport cannot enforce them.
     throw _UnsupportedOutbound(
       SkippedNode(
         name: name.isEmpty ? server : name,
@@ -1680,7 +1686,7 @@ Map<String, Object?>? _convertMasque(
           : _nonEmpty(tls?['serverName']) ?? server);
   final rawPath = _xrayMasquePath(
     _nonEmpty(masque?['path']) ??
-        (hasWarp ? '/' : '/.well-known/masque/ip/*/*/'),
+        (hasWarp ? '/' : '/.well-known/masque/ip/%2A/%2A/'),
   );
   if (rawPath == null) {
     throw _UnsupportedOutbound(
@@ -1731,21 +1737,28 @@ Map<String, Object?>? _convertMasque(
   if (tls?['allowInsecure'] == true) proxy['skip-cert-verify'] = true;
   final alpn = tls?['alpn'];
   if (alpn is List && alpn.every((entry) => entry is String)) {
-    final values = alpn.cast<String>();
-    if (values.contains('h2') && !values.contains('h3')) {
-      proxy['network'] = 'h2';
+    final values = alpn
+        .cast<String>()
+        .map((value) => value.toLowerCase())
+        .toSet();
+    if (!values.contains('h3')) {
+      if (values.contains('h2')) {
+        proxy['network'] = 'h2';
+      } else if (values.isNotEmpty) {
+        throw _UnsupportedOutbound(
+          SkippedNode(
+            name: name.isEmpty ? server : name,
+            kind: 'masque-tls',
+            reason: SkippedNodeReason.transport,
+          ),
+        );
+      }
     }
   } else if (alpn != null) {
     losses = true;
   }
   for (final key in const [
     'fingerprint',
-    'minVersion',
-    'maxVersion',
-    'cipherSuites',
-    'curvePreferences',
-    'disableSystemRoot',
-    'useSystemCA',
     'enableSessionResumption',
     'rejectUnknownSni',
     'masterKeyLog',
@@ -1799,30 +1812,63 @@ Map<String, Object?>? _convertMasque(
 
 String? _xrayMasquePath(String path) {
   final normalized = path
-      .replaceAll('{target}', '*')
-      .replaceAll('{ipproto}', '*')
-      .replaceAll('{?target,ipproto}', '?target=*&ipproto=*')
-      .replaceAll('{?ipproto,target}', '?ipproto=*&target=*')
-      .replaceAll('{&target,ipproto}', '&target=*&ipproto=*')
-      .replaceAll('{&ipproto,target}', '&ipproto=*&target=*');
-  if (normalized.contains('{') || !normalized.startsWith('/')) return null;
+      .replaceAll('{target}', '%2A')
+      .replaceAll('{ipproto}', '%2A')
+      .replaceAll('{?target,ipproto}', '?target=%2A&ipproto=%2A')
+      .replaceAll('{?ipproto,target}', '?ipproto=%2A&target=%2A')
+      .replaceAll('{&target,ipproto}', '&target=%2A&ipproto=%2A')
+      .replaceAll('{&ipproto,target}', '&ipproto=%2A&target=%2A')
+      .replaceAll('*', '%2A');
+  if (normalized.contains('{') ||
+      !normalized.startsWith('/') ||
+      !RegExp(r'^[\x21-\x7E]+$').hasMatch(normalized)) {
+    return null;
+  }
+  final parsed = Uri.tryParse(normalized);
+  if (parsed == null || parsed.hasFragment || parsed.path.isEmpty) {
+    return null;
+  }
   return normalized;
 }
 
 String? _masqueAuthority(String host, int port) {
   final value = host.trim();
   if (value.isEmpty ||
+      !RegExp(r'^[\x21-\x7E]+$').hasMatch(value) ||
       value.contains('://') ||
       value.contains('/') ||
-      value.contains('@')) {
+      value.contains('?') ||
+      value.contains('#') ||
+      value.contains('@') ||
+      value.contains('\\') ||
+      value.contains('%')) {
+    return null;
+  }
+  final String candidate;
+  final colon = value.lastIndexOf(':');
+  if (value.startsWith('[')) {
+    candidate = 'https://$value';
+  } else if (colon > 0 && value.indexOf(':') == colon) {
+    if (int.tryParse(value.substring(colon + 1)) == null) return null;
+    candidate = 'https://$value';
+  } else if (value.contains(':')) {
+    candidate = 'https://[$value]';
+  } else {
+    candidate = 'https://$value';
+  }
+  final parsed = Uri.tryParse(candidate);
+  if (parsed == null ||
+      parsed.host.isEmpty ||
+      parsed.userInfo.isNotEmpty ||
+      parsed.hasFragment ||
+      parsed.path.isNotEmpty) {
     return null;
   }
   if (value.startsWith('[')) {
     return port == 443 ? value : '$value:$port';
   }
-  final colon = value.lastIndexOf(':');
   if (colon > 0 && value.indexOf(':') == colon) {
-    return int.tryParse(value.substring(colon + 1)) == null ? null : value;
+    return value;
   }
   if (value.contains(':')) {
     return port == 443 ? '[$value]' : '[$value]:$port';
@@ -1843,6 +1889,23 @@ String _masqueSniHost(String host) {
 
 bool _validMasqueHeaderName(String value) =>
     RegExp(r"^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$").hasMatch(value);
+
+bool _reservedMasqueHeader(String value) {
+  final lower = value.toLowerCase();
+  return const {
+        'host',
+        'capsule-protocol',
+        'connection',
+        'proxy-connection',
+        'keep-alive',
+        'transfer-encoding',
+        'upgrade',
+        'te',
+        'trailer',
+        'content-length',
+      }.contains(lower) ||
+      lower.startsWith(':');
+}
 
 bool _validMasqueHeaderValue(String value) =>
     !value.contains('\r') && !value.contains('\n');
