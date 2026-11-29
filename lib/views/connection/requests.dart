@@ -525,6 +525,24 @@ class _RequestsViewState extends ConsumerState<RequestsView>
   }) {
     final mobile = ViewScope.isMobileOf(context);
     final l = context.appLocalizations;
+    final segments = [
+      GlyphSegment(
+        value: RequestsSegment.connections,
+        glyph: AppGlyphs.connections,
+        label: l.connections,
+      ),
+      const GlyphSegment(
+        value: RequestsSegment.dns,
+        glyph: AppGlyphs.dns,
+        label: 'DNS',
+      ),
+    ];
+    final tabTitle = RollingTitle(
+      labels: [for (final segment in segments) segment.label],
+      position: _pager.position,
+    );
+    final section = segments[_segment.index].label;
+    final titled = !mobile;
     final list = Builder(
       builder: (context) => Listener(
         onPointerDown: (event) => _pager.handlePointerDown(context, event),
@@ -540,24 +558,24 @@ class _RequestsViewState extends ConsumerState<RequestsView>
     );
     final header = _buildHeader();
     return CommonScaffold(
-      title: PageLabel.requests.label,
+      title: titled ? '${PageLabel.requests.label} • $section' : section,
+      titleWidget: titled
+          ? Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Flexible(
+                  child: Text('${PageLabel.requests.label} • ', maxLines: 1),
+                ),
+                Flexible(child: tabTitle),
+              ],
+            )
+          : tabTitle,
       searchState: AppBarSearchState(onSearch: _search),
       header: split ? null : header,
       menuItems: _buildMenuItems(hasActive: hasActive),
       animateTrailingPress: false,
       trailing: GlyphSegmentedControl<RequestsSegment>(
-        segments: [
-          GlyphSegment(
-            value: RequestsSegment.connections,
-            glyph: AppGlyphs.connections,
-            label: l.connections,
-          ),
-          const GlyphSegment(
-            value: RequestsSegment.dns,
-            glyph: AppGlyphs.dns,
-            label: 'DNS',
-          ),
-        ],
+        segments: segments,
         value: _segment,
         position: _pager.position,
         onChanged: _setSegment,

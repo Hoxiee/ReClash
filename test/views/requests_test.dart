@@ -260,6 +260,7 @@ void main() {
 
     await pumpRequests(tester, size: _phone);
     expect(find.textContaining('example.com'), findsWidgets);
+    expect(find.text('Connections'), findsWidgets);
 
     await tester.timedDragFrom(
       tester.getCenter(find.textContaining('example.com').first),
@@ -269,6 +270,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('resolved.test'), findsOneWidget);
     expect(find.textContaining('example.com'), findsNothing);
+    expect(find.text('DNS'), findsWidgets);
 
     await tester.timedDragFrom(
       tester.getCenter(find.text('resolved.test')),
@@ -278,6 +280,29 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('example.com'), findsWidgets);
     expect(find.text('resolved.test'), findsNothing);
+    expect(find.text('Connections'), findsWidgets);
+    expect(tester.takeException(), isNull);
+
+    await teardownView(tester);
+  });
+
+  testWidgets('a wide title keeps the page name before the segment', (
+    tester,
+  ) async {
+    seed([_tracker(id: 'a')]);
+
+    await pumpRequests(tester);
+    expect(find.text('Requests • '), findsOneWidget);
+    expect(find.text('Connections'), findsWidgets);
+
+    await tester.timedDragFrom(
+      tester.getCenter(find.textContaining('example.com').first),
+      const Offset(-260, 0),
+      const Duration(milliseconds: 300),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Requests • '), findsOneWidget);
+    expect(find.text('DNS'), findsWidgets);
     expect(tester.takeException(), isNull);
 
     await teardownView(tester);
