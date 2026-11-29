@@ -54,6 +54,8 @@ ReClash 在本地检测正文格式。原生 Clash YAML 保持原样；分享链
 
 VLESS XHTTP 转换会保留受支持的 `extra` 选项，包括请求头、填充、连接复用和独立的下载连接。不受支持或格式错误的 extra 选项会被报告为转换损失。外来的 DNS、入站及其他未转换的配置部分同样会被报告，Xray 数组中的每个配置也是如此。在 VLESS 上，Xray `mux` 会转换为 `mux.cool`。Xray 会把小于 128 的 TCP `concurrency` 提高到 128，导入器保留这一生效值；负值会禁用 mux。Vision 节点仅在关闭 TCP 多路复用（`concurrency: 0` 或缺失）并启用 XUDP（`xudpConcurrency > 0`）时保留 mux：导入器写入 Core 的 `concurrency: 0`（不建立 TCP 池），因此 TCP 保持普通 Vision，只有 UDP 被多路复用；其他 Vision mux 记为转换损失，非 VLESS mux 同样记为转换损失。既没有 TCP 池也没有 XUDP 的块会被丢弃。存在损失时需要批准，或该来源已接受导入策略；未经批准的更新会让已保存的配置保持不变。
 
+带 `fragment` 设置或 stream `sockopt` 的 Xray `freedom` 会转换为 `freedom` 代理节点，保留这些字段；引用它的出站会使用 `dialer-proxy`。没有这些设置的裸 `freedom` 仍使用内置 `DIRECT`，因为无需保留额外配置。
+
 Xray Hysteria（`protocol: "hysteria"`，版本 2）会转换为 mihomo `hysteria2`。TLS SNI、ALPN、证书 pin 和 brutal up/down 速率会保留；不支持的 QUIC 或 TLS 字段会记为损失。Xray 的 VMess `security: "none"` 会转换为 `auto`，与 Xray 自身的回退一致，而不是发送未知的安全类型。
 
 Xray MASQUE（`protocol: "masque"`，`masque` 传输）同时导入 WARP 形式和由服务器分配地址的标准形式。`masqueSettings.warp` 的密钥和地址转换为 `private-key`、`public-key`、`ip` 和 `ipv6`，支持 PKCS#8/SEC1 私钥和 PEM 公钥。没有 `warp` 时，Core 通过 h3 或 Extended CONNECT h2 执行 RFC 9484 CONNECT-IP，为 IPv4 和 IPv6 发送 ADDRESS_REQUEST，使用服务器分配的地址，把 wildcard `target`/`ipproto` 百分号编码为 `%2A`，并要求服务器返回 `Capsule-Protocol`；保留 `host`、`path`、`remoteDNS`、TLS SNI、请求头、`user`/`pass` 的 Basic 认证、h2 ALPN 以及受支持的 QUIC 字段。证书 pin、ECH、客户端证书、TLS 信任根/版本/密码套件策略变更以及不支持的 ALPN 仍会跳过节点，而不会悄悄降低校验强度。Xray WireGuard 会保留全部 peers、`preSharedKey`、`keepAlive`、`remoteDNS`、base64 `reserved`，并把 hex 密钥转换为 mihomo 需要的 base64。扁平的 HTTP/SOCKS outbound 和 `method` 传输别名也会被接受。Hiddify 风格的 `masque://` 链接在同时包含设备私钥和 peer 公钥时才会导入；缺少 peer 公钥的链接会被跳过，而不是接受无法验证的 endpoint。

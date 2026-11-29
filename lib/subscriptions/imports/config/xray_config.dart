@@ -271,34 +271,28 @@ class _XrayConversion {
     final outbounds = config['outbounds'];
     if (outbounds is! List) return plan;
     final roles = _roleTags(config);
-    final freedomFragments = <String, Map<String, Object?>>{};
-    for (final outbound in outbounds) {
-      if (outbound is! Map<String, Object?>) continue;
-      if (outbound['protocol'] != 'freedom') continue;
-      final tag = outbound['tag']?.toString() ?? '';
-      if (tag.isEmpty) continue;
-      final fragment = _xrayFragmentOptions(
-        _asMap(_asMap(outbound['settings'])?['fragment']),
-      );
-      if (fragment.isNotEmpty) freedomFragments[tag] = fragment;
-    }
     for (var position = 0; position < outbounds.length; position++) {
       final outbound = outbounds[position];
       if (outbound is! Map<String, Object?>) continue;
       final tag = outbound['tag']?.toString() ?? '';
-      final service = switch (outbound['protocol']?.toString()) {
-        'freedom' => 'DIRECT',
+      final protocol = outbound['protocol']?.toString();
+      var service = switch (protocol) {
         'blackhole' => 'REJECT',
         'dns' => '',
         _ => null,
       };
+      if (protocol == 'freedom' && !_freedomNeedsNode(outbound)) {
+        service = 'DIRECT';
+      }
       if (service != null) {
         if (tag.isNotEmpty) plan.services[tag] = service;
         continue;
       }
       final Map<String, Object?>? proxy;
       try {
-        proxy = _convertOutbound(outbound);
+        proxy = protocol == 'freedom'
+            ? _convertFreedom(outbound, tag)
+            : _convertOutbound(outbound);
       } on _UnsupportedOutbound catch (error) {
         if (error.security) _securityLosses = true;
         _skip(error.node);
@@ -395,13 +389,9 @@ class _XrayConversion {
         continue;
       }
       final sockopt = _asMap(_asMap(outbound['streamSettings'])?['sockopt']);
-      var dialerTag = sockopt?['dialerProxy']?.toString() ?? '';
-      final fragment = freedomFragments[dialerTag];
-      if (fragment != null) {
-        proxy['fragment-opts'] = fragment;
-        dialerTag = '';
-      }
-      final draft = _Draft(tag, proxy, _isGenericTag(tag, roles), dialerTag);
+      final dialerTag = sockopt?['dialerProxy']?.toString() ?? '';
+      final generic = _isGenericTag(tag, roles) && proxy['server'] is String;
+      final draft = _Draft(tag, proxy, generic, dialerTag);
       plan.drafts.add(draft);
       if (tag.isNotEmpty) plan.draftsByTag.putIfAbsent(tag, () => draft);
       if (position == 0) plan.firstDraft = draft;
@@ -412,11 +402,14 @@ class _XrayConversion {
     }
     for (final draft in plan.drafts) {
       if (draft.chainLost) {
+        final server = draft.proxy['server']?.toString() ?? '';
         _skip(
           SkippedNode(
-            name: draft.generic || draft.tag.isEmpty
-                ? draft.proxy['server']?.toString() ?? ''
-                : draft.tag,
+            name: draft.generic
+                ? server
+                : draft.tag.isNotEmpty
+                ? draft.tag
+                : draft.proxy['name']?.toString() ?? '',
             kind: 'dialer-proxy',
             reason: SkippedNodeReason.protocol,
           ),
@@ -427,10 +420,16 @@ class _XrayConversion {
         draft.key!,
         () => _Node(draft.proxy, draft.hopKey),
       );
+      final server = draft.proxy['server']?.toString() ?? '';
       node.candidates.add(
-        draft.generic || draft.tag.isEmpty
-            ? (name: draft.proxy['server']! as String, rank: _hostRank)
-            : (name: draft.tag, rank: _tagRank),
+        draft.generic
+            ? (name: server, rank: _hostRank)
+            : (
+                name: draft.tag.isNotEmpty
+                    ? draft.tag
+                    : draft.proxy['name']?.toString() ?? '',
+                rank: _tagRank,
+              ),
       );
     }
     _readBalancers(plan);
@@ -446,34 +445,275 @@ class _XrayConversion {
     return plan;
   }
 
-  Map<String, Object?> _xrayFragmentOptions(Map<String, Object?>? fragment) {
-    if (fragment == null) return const {};
-    final options = <String, Object?>{
-      if ((fragment['packets'] ?? '').toString().isNotEmpty)
-        'packets': fragment['packets'].toString(),
-      if ((fragment['length'] ?? '').toString().isNotEmpty)
-        'length': fragment['length'].toString(),
-      if ((fragment['interval'] ?? '').toString().isNotEmpty)
-        'delay': fragment['interval'].toString(),
-      if ((fragment['maxSplit'] ?? '').toString().isNotEmpty)
-        'max-split': fragment['maxSplit'].toString(),
+  /// A bare freedom outbound is exactly DIRECT. Only settings that would be
+  /// lost by collapsing it into the built-in DIRECT become a proxy node.
+  bool _freedomNeedsNode(Map<String, Object?> outbound) {
+    final settings = _asMap(outbound['settings']);
+    if (settings != null) {
+      if (settings['fragment'] != null) {
+        final fragment = _asMap(settings['fragment']);
+        if (fragment == null || fragment.isNotEmpty) return true;
+      }
+      if (settings.keys.any(
+        (key) => !const {
+          'fragment',
+          'domainStrategy',
+          'redirect',
+          'noises',
+        }.contains(key),
+      )) {
+        return true;
+      }
+      if (const [
+        'domainStrategy',
+        'redirect',
+        'noises',
+      ].any((key) => settings[key] != null)) {
+        return true;
+      }
+    }
+    final stream = _asMap(outbound['streamSettings']);
+    final finalmask = _asMap(stream?['finalmask']);
+    if (finalmask != null && finalmask.isNotEmpty) return true;
+    final sockopt = _asMap(stream?['sockopt']);
+    if (sockopt != null && sockopt.keys.any((key) => key != 'dialerProxy')) {
+      return true;
+    }
+    final security = stream?['security']?.toString();
+    if (security != null && security.isNotEmpty && security != 'none') {
+      return true;
+    }
+    final network = stream?['network']?.toString();
+    return network != null &&
+        network.isNotEmpty &&
+        network != 'tcp' &&
+        network != 'raw';
+  }
+
+  Map<String, Object?> _convertFreedom(
+    Map<String, Object?> outbound,
+    String name,
+  ) {
+    final settings = _asMap(outbound['settings']) ?? const {};
+    final proxy = <String, Object?>{
+      'name': name.isEmpty ? 'freedom' : name,
+      'type': 'freedom',
     };
-    for (final key in const ['lengths', 'delays', 'maxSplit']) {
-      final value = fragment[key];
-      if (value is List && value.isNotEmpty) {
-        if (value.length == 1) {
-          options[key == 'lengths'
-              ? 'length'
-              : key == 'delays'
-              ? 'delay'
-              : 'max-split'] = value.first
-              .toString();
-        } else {
+    final stream = _asMap(outbound['streamSettings']);
+    final finalmask = _asMap(stream?['finalmask']);
+    Object? fragmentSource = settings['fragment'];
+    if (finalmask != null) {
+      final tcp = finalmask['tcp'];
+      Map<String, Object?>? maskSettings;
+      if (tcp is List &&
+          tcp.length == 1 &&
+          tcp.single is Map<String, Object?>) {
+        final mask = tcp.single as Map<String, Object?>;
+        if (mask['type']?.toString().toLowerCase() == 'fragment') {
+          maskSettings = _asMap(mask['settings']);
+        }
+      }
+      if (maskSettings != null) {
+        if (fragmentSource != null) _otherLosses = true;
+        fragmentSource = maskSettings;
+      } else if (_present(tcp)) {
+        _otherLosses = true;
+      }
+      if (_present(finalmask['udp']) || _present(finalmask['quicParams'])) {
+        _otherLosses = true;
+      }
+      for (final key in finalmask.keys) {
+        if (!const {'tcp', 'udp', 'quicParams'}.contains(key)) {
           _otherLosses = true;
         }
       }
     }
+    final fragment = _freedomFragmentOptions(fragmentSource);
+    if (fragment.isNotEmpty) proxy['fragment'] = fragment;
+
+    _applyFreedomSockopt(proxy, _asMap(stream?['sockopt']));
+
+    final domainStrategy =
+        settings['domainStrategy']?.toString().trim().toLowerCase() ?? '';
+    if (domainStrategy.isNotEmpty && domainStrategy != 'asis') {
+      _otherLosses = true;
+    }
+    if (_present(settings['redirect']) || _present(settings['noises'])) {
+      _otherLosses = true;
+    }
+    for (final key in settings.keys) {
+      if (!const {
+        'fragment',
+        'domainStrategy',
+        'redirect',
+        'noises',
+      }.contains(key)) {
+        _otherLosses = true;
+      }
+    }
+    final security = stream?['security']?.toString();
+    if (security != null && security.isNotEmpty && security != 'none') {
+      _securityLosses = true;
+    }
+    final network = stream?['network']?.toString();
+    if (network != null &&
+        network.isNotEmpty &&
+        network != 'tcp' &&
+        network != 'raw') {
+      _otherLosses = true;
+    }
+    return proxy;
+  }
+
+  Map<String, Object?> _freedomFragmentOptions(Object? raw) {
+    if (raw == null) return const {};
+    if (raw is! Map<String, Object?>) {
+      _otherLosses = true;
+      return const {};
+    }
+    final options = <String, Object?>{};
+    void take(String from, String to) {
+      if (!raw.containsKey(from)) return;
+      final value = raw[from];
+      if (value != null) options[to] = value.toString();
+    }
+
+    take('packets', 'packets');
+    take('length', 'length');
+    take('interval', 'interval');
+    if (raw.containsKey('delay') && !options.containsKey('interval')) {
+      final delay = raw['delay'];
+      if (delay != null) options['interval'] = delay.toString();
+    }
+    take('maxSplit', 'max-split');
+    take('split', 'split');
+    take('wait', 'wait');
+    take('fallbackDelay', 'fallback-delay');
+    for (final key in const ['lengths', 'delays']) {
+      final value = raw[key];
+      if (value is! List) continue;
+      if (value.length == 1) {
+        options[key == 'lengths' ? 'length' : 'interval'] = value.first
+            .toString();
+      } else if (value.isNotEmpty) {
+        _otherLosses = true;
+      }
+    }
+    for (final key in raw.keys) {
+      if (!const {
+        'packets',
+        'length',
+        'interval',
+        'delay',
+        'maxSplit',
+        'split',
+        'wait',
+        'fallbackDelay',
+        'lengths',
+        'delays',
+      }.contains(key)) {
+        _otherLosses = true;
+      }
+    }
+    final split = options['split']?.toString().toLowerCase() ?? '';
+    if (!const {'', 'length', 'sni'}.contains(split)) {
+      _otherLosses = true;
+      return const {};
+    }
+    final wait = options['wait']?.toString().toLowerCase() ?? '';
+    if (!const {'', 'interval', 'ack'}.contains(wait)) {
+      _otherLosses = true;
+      return const {};
+    }
+    final length = options['length']?.toString() ?? '';
+    if (split != 'sni' && length.isEmpty) {
+      // The core rejects a length-less fragment; keep the outbound direct
+      // instead of writing a profile that cannot load.
+      _otherLosses = true;
+      return const {};
+    }
     return options;
+  }
+
+  void _applyFreedomSockopt(
+    Map<String, Object?> proxy,
+    Map<String, Object?>? sockopt,
+  ) {
+    if (sockopt == null) return;
+    final options = <String, Object?>{};
+    void take(String from, String to) {
+      final value = sockopt[from];
+      if (value != null) options[to] = value;
+    }
+
+    take('tcpCongestion', 'tcp-congestion');
+    take('tcpUserTimeout', 'tcp-user-timeout');
+    take('tcpKeepAliveIdle', 'tcp-keep-alive-idle');
+    take('tcpKeepAliveInterval', 'tcp-keep-alive-interval');
+    if (sockopt['tcpFastOpen'] is bool) {
+      proxy['tfo'] = sockopt['tcpFastOpen'];
+    } else if (sockopt['tcpFastOpen'] != null) {
+      _otherLosses = true;
+    }
+    if (sockopt['tcpMptcp'] is bool) {
+      proxy['mptcp'] = sockopt['tcpMptcp'];
+    } else if (sockopt['tcpMptcp'] != null) {
+      _otherLosses = true;
+    }
+    final iface = sockopt['interface']?.toString() ?? '';
+    if (iface.isNotEmpty) proxy['interface-name'] = iface;
+    final mark = sockopt['mark'];
+    if (mark is num) {
+      proxy['routing-mark'] = mark;
+    } else if (mark != null) {
+      _otherLosses = true;
+    }
+    final custom = sockopt['customSockopt'];
+    if (custom is List) {
+      final items = <Map<String, Object?>>[];
+      for (final entry in custom) {
+        if (entry is! Map<String, Object?>) {
+          _otherLosses = true;
+          continue;
+        }
+        final item = <String, Object?>{
+          for (final key in const [
+            'system',
+            'network',
+            'level',
+            'opt',
+            'type',
+            'value',
+          ])
+            if (entry.containsKey(key)) key: entry[key],
+        };
+        if (item['opt'] == null || item['value'] == null) {
+          _otherLosses = true;
+        } else {
+          items.add(item);
+        }
+      }
+      if (items.isNotEmpty) options['custom-sockopt'] = items;
+    } else if (custom != null) {
+      _otherLosses = true;
+    }
+    for (final key in sockopt.keys) {
+      if (!const {
+        'tcpCongestion',
+        'tcpUserTimeout',
+        'tcpKeepAliveIdle',
+        'tcpKeepAliveInterval',
+        'tcpFastOpen',
+        'tcpMptcp',
+        'interface',
+        'mark',
+        'customSockopt',
+        'dialerProxy',
+      }.contains(key)) {
+        _otherLosses = true;
+      }
+    }
+    if (options.isNotEmpty) proxy['sockopt'] = options;
   }
 
   void _readAmnezia(_Plan plan) {

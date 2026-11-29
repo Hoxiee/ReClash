@@ -437,7 +437,7 @@ void main() {
       );
     });
 
-    test('maps a freedom fragment dialer to fragment-opts', () {
+    test('keeps a freedom fragment dialer as a freedom node', () {
       final result = tryConvertXrayConfigValue({
         'remarks': 'Fragmented',
         'outbounds': [
@@ -453,12 +453,85 @@ void main() {
       });
       expect(result, isNotNull);
       expect((result! as LossyConversion).hasOtherLosses, isFalse);
-      expect(result.config, isNot(contains('dialer-proxy')));
-      final proxy = _proxy(loadYaml(result.config) as YamlMap, 'Fragmented');
-      expect(proxy['fragment-opts'], {
+      final config = loadYaml(result.config) as YamlMap;
+      final freedom = _proxy(config, 'frag');
+      expect(freedom['type'], 'freedom');
+      expect(freedom['fragment'], {'packets': 'tlshello', 'length': '10-20'});
+      final exit = _proxy(config, 'Fragmented');
+      expect(exit['dialer-proxy'], 'frag');
+      expect(exit, isNot(contains('fragment-opts')));
+    });
+
+    test('keeps freedom sockopt settings on the freedom node', () {
+      final result = tryConvertXrayConfigValue({
+        'remarks': 'Sockopt',
+        'outbounds': [
+          _vless('exit', 0, sockopt: {'dialerProxy': 'frag'}),
+          {
+            'tag': 'frag',
+            'protocol': 'freedom',
+            'streamSettings': {
+              'sockopt': {
+                'tcpCongestion': 'bbr',
+                'tcpKeepAliveIdle': 300,
+                'customSockopt': [
+                  {'opt': '1', 'type': 'int', 'value': 0},
+                ],
+              },
+            },
+          },
+        ],
+      });
+      expect(result, isNotNull);
+      expect((result! as LossyConversion).hasOtherLosses, isFalse);
+      final config = loadYaml(result.config) as YamlMap;
+      final freedom = _proxy(config, 'frag');
+      expect(freedom['type'], 'freedom');
+      expect(freedom['sockopt'], {
+        'tcp-congestion': 'bbr',
+        'tcp-keep-alive-idle': 300,
+        'custom-sockopt': [
+          {'opt': '1', 'type': 'int', 'value': 0},
+        ],
+      });
+      expect(_proxy(config, 'Sockopt')['dialer-proxy'], 'frag');
+    });
+
+    test('maps a finalmask fragment to the freedom node', () {
+      final result = tryConvertXrayConfigValue({
+        'remarks': 'Finalmask',
+        'outbounds': [
+          _vless('exit', 0, sockopt: {'dialerProxy': 'frag'}),
+          {
+            'tag': 'frag',
+            'protocol': 'freedom',
+            'streamSettings': {
+              'finalmask': {
+                'tcp': [
+                  {
+                    'type': 'fragment',
+                    'settings': {
+                      'packets': 'tlshello',
+                      'length': '10-20',
+                      'delay': '1-2',
+                    },
+                  },
+                ],
+              },
+            },
+          },
+        ],
+      });
+      expect(result, isNotNull);
+      expect((result! as LossyConversion).hasOtherLosses, isFalse);
+      final freedom = _proxy(loadYaml(result.config) as YamlMap, 'frag');
+      expect(freedom['type'], 'freedom');
+      expect(freedom['fragment'], {
         'packets': 'tlshello',
         'length': '10-20',
+        'interval': '1-2',
       });
+      expect(freedom, isNot(contains('finalmask')));
     });
 
     test('is not a loss without dialers', () {
