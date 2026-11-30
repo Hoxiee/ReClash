@@ -2,7 +2,7 @@
   "siteLockTitle": "Site lock",
   "siteLockNew": "New lock",
   "siteLockEdit": "Edit lock",
-  "siteLockFooter": "A lock pins sites to the servers or groups you choose: locked traffic leaves only through one of them or is refused. On Linux and Windows with TUN and the Helper, locked sites stay blocked outside the tunnel even if the core stops. Browser DNS-over-HTTPS can bypass that after a crash, so turn it off in the browser for locked sites.",
+  "siteLockFooter": "A lock pins sites to the servers or groups you choose: locked traffic leaves only through one of them or is refused.",
   "siteLockEmpty": "No site locks",
   "siteLockEmptyHint": "Choose which servers or groups a site may use.",
   "siteLockThrough": "Through {exit}",
@@ -103,7 +103,6 @@
   "siteLockKillSwitchDesc": "Block connections without VPN stops all traffic while the VPN is off, not only locked sites. Apps excluded from the VPN may lose network access under it.",
   "siteLockFromPreset": "From preset",
   "siteLockPresetsFooter": "Choose one server to keep the same exit, or a group to follow its server selection.",
-  "siteLockPersistenceNote": "On Linux and Windows the system firewall enforces the lock through the Helper. It keeps working while ReClash is closed or has crashed, and from boot, and is lifted only by turning every lock off. DEB and RPM packages and the Windows uninstaller remove the Helper and its rules. For an AppImage or a manual install, use Remove Helper on the Core page in Tools first, or turn the locks off before deleting the app.",
   "siteLockKillSwitchDescDesktop": "The kill switch blocks all traffic outside ReClash's TUN, not only locked sites, so nothing leaks while the Core restarts or after a crash.",
   "siteLockHostTitle": "System firewall",
   "siteLockHostMechanism": "Mechanism",
@@ -128,5 +127,7 @@
   "siteLockPresetUnlink": "Unlink and copy entries",
   "siteLockGroups": "Protected proxy groups",
   "siteLockGroupsHint": "For this subscription, block new connections when a rule selects a protected group and its chosen server is unavailable or would connect directly.",
-  "siteLockGroupNotApplied": "Could not apply the group lock."
+  "siteLockGroupNotApplied": "Could not apply the group lock.",
+  "siteLockFooterDesktop": "On Linux and Windows the system firewall keeps the lock through the Helper while the core or ReClash is stopped, and from boot. Browser DNS-over-HTTPS can still bypass it after a crash.",
+  "siteLockFooterAndroid": "On Android the lock works while the ReClash VPN is on."
 }

@@ -2,7 +2,7 @@
   "siteLockTitle": "Épinglage des sites",
   "siteLockNew": "Nouvel épinglage",
   "siteLockEdit": "Modifier l’épinglage",
-  "siteLockFooter": "Un épinglage fixe des sites aux serveurs ou groupes que vous choisissez : le trafic épinglé ne sort que par l’un d’eux, ou il est refusé. Sous Linux et Windows avec TUN et le Helper, les sites épinglés restent bloqués hors du tunnel même si le cœur s’arrête. Le DNS over HTTPS du navigateur peut contourner cela après un plantage ; désactivez-le donc dans le navigateur pour les sites épinglés.",
+  "siteLockFooter": "Un épinglage fixe des sites aux serveurs ou groupes que vous choisissez : le trafic épinglé ne sort que par l’un d’eux, ou il est refusé.",
   "siteLockEmpty": "Aucun épinglage",
   "siteLockEmptyHint": "Choisissez les serveurs ou groupes que le site peut utiliser.",
   "siteLockThrough": "Via {exit}",
@@ -51,7 +51,6 @@
   "siteLockKillSwitchDesc": "Bloquer les connexions sans VPN arrête tout le trafic quand le VPN est désactivé, pas seulement celui des sites épinglés. Les apps exclues du VPN peuvent perdre l’accès au réseau sous ce réglage.",
   "siteLockFromPreset": "Depuis un préréglage",
   "siteLockPresetsFooter": "Choisissez un serveur pour garder la même sortie ou un groupe pour suivre sa sélection.",
-  "siteLockPersistenceNote": "Sous Linux et Windows, le pare-feu du système applique le verrou via le Helper. Il continue de fonctionner quand ReClash est fermé ou a planté, et dès le démarrage, et ne se lève qu’en désactivant tous les verrous. Les paquets DEB et RPM et le désinstalleur Windows suppriment le Helper et ses règles. Avec une AppImage ou une installation manuelle, utilisez d’abord Supprimer le Helper dans la page Cœur des Outils, ou désactivez les verrous avant de supprimer l’app.",
   "siteLockKillSwitchDescDesktop": "Le kill switch bloque tout le trafic hors du TUN de ReClash, et pas seulement les sites verrouillés, donc rien ne fuit pendant que le Core redémarre ou après un plantage.",
   "siteLockHostTitle": "Pare-feu du système",
   "siteLockHostMechanism": "Mécanisme",
@@ -76,5 +75,7 @@
   "siteLockPresetUnlink": "Dissocier et copier les entrées",
   "siteLockGroups": "Groupes de proxys protégés",
   "siteLockGroupsHint": "Pour cet abonnement, bloque les nouvelles connexions si une règle choisit un groupe protégé et que le serveur choisi est indisponible ou que la connexion serait directe.",
-  "siteLockGroupNotApplied": "Impossible d’appliquer le verrouillage du groupe."
+  "siteLockGroupNotApplied": "Impossible d’appliquer le verrouillage du groupe.",
+  "siteLockFooterDesktop": "Sous Linux et Windows, le pare-feu du système maintient le verrou via le Helper même quand le cœur ou ReClash sont arrêtés, et dès le démarrage. Le DNS over HTTPS du navigateur peut encore le contourner après un plantage.",
+  "siteLockFooterAndroid": "Sur Android, l’épinglage fonctionne tant que le VPN ReClash est actif."
 }

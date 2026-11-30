@@ -2,7 +2,7 @@
   "siteLockTitle": "サイト固定",
   "siteLockNew": "新しい固定",
   "siteLockEdit": "固定を編集",
-  "siteLockFooter": "固定は、選んだサーバーまたはグループにサイトを固定します。固定されたトラフィックは、そのいずれかを通るか、拒否されます。Linux と Windows で TUN と Helper を使う場合、コアが停止しても固定されたサイトはトンネルの外でブロックされたままになります。ブラウザの DNS-over-HTTPS は、クラッシュ後にこれを迂回する場合があるため、固定したサイトについてはブラウザでオフにしてください。",
+  "siteLockFooter": "固定は、選んだサーバーまたはグループにサイトを固定します。固定されたトラフィックは、そのいずれかを通るか、拒否されます。",
   "siteLockEmpty": "サイトの固定はありません",
   "siteLockEmptyHint": "サイトが使えるサーバーやグループを選びます。",
   "siteLockThrough": "{exit}経由",
@@ -51,7 +51,6 @@
   "siteLockKillSwitchDesc": "「VPNなしの接続をブロック」は、VPNがオフの間はロックされたサイトだけでなくすべての通信を止めます。VPNから除外されたアプリは、この状態でネットワークに接続できなくなることがあります。",
   "siteLockFromPreset": "プリセットから",
   "siteLockPresetsFooter": "出口を固定するにはサーバーを、グループに選択を任せるにはグループを選んでください。",
-  "siteLockPersistenceNote": "Linux と Windows では、システムのファイアウォールが Helper を通じてロックを強制します。ReClash を閉じていてもクラッシュしても、起動時から有効で、すべてのロックをオフにしたときだけ解除されます。DEB / RPM パッケージと Windows のアンインストーラーは Helper とそのルールを削除します。AppImage や手動インストールの場合は、先に「ツール」の「コア」ページで「Helper を削除」を実行するか、アプリを削除する前にロックをオフにしてください。",
   "siteLockKillSwitchDescDesktop": "キルスイッチは、ロックしたサイトだけでなくReClashのTUN以外のすべての通信をブロックするため、Coreの再起動中やクラッシュ後も何も漏れません。",
   "siteLockHostTitle": "システムのファイアウォール",
   "siteLockHostMechanism": "方式",
@@ -76,5 +75,7 @@
   "siteLockPresetUnlink": "リンクを解除してエントリをコピー",
   "siteLockGroups": "保護するプロキシグループ",
   "siteLockGroupsHint": "このサブスクリプションでルールが保護対象のグループを選び、選択したサーバーが利用できない場合や直接接続になる場合は、新しい接続をブロックします。",
-  "siteLockGroupNotApplied": "グループの保護を適用できませんでした。"
+  "siteLockGroupNotApplied": "グループの保護を適用できませんでした。",
+  "siteLockFooterDesktop": "Linux と Windows では、コアや ReClash が停止していても、起動直後からシステムのファイアウォールが Helper を通じてロックを維持します。ブラウザの DNS-over-HTTPS は、クラッシュ後にこれを迂回する場合があります。",
+  "siteLockFooterAndroid": "Android では、ReClash の VPN が有効な間だけ固定が働きます。"
 }

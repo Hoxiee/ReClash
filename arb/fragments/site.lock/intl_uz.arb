@@ -2,7 +2,7 @@
   "siteLockTitle": "Saytlarni mahkamlash",
   "siteLockNew": "Yangi mahkamlash",
   "siteLockEdit": "Mahkamlashni tahrirlash",
-  "siteLockFooter": "Mahkamlash saytlarni siz tanlagan server yoki guruhlarga biriktiradi: mahkamlangan trafik faqat ulardan biri orqali chiqadi yoki rad etiladi. Linux va Windowsda TUN va Helper bilan yadro to‘xtagan taqdirda ham mahkamlangan saytlar tunneldan tashqarida bloklangan holda qoladi. Brauzerning DNS-over-HTTPS funksiyasi nosozlikdan keyin buni chetlab o‘tishi mumkin, shuning uchun mahkamlangan saytlar uchun uni brauzerda o‘chiring.",
+  "siteLockFooter": "Mahkamlash saytlarni siz tanlagan server yoki guruhlarga biriktiradi: mahkamlangan trafik faqat ulardan biri orqali chiqadi yoki rad etiladi.",
   "siteLockEmpty": "Mahkamlashlar yo‘q",
   "siteLockEmptyHint": "Sayt ishlata oladigan server yoki guruhlarni tanlang.",
   "siteLockThrough": "{exit} orqali",
@@ -51,7 +51,6 @@
   "siteLockKillSwitchDesc": "«VPN’siz ulanishlarni bloklash» VPN o‘chiq turganda faqat mahkamlangan saytlarnigina emas, barcha trafikni to‘xtatadi. VPN’dan chiqarilgan ilovalar bu holatda tarmoqqa kirish imkonini yo‘qotishi mumkin.",
   "siteLockFromPreset": "Andozadan",
   "siteLockPresetsFooter": "Chiqishni o‘zgartirmaslik uchun bitta serverni yoki server tanlashni guruhga topshirish uchun guruhni tanlang.",
-  "siteLockPersistenceNote": "Linux va Windows’da qulfni tizim xavfsizlik devori Helper orqali ta’minlaydi. U ReClash yopiq yoki qulagan paytda ham, yuklanishdan boshlab ham ishlaydi va faqat barcha qulflar o‘chirilganda bekor bo‘ladi. DEB va RPM paketlari hamda Windows o‘chirgichi Helper va uning qoidalarini olib tashlaydi. AppImage yoki qo‘lda o‘rnatilgan bo‘lsa, avval «Vositalar» bo‘limidagi «Yadro» sahifasidagi «Helper’ni olib tashlash»ni bajaring yoki ilovani o‘chirishdan oldin qulflarni o‘chiring.",
   "siteLockKillSwitchDescDesktop": "Kill switch ReClash TUN‘dan tashqaridagi barcha trafikni bloklaydi, faqat qulflangan saytlarni emas, shuning uchun Core qayta ishga tushayotganda yoki qulashdan keyin ham hech narsa sizib chiqmaydi.",
   "siteLockHostTitle": "Tizim xavfsizlik devori",
   "siteLockHostMechanism": "Mexanizm",
@@ -76,5 +75,7 @@
   "siteLockPresetUnlink": "Uzish va yozuvlarni nusxalash",
   "siteLockGroups": "Himoyalangan proksi guruhlari",
   "siteLockGroupsHint": "Bu obunada qoida himoyalangan guruhni tanlasa va tanlangan server ishlamasa yoki ulanish bevosita bo‘lsa, yangi ulanishlar bloklanadi.",
-  "siteLockGroupNotApplied": "Guruh himoyasini qo‘llab bo‘lmadi."
+  "siteLockGroupNotApplied": "Guruh himoyasini qo‘llab bo‘lmadi.",
+  "siteLockFooterDesktop": "Linux va Windowsda yadro yoki ReClash to‘xtagan bo‘lsa ham, yuklanishdan boshlab tizim xavfsizlik devori Helper orqali qulfni ushlab turadi. Brauzerning DNS-over-HTTPS funksiyasi nosozlikdan keyin ham buni chetlab o‘tishi mumkin.",
+  "siteLockFooterAndroid": "Androidda qulf faqat ReClash VPN yoqilganda ishlaydi."
 }

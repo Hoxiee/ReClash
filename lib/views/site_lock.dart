@@ -364,9 +364,11 @@ class _SiteLockViewState extends ConsumerState<SiteLockView> {
                 if (visible.isNotEmpty)
                   generateSection(
                     items: [for (final lock in visible) _row(l, lock, report)],
-                    footer: host
-                        ? '${l.siteLockFooter}\n\n${l.siteLockPersistenceNote}'
-                        : l.siteLockFooter,
+                    footer: [
+                      l.siteLockFooter,
+                      if (host) l.siteLockFooterDesktop,
+                      if (android) l.siteLockFooterAndroid,
+                    ].join('\n\n'),
                   ),
                 if (active && host) const SiteLockHostGroup(),
                 if (active && (android || host))

@@ -2,7 +2,7 @@
   "siteLockTitle": "站点锁定",
   "siteLockNew": "新建锁定",
   "siteLockEdit": "编辑锁定",
-  "siteLockFooter": "锁定会把站点固定到你选择的服务器或代理组：锁定的流量只能经由其中之一离开，否则被拒绝。在 Linux 和 Windows 上使用 TUN 和 Helper 时，即使核心停止，被锁定的站点仍会在隧道之外保持阻断。浏览器的 DNS-over-HTTPS 可能在崩溃后绕过这一点，因此请为被锁定的站点在浏览器中关闭它。",
+  "siteLockFooter": "锁定会把站点固定到你选择的服务器或代理组：锁定的流量只能经由其中之一离开，否则被拒绝。",
   "siteLockEmpty": "没有站点锁定",
   "siteLockEmptyHint": "选择站点可以使用的服务器或代理组。",
   "siteLockThrough": "经由 {exit}",
@@ -51,7 +51,6 @@
   "siteLockKillSwitchDesc": "“屏蔽未使用 VPN 的连接”会在 VPN 关闭时阻止所有流量，而不只是被锁定站点的流量。被排除在 VPN 之外的应用在此设置下可能失去网络访问。",
   "siteLockFromPreset": "从预设添加",
   "siteLockPresetsFooter": "选择单台服务器以固定出口，或选择代理组以跟随其服务器选择。",
-  "siteLockPersistenceNote": "在 Linux 和 Windows 上，锁定由系统防火墙通过 Helper 强制执行。ReClash 关闭或崩溃时、以及开机后它依然生效，只有关闭所有锁定才会解除。DEB、RPM 软件包和 Windows 卸载程序会一并移除 Helper 及其规则。使用 AppImage 或手动安装时，请先在“工具”的“内核”页中执行“移除 Helper”，或在删除应用前先关闭所有锁定。",
   "siteLockKillSwitchDescDesktop": "断网保护会阻断 ReClash 的 TUN 之外的所有流量，而不只是被锁定的网站，因此 Core 重启期间或崩溃后也不会泄露。",
   "siteLockHostTitle": "系统防火墙",
   "siteLockHostMechanism": "机制",
@@ -76,5 +75,7 @@
   "siteLockPresetUnlink": "解除关联并复制条目",
   "siteLockGroups": "受保护的代理组",
   "siteLockGroupsHint": "在此订阅中，如果规则选中受保护的组，而该组选中的服务器不可用或将直接连接，则阻止新连接。",
-  "siteLockGroupNotApplied": "无法应用组保护设置。"
+  "siteLockGroupNotApplied": "无法应用组保护设置。",
+  "siteLockFooterDesktop": "在 Linux 和 Windows 上，即使核心或 ReClash 已停止，系统防火墙也会在开机后通过 Helper 保持锁定。浏览器的 DNS-over-HTTPS 仍可能在崩溃后绕过它。",
+  "siteLockFooterAndroid": "在 Android 上，锁定仅在 ReClash VPN 开启时生效。"
 }

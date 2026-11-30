@@ -2,7 +2,7 @@
   "siteLockTitle": "Anclaje de sitios",
   "siteLockNew": "Nuevo anclaje",
   "siteLockEdit": "Editar anclaje",
-  "siteLockFooter": "Un anclaje fija sitios a los servidores o grupos que elijas: el tráfico anclado sale solo por uno de ellos o se rechaza. En Linux y Windows con TUN y Helper, los sitios anclados siguen bloqueados fuera del túnel aunque el núcleo se detenga. El DNS sobre HTTPS del navegador puede saltarse esto tras un fallo, así que desactívalo en el navegador para los sitios anclados.",
+  "siteLockFooter": "Un anclaje fija sitios a los servidores o grupos que elijas: el tráfico anclado sale solo por uno de ellos o se rechaza.",
   "siteLockEmpty": "Sin anclajes",
   "siteLockEmptyHint": "Elige los servidores o grupos que puede usar el sitio.",
   "siteLockThrough": "Vía {exit}",
@@ -51,7 +51,6 @@
   "siteLockKillSwitchDesc": "Bloquear conexiones sin VPN detiene todo el tráfico mientras la VPN está apagada, no solo el de los sitios anclados. Las apps excluidas de la VPN pueden perder el acceso a la red con esta opción.",
   "siteLockFromPreset": "Desde un preajuste",
   "siteLockPresetsFooter": "Elige un servidor para mantener la salida o un grupo para seguir su selección.",
-  "siteLockPersistenceNote": "En Linux y Windows el firewall del sistema aplica el bloqueo a través del Helper. Sigue funcionando con ReClash cerrado o tras un fallo, y desde el arranque, y solo se levanta desactivando todos los bloqueos. Los paquetes DEB y RPM y el desinstalador de Windows eliminan el Helper y sus reglas. Con AppImage o una instalación manual, usa antes Quitar Helper en la página Núcleo de Herramientas, o desactiva los bloqueos antes de borrar la app.",
   "siteLockKillSwitchDescDesktop": "El kill switch bloquea todo el tráfico fuera del TUN de ReClash, no solo los sitios bloqueados, así que nada se filtra mientras el Core se reinicia o tras un fallo.",
   "siteLockHostTitle": "Firewall del sistema",
   "siteLockHostMechanism": "Mecanismo",
@@ -76,5 +75,7 @@
   "siteLockPresetUnlink": "Desvincular y copiar entradas",
   "siteLockGroups": "Grupos de proxy protegidos",
   "siteLockGroupsHint": "En esta suscripción, bloquea las conexiones nuevas si una regla elige un grupo protegido y el servidor elegido no está disponible o conectaría directamente.",
-  "siteLockGroupNotApplied": "No se pudo aplicar el bloqueo del grupo."
+  "siteLockGroupNotApplied": "No se pudo aplicar el bloqueo del grupo.",
+  "siteLockFooterDesktop": "En Linux y Windows, el firewall del sistema mantiene el bloqueo con el Helper aunque el núcleo o ReClash estén detenidos, y desde el arranque. El DNS sobre HTTPS del navegador aún puede saltárselo tras un fallo.",
+  "siteLockFooterAndroid": "En Android el anclaje funciona mientras la VPN de ReClash está activa."
 }
