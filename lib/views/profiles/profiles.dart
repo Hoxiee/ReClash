@@ -472,12 +472,6 @@ class ProfileItem extends ConsumerWidget {
         label: appLocalizations.edit,
         onPressed: () => edit(context),
       ),
-      CommonPopupMenuItem(
-        glyph: AppGlyphs.lock,
-        label: appLocalizations.siteLockTitle,
-        onPressed: () =>
-            unawaited(showSiteLockSheet(context, profileId: profile.id)),
-      ),
       if (isCustom) ...[
         CommonPopupMenuItem(
           glyph: AppGlyphs.textShort,
@@ -509,11 +503,17 @@ class ProfileItem extends ConsumerWidget {
             updateProfile(ref);
           },
         ),
-      if (!isCustom)
-        CommonPopupMenuItem(
-          glyph: AppGlyphs.moreCircle,
-          label: appLocalizations.more,
-          subItems: [
+      CommonPopupMenuItem(
+        glyph: AppGlyphs.moreCircle,
+        label: appLocalizations.more,
+        subItems: [
+          CommonPopupMenuItem(
+            glyph: AppGlyphs.lock,
+            label: appLocalizations.siteLockTitle,
+            onPressed: () =>
+                unawaited(showSiteLockSheet(context, profileId: profile.id)),
+          ),
+          if (!isCustom) ...[
             CommonPopupMenuItem(
               glyph: AppGlyphs.eye,
               label: appLocalizations.runtimeConfig,
@@ -558,7 +558,8 @@ class ProfileItem extends ConsumerWidget {
               },
             ),
           ],
-        ),
+        ],
+      ),
       CommonPopupMenuItem(
         danger: true,
         glyph: AppGlyphs.delete,
