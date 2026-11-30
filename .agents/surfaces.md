@@ -158,7 +158,8 @@ Color marks the one item that differs, never the structure around it.
 - **Window chrome**: the desktop sidebar's inner edge and the title bar's bottom edge draw a divider where they meet
   the content. The chrome fill alone left the edge to a four-tone step, which read as a smudge rather than a boundary.
 
-Nothing else draws an outline. Rows in a grouped run are separated by the hairline from `lib/ui/list_row_separator.dart`, which divides
+Nothing else draws an outline. Rows in a grouped run are separated by the hairline from
+`plugins/prism_ui/lib/list_row_separator.dart`, which divides
 one surface and does not outline it. Record lists, requests, connections, logs, and DNS queries, are not grouped: they
 run to thousands of tall rows, and one card that long reads as a slab rather than a group. A stacked row of three or
 four lines is already its own block, so each is a card of its own, `RecordListItem`: the raised fill at `xl`, 16 dp
