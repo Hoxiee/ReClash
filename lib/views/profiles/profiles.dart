@@ -123,8 +123,7 @@ class _ProfilesViewState extends ConsumerState<ProfilesView> {
                     IconButtonData(
                       glyph: AppGlyphs.lock,
                       tooltip: appLocalizations.siteLockTitle,
-                      onPressed: () =>
-                          BaseNavigator.push(context, const SiteLockView()),
+                      onPressed: () => unawaited(showSiteLockSheet(context)),
                     ),
                 ],
           actions: state.profiles.isEmpty || picker
@@ -477,7 +476,7 @@ class ProfileItem extends ConsumerWidget {
         glyph: AppGlyphs.lock,
         label: appLocalizations.siteLockTitle,
         onPressed: () =>
-            BaseNavigator.push(context, SiteLockView(profileId: profile.id)),
+            unawaited(showSiteLockSheet(context, profileId: profile.id)),
       ),
       if (isCustom) ...[
         CommonPopupMenuItem(

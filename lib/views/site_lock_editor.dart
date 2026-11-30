@@ -84,20 +84,28 @@ List<SiteLock> withSiteLock(List<SiteLock> locks, SiteLock edited) =>
 
 enum _Field { match, exits }
 
-/// Edits [lock] in a form sheet; null when the user backs out.
+/// Edits [lock] in the sheet it was opened from, or in a form sheet of its
+/// own; null when the user backs out.
 Future<SiteLock?> showSiteLockEditor(
   BuildContext context,
   SiteLock lock, {
   required bool isNew,
   int? profileId,
 }) {
+  final inSheet = isSheetPage(context);
+  final form = _SiteLockForm(
+    lock: lock,
+    isNew: isNew,
+    profileId: profileId,
+    pushedInSheet: inSheet,
+  );
+  if (inSheet) {
+    return showInSheet<SiteLock>(context, builder: (_) => form);
+  }
   return showFormSheet<SiteLock>(
     context: context,
     props: nestedPagedSheetProps,
-    builder: (_) => NestedPagedSheet(
-      builder: (_) =>
-          _SiteLockForm(lock: lock, isNew: isNew, profileId: profileId),
-    ),
+    builder: (_) => NestedPagedSheet(builder: (_) => form),
   );
 }
 
@@ -106,11 +114,13 @@ class _SiteLockForm extends ConsumerStatefulWidget {
     required this.lock,
     required this.isNew,
     required this.profileId,
+    required this.pushedInSheet,
   });
 
   final int? profileId;
   final SiteLock lock;
   final bool isNew;
+  final bool pushedInSheet;
 
   @override
   ConsumerState<_SiteLockForm> createState() => _SiteLockFormState();
@@ -221,6 +231,10 @@ class _SiteLockFormState extends ConsumerState<_SiteLockForm> {
         setState(() => _refuse(report.problems, edited));
         return;
       }
+    }
+    if (widget.pushedInSheet) {
+      Navigator.of(context).pop(edited);
+      return;
     }
     context.safeNestedPop(edited);
   }

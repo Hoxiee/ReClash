@@ -238,7 +238,7 @@ class _ExitPickerState extends State<_ExitPicker> {
             SliverPadding(
               padding: EdgeInsets.fromLTRB(
                 16,
-                context.sectionsTopPadding + 8,
+                context.contentTopPadding + 8,
                 16,
                 0,
               ),

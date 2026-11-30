@@ -22,6 +22,17 @@ import 'package:reclash/widgets/widgets.dart';
 const _maxLocks = 32;
 const _refreshInterval = Duration(seconds: 10);
 
+/// Opens the lock list as a sheet; null [profileId] edits the locks that
+/// apply to every profile.
+Future<void> showSiteLockSheet(BuildContext context, {int? profileId}) {
+  return showSheet<void>(
+    context: context,
+    props: nestedPagedSheetProps,
+    builder: (_) =>
+        NestedPagedSheet(builder: (_) => SiteLockView(profileId: profileId)),
+  );
+}
+
 class SiteLockView extends ConsumerStatefulWidget {
   const SiteLockView({
     super.key,

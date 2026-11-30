@@ -5,8 +5,8 @@ import 'package:reclash/ui/icons/icons.dart';
 import 'package:reclash/ui/ui.dart';
 
 Future<SiteLockPreset?> showSiteLockPresetSheet(BuildContext context) =>
-    showSheet<SiteLockPreset>(
-      context: context,
+    showInSheet<SiteLockPreset>(
+      context,
       builder: (_) => const _SiteLockPresetSheet(),
     );
 
