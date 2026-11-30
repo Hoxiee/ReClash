@@ -26,8 +26,8 @@ Future<void> showChainEditor(BuildContext context, {ProxyChain? chain}) {
   if (chain != null && isProviderChainId(chain.id)) {
     return _offerCopy(context, chain);
   }
-  return showSheet<void>(
-    context: context,
+  return showInSheet<void>(
+    context,
     props: const SheetProps(detents: [0.9]),
     builder: (_) => ChainEditor(chain: chain),
   );
