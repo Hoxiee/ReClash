@@ -9,6 +9,7 @@ import 'package:reclash/widgets/widgets.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:prism_ui/connected_button.dart';
 
 import '../helpers/test_app.dart';
 import '../helpers/test_profiles.dart';
@@ -306,23 +307,75 @@ void main() {
     await teardownView(tester);
   });
 
-  testWidgets('a wide title keeps the page name before the segment', (
+  testWidgets('a wide page switches its segments under the title', (
     tester,
   ) async {
-    seed([_tracker(id: 'a')]);
+    seed(
+      [_tracker(id: 'a')],
+      dns: [_dnsQuery(domain: 'resolved.test')],
+    );
 
     await pumpRequests(tester);
-    expect(find.text('Requests • '), findsOneWidget);
+    expect(find.text('Requests'), findsOneWidget);
+    expect(find.text('Requests • '), findsNothing);
+    expect(find.byType(ConnectedButtonBar<RequestsSegment>), findsOneWidget);
+    expect(find.byType(GlyphSegmentedControl<RequestsSegment>), findsNothing);
     expect(find.text('Connections'), findsWidgets);
 
+    await tester.tap(
+      find.descendant(
+        of: find.byType(ConnectedButtonBar<RequestsSegment>),
+        matching: find.text('DNS'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('resolved.test'), findsOneWidget);
+    expect(
+      tester
+          .widget<ConnectedButtonBar<RequestsSegment>>(
+            find.byType(ConnectedButtonBar<RequestsSegment>),
+          )
+          .value,
+      RequestsSegment.dns,
+    );
+    expect(tester.takeException(), isNull);
+
+    await teardownView(tester);
+  });
+
+  testWidgets('a wide page still swipes between its segments', (tester) async {
+    seed(
+      [_tracker(id: 'a')],
+      dns: [_dnsQuery(domain: 'resolved.test')],
+    );
+
+    await pumpRequests(tester);
     await tester.timedDragFrom(
       tester.getCenter(find.textContaining('example.com').first),
       const Offset(-260, 0),
       const Duration(milliseconds: 300),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Requests • '), findsOneWidget);
-    expect(find.text('DNS'), findsWidgets);
+    expect(find.text('resolved.test'), findsOneWidget);
+    expect(
+      tester
+          .widget<ConnectedButtonBar<RequestsSegment>>(
+            find.byType(ConnectedButtonBar<RequestsSegment>),
+          )
+          .value,
+      RequestsSegment.dns,
+    );
+    expect(tester.takeException(), isNull);
+
+    await teardownView(tester);
+  });
+
+  testWidgets('a phone keeps its segment tabs in the app bar', (tester) async {
+    seed([_tracker(id: 'a')]);
+
+    await pumpRequests(tester, size: _phone);
+    expect(find.byType(GlyphSegmentedControl<RequestsSegment>), findsOneWidget);
+    expect(find.byType(ConnectedButtonBar<RequestsSegment>), findsNothing);
     expect(tester.takeException(), isNull);
 
     await teardownView(tester);

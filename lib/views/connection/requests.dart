@@ -12,6 +12,7 @@ import 'package:reclash/state.dart';
 import 'package:reclash/widgets/widgets.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:prism_ui/connected_button.dart';
 
 import 'connection_poller.dart';
 import 'requests_detail_pane.dart';
@@ -547,7 +548,7 @@ class _RequestsViewState extends ConsumerState<RequestsView>
       position: _pager.position,
     );
     final section = segments[_segment.index].label;
-    final titled = !mobile;
+    final wide = !mobile;
     final list = Builder(
       builder: (context) => Listener(
         onPointerDown: (event) => _pager.handlePointerDown(context, event),
@@ -563,28 +564,20 @@ class _RequestsViewState extends ConsumerState<RequestsView>
     );
     final header = _buildHeader();
     return CommonScaffold(
-      title: titled ? '${PageLabel.requests.label} • $section' : section,
-      titleWidget: titled
-          ? Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Flexible(
-                  child: Text('${PageLabel.requests.label} • ', maxLines: 1),
-                ),
-                Flexible(child: tabTitle),
-              ],
-            )
-          : tabTitle,
+      title: wide ? PageLabel.requests.label : section,
+      titleWidget: wide ? null : tabTitle,
       searchState: AppBarSearchState(onSearch: _search),
       header: split ? null : header,
       menuItems: _buildMenuItems(hasActive: hasActive),
       animateTrailingPress: false,
-      trailing: GlyphSegmentedControl<RequestsSegment>(
-        segments: segments,
-        value: _segment,
-        position: _pager.position,
-        onChanged: _setSegment,
-      ),
+      trailing: wide
+          ? null
+          : GlyphSegmentedControl<RequestsSegment>(
+              segments: segments,
+              value: _segment,
+              position: _pager.position,
+              onChanged: _setSegment,
+            ),
       body: split ? _buildSplit(header, list) : list,
     );
   }
@@ -638,12 +631,37 @@ class _RequestsViewState extends ConsumerState<RequestsView>
   }
 
   Widget _buildHeader() {
+    final l = context.appLocalizations;
+    final wide = !ViewScope.isMobileOf(context);
     return Padding(
       padding: const EdgeInsets.only(top: _headerTop, bottom: 4),
-      child: switch (_segment) {
-        RequestsSegment.connections => ConditionFilterRow(controller: _filters),
-        RequestsSegment.dns => ConditionFilterRow(controller: _dnsFilters),
-      },
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 12,
+        children: [
+          if (wide)
+            Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: context.listInsets.margin,
+              ),
+              child: ConnectedButtonBar<RequestsSegment>(
+                segments: [
+                  (RequestsSegment.connections, l.connections),
+                  const (RequestsSegment.dns, 'DNS'),
+                ],
+                value: _segment,
+                onChanged: _setSegment,
+              ),
+            ),
+          switch (_segment) {
+            RequestsSegment.connections => ConditionFilterRow(
+              controller: _filters,
+            ),
+            RequestsSegment.dns => ConditionFilterRow(controller: _dnsFilters),
+          },
+        ],
+      ),
     );
   }
 
