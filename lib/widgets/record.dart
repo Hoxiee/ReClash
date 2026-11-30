@@ -551,7 +551,7 @@ class FigureCard extends StatelessWidget {
       overflow: TextOverflow.ellipsis,
       style: caption,
     );
-    return Card(
+    return CommonCard(
       shape: AppShape.all(AppCorner.lg),
       child: Padding(
         padding: figureCardPadding,

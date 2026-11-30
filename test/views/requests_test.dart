@@ -370,6 +370,21 @@ void main() {
 
     expect(find.text('Timeline'), findsOneWidget);
     expect(find.byType(RequestsDetailPane), findsOneWidget);
+    await tester.tap(
+      find.descendant(
+        of: find.byType(RequestsDetailPane),
+        matching: find.text('Info'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(FigureCard), findsNWidgets(2));
+    expect(
+      find.descendant(
+        of: find.byType(FigureCard),
+        matching: find.byType(CommonCard),
+      ),
+      findsNWidgets(2),
+    );
     expect(tester.takeException(), isNull);
 
     await teardownView(tester);
