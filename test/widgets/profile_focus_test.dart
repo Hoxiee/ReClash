@@ -264,7 +264,11 @@ void main() {
     await openProfileMenu(tester, 'mine');
     expect(find.text(l.runtimeConfig), findsOneWidget);
     expect(find.text(l.extend), findsNothing);
-    expect(find.text(l.more), findsNothing);
+    expect(find.text(l.more), findsOneWidget);
+
+    await tester.tap(find.text(l.more));
+    await tester.pumpAndSettle();
+    expect(find.text(l.siteLockTitle), findsOneWidget);
   });
 
   testWidgets('a custom profile renames from its menu', (tester) async {
