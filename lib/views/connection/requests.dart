@@ -8,6 +8,7 @@ import 'package:reclash/features/features.dart';
 import 'package:reclash/models/models.dart';
 import 'package:reclash/ui/icons/icons.dart';
 import 'package:reclash/providers/providers.dart';
+import 'package:reclash/state.dart';
 import 'package:reclash/widgets/widgets.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -94,10 +95,11 @@ class _RequestsViewState extends ConsumerState<RequestsView>
       ..addListener(_offerCounts)
       ..addListener(_dropGone);
     _dnsFeed.addListener(_offerDns);
-    _follow();
     _filters
       ..status = widget.status
       ..addListener(_showWhere);
+    _showWhere();
+    _follow();
     ref.listenManual(requestsProvider.select((state) => state.revision), (
       _,
       _,
@@ -210,7 +212,7 @@ class _RequestsViewState extends ConsumerState<RequestsView>
   }
 
   Future<void> _close(Future<void> Function() close) async {
-    await close();
+    await globalState.safeRun(close, title: 'close connections');
     if (mounted) {
       await _poller.read(
         ref,
@@ -369,7 +371,10 @@ class _RequestsViewState extends ConsumerState<RequestsView>
   void _closeSheet() {
     final sheet = _sheet;
     if (sheet != null && sheet.mounted) {
-      SheetProvider.of(sheet)?.nestedNavigatorPop?.call();
+      final route = ModalRoute.of(sheet);
+      if (route == null || route.isActive) {
+        sheet.safeNestedPop();
+      }
     }
   }
 

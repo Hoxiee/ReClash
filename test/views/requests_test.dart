@@ -1,5 +1,6 @@
 import 'package:reclash/common/common.dart';
 import 'package:reclash/enum/enum.dart';
+import 'package:reclash/features/features.dart';
 import 'package:reclash/models/models.dart';
 import 'package:reclash/providers/providers.dart';
 import 'package:reclash/state.dart';
@@ -90,6 +91,7 @@ void main() {
     WidgetTester tester, {
     Size size = _wide,
     RequestsSegment segment = RequestsSegment.connections,
+    ConnectionStatus status = ConnectionStatus.all,
     List<TrackerInfo> open = const [],
   }) async {
     container.read(viewSizeProvider.notifier).update((_) => size);
@@ -104,6 +106,7 @@ void main() {
         child: TestApp(
           child: RequestsView(
             segment: segment,
+            status: status,
             connectionsReader: () async => open,
           ),
         ),
@@ -177,6 +180,23 @@ void main() {
         .map((line) => line.text)
         .toList();
     expect(lines.join('|'), contains('KB'));
+    expect(tester.takeException(), isNull);
+
+    await teardownView(tester);
+  });
+
+  testWidgets('the status given on mount filters the list', (tester) async {
+    final active = _tracker(id: 'active', host: 'active.test');
+    final closed = _tracker(
+      id: 'closed',
+      host: 'closed.test',
+      closedAt: DateTime.utc(2026),
+    );
+    seed([active, closed]);
+    await pumpRequests(tester, status: ConnectionStatus.active, open: [active]);
+
+    expect(find.textContaining('active.test'), findsWidgets);
+    expect(find.textContaining('closed.test'), findsNothing);
     expect(tester.takeException(), isNull);
 
     await teardownView(tester);
