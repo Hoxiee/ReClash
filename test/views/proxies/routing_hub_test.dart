@@ -326,11 +326,11 @@ void main() {
     expect(find.byType(ScenarioEditor), findsOneWidget);
   });
 
-  testWidgets('advanced settings open both RCX pages', (tester) async {
+  testWidgets('advanced settings keep scripted groups hidden', (tester) async {
     await pumpHub(tester, view: const AdvancedConfigView());
 
     expect(find.text(l.rcxScenarios), findsOneWidget);
-    expect(find.text(l.rcxSmartGroups), findsOneWidget);
+    expect(find.text(l.rcxSmartGroups), findsNothing);
     expect(tester.takeException(), isNull);
   });
 

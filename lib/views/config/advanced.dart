@@ -68,11 +68,12 @@ class AdvancedConfigView extends StatelessWidget {
                     leading: const GlyphIcon(AppGlyphs.shuffle),
                     widget: const RoutingScenariosView(),
                   ),
-                  ListItem.open(
-                    title: Text(appLocalizations.rcxSmartGroups),
-                    leading: const GlyphIcon(AppGlyphs.layers),
-                    widget: const ScriptedGroupsView(),
-                  ),
+                  if (scriptedGroupsVisible)
+                    ListItem.open(
+                      title: Text(appLocalizations.rcxSmartGroups),
+                      leading: const GlyphIcon(AppGlyphs.layers),
+                      widget: const ScriptedGroupsView(),
+                    ),
                 ],
               ),
               generateSection(

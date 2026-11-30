@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart' show ThemeMode;
 import 'package:reclash/enum/enum.dart' show NavigationLayout;
 import 'package:reclash/views/resources.dart';
+import 'package:reclash/common/common.dart';
 import 'package:reclash/common/tools_search.dart';
 import 'package:reclash/l10n/l10n.dart';
 import 'package:reclash/models/tools.dart';
@@ -249,20 +250,22 @@ List<ToolEntry> buildToolCatalog(AppLocalizations l, ToolEnvironment env) {
     root: false,
     keywords: [l.rcxTitle, l.rcxHubRoutes],
   );
-  page(
-    ToolPage.scriptedGroups,
-    l.rcxSmartGroups,
-    ToolCategory.configuration,
-    AppGlyphs.layers,
-    root: false,
-    keywords: [
-      l.rcxTitle,
-      l.rcxGroupProfiles,
-      'scripted groups',
-      'smart groups',
-      'умные группы',
-    ],
-  );
+  if (scriptedGroupsVisible) {
+    page(
+      ToolPage.scriptedGroups,
+      l.rcxSmartGroups,
+      ToolCategory.configuration,
+      AppGlyphs.layers,
+      root: false,
+      keywords: [
+        l.rcxTitle,
+        l.rcxGroupProfiles,
+        'scripted groups',
+        'smart groups',
+        'умные группы',
+      ],
+    );
+  }
   page(
     ToolPage.network,
     l.network,

@@ -439,7 +439,8 @@ class _RoutingSheetState extends ConsumerState<RoutingSheet>
   ) {
     final onOpenSettings = widget.onOpenSettings;
     return [
-      if (onOpenSettings != null)
+      if (onOpenSettings != null &&
+          (group?.route == true || scriptedGroupsVisible))
         CommonPopupMenuItem(
           label: group?.route == true ? l.rcxScenarios : l.rcxSmartGroups,
           glyph: AppGlyphs.shuffle,

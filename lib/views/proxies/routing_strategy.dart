@@ -37,7 +37,8 @@ bool watchGroupBehaviour(WidgetRef ref, Group group) {
       ref.watch(rcxGroupProvider(group.name)) != null) {
     return false;
   }
-  return ref.watch(appSettingProvider.select((s) => s.editScriptedGroups)) &&
+  return scriptedGroupsVisible &&
+      ref.watch(appSettingProvider.select((s) => s.editScriptedGroups)) &&
       ref.watch(canScriptGroupsProvider);
 }
 

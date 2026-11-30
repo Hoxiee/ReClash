@@ -131,21 +131,20 @@ void main() {
   });
 
   test(
-    'scenarios and scripted groups are separate advanced settings',
+    'scenarios stay an advanced setting with scripted groups hidden',
     () async {
       final l = await AppLocalizations.load(const Locale('en'));
       final catalog = buildToolCatalog(l, _environment());
-      for (final (page, title) in [
-        (ToolPage.routing, l.rcxScenarios),
-        (ToolPage.scriptedGroups, l.rcxSmartGroups),
-      ]) {
-        final entry = catalog.singleWhere(
-          (entry) => entry.route == ToolRoute(page),
-        );
-        expect(entry.title, title);
-        expect(page.parent, ToolPage.advanced);
-        expect(entry.showInCatalog, isFalse);
-      }
+      final entry = catalog.singleWhere(
+        (entry) => entry.route == const ToolRoute(ToolPage.routing),
+      );
+      expect(entry.title, l.rcxScenarios);
+      expect(ToolPage.routing.parent, ToolPage.advanced);
+      expect(entry.showInCatalog, isFalse);
+      expect(
+        catalog.where((entry) => entry.route?.page == ToolPage.scriptedGroups),
+        isEmpty,
+      );
     },
   );
 

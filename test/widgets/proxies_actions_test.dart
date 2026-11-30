@@ -175,7 +175,7 @@ void main() {
         final settings = container.read(appSettingProvider.notifier);
         settings.update((s) => s.copyWith(editScriptedGroups: true));
         await tester.pumpAndSettle();
-        expect(await routingAction(), findsOneWidget);
+        expect(await routingAction(), findsNothing);
         await closeMenu();
         settings.update((s) => s.copyWith(editScriptedGroups: false));
         final profile = container.read(currentProfileProvider)!;
