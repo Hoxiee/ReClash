@@ -205,8 +205,12 @@ localization code:
 ```bash
 dart run tool/assemble_l10n.dart
 dart run intl_utils:generate
+dart run tool/l10n_imports.dart
 dart run tool/assemble_l10n.dart --check
 ```
+
+`tool/l10n_imports.dart` points the generated facade at `material_ui`, because `intl_utils` still writes the deprecated
+`package:flutter/material.dart` import.
 
 `tool/l10n.dart` does the fragment edit and both steps in one call, and refuses a spec that misses a locale, mismatches
 placeholders, or claims a key another fragment owns:

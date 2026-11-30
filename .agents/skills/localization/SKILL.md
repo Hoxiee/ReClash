@@ -33,6 +33,7 @@ Do not use this for README translation sync or manual edits to generated localiz
    ```bash
    dart run tool/assemble_l10n.dart
    dart run intl_utils:generate
+   dart run tool/l10n_imports.dart
    ```
 
 7. On a fresh checkout, run `dart tool/prepare.dart` first: assembled ARBs, `lib/l10n/`, and generated application models/providers/database code are ignored, not versioned. Never add them to Git; `upstream_l10n/` remains tracked vendor provenance.

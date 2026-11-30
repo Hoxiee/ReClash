@@ -56,6 +56,7 @@ Future<int> prepareProject(
     if (pubGet) ('flutter', ['pub', 'get']),
     (Platform.resolvedExecutable, ['run', 'tool/assemble_l10n.dart']),
     (Platform.resolvedExecutable, ['run', 'intl_utils:generate']),
+    (Platform.resolvedExecutable, ['run', 'tool/l10n_imports.dart']),
     (Platform.resolvedExecutable, ['run', 'build_runner', 'build']),
   ];
   for (final (executable, arguments) in commands) {

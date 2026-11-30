@@ -705,7 +705,8 @@ Localization source has three layers:
 - `arb/fragments/<feature>/intl_<locale>.arb` is the only place to add or change ReClash-owned messages.
 
 Run `dart run tool/assemble_l10n.dart` to produce the flat `arb/intl_<locale>.arb` files consumed by `intl_utils`, then
-run `dart run intl_utils:generate` to update `lib/l10n/`. Never edit assembled ARBs or generated Dart by hand. The
+run `dart run intl_utils:generate` to update `lib/l10n/`, then `dart run tool/l10n_imports.dart`, which points the
+generated facade at `material_ui` instead of the deprecated Flutter `material.dart` import. Never edit assembled ARBs or generated Dart by hand. The
 assembler rejects duplicate feature ownership and locale key mismatches; a fragment value deliberately overrides its
 upstream base, and a `null` message value deliberately removes a base key. Keep each key in the fragment for the feature
 that owns its behavior; do not create a global translation patch queue.
