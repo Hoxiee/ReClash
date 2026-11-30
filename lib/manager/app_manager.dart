@@ -422,49 +422,43 @@ class AppSidebarContainer extends ConsumerWidget {
     final isLtr = Directionality.of(context) == TextDirection.ltr;
     return PageBackground(
       baseColor: blur != null && !wallpaperActive ? Colors.transparent : page,
-      child: Container(
-        color: blur != null || wallpaperActive ? Colors.transparent : page,
-        child: Row(
-          children: [
-            AnimatedVisibility.sidebar(
-              visible: hasSidebar,
-              child: _SidebarBackground(
-                wallpaperActive: wallpaperActive,
-                windowBlur: blur,
-                child: MediaQuery.removePadding(
-                  context: context,
-                  removeLeft: !isLtr,
-                  removeRight: isLtr,
-                  child: _Sidebar(
-                    items: navigationItems,
-                    currentIndex: currentIndex,
-                    viewMode: viewMode,
-                    onSelected: onSelected,
-                  ),
+      child: Row(
+        children: [
+          AnimatedVisibility.sidebar(
+            visible: hasSidebar,
+            child: _SidebarBackground(
+              wallpaperActive: wallpaperActive,
+              windowBlur: blur,
+              child: MediaQuery.removePadding(
+                context: context,
+                removeLeft: !isLtr,
+                removeRight: isLtr,
+                child: _Sidebar(
+                  items: navigationItems,
+                  currentIndex: currentIndex,
+                  viewMode: viewMode,
+                  onSelected: onSelected,
                 ),
               ),
             ),
-            Expanded(
-              flex: 1,
-              child: ClipRect(
-                child: LayoutBuilder(
-                  builder: (_, constraints) {
-                    _updateSideBarWidth(ref, constraints.maxWidth);
-                    return ColoredBox(
-                      color: wallpaperActive ? Colors.transparent : page,
-                      child: MediaQuery.removePadding(
-                        context: context,
-                        removeLeft: hasSidebar && isLtr,
-                        removeRight: hasSidebar && !isLtr,
-                        child: child,
-                      ),
-                    );
-                  },
-                ),
+          ),
+          Expanded(
+            flex: 1,
+            child: ClipRect(
+              child: LayoutBuilder(
+                builder: (_, constraints) {
+                  _updateSideBarWidth(ref, constraints.maxWidth);
+                  return MediaQuery.removePadding(
+                    context: context,
+                    removeLeft: hasSidebar && isLtr,
+                    removeRight: hasSidebar && !isLtr,
+                    child: child,
+                  );
+                },
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
