@@ -299,6 +299,7 @@ func applyConfig(params *SetupParams) error {
 	siteLockSniffing = false
 	syncSiteLockSniffer()
 	tunnel.SetMode(rcxSetUserMode(cfg.General.Mode))
+	currentRuleTable.observe()
 	patchSelectGroup(params.SelectedMap)
 	bumpRouteEpoch()
 	rcxApplyConfig(params.Rcx, load.subscription, load.routes)

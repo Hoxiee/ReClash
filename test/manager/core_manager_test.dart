@@ -484,6 +484,51 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
+  testWidgets(
+    'a failed request event lands closed with its rule and DNS links',
+    (tester) async {
+      final coreInterface = _coreInterface();
+      final container = await _pumpCoreManager(tester, coreInterface);
+
+      coreEventManager.sendEvent(
+        const CoreEvent(
+          type: CoreEventType.request,
+          data: {
+            'id': 'failed-1',
+            'metadata': {
+              'network': 'tcp',
+              'host': 'failed.test',
+              'destinationIP': '192.0.2.1',
+              'destinationPort': '443',
+            },
+            'start': '2026-11-30T10:00:00Z',
+            'closedAt': '2026-11-30T10:00:00Z',
+            'chains': ['HK-01', 'Proxy'],
+            'rule': 'Domain',
+            'rulePayload': 'failed.test',
+            'ruleIndex': 3,
+            'dnsQueries': [7],
+            'failure': {
+              'kind': 'refused',
+              'message': 'connect: connection refused',
+            },
+          },
+        ),
+      );
+      await tester.pump();
+
+      final request = container.read(requestsProvider)['failed-1'];
+      expect(request, isNotNull);
+      expect(request!.isActive, isFalse);
+      expect(request.failure?.kind, ConnectionFailureKind.refused);
+      expect(request.ruleIndex, 3);
+      expect(request.dnsQueries, [7]);
+      expect(container.read(requestsProvider).failedCount, 1);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+    },
+  );
+
   testWidgets('geo events are forwarded to the geo resource action', (
     tester,
   ) async {
