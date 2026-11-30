@@ -448,7 +448,7 @@ Map<String, Object?>? _parseMasque(
   var server = link.host;
   var port = link.hasPort ? link.port : 443;
   if (endpoint != null && endpoint.isNotEmpty) {
-    final split = splitHostPort(endpoint);
+    final split = splitMasqueEndpoint(endpoint);
     if (split == null) return null;
     (server, port) = split;
     if (params['endpoint'] != null && params['endpoint6'] != null) {
@@ -1569,6 +1569,32 @@ _splitUserinfoUri(String uri, {bool requireUserinfo = true}) {
           .replaceAll(']', '');
   final port = int.tryParse(hostPort.substring(colonIdx + 1));
   if (server.isEmpty || port == null) return null;
+  return (server, port);
+}
+
+/// A MASQUE endpoint port is optional and an unbracketed IPv6 literal stays whole.
+(String, int)? splitMasqueEndpoint(String value) {
+  final endpoint = value.trim();
+  if (endpoint.isEmpty) return null;
+  if (endpoint.startsWith('[')) {
+    final close = endpoint.indexOf(']');
+    if (close <= 1) return null;
+    final server = endpoint.substring(1, close);
+    final rest = endpoint.substring(close + 1);
+    if (rest.isEmpty) return (server, 443);
+    if (!rest.startsWith(':')) return null;
+    final port = int.tryParse(rest.substring(1));
+    if (port == null || port < 1 || port > 65535) return null;
+    return (server, port);
+  }
+  final colon = endpoint.indexOf(':');
+  if (colon < 0) return (endpoint, 443);
+  if (endpoint.indexOf(':', colon + 1) >= 0) return (endpoint, 443);
+  final server = endpoint.substring(0, colon);
+  final port = int.tryParse(endpoint.substring(colon + 1));
+  if (server.isEmpty || port == null || port < 1 || port > 65535) {
+    return null;
+  }
   return (server, port);
 }
 

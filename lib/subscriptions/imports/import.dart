@@ -257,6 +257,8 @@ SubscriptionFormat _detectFormat(String content, Object? json, Object? yaml) {
                 'socks',
                 'http',
                 'wireguard',
+                'hysteria',
+                'masque',
                 'freedom',
                 'blackhole',
                 'dns',

@@ -197,6 +197,36 @@ void main() {
         isNull,
       );
     });
+
+    test('defaults a portless endpoint and keeps an IPv6 literal whole', () {
+      final v4 = _one(
+        'masque://?key=${Uri.encodeComponent(_masqueKey)}'
+        '&peer=${Uri.encodeComponent(_masquePeer)}'
+        '&addr=172.16.0.2&addr6=2606:4700:110:8b8a:71e9:89b4:f73c:2605'
+        '&endpoint=162.159.198.2#V4',
+      );
+      expect(v4['server'], '162.159.198.2');
+      expect(v4['port'], 443);
+
+      final v6 = _one(
+        'masque://?key=${Uri.encodeComponent(_masqueKey)}'
+        '&peer=${Uri.encodeComponent(_masquePeer)}'
+        '&addr=172.16.0.2&addr6=2606:4700:110:8b8a:71e9:89b4:f73c:2605'
+        '&endpoint6=2606:4700:103::1#V6',
+      );
+      expect(v6['server'], '2606:4700:103::1');
+      expect(v6['port'], 443);
+    });
+
+    test('accepts URL-safe key material', () {
+      final urlSafe = _masqueKey.replaceAll('+', '-').replaceAll('/', '_');
+      final proxy = _one(
+        'masque://?key=${Uri.encodeComponent(urlSafe)}'
+        '&peer=${Uri.encodeComponent(_masquePeer)}'
+        '&addr=172.16.0.2&endpoint=162.159.198.2:443#WARP',
+      );
+      expect(proxy['private-key'], _masqueKey);
+    });
   });
 
   group('TLS fingerprints', () {

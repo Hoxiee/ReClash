@@ -1919,8 +1919,9 @@ Map<String, Object?>? _convertMasque(
     );
   }
 
+  final explicitHost = _nonEmpty(masque?['host']);
   final host =
-      _nonEmpty(masque?['host']) ??
+      explicitHost ??
       (hasWarp
           ? 'cloudflareaccess.com'
           : _nonEmpty(tls?['serverName']) ?? server);
@@ -1937,7 +1938,9 @@ Map<String, Object?>? _convertMasque(
       ),
     );
   }
-  final authority = _masqueAuthority(host, port);
+  final authority = explicitHost != null
+      ? _masqueVerbatimAuthority(explicitHost)
+      : _masqueAuthority(host, port);
   if (authority == null) {
     throw _UnsupportedOutbound(
       SkippedNode(
@@ -2116,6 +2119,32 @@ String? _masqueAuthority(String host, int port) {
   return port == 443 ? value : '$value:$port';
 }
 
+/// An explicit MASQUE host is the request authority verbatim; no dial port is appended.
+String? _masqueVerbatimAuthority(String host) {
+  final value = host.trim();
+  if (value.isEmpty ||
+      !RegExp(r'^[\x21-\x7E]+$').hasMatch(value) ||
+      value.contains('://') ||
+      value.contains('/') ||
+      value.contains('?') ||
+      value.contains('#') ||
+      value.contains('@') ||
+      value.contains('\\') ||
+      value.contains('%')) {
+    return null;
+  }
+  final parsed = Uri.tryParse('https://$value');
+  if (parsed == null ||
+      parsed.host.isEmpty ||
+      parsed.userInfo.isNotEmpty ||
+      parsed.hasFragment ||
+      parsed.path.isNotEmpty ||
+      parsed.hasQuery) {
+    return null;
+  }
+  return value;
+}
+
 String _masqueSniHost(String host) {
   if (host.startsWith('[')) {
     final end = host.indexOf(']');
@@ -2159,6 +2188,13 @@ List<String> _masqueRemoteDns(Object? value) {
   }
   return _xrayMasqueDefaultDns;
 }
+
+const _xrayWireguardDefaultDns = [
+  '1.1.1.1',
+  '1.0.0.1',
+  '2606:4700:4700::1111',
+  '2606:4700:4700::1001',
+];
 
 Map<String, Object?>? _convertWireguardOutbound(
   Map<String, Object?> outbound,
@@ -2261,8 +2297,8 @@ Map<String, Object?>? _convertWireguardOutbound(
     'peers': peerList,
     'udp': true,
     'persistent-keepalive': ?keepAlive,
-    if (dns.isNotEmpty) 'remote-dns-resolve': true,
-    if (dns.isNotEmpty) 'dns': dns,
+    'remote-dns-resolve': true,
+    'dns': dns.isEmpty ? _xrayWireguardDefaultDns : dns,
     if (losses) 'x-import-losses': true,
   };
 }

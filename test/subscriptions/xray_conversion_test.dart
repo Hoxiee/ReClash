@@ -1671,6 +1671,37 @@ void main() {
       expect(peers.last['port'], 51821);
     });
 
+    test('defaults WireGuard remote DNS and resolution like Xray', () {
+      final proxy = _proxy(
+        _convert({
+          'outbounds': [
+            {
+              'tag': 'wg',
+              'protocol': 'wireguard',
+              'settings': {
+                'secretKey': _wgPrivateKey,
+                'address': ['10.0.0.2/32'],
+                'peers': [
+                  {
+                    'publicKey': _wgPublicKey,
+                    'endpoint': 'engage.example:2408',
+                  },
+                ],
+              },
+            },
+          ],
+        }),
+        'wg',
+      );
+      expect(proxy['remote-dns-resolve'], isTrue);
+      expect((proxy['dns'] as YamlList).toList(), [
+        '1.1.1.1',
+        '1.0.0.1',
+        '2606:4700:4700::1111',
+        '2606:4700:4700::1001',
+      ]);
+    });
+
     test('normalizes Xray WireGuard hex keys for mihomo', () {
       String hexKey(int fill) => [
         for (var i = 0; i < 32; i++) fill.toRadixString(16).padLeft(2, '0'),
@@ -1958,6 +1989,7 @@ void main() {
     Map<String, Object?> config({
       String privateKey = _masquePrivateKey,
       String publicKey = _masquePublicKey,
+      int port = 443,
       Map<String, Object?>? tls,
       Map<String, Object?>? settings,
       Map<String, Object?>? finalmask,
@@ -1968,7 +2000,7 @@ void main() {
           'protocol': 'masque',
           'settings': {
             'address': '162.159.198.1',
-            'port': 443,
+            'port': port,
             'remoteDNS': ['1.1.1.1'],
           },
           'streamSettings': {
@@ -2107,6 +2139,49 @@ void main() {
       final proxy = _proxy(loadYaml(result!.config) as YamlMap, 'warp');
       expect(proxy['uri'], 'https://edge.example/tunnel');
       expect(proxy['sni'], 'edge.example');
+    });
+
+    test('keeps an explicit host without appending the dial port', () {
+      final result = tryConvertXrayConfigValue(
+        config(
+          port: 8443,
+          tls: const {},
+          settings: const {
+            'host': 'edge.example',
+            'path': '/tunnel',
+            'warp': {
+              'privateKey': _masquePrivateKey,
+              'publicKey': _masquePublicKey,
+              'address': ['172.16.0.2'],
+            },
+          },
+        ),
+      );
+      expect(result, isNotNull);
+      final proxy = _proxy(loadYaml(result!.config) as YamlMap, 'warp');
+      expect(proxy['port'], 8443);
+      expect(proxy['uri'], 'https://edge.example/tunnel');
+    });
+
+    test('keeps a bracketed IPv6 host with its own port', () {
+      final result = tryConvertXrayConfigValue(
+        config(
+          port: 8443,
+          tls: const {},
+          settings: const {
+            'host': '[2001:db8::1]:8443',
+            'path': '/tunnel',
+            'warp': {
+              'privateKey': _masquePrivateKey,
+              'publicKey': _masquePublicKey,
+              'address': ['172.16.0.2'],
+            },
+          },
+        ),
+      );
+      expect(result, isNotNull);
+      final proxy = _proxy(loadYaml(result!.config) as YamlMap, 'warp');
+      expect(proxy['uri'], 'https://[2001:db8::1]:8443/tunnel');
     });
 
     test('reports MASQUE settings mihomo cannot express', () {

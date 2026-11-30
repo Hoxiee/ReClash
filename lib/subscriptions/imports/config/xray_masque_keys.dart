@@ -88,8 +88,9 @@ List<int>? _decodeBase64(String value) {
   final compact = value.replaceAll(RegExp(r'\s'), '');
   if (compact.isEmpty) return null;
   final padded = compact.padRight((compact.length + 3) ~/ 4 * 4, '=');
+  final normalized = padded.replaceAll('-', '+').replaceAll('_', '/');
   try {
-    final decoded = base64.decode(padded);
+    final decoded = base64.decode(normalized);
     return decoded.isEmpty ? null : decoded;
   } on FormatException {
     return null;
