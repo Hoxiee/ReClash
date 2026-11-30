@@ -87,14 +87,7 @@ class _ThemeViewState extends ConsumerState<ThemeView>
 
   void _select(int index, {bool animate = true}) {
     if (_pager.index == index) return;
-    setState(
-      () => _pager.select(
-        context,
-        index,
-        animate: animate,
-        fade: ref.read(tabAnimationProvider) == TabAnimation.fade,
-      ),
-    );
+    setState(() => _pager.select(context, index, animate: animate));
   }
 
   void _addSwipe(PointerDownEvent event) =>

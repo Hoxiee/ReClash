@@ -123,12 +123,6 @@ void main() {
         .widget<SingleChildScrollView>(page(id, skipOffstage: false))
         .controller!;
 
-    double opacityOf(WidgetTester tester, String id) => tester
-        .widget<Opacity>(
-          find.ancestor(of: page(id), matching: find.byType(Opacity)).first,
-        )
-        .opacity;
-
     FocusNode focusOf(WidgetTester tester, String id) => tester
         .widget<Focus>(
           find
@@ -532,8 +526,8 @@ void main() {
     });
 
     for (final animation in TabAnimation.values) {
-      testWidgets('$animation animates category changes and keeps the '
-          'switcher stationary', (tester) async {
+      testWidgets('$animation animates category changes as a slide and keeps '
+          'the switcher stationary', (tester) async {
         useTabAnimation(animation);
         await pumpThemeView(tester, size: const Size(390, 844));
         Offset switcherEnd() =>
@@ -545,16 +539,11 @@ void main() {
         expect(page('theme'), findsOneWidget);
         expect(page('background'), findsOneWidget);
         expect(switcherEnd(), switcher);
-        if (animation == TabAnimation.fade) {
-          expect(opacityOf(tester, 'theme'), inExclusiveRange(0, 1));
-          expect(opacityOf(tester, 'background'), inExclusiveRange(0, 1));
-        } else {
-          expect(tester.getTopLeft(page('theme')).dx, lessThan(0));
-          expect(
-            tester.getTopLeft(page('background')).dx,
-            inExclusiveRange(0, 390),
-          );
-        }
+        expect(tester.getTopLeft(page('theme')).dx, lessThan(0));
+        expect(
+          tester.getTopLeft(page('background')).dx,
+          inExclusiveRange(0, 390),
+        );
         await tester.pumpAndSettle();
         expect(page('theme'), findsNothing);
         expect(page('background'), findsOneWidget);
@@ -562,9 +551,8 @@ void main() {
         expect(tester.takeException(), isNull);
       });
 
-      testWidgets('$animation reverses without jumping or duplicating a page', (
-        tester,
-      ) async {
+      testWidgets('$animation reverses a slide without jumping or duplicating '
+          'a page', (tester) async {
         useTabAnimation(animation);
         await pumpThemeView(tester, size: const Size(390, 844));
         final themeElement = tester.element(page('theme'));
@@ -573,21 +561,11 @@ void main() {
         await tester.pump(const Duration(milliseconds: 80));
         final themePosition = tester.getTopLeft(page('theme'));
         final backgroundPosition = tester.getTopLeft(page('background'));
-        final themeOpacity = animation == TabAnimation.fade
-            ? opacityOf(tester, 'theme')
-            : 1.0;
-        final backgroundOpacity = animation == TabAnimation.fade
-            ? opacityOf(tester, 'background')
-            : 1.0;
 
         await tester.tap(destination('Theme'));
         await tester.pump();
         expect(tester.getTopLeft(page('theme')), themePosition);
         expect(tester.getTopLeft(page('background')), backgroundPosition);
-        if (animation == TabAnimation.fade) {
-          expect(opacityOf(tester, 'theme'), themeOpacity);
-          expect(opacityOf(tester, 'background'), backgroundOpacity);
-        }
         expect(page('theme', skipOffstage: false), findsOneWidget);
         expect(page('background', skipOffstage: false), findsOneWidget);
         await tester.pumpAndSettle();
