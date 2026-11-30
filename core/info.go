@@ -13,6 +13,8 @@ import (
 
 type CoreInfo struct {
 	Version           string     `json:"version"`
+	RainCoreVersion   string     `json:"rainCoreVersion"`
+	MihomoVersion     string     `json:"mihomoVersion"`
 	GoVersion         string     `json:"goVersion"`
 	Platform          string     `json:"platform"`
 	Architecture      string     `json:"architecture"`
@@ -27,6 +29,8 @@ type CoreInfo struct {
 func handleGetCoreInfo() CoreInfo {
 	info := CoreInfo{
 		Version:           constant.Version,
+		RainCoreVersion:   rainCoreVersion,
+		MihomoVersion:     mihomoVersion,
 		GoVersion:         runtime.Version(),
 		Platform:          runtime.GOOS,
 		Architecture:      runtime.GOARCH,

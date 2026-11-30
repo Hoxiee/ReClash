@@ -45,10 +45,7 @@ class _CoreSectionState extends ConsumerState<CoreSection> {
           .read(coreHandlerProvider)
           .getCoreInfo()
           .timeout(const Duration(seconds: 2));
-      return RegExp(
-            r'^v?(\d+\.\d+\.\d+)',
-          ).firstMatch(info?.version ?? '')?.group(1) ??
-          info?.version;
+      return info?.rainCoreVersion;
     } catch (_) {
       return null;
     }
@@ -109,8 +106,14 @@ class _CoreSectionState extends ConsumerState<CoreSection> {
       leading: const GlyphIcon(AppGlyphs.memory),
       title: FutureBuilder<String?>(
         future: _version,
-        builder: (_, snapshot) =>
-            Text(snapshot.data == null ? 'mihomo' : 'mihomo ${snapshot.data}'),
+        builder: (_, snapshot) {
+          final version = snapshot.data;
+          return Text(
+            version == null || version.isEmpty
+                ? 'rain-core'
+                : 'rain-core $version',
+          );
+        },
       ),
       subtitle: Row(
         spacing: 6,
@@ -287,9 +290,14 @@ class _CoreDetailViewState extends ConsumerState<CoreDetailView> {
     final buildTime = info.buildTime?.toUtc();
     return [
       DetailRow.text(
-        key: const ValueKey(#version),
+        key: const ValueKey(#rainCoreVersion),
+        title: 'rain-core',
+        value: _valueOrUnknown(info.rainCoreVersion),
+      ),
+      DetailRow.text(
+        key: const ValueKey(#mihomoVersion),
         title: 'mihomo',
-        value: _valueOrUnknown(info.version),
+        value: _valueOrUnknown(info.mihomoVersion),
       ),
       DetailRow(
         key: const ValueKey(#buildTime),

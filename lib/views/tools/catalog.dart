@@ -401,7 +401,7 @@ List<ToolEntry> buildToolCatalog(AppLocalizations l, ToolEnvironment env) {
     ToolCategory.information,
     AppGlyphs.cpu,
     root: false,
-    keywords: ['mihomo', 'proxy', 'ядро'],
+    keywords: ['rain-core', 'mihomo', 'proxy', 'ядро'],
   );
   page(
     ToolPage.coreRuntimeConfig,

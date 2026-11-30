@@ -41,6 +41,8 @@ class _CoreInfoHandler extends CoreHandlerInterface {
     CoreMethod.getCoreInfo =>
       {
             'version': '1.19.31-2-gf77b7475',
+            'rainCoreVersion': 'e59cd7dd6a51',
+            'mihomoVersion': 'v1.19.34',
             'goVersion': 'go1.27.0',
             'platform': 'linux',
             'architecture': 'amd64',
@@ -66,6 +68,8 @@ class _IncompleteCoreInfoHandler extends _CoreInfoHandler {
     if (method == CoreMethod.getCoreInfo && _reads++ == 0) {
       return {
             'version': '1.19.31-2-gf77b7475',
+            'rainCoreVersion': 'e59cd7dd6a51',
+            'mihomoVersion': 'v1.19.34',
             'goVersion': 'go1.27.0',
             'platform': 'linux',
             'architecture': 'amd64',
@@ -116,9 +120,9 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('mihomo 1.19.31'), findsOneWidget);
+    expect(find.text('rain-core e59cd7dd6a51'), findsOneWidget);
     expect(find.text('Running'), findsOneWidget);
-    await tester.tap(find.text('mihomo 1.19.31'));
+    await tester.tap(find.text('rain-core e59cd7dd6a51'));
 
     expect(opened, isTrue);
     expect(tester.takeException(), isNull);
@@ -185,8 +189,10 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    expect(find.text('rain-core'), findsOneWidget);
+    expect(find.text('e59cd7dd6a51'), findsOneWidget);
     expect(find.text('mihomo'), findsOneWidget);
-    expect(find.text('1.19.31-2-gf77b7475'), findsOneWidget);
+    expect(find.text('v1.19.34'), findsOneWidget);
     expect(find.text('Running'), findsOneWidget);
     expect(find.text('go1.27.0'), findsOneWidget);
     await tester.scrollUntilVisible(

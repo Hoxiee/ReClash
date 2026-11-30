@@ -466,6 +466,8 @@ abstract class ServiceCheckItem with _$ServiceCheckItem {
 abstract class CoreInfo with _$CoreInfo {
   const factory CoreInfo({
     @Default('') String version,
+    @Default('') String rainCoreVersion,
+    @Default('') String mihomoVersion,
     @Default('') String goVersion,
     @Default('') String platform,
     @Default('') String architecture,
