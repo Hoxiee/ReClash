@@ -420,6 +420,9 @@ class AppSidebarContainer extends ConsumerWidget {
 
     final hasSidebar = viewMode != ViewMode.mobile;
     final isLtr = Directionality.of(context) == TextDirection.ltr;
+    // Native blur keeps the sidebar translucent over whatever is behind the
+    // window, so the page fill belongs to the body alone.
+    final bodyFill = blur != null && !wallpaperActive ? page : null;
     return PageBackground(
       baseColor: blur != null && !wallpaperActive ? Colors.transparent : page,
       child: Row(
@@ -448,12 +451,15 @@ class AppSidebarContainer extends ConsumerWidget {
               child: LayoutBuilder(
                 builder: (_, constraints) {
                   _updateSideBarWidth(ref, constraints.maxWidth);
-                  return MediaQuery.removePadding(
+                  final content = MediaQuery.removePadding(
                     context: context,
                     removeLeft: hasSidebar && isLtr,
                     removeRight: hasSidebar && !isLtr,
                     child: child,
                   );
+                  return bodyFill == null
+                      ? content
+                      : ColoredBox(color: bodyFill, child: content);
                 },
               ),
             ),
