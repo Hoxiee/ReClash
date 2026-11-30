@@ -147,7 +147,9 @@ class _GroupBehaviourState extends ConsumerState<_GroupBehaviourView> {
           ),
       ],
       body: ListView(
-        padding: EdgeInsets.fromLTRB(16, context.contentTopPadding, 16, 24),
+        padding:
+            EdgeInsets.fromLTRB(16, context.contentTopPadding, 16, 24) +
+            context.bodyInsets,
         children: [
           ErrorBanner(message: _error ?? issue),
           if (supported)
@@ -654,7 +656,9 @@ class _StrategyMembers extends StatelessWidget {
     return CommonScaffold(
       title: title,
       body: ListView.builder(
-        padding: EdgeInsets.fromLTRB(16, context.contentTopPadding, 16, 24),
+        padding:
+            EdgeInsets.fromLTRB(16, context.contentTopPadding, 16, 24) +
+            context.bodyInsets,
         itemCount: names.length,
         itemBuilder: (_, index) => ListItem(title: EmojiText(names[index])),
       ),
