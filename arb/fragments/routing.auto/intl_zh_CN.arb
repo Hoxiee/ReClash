@@ -350,5 +350,6 @@
   "rcxStrategyPreferNames": "优先选择名称包含",
   "rcxStrategyHold": "保持使用可用服务器",
   "rcxStrategyYaml": "编辑 YAML",
-  "rcxStrategyNotApplied": "无法应用策略"
+  "rcxStrategyNotApplied": "无法应用策略",
+  "rcxEditScriptedGroups": "允许为新组配置脚本"
 }

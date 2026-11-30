@@ -1,0 +1,3 @@
+{
+  "ruleActionProtocolDesc": "匹配嗅探器检测到的协议：http、tls、quic 或 bittorrent。"
+}

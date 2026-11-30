@@ -18,6 +18,29 @@ const _de = SiteLockExitCandidate(
 );
 
 void main() {
+  test('group exits keep their name and cannot resolve to a server', () {
+    const exit = SiteLockExit(type: 'group', server: '', port: 0, name: 'AI');
+    const group = SiteLockExitCandidate(
+      type: 'group',
+      server: '',
+      port: 0,
+      names: ['AI'],
+    );
+    expect(
+      siteLockCandidateOf(exit, [
+        _nl.copyWith(names: ['AI']),
+      ]),
+      isNull,
+    );
+    expect(
+      siteLockCandidateOf(exit, [
+        group.copyWith(names: ['Video']),
+        group,
+      ]),
+      same(group),
+    );
+  });
+
   test('an exit resolves to its definition, not to its shared address', () {
     const exit = SiteLockExit(
       type: 'Vless',

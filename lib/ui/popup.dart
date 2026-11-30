@@ -11,6 +11,7 @@ import 'package:reclash/ui/motion.dart';
 import 'package:reclash/ui/shape.dart';
 import 'package:reclash/ui/surface.dart';
 import 'package:reclash/ui/typography.dart';
+import 'package:reclash/ui/text_style.dart';
 import 'package:flutter/foundation.dart' show ValueListenable, listEquals;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/physics.dart' show SpringSimulation;
@@ -1732,6 +1733,7 @@ class _PopupPressRecognizer extends OneSequenceGestureRecognizer {
 class CommonPopupMenuItem {
   const CommonPopupMenuItem({
     required this.label,
+    this.detail,
     this.subtitle,
     this.glyph,
     this.onPressed,
@@ -1742,6 +1744,9 @@ class CommonPopupMenuItem {
   });
 
   final String label;
+
+  /// Follows [label] on its line in the secondary color, such as a count.
+  final String? detail;
   final String? subtitle;
   final Glyph? glyph;
   final VoidCallback? onPressed;
@@ -1960,11 +1965,18 @@ class _CommonPopupMenuState extends State<CommonPopupMenu>
       }
       final label = _labelWidths[(item.label, root, textScaler, boldText)] ??=
           EmojiText.widthOf(context, item.label, root);
+      final detail = item.detail;
+      final detailWidth = detail == null
+          ? 0.0
+          : 8 +
+                (_labelWidths[(detail, root, textScaler, boldText)] ??=
+                    EmojiText.widthOf(context, detail, root));
       final checked = item.checked == true;
       final row =
           (checked ? _itemArrowPadding : _itemPadding).horizontal +
           (item.glyph != null ? _itemIconSize + 12 : 0) +
           label +
+          detailWidth +
           (checked ? 8 + _submenuArrowSize : 0);
       width = math.max(width, row);
       if (width >= limit) {
@@ -2318,13 +2330,29 @@ class _CommonPopupMenuState extends State<CommonPopupMenu>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    EmojiText(
-                      item.label,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyle.subheadline
-                          .of(context)
-                          .copyWith(color: foregroundColor),
+                    Row(
+                      spacing: 8,
+                      children: [
+                        Flexible(
+                          child: EmojiText(
+                            item.label,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTextStyle.subheadline
+                                .of(context)
+                                .copyWith(color: foregroundColor),
+                          ),
+                        ),
+                        if (item.detail case final detail?)
+                          Text(
+                            detail,
+                            maxLines: 1,
+                            style: AppTextStyle.subheadline
+                                .of(context)
+                                .toTabular
+                                .copyWith(color: colorScheme.onSurfaceVariant),
+                          ),
+                      ],
                     ),
                     if (item.subtitle case final subtitle?)
                       EmojiText(

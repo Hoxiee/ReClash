@@ -1,6 +1,8 @@
 package core
 
 import (
+	"context"
+	"errors"
 	"net/netip"
 	"slices"
 	"testing"
@@ -9,9 +11,11 @@ import (
 
 	"github.com/metacubex/mihomo/adapter"
 	"github.com/metacubex/mihomo/adapter/outbound"
+	"github.com/metacubex/mihomo/adapter/outboundgroup"
 	"github.com/metacubex/mihomo/component/sniffer"
 	"github.com/metacubex/mihomo/config"
 	"github.com/metacubex/mihomo/constant"
+	snifferTypes "github.com/metacubex/mihomo/constant/sniffer"
 	"github.com/metacubex/mihomo/tunnel"
 )
 
@@ -19,6 +23,12 @@ var lockedChatgpt = sitelock.Lock{
 	ID: "chatgpt", Enabled: true,
 	Match: []string{"DOMAIN-SUFFIX,chatgpt.com"},
 	Exits: []sitelock.Exit{{Type: "socks5", Server: "10.0.0.1", Port: 1080}},
+}
+
+func setSiteLocks(locks []sitelock.Lock) SiteLockReport {
+	configMu.Lock()
+	defer configMu.Unlock()
+	return applySiteLockEdit(locks)
 }
 
 func withSiteLockTunnel(t *testing.T) {
@@ -162,6 +172,25 @@ func TestFailedSiteLockEditKeepsTheLocksInForce(t *testing.T) {
 	}
 }
 
+func TestSiteLockEditCannotClearAnotherProfileOrSupersedeANewerEdit(t *testing.T) {
+	withSiteLockTunnel(t)
+	setSiteLocks([]sitelock.Lock{lockedChatgpt})
+	scope, sequence := appliedRCXProfileScope, lastSiteLockCall
+	t.Cleanup(func() { appliedRCXProfileScope, lastSiteLockCall = scope, sequence })
+	appliedRCXProfileScope, lastSiteLockCall = "profile", 10
+	for _, call := range []MethodCall{
+		{seq: 11, Arguments: []byte(`{"profileScope":"-","locks":[]}`)},
+		{seq: 9, Arguments: []byte(`{"profileScope":"profile","locks":[]}`)},
+	} {
+		if _, err := handleSiteLockEdit(&call); err == nil {
+			t.Fatalf("accepted stale edit %s", call.Arguments)
+		}
+	}
+	if got := routeOf(t, "chatgpt.com"); got != "pinned" {
+		t.Fatalf("stale edit changed exit to %s", got)
+	}
+}
+
 func TestSetupSiteLocksKeepWhenAbsentAndReportWhatTheyDrop(t *testing.T) {
 	withSiteLockTunnel(t)
 	applySetupSiteLocks(&[]sitelock.Lock{lockedChatgpt})
@@ -209,5 +238,144 @@ func TestSiteLockSniffsWhileDomainLockIsOn(t *testing.T) {
 	setSiteLocks(nil)
 	if tunnel.IsSniffing() {
 		t.Error("sniffing outlived the last domain lock")
+	}
+}
+
+func TestSiteLockSnifferMergesWithAnEnabledProfile(t *testing.T) {
+	own := &sniffer.Config{
+		Enable: true,
+		Sniffers: map[snifferTypes.Type]sniffer.SnifferConfig{
+			snifferTypes.BITTORRENT: {},
+		},
+	}
+	merged := mergeSiteLockSniffer(own)
+	if !merged.Enable || !merged.ParsePureIp {
+		t.Fatalf(
+			"merged config enable=%v parsePureIp=%v, want both true",
+			merged.Enable,
+			merged.ParsePureIp,
+		)
+	}
+	for _, tp := range []snifferTypes.Type{
+		snifferTypes.TLS,
+		snifferTypes.HTTP,
+		snifferTypes.QUIC,
+		snifferTypes.BITTORRENT,
+	} {
+		if _, ok := merged.Sniffers[tp]; !ok {
+			t.Errorf("merged sniffer lacks %s", tp)
+		}
+	}
+	if _, ok := own.Sniffers[snifferTypes.TLS]; ok {
+		t.Error("merge mutated the profile's sniffer map")
+	}
+}
+
+func TestGroupLockUsesTheMatchedGroupAndChecksTheActualExit(t *testing.T) {
+	setupHome(t, `
+proxies:
+  - {name: node, type: socks5, server: 127.0.0.1, port: 1080, udp: true}
+proxy-groups:
+  - {name: inner, type: select, proxies: [node, DIRECT, PASS]}
+  - {name: video, type: select, proxies: [inner], url: 'https://check.test/'}
+rules:
+  - DOMAIN,video.test,video
+  - MATCH,DIRECT
+`, "")
+	load, err := loadSetupConfig(defaultSetupParams())
+	if err != nil {
+		t.Fatal(err)
+	}
+	cfg := load.cfg
+	attachScriptedGroups(cfg, nil)
+	locks := groupLocksFor([]string{"video"}, cfg.Proxies)
+	oldLocks := activeGroupLocks.Swap(&locks)
+	oldMode, oldProxies, oldProviders := tunnel.Mode(), tunnel.Proxies(), tunnel.ProvidersSnapshot()
+	oldRules, oldRuleProviders := tunnel.Rules(), tunnel.RuleProvidersSnapshot()
+	t.Cleanup(func() {
+		activeGroupLocks.Store(oldLocks)
+		tunnel.UpdateRules(oldRules, nil, oldRuleProviders)
+		tunnel.UpdateProxies(oldProxies, oldProviders)
+		tunnel.SetMode(oldMode)
+	})
+	tunnel.SetMode(tunnel.Rule)
+	tunnel.UpdateProxies(cfg.Proxies, cfg.Providers)
+	tunnel.UpdateRules(cfg.Rules, cfg.SubRules, cfg.RuleProviders)
+	selector := cfg.Proxies["inner"].Adapter().(outboundgroup.SelectAble)
+	for _, network := range []constant.NetWork{constant.TCP, constant.UDP} {
+		for _, selected := range []string{"DIRECT", "PASS", "node"} {
+			if err := selector.Set(selected); err != nil {
+				t.Fatal(err)
+			}
+			m := &constant.Metadata{NetWork: network, Host: "video.test", DstPort: 443, Type: constant.HTTP}
+			target, err := tunnel.ResolveRoute(m)
+			if err != nil || target != cfg.Proxies["video"] || m.GroupLockTestURL != "https://check.test/" {
+				t.Fatalf("%s via %s: target %v, check %q, error %v", network, selected, target, m.GroupLockTestURL, err)
+			}
+			if selected == "node" {
+				if err := checkGroupLockDial(cfg.Proxies[selected], m); err != nil {
+					t.Fatal(err)
+				}
+				// The selector may move after rule matching and before the socket opens.
+				if err := selector.Set("DIRECT"); err != nil {
+					t.Fatal(err)
+				}
+			}
+			if network == constant.UDP {
+				_, err = target.ListenPacketContext(context.Background(), m)
+			} else {
+				_, err = target.DialContext(context.Background(), m)
+			}
+			if !errors.Is(err, tunnel.ErrGroupLock) {
+				t.Fatalf("%s via %s: %v", network, selected, err)
+			}
+		}
+	}
+	if got := routeOf(t, "other.test"); got != "DIRECT" {
+		t.Fatalf("unmatched host used %s", got)
+	}
+	node := cfg.Proxies["node"]
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	_, _ = node.URLTest(ctx, locks["video"], nil)
+	if err := checkGroupLockDial(node, &constant.Metadata{GroupLockTestURL: locks["video"]}); !errors.Is(err, tunnel.ErrGroupLock) {
+		t.Fatalf("unhealthy exit accepted: %v", err)
+	}
+	activeGroupLocks.Store(nil)
+	oldSites := siteLocks.Swap(nil)
+	oldConfig := siteLockGroupConfig.Swap(&cfg.Proxies)
+	t.Cleanup(func() { siteLocks.Store(oldSites); siteLockGroupConfig.Store(oldConfig) })
+	lock := lockedChatgpt
+	lock.Exits = []sitelock.Exit{{Type: "group", Name: "video"}}
+	if report := setSiteLocks([]sitelock.Lock{lock}); !report.Applied {
+		t.Fatal(report)
+	}
+	if err := selector.Set("DIRECT"); err != nil {
+		t.Fatal(err)
+	}
+	for _, mode := range []tunnel.TunnelMode{tunnel.Direct, tunnel.Global, tunnel.Rule} {
+		tunnel.SetMode(mode)
+		m := &constant.Metadata{NetWork: constant.TCP, Host: "chatgpt.com", DstPort: 443, Type: constant.HTTP}
+		target, err := tunnel.ResolveRoute(m)
+		if err != nil || target != cfg.Proxies["video"] || m.GroupLockTestURL != locks["video"] {
+			t.Fatalf("site group exit in %v: %v, %v, %q", mode, target, err, m.GroupLockTestURL)
+		}
+		if _, err := target.DialContext(context.Background(), m); !errors.Is(err, tunnel.ErrGroupLock) {
+			t.Fatalf("unprotected group chosen by a site lock allowed DIRECT: %v", err)
+		}
+	}
+	siteLockGroupConfig.Store(nil)
+	if got := routeOf(t, "chatgpt.com"); got != siteLockRefusal.Name() {
+		t.Fatalf("group during profile change: %s", got)
+	}
+	lock.Exits[0].Name = "node"
+	if report := setSiteLocks([]sitelock.Lock{lock}); report.Locks[0].Status != sitelock.StatusNoExit {
+		t.Fatalf("a same-name server was accepted as a group: %+v", report)
+	}
+	if err := selector.Set("PASS"); err != nil {
+		t.Fatal(err)
+	}
+	if got := routeOf(t, "video.test"); got != "DIRECT" {
+		t.Fatalf("unprotected PASS used %s", got)
 	}
 }

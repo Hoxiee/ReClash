@@ -1,4 +1,3 @@
-import 'package:reclash/common/common.dart';
 import 'package:reclash/core/controller.dart';
 import 'package:reclash/core/interface.dart';
 import 'package:reclash/enum/enum.dart';
@@ -57,7 +56,7 @@ void main() {
     globalState.container = container;
     container.listen(appSettingProvider, (_, _) {});
     final requests = container.read(requestsProvider.notifier);
-    requests.value = FixedList<TrackerInfo>(500);
+    requests.value = ConnectionLog(500);
     requests.addRequest(_request('gamma.test', 10));
     requests.addRequest(_request('alpha.test', 30));
     requests.addRequest(_request('beta.test', 20));
@@ -84,7 +83,7 @@ void main() {
     await tester.tap(
       find.descendant(
         of: find.byType(ConnectionsTableCard),
-        matching: find.text('Recent requests'),
+        matching: find.text('Requests'),
       ),
     );
     await tester.pump(const Duration(milliseconds: 400));

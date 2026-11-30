@@ -43,13 +43,19 @@ void main() {
     ];
   }
 
-  PaintPattern separator(WidgetTester tester, Finder row, {Rect? rect}) {
+  PaintPattern separator(
+    WidgetTester tester,
+    Finder row, {
+    Offset? start,
+    Offset? end,
+  }) {
     final color = prism.Divider.colorOf(tester.element(row));
     return paints..something(
       (method, arguments) =>
-          method == #drawRect &&
-          (arguments[1] as Paint).color.toARGB32() == color.toARGB32() &&
-          (rect == null || arguments[0] == rect),
+          method == #drawLine &&
+          (arguments[2] as Paint).color.toARGB32() == color.toARGB32() &&
+          (start == null || arguments[0] == start) &&
+          (end == null || arguments[1] == end),
     );
   }
 
@@ -114,19 +120,15 @@ void main() {
 
     final row = tester.getRect(rows[0]);
     final title = tester.getRect(find.text('row 0'));
-    final thickness = 2 / tester.view.devicePixelRatio;
+    final y = row.height - 0.5 / tester.view.devicePixelRatio;
     final endIndent = prism_metrics.ListInsets.forWidth(row.width).leading;
     expect(
       tester.renderObject(rows[0]),
       separator(
         tester,
         rows[0],
-        rect: Rect.fromLTRB(
-          title.left - row.left,
-          row.height - thickness,
-          row.width - endIndent,
-          row.height,
-        ),
+        start: Offset(title.left - row.left, y),
+        end: Offset(row.width - endIndent, y),
       ),
     );
   });
@@ -139,19 +141,24 @@ void main() {
         addTearDown(tester.view.reset);
         final rows = await pumpRows(tester, top: 0.2);
 
-        final rowTop = tester.getRect(rows[0]).top;
-        expect(
-          tester.renderObject(rows[0]),
-          paints..something((method, arguments) {
-            if (method != #drawRect) {
-              return false;
-            }
-            final rect = arguments[0] as Rect;
-            final deviceTop = (rowTop + rect.top) * ratio;
-            return (rect.height * ratio - pixels).abs() < 1e-6 &&
-                (deviceTop - deviceTop.roundToDouble()).abs() < 1e-6;
-          }),
-        );
+        final row = tester.getRect(rows[0]);
+        final overhang =
+            row.bottom * ratio - (row.bottom * ratio + 1e-3).floorToDouble();
+        final bottom = row.height - overhang / ratio;
+        final render = tester.renderObject(rows[0]);
+        for (var index = 0; index < pixels; index++) {
+          final expected = bottom - (index + 0.5) / ratio;
+          expect(
+            render,
+            paints..something(
+              (method, arguments) =>
+                  method == #drawLine &&
+                  (((arguments[0] as Offset).dy) - expected).abs() < 1e-6,
+            ),
+          );
+          render.markNeedsPaint();
+          await tester.pump();
+        }
       },
     );
   }

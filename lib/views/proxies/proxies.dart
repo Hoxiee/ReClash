@@ -55,11 +55,6 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
   ) {
     final appLocalizations = context.appLocalizations;
     return [
-      if (ref.watch(canScriptGroupsProvider))
-        CommonPopupMenuItem(
-          label: appLocalizations.rcxAddGroup,
-          onPressed: () => unawaited(showNewStrategyGroup(context)),
-        ),
       _optionsMenuItem(
         glyph: AppGlyphs.appsList,
         label: appLocalizations.style,

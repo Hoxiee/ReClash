@@ -8,6 +8,7 @@ import (
 )
 
 type Status struct {
+	LockedGroups    []string                  `json:"lockedGroups"`
 	StrategySupport bool                      `json:"strategySupport,omitempty"`
 	Strategies      map[string]StrategyReport `json:"strategies,omitempty"`
 	Running         bool                      `json:"running"`

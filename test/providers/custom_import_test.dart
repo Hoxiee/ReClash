@@ -662,6 +662,7 @@ dns:
   unknown-key: 1
 sniffer:
   enable: true
+  skip-threshold: 20
   sniff:
     tls: {ports: [443]}
 tun:
@@ -678,8 +679,10 @@ tun:
       expect(overrides.dns.nameserver, ['https://dns.example.com/dns-query']);
       expect(overrides.snifferOverrideKeys, {
         SnifferOverrideKey.enable,
+        SnifferOverrideKey.skipThreshold,
         SnifferOverrideKey.sniffTls,
       });
+      expect(overrides.sniffer.skipThreshold, 20);
       expect(overrides.sniffer.sniff['TLS']?.ports, ['443']);
       expect(overrides.tunOverrideKeys, {TunOverrideKey.excludeInterface});
       expect(overrides.tun.excludeInterface, ['docker0']);

@@ -16,9 +16,17 @@ type Candidate struct {
 	Names []string `json:"names"`
 }
 
+func isGroup(proxy C.Proxy) bool {
+	return proxy.Type() >= C.Relay && proxy.Type() <= C.LoadBalance
+}
+
 func Candidates(all map[string]C.Proxy) []Candidate {
 	byExit := map[Exit][]string{}
 	for name, proxy := range all {
+		if isGroup(proxy) {
+			byExit[Exit{Type: "group", Name: name}] = []string{name}
+			continue
+		}
 		if proxy.Type() < C.Shadowsocks {
 			continue
 		}

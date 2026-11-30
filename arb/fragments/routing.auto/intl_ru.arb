@@ -350,5 +350,6 @@
   "rcxStrategyPreferNames": "Предпочитать имена с",
   "rcxStrategyHold": "Держаться за рабочий сервер",
   "rcxStrategyYaml": "Редактировать YAML",
-  "rcxStrategyNotApplied": "Не удалось применить стратегию"
+  "rcxStrategyNotApplied": "Не удалось применить стратегию",
+  "rcxEditScriptedGroups": "Разрешить настройку новых скриптуемых групп"
 }

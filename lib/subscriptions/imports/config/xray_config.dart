@@ -6,6 +6,7 @@ import '../routing/skipped_node.dart';
 import '../subscription/subscription_links.dart';
 import '../transport/xhttp.dart';
 import 'amnezia_config.dart';
+import 'xray_masque_keys.dart';
 import 'xray_security.dart';
 
 bool isXrayConfigInput(String body) {
@@ -50,6 +51,18 @@ ConvertedSubscription? tryConvertXrayConfigValue(Object? decoded) {
   final configs = _configsOf(decoded);
   if (configs.isEmpty) return null;
   return _XrayConversion(configs).run();
+}
+
+List<SkippedNode> probeUnsupportedXrayConfigValue(Object? decoded) {
+  final configs = _configsOf(decoded);
+  if (configs.isEmpty) return const [];
+  final conversion = _XrayConversion(configs);
+  try {
+    conversion.run();
+  } on Object {
+    return const [];
+  }
+  return conversion.skipped;
 }
 
 typedef _NameCandidate = ({String name, int rank});
@@ -121,8 +134,13 @@ class _XrayConversion {
   final _plans = <_Plan>[];
   final _names = <String, String>{};
   final _groupNames = <_Balancer, String>{};
+  final _protocols = <String>{};
+  final _protocolAnyPort = <String>{};
+  final _protocolPorts = <String, Set<String>>{};
   var _otherLosses = false;
   var _securityLosses = false;
+
+  List<SkippedNode> get skipped => _skipped.values.toList(growable: false);
 
   ConvertedSubscription? run() {
     for (var index = 0; index < configs.length; index++) {
@@ -130,14 +148,14 @@ class _XrayConversion {
     }
     if (_nodes.isEmpty) return null;
 
-    final taken = {...reservedProxyNames};
+    final names = _NameAllocator(reservedProxyNames);
     for (final entry in _nodes.entries) {
       final node = entry.value;
       var best = node.candidates.first;
       for (final candidate in node.candidates) {
         if (candidate.rank > best.rank) best = candidate;
       }
-      final name = _uniqueName(best.name, taken);
+      final name = names.take(best.name);
       node.proxy['name'] = name;
       _names[entry.key] = name;
     }
@@ -150,9 +168,8 @@ class _XrayConversion {
     for (final plan in _plans) {
       for (final balancer in plan.balancers) {
         final isMain = identical(balancer, plan.mainBalancer);
-        final name = _uniqueName(
+        final name = names.take(
           isMain && plan.remarks.isNotEmpty ? plan.remarks : balancer.tag,
-          taken,
         );
         _groupNames[balancer] = name;
         groups.add(_group(plan, balancer, name));
@@ -160,17 +177,81 @@ class _XrayConversion {
     }
 
     final entries = _entries();
+    final rules = _rules();
     return _XrayConfigResult(
       config: emitProxiesConfig(
         [for (final node in _nodes.values) node.proxy],
         groups: groups,
-        rules: _rules(),
+        rules: rules,
         entries: entries.isEmpty ? null : entries,
+        sniffer: _snifferSection(),
       ),
       skipped: _skipped.values.toList(growable: false),
       hasOtherLosses: _otherLosses,
       hasSecurityLoss: _securityLosses,
     );
+  }
+
+  Map<String, Object?>? _snifferSection() {
+    if (_protocols.isEmpty) return null;
+    final sniff = <String, Object?>{};
+    for (final protocol in _protocols) {
+      final name = switch (protocol) {
+        'bittorrent' => 'BITTORRENT',
+        'tls' => 'TLS',
+        'http' => 'HTTP',
+        'quic' => 'QUIC',
+        _ => null,
+      };
+      if (name == null) continue;
+      final anyPort = _protocolAnyPort.contains(protocol);
+      final explicit = _protocolPorts[protocol] ?? const <String>{};
+      if (protocol == 'bittorrent') {
+        sniff[name] = anyPort || explicit.isEmpty
+            ? <String, Object?>{
+                'ports': ['1-65535'],
+              }
+            : <String, Object?>{'ports': explicit.toList()};
+        continue;
+      }
+      if (!anyPort) {
+        sniff[name] = <String, Object?>{'ports': explicit.toList()};
+        continue;
+      }
+      final defaults = switch (protocol) {
+        'tls' || 'quic' => const ['443'],
+        'http' => const ['80'],
+        _ => const <String>[],
+      };
+      sniff[name] = explicit.isEmpty
+          ? <String, Object?>{}
+          : <String, Object?>{
+              'ports': {...defaults, ...explicit}.toList(),
+            };
+    }
+    return sniff.isEmpty
+        ? null
+        : {
+            'enable': true,
+            // Xray protocol matching does not rewrite the destination; the
+            // profile's own rules keep seeing the original address.
+            'override-destination': false,
+            'sniff': sniff,
+          };
+  }
+
+  void _recordProtocolUse(Set<String> protocols, Object? port) {
+    final ports = _splitList(
+      port,
+    ).map((entry) => entry.trim()).where((entry) => entry.isNotEmpty).toSet();
+    for (final protocol in protocols) {
+      _protocols.add(protocol);
+      if (ports.isEmpty) {
+        _protocolAnyPort.add(protocol);
+      } else {
+        _protocolPorts.putIfAbsent(protocol, () => <String>{}).addAll(ports);
+      }
+    }
   }
 
   void _skip(SkippedNode node, {String? handle}) {
@@ -190,34 +271,28 @@ class _XrayConversion {
     final outbounds = config['outbounds'];
     if (outbounds is! List) return plan;
     final roles = _roleTags(config);
-    final freedomFragments = <String, Map<String, Object?>>{};
-    for (final outbound in outbounds) {
-      if (outbound is! Map<String, Object?>) continue;
-      if (outbound['protocol'] != 'freedom') continue;
-      final tag = outbound['tag']?.toString() ?? '';
-      if (tag.isEmpty) continue;
-      final fragment = _xrayFragmentOptions(
-        _asMap(_asMap(outbound['settings'])?['fragment']),
-      );
-      if (fragment.isNotEmpty) freedomFragments[tag] = fragment;
-    }
     for (var position = 0; position < outbounds.length; position++) {
       final outbound = outbounds[position];
       if (outbound is! Map<String, Object?>) continue;
       final tag = outbound['tag']?.toString() ?? '';
-      final service = switch (outbound['protocol']?.toString()) {
-        'freedom' => 'DIRECT',
+      final protocol = outbound['protocol']?.toString();
+      var service = switch (protocol) {
         'blackhole' => 'REJECT',
         'dns' => '',
         _ => null,
       };
+      if (protocol == 'freedom' && !_freedomNeedsNode(outbound)) {
+        service = 'DIRECT';
+      }
       if (service != null) {
         if (tag.isNotEmpty) plan.services[tag] = service;
         continue;
       }
       final Map<String, Object?>? proxy;
       try {
-        proxy = _convertOutbound(outbound);
+        proxy = protocol == 'freedom'
+            ? _convertFreedom(outbound, tag)
+            : _convertOutbound(outbound);
       } on _UnsupportedOutbound catch (error) {
         if (error.security) _securityLosses = true;
         _skip(error.node);
@@ -314,13 +389,9 @@ class _XrayConversion {
         continue;
       }
       final sockopt = _asMap(_asMap(outbound['streamSettings'])?['sockopt']);
-      var dialerTag = sockopt?['dialerProxy']?.toString() ?? '';
-      final fragment = freedomFragments[dialerTag];
-      if (fragment != null) {
-        proxy['fragment-opts'] = fragment;
-        dialerTag = '';
-      }
-      final draft = _Draft(tag, proxy, _isGenericTag(tag, roles), dialerTag);
+      final dialerTag = sockopt?['dialerProxy']?.toString() ?? '';
+      final generic = _isGenericTag(tag, roles) && proxy['server'] is String;
+      final draft = _Draft(tag, proxy, generic, dialerTag);
       plan.drafts.add(draft);
       if (tag.isNotEmpty) plan.draftsByTag.putIfAbsent(tag, () => draft);
       if (position == 0) plan.firstDraft = draft;
@@ -331,11 +402,14 @@ class _XrayConversion {
     }
     for (final draft in plan.drafts) {
       if (draft.chainLost) {
+        final server = draft.proxy['server']?.toString() ?? '';
         _skip(
           SkippedNode(
-            name: draft.generic || draft.tag.isEmpty
-                ? draft.proxy['server']?.toString() ?? ''
-                : draft.tag,
+            name: draft.generic
+                ? server
+                : draft.tag.isNotEmpty
+                ? draft.tag
+                : draft.proxy['name']?.toString() ?? '',
             kind: 'dialer-proxy',
             reason: SkippedNodeReason.protocol,
           ),
@@ -346,10 +420,16 @@ class _XrayConversion {
         draft.key!,
         () => _Node(draft.proxy, draft.hopKey),
       );
+      final server = draft.proxy['server']?.toString() ?? '';
       node.candidates.add(
-        draft.generic || draft.tag.isEmpty
-            ? (name: draft.proxy['server']! as String, rank: _hostRank)
-            : (name: draft.tag, rank: _tagRank),
+        draft.generic
+            ? (name: server, rank: _hostRank)
+            : (
+                name: draft.tag.isNotEmpty
+                    ? draft.tag
+                    : draft.proxy['name']?.toString() ?? '',
+                rank: _tagRank,
+              ),
       );
     }
     _readBalancers(plan);
@@ -365,34 +445,275 @@ class _XrayConversion {
     return plan;
   }
 
-  Map<String, Object?> _xrayFragmentOptions(Map<String, Object?>? fragment) {
-    if (fragment == null) return const {};
-    final options = <String, Object?>{
-      if ((fragment['packets'] ?? '').toString().isNotEmpty)
-        'packets': fragment['packets'].toString(),
-      if ((fragment['length'] ?? '').toString().isNotEmpty)
-        'length': fragment['length'].toString(),
-      if ((fragment['interval'] ?? '').toString().isNotEmpty)
-        'delay': fragment['interval'].toString(),
-      if ((fragment['maxSplit'] ?? '').toString().isNotEmpty)
-        'max-split': fragment['maxSplit'].toString(),
+  /// A bare freedom outbound is exactly DIRECT. Only settings that would be
+  /// lost by collapsing it into the built-in DIRECT become a proxy node.
+  bool _freedomNeedsNode(Map<String, Object?> outbound) {
+    final settings = _asMap(outbound['settings']);
+    if (settings != null) {
+      if (settings['fragment'] != null) {
+        final fragment = _asMap(settings['fragment']);
+        if (fragment == null || fragment.isNotEmpty) return true;
+      }
+      if (settings.keys.any(
+        (key) => !const {
+          'fragment',
+          'domainStrategy',
+          'redirect',
+          'noises',
+        }.contains(key),
+      )) {
+        return true;
+      }
+      if (const [
+        'domainStrategy',
+        'redirect',
+        'noises',
+      ].any((key) => settings[key] != null)) {
+        return true;
+      }
+    }
+    final stream = _asMap(outbound['streamSettings']);
+    final finalmask = _asMap(stream?['finalmask']);
+    if (finalmask != null && finalmask.isNotEmpty) return true;
+    final sockopt = _asMap(stream?['sockopt']);
+    if (sockopt != null && sockopt.keys.any((key) => key != 'dialerProxy')) {
+      return true;
+    }
+    final security = stream?['security']?.toString();
+    if (security != null && security.isNotEmpty && security != 'none') {
+      return true;
+    }
+    final network = stream?['network']?.toString();
+    return network != null &&
+        network.isNotEmpty &&
+        network != 'tcp' &&
+        network != 'raw';
+  }
+
+  Map<String, Object?> _convertFreedom(
+    Map<String, Object?> outbound,
+    String name,
+  ) {
+    final settings = _asMap(outbound['settings']) ?? const {};
+    final proxy = <String, Object?>{
+      'name': name.isEmpty ? 'freedom' : name,
+      'type': 'freedom',
     };
-    for (final key in const ['lengths', 'delays', 'maxSplit']) {
-      final value = fragment[key];
-      if (value is List && value.isNotEmpty) {
-        if (value.length == 1) {
-          options[key == 'lengths'
-              ? 'length'
-              : key == 'delays'
-              ? 'delay'
-              : 'max-split'] = value.first
-              .toString();
-        } else {
+    final stream = _asMap(outbound['streamSettings']);
+    final finalmask = _asMap(stream?['finalmask']);
+    Object? fragmentSource = settings['fragment'];
+    if (finalmask != null) {
+      final tcp = finalmask['tcp'];
+      Map<String, Object?>? maskSettings;
+      if (tcp is List &&
+          tcp.length == 1 &&
+          tcp.single is Map<String, Object?>) {
+        final mask = tcp.single as Map<String, Object?>;
+        if (mask['type']?.toString().toLowerCase() == 'fragment') {
+          maskSettings = _asMap(mask['settings']);
+        }
+      }
+      if (maskSettings != null) {
+        if (fragmentSource != null) _otherLosses = true;
+        fragmentSource = maskSettings;
+      } else if (_present(tcp)) {
+        _otherLosses = true;
+      }
+      if (_present(finalmask['udp']) || _present(finalmask['quicParams'])) {
+        _otherLosses = true;
+      }
+      for (final key in finalmask.keys) {
+        if (!const {'tcp', 'udp', 'quicParams'}.contains(key)) {
           _otherLosses = true;
         }
       }
     }
+    final fragment = _freedomFragmentOptions(fragmentSource);
+    if (fragment.isNotEmpty) proxy['fragment'] = fragment;
+
+    _applyFreedomSockopt(proxy, _asMap(stream?['sockopt']));
+
+    final domainStrategy =
+        settings['domainStrategy']?.toString().trim().toLowerCase() ?? '';
+    if (domainStrategy.isNotEmpty && domainStrategy != 'asis') {
+      _otherLosses = true;
+    }
+    if (_present(settings['redirect']) || _present(settings['noises'])) {
+      _otherLosses = true;
+    }
+    for (final key in settings.keys) {
+      if (!const {
+        'fragment',
+        'domainStrategy',
+        'redirect',
+        'noises',
+      }.contains(key)) {
+        _otherLosses = true;
+      }
+    }
+    final security = stream?['security']?.toString();
+    if (security != null && security.isNotEmpty && security != 'none') {
+      _securityLosses = true;
+    }
+    final network = stream?['network']?.toString();
+    if (network != null &&
+        network.isNotEmpty &&
+        network != 'tcp' &&
+        network != 'raw') {
+      _otherLosses = true;
+    }
+    return proxy;
+  }
+
+  Map<String, Object?> _freedomFragmentOptions(Object? raw) {
+    if (raw == null) return const {};
+    if (raw is! Map<String, Object?>) {
+      _otherLosses = true;
+      return const {};
+    }
+    final options = <String, Object?>{};
+    void take(String from, String to) {
+      if (!raw.containsKey(from)) return;
+      final value = raw[from];
+      if (value != null) options[to] = value.toString();
+    }
+
+    take('packets', 'packets');
+    take('length', 'length');
+    take('interval', 'interval');
+    if (raw.containsKey('delay') && !options.containsKey('interval')) {
+      final delay = raw['delay'];
+      if (delay != null) options['interval'] = delay.toString();
+    }
+    take('maxSplit', 'max-split');
+    take('split', 'split');
+    take('wait', 'wait');
+    take('fallbackDelay', 'fallback-delay');
+    for (final key in const ['lengths', 'delays']) {
+      final value = raw[key];
+      if (value is! List) continue;
+      if (value.length == 1) {
+        options[key == 'lengths' ? 'length' : 'interval'] = value.first
+            .toString();
+      } else if (value.isNotEmpty) {
+        _otherLosses = true;
+      }
+    }
+    for (final key in raw.keys) {
+      if (!const {
+        'packets',
+        'length',
+        'interval',
+        'delay',
+        'maxSplit',
+        'split',
+        'wait',
+        'fallbackDelay',
+        'lengths',
+        'delays',
+      }.contains(key)) {
+        _otherLosses = true;
+      }
+    }
+    final split = options['split']?.toString().toLowerCase() ?? '';
+    if (!const {'', 'length', 'sni'}.contains(split)) {
+      _otherLosses = true;
+      return const {};
+    }
+    final wait = options['wait']?.toString().toLowerCase() ?? '';
+    if (!const {'', 'interval', 'ack'}.contains(wait)) {
+      _otherLosses = true;
+      return const {};
+    }
+    final length = options['length']?.toString() ?? '';
+    if (split != 'sni' && length.isEmpty) {
+      // The core rejects a length-less fragment; keep the outbound direct
+      // instead of writing a profile that cannot load.
+      _otherLosses = true;
+      return const {};
+    }
     return options;
+  }
+
+  void _applyFreedomSockopt(
+    Map<String, Object?> proxy,
+    Map<String, Object?>? sockopt,
+  ) {
+    if (sockopt == null) return;
+    final options = <String, Object?>{};
+    void take(String from, String to) {
+      final value = sockopt[from];
+      if (value != null) options[to] = value;
+    }
+
+    take('tcpCongestion', 'tcp-congestion');
+    take('tcpUserTimeout', 'tcp-user-timeout');
+    take('tcpKeepAliveIdle', 'tcp-keep-alive-idle');
+    take('tcpKeepAliveInterval', 'tcp-keep-alive-interval');
+    if (sockopt['tcpFastOpen'] is bool) {
+      proxy['tfo'] = sockopt['tcpFastOpen'];
+    } else if (sockopt['tcpFastOpen'] != null) {
+      _otherLosses = true;
+    }
+    if (sockopt['tcpMptcp'] is bool) {
+      proxy['mptcp'] = sockopt['tcpMptcp'];
+    } else if (sockopt['tcpMptcp'] != null) {
+      _otherLosses = true;
+    }
+    final iface = sockopt['interface']?.toString() ?? '';
+    if (iface.isNotEmpty) proxy['interface-name'] = iface;
+    final mark = sockopt['mark'];
+    if (mark is num) {
+      proxy['routing-mark'] = mark;
+    } else if (mark != null) {
+      _otherLosses = true;
+    }
+    final custom = sockopt['customSockopt'];
+    if (custom is List) {
+      final items = <Map<String, Object?>>[];
+      for (final entry in custom) {
+        if (entry is! Map<String, Object?>) {
+          _otherLosses = true;
+          continue;
+        }
+        final item = <String, Object?>{
+          for (final key in const [
+            'system',
+            'network',
+            'level',
+            'opt',
+            'type',
+            'value',
+          ])
+            if (entry.containsKey(key)) key: entry[key],
+        };
+        if (item['opt'] == null || item['value'] == null) {
+          _otherLosses = true;
+        } else {
+          items.add(item);
+        }
+      }
+      if (items.isNotEmpty) options['custom-sockopt'] = items;
+    } else if (custom != null) {
+      _otherLosses = true;
+    }
+    for (final key in sockopt.keys) {
+      if (!const {
+        'tcpCongestion',
+        'tcpUserTimeout',
+        'tcpKeepAliveIdle',
+        'tcpKeepAliveInterval',
+        'tcpFastOpen',
+        'tcpMptcp',
+        'interface',
+        'mark',
+        'customSockopt',
+        'dialerProxy',
+      }.contains(key)) {
+        _otherLosses = true;
+      }
+    }
+    if (options.isNotEmpty) proxy['sockopt'] = options;
   }
 
   void _readAmnezia(_Plan plan) {
@@ -599,7 +920,11 @@ class _XrayConversion {
       for (final rule in plan.rules) {
         if (_isCatchAll(rule)) break;
         final target = _ruleTarget(plan, rule);
-        final fields = _rulePredicates(rule, onLoss: () => _otherLosses = true);
+        final fields = _rulePredicates(
+          rule,
+          onLoss: () => _otherLosses = true,
+          onProtocols: target == null ? null : _recordProtocolUse,
+        );
         if (target == null || fields == null) {
           _otherLosses = true;
           continue;
@@ -644,6 +969,7 @@ const _ruleConditions = {
   'network',
   'source',
   'sourcePort',
+  'protocol',
 };
 const _ruleMetadata = {
   'type',
@@ -651,6 +977,7 @@ const _ruleMetadata = {
   'balancerTag',
   'ruleTag',
   'domainMatcher',
+  'remarks',
 };
 
 bool _isCatchAll(Map<String, Object?> rule) {
@@ -677,6 +1004,7 @@ class _Predicate {
 List<List<_Predicate>>? _rulePredicates(
   Map<String, Object?> rule, {
   void Function()? onLoss,
+  void Function(Set<String> protocols, Object? port)? onProtocols,
 }) {
   if (rule.keys.any(
     (key) => !_ruleConditions.contains(key) && !_ruleMetadata.contains(key),
@@ -691,6 +1019,13 @@ List<List<_Predicate>>? _rulePredicates(
     ('network', _networkPredicates),
     ('source', _sourcePredicates),
     ('sourcePort', _sourcePortPredicates),
+    (
+      'protocol',
+      (value) => _protocolPredicates(
+        value,
+        (protocols) => onProtocols?.call(protocols, rule['port']),
+      ),
+    ),
   ]) {
     final value = rule[entry.$1];
     if (value == null) continue;
@@ -827,6 +1162,24 @@ List<_Predicate> _networkPredicates(Object? value) => [
       _Predicate('NETWORK,${network.trim()}'),
 ];
 
+const _knownProtocols = {'http', 'tls', 'quic', 'bittorrent'};
+
+List<_Predicate> _protocolPredicates(
+  Object? value,
+  void Function(Set<String>)? onProtocols,
+) {
+  final names = <String>{};
+  final predicates = <_Predicate>[];
+  for (final protocol in _splitList(value)) {
+    final name = protocol.trim().toLowerCase();
+    if (!_knownProtocols.contains(name)) continue;
+    names.add(name);
+    predicates.add(_Predicate('PROTOCOL,$name'));
+  }
+  if (names.isNotEmpty) onProtocols?.call(names);
+  return predicates;
+}
+
 Map<String, Object?> _healthCheck(Map<String, Object?> config) {
   final burst = _asMap(config['burstObservatory']);
   final observatory = _asMap(config['observatory']);
@@ -844,7 +1197,8 @@ Map<String, Object?> _healthCheck(Map<String, Object?> config) {
         _positive(goDurationMilliseconds(ping?['timeout'])) ?? timeoutMs;
   } else {
     url =
-        _nonEmpty(observatory!['probeUrl']) ??
+        _nonEmpty(observatory!['probeURL']) ??
+        _nonEmpty(observatory['probeUrl']) ??
         'https://www.google.com/generate_204';
     intervalMs =
         _positive(goDurationMilliseconds(observatory['probeInterval'])) ??
@@ -907,15 +1261,22 @@ RegExp? _tryRegExp(String pattern) {
   }
 }
 
-String _uniqueName(String base, Set<String> taken) {
-  var name = base;
-  var suffix = 2;
-  while (taken.contains(name)) {
-    name = '$base $suffix';
-    suffix++;
+class _NameAllocator {
+  _NameAllocator(Iterable<String> reserved) : _taken = {...reserved};
+
+  final Set<String> _taken;
+  final _nextSuffix = <String, int>{};
+
+  String take(String base) {
+    if (_taken.add(base)) return base;
+    var suffix = _nextSuffix[base] ?? 2;
+    var name = '$base $suffix';
+    while (!_taken.add(name)) {
+      name = '$base ${++suffix}';
+    }
+    _nextSuffix[base] = suffix + 1;
+    return name;
   }
-  taken.add(name);
-  return name;
 }
 
 class _UnsupportedOutbound implements Exception {
@@ -1018,6 +1379,8 @@ Map<String, Object?>? _convertOutbound(Map<String, Object?> outbound) {
     'http' => _convertHttp(outbound, name),
     'socks' => _convertSocks(outbound, name),
     'wireguard' => _convertWireguardOutbound(outbound, name),
+    'hysteria' => _convertHysteria(outbound, name),
+    'masque' => _convertMasque(outbound, name),
     '' || 'freedom' || 'blackhole' || 'dns' => null,
     _ => throw _UnsupportedOutbound(
       SkippedNode(
@@ -1173,7 +1536,7 @@ Map<String, Object?>? _convertShadowsocks(
     final unsupported = stream.entries.any((entry) {
       final value = entry.value;
       return switch (entry.key) {
-        'network' =>
+        'network' || 'method' =>
           value != null && !const {'tcp', 'raw', ''}.contains(value.toString()),
         'security' =>
           value != null && !const {'none', ''}.contains(value.toString()),
@@ -1193,7 +1556,13 @@ Map<String, Object?>? _convertShadowsocks(
 }
 
 Map<String, Object?>? _convertHttp(Map<String, Object?> outbound, String name) {
-  final proxy = _fromServersList(outbound, name, 'http', credentialKey: null);
+  final proxy = _fromServersList(
+    outbound,
+    name,
+    'http',
+    credentialKey: null,
+    includeHeaders: true,
+  );
   if (proxy == null) return null;
   _applyStreamSettings(
     proxy,
@@ -1225,12 +1594,11 @@ Map<String, Object?>? _fromServersList(
   String type, {
   required String? credentialKey,
   String? extraKey,
+  bool includeHeaders = false,
 }) {
   final settings = outbound['settings'];
   if (settings is! Map<String, Object?>) return null;
-  final servers = _firstOf(settings['servers']);
-  if (servers == null) return null;
-
+  final servers = _firstOf(settings['servers']) ?? settings;
   final server = servers['address']?.toString();
   final port = _toInt(servers['port']);
   if (server == null || server.isEmpty || port == null) return null;
@@ -1258,14 +1626,575 @@ Map<String, Object?>? _fromServersList(
     }
   }
   final users = _firstOf(servers['users']);
-  if (users != null) {
-    final user = users['user']?.toString();
-    final pass = users['pass']?.toString();
-    if (user != null && user.isNotEmpty) proxy['username'] = user;
-    if (pass != null && pass.isNotEmpty) proxy['password'] = pass;
+  final user = users?['user']?.toString() ?? servers['user']?.toString();
+  final pass = users?['pass']?.toString() ?? servers['pass']?.toString();
+  if (user != null && user.isNotEmpty) proxy['username'] = user;
+  if (pass != null && pass.isNotEmpty) proxy['password'] = pass;
+  if (includeHeaders) {
+    final headers = _stringHeaders(servers['headers']);
+    if (headers.isNotEmpty) proxy['headers'] = headers;
   }
   return proxy;
 }
+
+Map<String, Object?>? _convertHysteria(
+  Map<String, Object?> outbound,
+  String name,
+) {
+  final settings = _asMap(outbound['settings']);
+  if (settings == null) return null;
+  final server =
+      _nonEmpty(settings['address']) ?? _nonEmpty(settings['server']);
+  final port = _toInt(settings['port']);
+  final version = _toInt(settings['version']);
+  if (server == null || port == null || version != 2) return null;
+
+  final stream = _asMap(outbound['streamSettings']);
+  final hysteria = _asMap(stream?['hysteriaSettings']);
+  if (hysteria == null || _toInt(hysteria['version']) != 2) return null;
+  final network =
+      stream?['network']?.toString() ?? stream?['method']?.toString() ?? '';
+  if (network.isNotEmpty && network != 'hysteria') {
+    throw _UnsupportedOutbound(
+      SkippedNode(
+        name: name.isEmpty ? server : name,
+        kind: 'hysteria',
+        reason: SkippedNodeReason.transport,
+      ),
+    );
+  }
+  final security = (stream?['security']?.toString() ?? '').toLowerCase();
+  if (security.isNotEmpty && security != 'none' && security != 'tls') {
+    throw _UnsupportedOutbound(
+      SkippedNode(
+        name: name.isEmpty ? server : name,
+        kind: 'hysteria',
+        reason: SkippedNodeReason.protocol,
+      ),
+      security: true,
+    );
+  }
+
+  final proxy = <String, Object?>{
+    'name': name.isEmpty ? server : name,
+    'type': 'hysteria2',
+    'server': server,
+    'port': port,
+    'udp': true,
+  };
+  final auth = _nonEmpty(hysteria['auth']);
+  if (auth != null) proxy['password'] = auth;
+  var losses = false;
+  final tls = _asMap(stream?['tlsSettings']);
+  if (tls != null) {
+    final sni = _nonEmpty(tls['serverName']);
+    if (sni != null) proxy['sni'] = sni;
+    if (tls['allowInsecure'] == true) proxy['skip-cert-verify'] = true;
+    final alpn = tls['alpn'];
+    if (alpn is List && alpn.every((entry) => entry is String)) {
+      if (alpn.isNotEmpty) proxy['alpn'] = alpn.cast<String>();
+    } else if (alpn != null) {
+      losses = true;
+    }
+    final pin = _nonEmpty(tls['pinnedPeerCertSha256']);
+    if (pin != null) proxy['fingerprint'] = pin;
+    final verifyName = _nonEmpty(tls['verifyPeerCertByName']);
+    if (verifyName != null) proxy['name-cert-verify'] = verifyName;
+    if (!xrayEchConfigValid(tls['echConfigList'])) {
+      throw _UnsupportedOutbound(
+        SkippedNode(
+          name: proxy['name']! as String,
+          kind: 'ech',
+          reason: SkippedNodeReason.protocol,
+        ),
+        security: true,
+      );
+    }
+    final ech = xrayEchOptions(tls['echConfigList']);
+    if (ech != null) proxy['ech-opts'] = ech;
+    // Mihomo's Hysteria2 TLS stack has no uTLS fingerprint selection.
+    if (_present(tls['fingerprint'])) losses = true;
+    for (final key in const [
+      'minVersion',
+      'maxVersion',
+      'cipherSuites',
+      'curvePreferences',
+      'disableSystemRoot',
+      'useSystemCA',
+      'enableSessionResumption',
+      'rejectUnknownSni',
+      'certificates',
+      'masterKeyLog',
+      'echSockopt',
+      'echServerKeys',
+    ]) {
+      if (_present(tls[key])) losses = true;
+    }
+  }
+
+  final finalmask = _asMap(stream?['finalmask']);
+  if (finalmask != null) {
+    final quic = _asMap(finalmask['quicParams']);
+    if (quic != null) {
+      final up = _nonEmpty(quic['brutalUp']);
+      final down = _nonEmpty(quic['brutalDown']);
+      if (up != null) proxy['up'] = up;
+      if (down != null) proxy['down'] = down;
+      final bbrProfile = _nonEmpty(quic['bbrProfile']);
+      if (bbrProfile != null) proxy['bbr-profile'] = bbrProfile;
+      for (final entry in quic.entries) {
+        if (entry.key == 'brutalUp' ||
+            entry.key == 'brutalDown' ||
+            entry.key == 'bbrProfile') {
+          continue;
+        }
+        if (entry.key == 'congestion' &&
+            const {
+              'bbr',
+              'brutal',
+              'force-brutal',
+            }.contains(entry.value.toString().toLowerCase())) {
+          continue;
+        }
+        if (entry.key == 'brutalDisableLossCompensation') {
+          losses = true;
+          continue;
+        }
+        if (_present(entry.value)) losses = true;
+      }
+    }
+    for (final entry in finalmask.entries) {
+      if (entry.key != 'quicParams' && _present(entry.value)) losses = true;
+    }
+  }
+
+  for (final key in const ['udpIdleTimeout', 'masquerade']) {
+    if (_present(hysteria[key])) losses = true;
+  }
+  if (applyXraySockopt(proxy, stream?['sockopt'])) losses = true;
+  if (losses) proxy['x-import-losses'] = true;
+  return proxy;
+}
+
+const _xrayMasqueDefaultDns = [
+  '1.1.1.1',
+  '1.0.0.1',
+  '2606:4700:4700::1111',
+  '2606:4700:4700::1001',
+];
+
+Map<String, Object?>? _convertMasque(
+  Map<String, Object?> outbound,
+  String name,
+) {
+  final settings = _asMap(outbound['settings']);
+  if (settings == null) return null;
+  final server = _nonEmpty(settings['address']);
+  final port = _toInt(settings['port']);
+  if (server == null || port == null || port < 1 || port > 65535) return null;
+
+  final stream = _asMap(outbound['streamSettings']) ?? const {};
+  final network =
+      stream['network']?.toString() ?? stream['method']?.toString() ?? '';
+  if (network.isNotEmpty && network != 'masque') {
+    throw _UnsupportedOutbound(
+      SkippedNode(
+        name: name.isEmpty ? server : name,
+        kind: 'masque',
+        reason: SkippedNodeReason.transport,
+      ),
+    );
+  }
+  if ((stream['security']?.toString() ?? '').toLowerCase() != 'tls') {
+    throw _UnsupportedOutbound(
+      SkippedNode(
+        name: name.isEmpty ? server : name,
+        kind: 'masque',
+        reason: SkippedNodeReason.protocol,
+      ),
+      security: true,
+    );
+  }
+
+  final masque = _asMap(stream['masqueSettings']);
+  final tls = _asMap(stream['tlsSettings']);
+  final warp = _asMap(masque?['warp']);
+  final hasWarp = warp != null;
+  if (_present(masque?['warp']) && !hasWarp) {
+    throw _UnsupportedOutbound(
+      SkippedNode(
+        name: name.isEmpty ? server : name,
+        kind: 'masque',
+        reason: SkippedNodeReason.transport,
+      ),
+    );
+  }
+
+  final privateKey = hasWarp
+      ? normalizeMasquePrivateKey(warp['privateKey'] ?? warp['private_key'])
+      : null;
+  final publicKey = hasWarp
+      ? normalizeMasquePublicKey(warp['publicKey'] ?? warp['public_key'])
+      : null;
+  final addresses = hasWarp ? masqueWarpAddresses(warp['address']) : null;
+  if (hasWarp &&
+      (privateKey == null || publicKey == null || addresses == null)) {
+    throw _UnsupportedOutbound(
+      SkippedNode(
+        name: name.isEmpty ? server : name,
+        kind: 'masque',
+        reason: SkippedNodeReason.transport,
+      ),
+      security: true,
+    );
+  }
+
+  final headers = <String, String>{};
+  final rawHeaders = masque?['headers'];
+  if (rawHeaders != null) {
+    if (rawHeaders is! Map) {
+      throw _UnsupportedOutbound(
+        SkippedNode(
+          name: name.isEmpty ? server : name,
+          kind: 'masque-auth',
+          reason: SkippedNodeReason.transport,
+        ),
+      );
+    }
+    for (final entry in rawHeaders.entries) {
+      final key = entry.key.toString();
+      final value = entry.value;
+      if (value is! String ||
+          !_validMasqueHeaderName(key) ||
+          !_validMasqueHeaderValue(value) ||
+          _reservedMasqueHeader(key)) {
+        throw _UnsupportedOutbound(
+          SkippedNode(
+            name: name.isEmpty ? server : name,
+            kind: 'masque-auth',
+            reason: SkippedNodeReason.transport,
+          ),
+        );
+      }
+      headers[key] = value;
+    }
+  }
+  final user = _nonEmpty(masque?['user']);
+  final pass = _nonEmpty(masque?['pass']);
+  if (user != null || pass != null) {
+    if (hasWarp ||
+        headers.keys.any((key) => key.toLowerCase() == 'authorization')) {
+      throw _UnsupportedOutbound(
+        SkippedNode(
+          name: name.isEmpty ? server : name,
+          kind: 'masque-auth',
+          reason: SkippedNodeReason.transport,
+        ),
+      );
+    }
+    headers['Authorization'] =
+        'Basic ${base64.encode(utf8.encode('${user ?? ''}:${pass ?? ''}'))}';
+  }
+
+  if (!xrayEchConfigValid(tls?['echConfigList']) ||
+      _present(tls?['echConfigList']) ||
+      _present(tls?['certificates']) ||
+      _present(tls?['pinnedPeerCertSha256']) ||
+      _present(tls?['verifyPeerCertByName']) ||
+      tls?['disableSystemRoot'] == true ||
+      tls?['useSystemCA'] == false ||
+      _present(tls?['minVersion']) ||
+      _present(tls?['maxVersion']) ||
+      _present(tls?['cipherSuites']) ||
+      _present(tls?['curvePreferences'])) {
+    // These change certificate verification, trust roots, or the TLS policy,
+    // and mihomo's MASQUE transport cannot enforce them.
+    throw _UnsupportedOutbound(
+      SkippedNode(
+        name: name.isEmpty ? server : name,
+        kind: 'masque-tls',
+        reason: SkippedNodeReason.transport,
+      ),
+      security: true,
+    );
+  }
+
+  final explicitHost = _nonEmpty(masque?['host']);
+  final host =
+      explicitHost ??
+      (hasWarp
+          ? 'cloudflareaccess.com'
+          : _nonEmpty(tls?['serverName']) ?? server);
+  final rawPath = _xrayMasquePath(
+    _nonEmpty(masque?['path']) ??
+        (hasWarp ? '/' : '/.well-known/masque/ip/%2A/%2A/'),
+  );
+  if (rawPath == null) {
+    throw _UnsupportedOutbound(
+      SkippedNode(
+        name: name.isEmpty ? server : name,
+        kind: 'masque-path',
+        reason: SkippedNodeReason.transport,
+      ),
+    );
+  }
+  final authority = explicitHost != null
+      ? _masqueVerbatimAuthority(explicitHost)
+      : _masqueAuthority(host, port);
+  if (authority == null) {
+    throw _UnsupportedOutbound(
+      SkippedNode(
+        name: name.isEmpty ? server : name,
+        kind: 'masque-host',
+        reason: SkippedNodeReason.transport,
+      ),
+    );
+  }
+  final uri = 'https://$authority$rawPath';
+
+  var losses = false;
+  final proxy = <String, Object?>{
+    'name': name.isEmpty ? server : name,
+    'type': 'masque',
+    'server': server,
+    'port': port,
+    'uri': uri,
+    'udp': true,
+    'remote-dns-resolve': true,
+    'dns': _masqueRemoteDns(settings['remoteDNS']),
+  };
+  if (hasWarp) {
+    proxy['private-key'] = privateKey;
+    proxy['public-key'] = publicKey;
+    proxy['ip'] = addresses!.ip;
+    proxy['ipv6'] = addresses.ipv6;
+  }
+  if (headers.isNotEmpty) proxy['headers'] = headers;
+
+  final sni = _nonEmpty(tls?['serverName']);
+  if (sni != null) {
+    proxy['sni'] = sni;
+  } else if (hasWarp && host != 'cloudflareaccess.com') {
+    proxy['sni'] = _masqueSniHost(host);
+  }
+  if (tls?['allowInsecure'] == true) proxy['skip-cert-verify'] = true;
+  final alpn = tls?['alpn'];
+  if (alpn is List && alpn.every((entry) => entry is String)) {
+    final values = alpn
+        .cast<String>()
+        .map((value) => value.toLowerCase())
+        .toSet();
+    if (!values.contains('h3')) {
+      if (values.contains('h2')) {
+        proxy['network'] = 'h2';
+      } else if (values.isNotEmpty) {
+        throw _UnsupportedOutbound(
+          SkippedNode(
+            name: name.isEmpty ? server : name,
+            kind: 'masque-tls',
+            reason: SkippedNodeReason.transport,
+          ),
+        );
+      }
+    }
+  } else if (alpn != null) {
+    losses = true;
+  }
+  for (final key in const [
+    'fingerprint',
+    'enableSessionResumption',
+    'rejectUnknownSni',
+    'masterKeyLog',
+    'echSockopt',
+    'echServerKeys',
+  ]) {
+    if (_present(tls?[key])) losses = true;
+  }
+
+  final finalmask = _asMap(stream['finalmask']);
+  if (finalmask != null) {
+    if (_present(finalmask['tcp']) || _present(finalmask['udp'])) losses = true;
+    final quic = _asMap(finalmask['quicParams']);
+    if (quic != null) {
+      final congestion = (quic['congestion']?.toString() ?? '').toLowerCase();
+      if (congestion == 'bbr') {
+        proxy['congestion-controller'] = 'bbr';
+      } else if (congestion == 'reno') {
+        proxy['congestion-controller'] = 'new_reno';
+      } else if (congestion.isNotEmpty) {
+        losses = true;
+      }
+      final bbrProfile = _nonEmpty(quic['bbrProfile']);
+      if (bbrProfile != null) proxy['bbr-profile'] = bbrProfile;
+      if (quic['disablePathMTUDiscovery'] == true) {
+        proxy['disable-mtu-discovery'] = true;
+      }
+      for (final entry in quic.entries) {
+        if (entry.key == 'congestion' ||
+            entry.key == 'bbrProfile' ||
+            entry.key == 'disablePathMTUDiscovery') {
+          continue;
+        }
+        if (_present(entry.value)) losses = true;
+      }
+    }
+    for (final entry in finalmask.entries) {
+      if (entry.key != 'tcp' &&
+          entry.key != 'udp' &&
+          entry.key != 'quicParams' &&
+          _present(entry.value)) {
+        losses = true;
+      }
+    }
+  }
+  if (_present(masque?['xmux'])) losses = true;
+  if (applyXraySockopt(proxy, stream['sockopt'])) losses = true;
+  if (losses) proxy['x-import-losses'] = true;
+  return proxy;
+}
+
+String? _xrayMasquePath(String path) {
+  final normalized = path
+      .replaceAll('{target}', '%2A')
+      .replaceAll('{ipproto}', '%2A')
+      .replaceAll('{?target,ipproto}', '?target=%2A&ipproto=%2A')
+      .replaceAll('{?ipproto,target}', '?ipproto=%2A&target=%2A')
+      .replaceAll('{&target,ipproto}', '&target=%2A&ipproto=%2A')
+      .replaceAll('{&ipproto,target}', '&ipproto=%2A&target=%2A')
+      .replaceAll('*', '%2A');
+  if (normalized.contains('{') ||
+      !normalized.startsWith('/') ||
+      !RegExp(r'^[\x21-\x7E]+$').hasMatch(normalized)) {
+    return null;
+  }
+  final parsed = Uri.tryParse(normalized);
+  if (parsed == null || parsed.hasFragment || parsed.path.isEmpty) {
+    return null;
+  }
+  return normalized;
+}
+
+String? _masqueAuthority(String host, int port) {
+  final value = host.trim();
+  if (value.isEmpty ||
+      !RegExp(r'^[\x21-\x7E]+$').hasMatch(value) ||
+      value.contains('://') ||
+      value.contains('/') ||
+      value.contains('?') ||
+      value.contains('#') ||
+      value.contains('@') ||
+      value.contains('\\') ||
+      value.contains('%')) {
+    return null;
+  }
+  final String candidate;
+  final colon = value.lastIndexOf(':');
+  if (value.startsWith('[')) {
+    candidate = 'https://$value';
+  } else if (colon > 0 && value.indexOf(':') == colon) {
+    if (int.tryParse(value.substring(colon + 1)) == null) return null;
+    candidate = 'https://$value';
+  } else if (value.contains(':')) {
+    candidate = 'https://[$value]';
+  } else {
+    candidate = 'https://$value';
+  }
+  final parsed = Uri.tryParse(candidate);
+  if (parsed == null ||
+      parsed.host.isEmpty ||
+      parsed.userInfo.isNotEmpty ||
+      parsed.hasFragment ||
+      parsed.path.isNotEmpty) {
+    return null;
+  }
+  if (value.startsWith('[')) {
+    return port == 443 ? value : '$value:$port';
+  }
+  if (colon > 0 && value.indexOf(':') == colon) {
+    return value;
+  }
+  if (value.contains(':')) {
+    return port == 443 ? '[$value]' : '[$value]:$port';
+  }
+  return port == 443 ? value : '$value:$port';
+}
+
+/// An explicit MASQUE host is the request authority verbatim; no dial port is appended.
+String? _masqueVerbatimAuthority(String host) {
+  final value = host.trim();
+  if (value.isEmpty ||
+      !RegExp(r'^[\x21-\x7E]+$').hasMatch(value) ||
+      value.contains('://') ||
+      value.contains('/') ||
+      value.contains('?') ||
+      value.contains('#') ||
+      value.contains('@') ||
+      value.contains('\\') ||
+      value.contains('%')) {
+    return null;
+  }
+  final parsed = Uri.tryParse('https://$value');
+  if (parsed == null ||
+      parsed.host.isEmpty ||
+      parsed.userInfo.isNotEmpty ||
+      parsed.hasFragment ||
+      parsed.path.isNotEmpty ||
+      parsed.hasQuery) {
+    return null;
+  }
+  return value;
+}
+
+String _masqueSniHost(String host) {
+  if (host.startsWith('[')) {
+    final end = host.indexOf(']');
+    if (end > 1) return host.substring(1, end);
+  }
+  final colon = host.lastIndexOf(':');
+  return colon > 0 && host.indexOf(':') == colon
+      ? host.substring(0, colon)
+      : host;
+}
+
+bool _validMasqueHeaderName(String value) =>
+    RegExp(r"^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$").hasMatch(value);
+
+bool _reservedMasqueHeader(String value) {
+  final lower = value.toLowerCase();
+  return const {
+        'host',
+        'capsule-protocol',
+        'connection',
+        'proxy-connection',
+        'keep-alive',
+        'transfer-encoding',
+        'upgrade',
+        'te',
+        'trailer',
+        'content-length',
+      }.contains(lower) ||
+      lower.startsWith(':');
+}
+
+bool _validMasqueHeaderValue(String value) =>
+    !value.contains('\r') && !value.contains('\n');
+
+List<String> _masqueRemoteDns(Object? value) {
+  if (value is List && value.isNotEmpty) {
+    return [
+      for (final entry in value)
+        if (entry.toString().trim().isNotEmpty) entry.toString().trim(),
+    ];
+  }
+  return _xrayMasqueDefaultDns;
+}
+
+const _xrayWireguardDefaultDns = [
+  '1.1.1.1',
+  '1.0.0.1',
+  '2606:4700:4700::1111',
+  '2606:4700:4700::1001',
+];
 
 Map<String, Object?>? _convertWireguardOutbound(
   Map<String, Object?> outbound,
@@ -1278,61 +2207,138 @@ Map<String, Object?>? _convertWireguardOutbound(
   final addressText = addressList is List
       ? [for (final entry in addressList) entry.toString()].join(',')
       : addressList?.toString();
-  if (secretKeyOf(settings) == null ||
-      addressText == null ||
-      addressText.isEmpty) {
+  final privateKey = _wireguardKey(settings['secretKey']);
+  if (privateKey == null) return null;
+  final address = addressText == null || addressText.isEmpty
+      ? <String, Object?>{'ip': '10.0.0.1', 'ipv6': 'fd59:7153:2388:b5fd::1'}
+      : splitWireguardAddresses(addressText);
+  if (address['ip']!.toString().isEmpty &&
+      address['ipv6']!.toString().isEmpty) {
     return null;
   }
-  final address = splitWireguardAddresses(addressText);
-  final secretKey = secretKeyOf(settings)!;
 
-  final peers = _firstOf(settings['peers']);
-  final multiplePeers =
-      settings['peers'] is List && (settings['peers'] as List).length > 1;
-  final publicKey = (peers?['publicKey'] ?? settings['publicKey'])?.toString();
-  final endpoint =
-      (peers?['endpoint'] ?? settings['endpoint'])?.toString() ?? '';
-  final presharedKey = (peers?['presharedKey'] ?? settings['presharedKey'])
-      ?.toString();
+  final rawPeers = settings['peers'];
+  final peers = rawPeers is List
+      ? [
+          for (final peer in rawPeers)
+            if (peer is Map<String, Object?>) peer,
+        ]
+      : <Map<String, Object?>>[if (settings['endpoint'] != null) settings];
+  if (peers.isEmpty) return null;
 
-  final split = splitHostPort(endpoint);
-  if (split == null) return null;
-  final (server, port) = split;
+  var losses = false;
+  int? keepAlive;
+  final peerList = <Map<String, Object?>>[];
+  for (final peer in peers) {
+    final endpoint =
+        (peer['endpoint'] ?? settings['endpoint'])?.toString() ?? '';
+    final split = splitHostPort(endpoint);
+    if (split == null) return null;
+    final (server, port) = split;
+    final publicKey = _wireguardKey(peer['publicKey'] ?? settings['publicKey']);
+    if (publicKey == null) return null;
+    final presharedKey = _wireguardKey(
+      peer['preSharedKey'] ??
+          peer['presharedKey'] ??
+          settings['preSharedKey'] ??
+          settings['presharedKey'],
+    );
+    final rawAllowed = peer['allowedIPs'] ?? settings['allowedIPs'];
+    final allowed = rawAllowed is List
+        ? [
+            for (final entry in rawAllowed)
+              if (entry.toString().trim().isNotEmpty) entry.toString().trim(),
+          ]
+        : const <String>[];
+    final reserved = _wireguardReserved(
+      settings['reserved'] ?? peer['reserved'],
+    );
+    final peerKeepAlive = _toInt(peer['keepAlive']);
+    if (peerKeepAlive != null && peerKeepAlive > 0) {
+      if (keepAlive == null) {
+        keepAlive = peerKeepAlive;
+      } else if (keepAlive != peerKeepAlive) {
+        losses = true;
+      }
+    }
+    peerList.add({
+      'server': server,
+      'port': port,
+      'public-key': publicKey,
+      'pre-shared-key': ?presharedKey,
+      'allowed-ips': allowed.isEmpty ? const ['0.0.0.0/0', '::/0'] : allowed,
+      'reserved': ?reserved,
+    });
+  }
 
-  final allowedIps = peers?['allowedIPs'] ?? settings['allowedIPs'];
-  final reserved = settings['reserved'] ?? peers?['reserved'];
-  final peer = <String, Object?>{
-    'server': server,
-    'port': port,
-    if ((publicKey ?? '').isNotEmpty) 'public-key': publicKey,
-    if ((presharedKey ?? '').isNotEmpty) 'pre-shared-key': presharedKey,
-    if (allowedIps is List && allowedIps.isNotEmpty)
-      'allowed-ips': [for (final entry in allowedIps) entry.toString()]
-    else
-      'allowed-ips': ['0.0.0.0/0', '::/0'],
-    if (reserved is List && reserved.isNotEmpty)
-      'reserved': [for (final entry in reserved) _toInt(entry) ?? 0],
+  final first = peerList.first;
+  final remoteDns = settings['remoteDNS'];
+  final dns = switch (remoteDns) {
+    final List<Object?> entries => [
+      for (final entry in entries)
+        if (entry.toString().trim().isNotEmpty) entry.toString().trim(),
+    ],
+    final String entries => [
+      for (final entry in entries.split(','))
+        if (entry.trim().isNotEmpty) entry.trim(),
+    ],
+    _ => const <String>[],
   };
-
+  final mtu = _toInt(settings['mtu']);
   return <String, Object?>{
-    'name': name.isEmpty ? server : name,
+    'name': name.isEmpty ? first['server']! as String : name,
     'type': 'wireguard',
-    'server': server,
-    'port': port,
-    'private-key': secretKey,
+    'server': first['server'],
+    'port': first['port'],
+    'private-key': privateKey,
     'ip': address['ip'],
     'ipv6': address['ipv6'],
-    if (_toInt(settings['mtu']) case final mtu? when mtu > 0) 'mtu': mtu,
-    if (_toInt(settings['workers']) case final workers? when workers > 0)
-      'workers': workers,
-    'peers': [peer],
+    'mtu': mtu != null && mtu > 0 ? mtu : 1420,
+    'peers': peerList,
     'udp': true,
-    if (multiplePeers) 'x-import-losses': true,
+    'persistent-keepalive': ?keepAlive,
+    'remote-dns-resolve': true,
+    'dns': dns.isEmpty ? _xrayWireguardDefaultDns : dns,
+    if (losses) 'x-import-losses': true,
   };
 }
 
-String? secretKeyOf(Map<String, Object?> settings) =>
-    settings['secretKey']?.toString();
+String? _wireguardKey(Object? value) {
+  final text = value?.toString().trim() ?? '';
+  if (text.isEmpty) return null;
+  final normalized = normalizeWireGuardKey(text);
+  final bytes = _tryBase64Bytes(normalized);
+  if (bytes == null || bytes.length != 32) return null;
+  return base64.encode(bytes);
+}
+
+List<int>? _wireguardReserved(Object? value) {
+  if (!_present(value)) return null;
+  if (value is List) {
+    final bytes = [
+      for (final entry in value)
+        if (_toInt(entry) case final byte? when byte >= 0 && byte <= 255)
+          byte
+        else
+          -1,
+    ];
+    return bytes.length == 3 && !bytes.contains(-1) ? bytes : null;
+  }
+  final bytes = _tryBase64Bytes(value.toString());
+  return bytes != null && bytes.length == 3 ? bytes : null;
+}
+
+List<int>? _tryBase64Bytes(String value) {
+  final compact = value.replaceAll(RegExp(r'\s'), '');
+  if (compact.isEmpty) return null;
+  final padded = compact.padRight((compact.length + 3) ~/ 4 * 4, '=');
+  final normalized = padded.replaceAll('-', '+').replaceAll('_', '/');
+  try {
+    return base64.decode(normalized);
+  } on FormatException {
+    return null;
+  }
+}
 
 void _applyStreamSettings(
   Map<String, Object?> proxy,
@@ -1367,7 +2373,10 @@ void _applyStreamSettings(
     );
   }
 
-  final network = streamSettings['network']?.toString() ?? 'tcp';
+  final network =
+      streamSettings['network']?.toString() ??
+      streamSettings['method']?.toString() ??
+      'tcp';
   if (applyXraySecurity(proxy, streamSettings, type: type)) {
     proxy['x-import-losses'] = true;
     proxy['x-security-loss'] = true;

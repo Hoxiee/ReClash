@@ -148,6 +148,12 @@ func compile(lock Lock, seen map[string]bool) (*compiled, []Problem) {
 		fail("exits", "at most %d", maxExits)
 	}
 	for i, exit := range lock.Exits {
+		if exit.Type == "group" {
+			if strings.TrimSpace(exit.Name) == "" || len(exit.Name) > maxExitName || !utf8.ValidString(exit.Name) || exit.Server != "" || exit.Port != 0 || exit.Route != "" {
+				fail("exits."+strconv.Itoa(i), "a group exit needs only its name")
+			}
+			continue
+		}
 		if strings.TrimSpace(exit.Type) == "" || strings.TrimSpace(exit.Server) == "" || exit.Port < 1 || exit.Port > 65535 {
 			fail("exits."+strconv.Itoa(i), "needs a type, a server and a port")
 		}
@@ -277,7 +283,7 @@ func (c *compiled) pick(env Env, udp bool) (C.Proxy, bool) {
 			if udp && !proxy.SupportUDP() {
 				continue
 			}
-			if env.Alive(proxy) {
+			if exit.Type == "group" || env.Alive(proxy) {
 				return proxy, true
 			}
 			if fallback == nil {
@@ -288,8 +294,13 @@ func (c *compiled) pick(env Env, udp bool) (C.Proxy, bool) {
 	return fallback, false
 }
 
-// Groups and built-ins never qualify: they could lead back to DIRECT.
 func candidates(all map[string]C.Proxy, exit Exit) []C.Proxy {
+	if exit.Type == "group" {
+		if proxy := all[exit.Name]; proxy != nil && isGroup(proxy) {
+			return []C.Proxy{proxy}
+		}
+		return nil
+	}
 	kind := normalType(exit.Type)
 	var byRoute, byName []C.Proxy
 	for name, proxy := range all {

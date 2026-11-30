@@ -53,7 +53,7 @@ To move a setting onto this path:
 
 Prefer update whenever Go has a setter for the setting, because an apply reloads the whole config.
 
-Site locks take their own live path: `CoreManager` sends the whole list through `setSiteLocks` on each change, never an
+Site locks take their own live path: `CoreManager` sends the active profile’s list and scope through `setSiteLocks` on each edit, never an
 apply, and a full apply carries it in `SetupParams.siteLocks` so the new config is claimed from its first connection.
 On Android the list also rides in the shared state, so the service's own applies keep it without the engine.
 

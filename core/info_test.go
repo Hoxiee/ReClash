@@ -18,6 +18,9 @@ func TestCoreInfoUsesRunningBinaryMetadata(t *testing.T) {
 	if info.Version != constant.Version || info.GoVersion != runtime.Version() {
 		t.Fatalf("unexpected versions: %+v", info)
 	}
+	if info.RainCoreVersion != rainCoreVersion || info.MihomoVersion != mihomoVersion {
+		t.Fatalf("unexpected core versions: %+v", info)
+	}
 	if info.Platform != runtime.GOOS || info.Architecture != runtime.GOARCH {
 		t.Fatalf("unexpected target: %+v", info)
 	}

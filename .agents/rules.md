@@ -91,7 +91,7 @@ alone. `test/lint/text_field_suggestions_test.dart` fails on `enableSuggestions:
 Flutter lengths are logical pixels, the unit Android calls dp. Comments, test names, docs and reports give them in dp,
 as in `48 dp`, never px: a reader takes px for physical pixels and misjudges the size by the device pixel ratio. Write
 "physical pixel" in full where the code really works in them, as the hairline snapping in
-`lib/ui/list_row_separator.dart` and the Win32 frame metrics in `plugins/window` do; raster image sizes in
+`plugins/prism_ui/lib/list_row_separator.dart` and the Win32 frame metrics in `plugins/window` do; raster image sizes in
 `tool/` and CSS under `site/` keep px. `test/lint/length_unit_test.dart` fails on a number followed by px in `lib/`
 and `test/`.
 
@@ -705,7 +705,8 @@ Localization source has three layers:
 - `arb/fragments/<feature>/intl_<locale>.arb` is the only place to add or change ReClash-owned messages.
 
 Run `dart run tool/assemble_l10n.dart` to produce the flat `arb/intl_<locale>.arb` files consumed by `intl_utils`, then
-run `dart run intl_utils:generate` to update `lib/l10n/`. Never edit assembled ARBs or generated Dart by hand. The
+run `dart run intl_utils:generate` to update `lib/l10n/`, then `dart run tool/l10n_imports.dart`, which points the
+generated facade at `material_ui` instead of the deprecated Flutter `material.dart` import. Never edit assembled ARBs or generated Dart by hand. The
 assembler rejects duplicate feature ownership and locale key mismatches; a fragment value deliberately overrides its
 upstream base, and a `null` message value deliberately removes a base key. Keep each key in the fragment for the feature
 that owns its behavior; do not create a global translation patch queue.

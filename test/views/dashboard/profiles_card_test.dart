@@ -5,6 +5,7 @@ import 'package:reclash/enum/enum.dart';
 import 'package:reclash/models/models.dart';
 import 'package:reclash/providers/providers.dart';
 import 'package:reclash/state.dart';
+import 'package:reclash/subscriptions/metadata/metadata.dart';
 import 'package:reclash/views/dashboard/layout.dart';
 import 'package:reclash/views/dashboard/style.dart';
 import 'package:reclash/views/dashboard/widgets/profile_detail.dart';
@@ -202,6 +203,45 @@ void main() {
     expect(find.text('42 GB / 100 GB'), findsOneWidget);
     expect(find.byTooltip('Update'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('an expired plan reads expired rather than no days left', (
+    tester,
+  ) async {
+    final expiry = DateTime.now().subtract(const Duration(days: 2));
+    setUpProfiles([
+      _profile(
+        1,
+        type: ProfileType.url,
+        info: SubscriptionInfo(expire: expiry.millisecondsSinceEpoch ~/ 1000),
+      ),
+    ]);
+    await pumpCard(tester);
+
+    expect(find.text('Expired'), findsOneWidget);
+    expect(find.textContaining('days left'), findsNothing);
+  });
+
+  testWidgets('a perpetual plan shows no end date', (tester) async {
+    final expiry = DateTime.now().add(const Duration(days: 365));
+    setUpProfiles([
+      _profile(
+        1,
+        type: ProfileType.url,
+        info: SubscriptionInfo(expire: expiry.millisecondsSinceEpoch ~/ 1000),
+      ).copyWith(
+        subscriptionSnapshot: SubscriptionSnapshot(
+          metadata: const SubscriptionMetadata({
+            'subscription.perpetual': true,
+          }),
+          receivedAt: DateTime.now(),
+        ),
+      ),
+    ]);
+    await pumpCard(tester);
+
+    expect(find.textContaining('days left'), findsNothing);
+    expect(find.text('Remote'), findsOneWidget);
   });
 
   testWidgets('a desktop card without a quota names where the profile is '

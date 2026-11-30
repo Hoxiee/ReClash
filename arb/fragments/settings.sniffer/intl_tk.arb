@@ -1,0 +1,5 @@
+{
+  "skipThreshold": "Geçirme çägi",
+  "skipThresholdDesc": "Başarnyksyz sniffleriň sany bu çäkden geçende salgyny geçir. -1 — hiç geçirme; ýadro boýunça 5.",
+  "bittorrentSnifferDesc": "Görkezilen portlarda BitTorrent el siknyşmasyny, uTP we UDP tracker paketlerini kesgitleýär."
+}

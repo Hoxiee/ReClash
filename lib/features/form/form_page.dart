@@ -40,10 +40,12 @@ class FormPage extends StatelessWidget {
       ),
       body: ListView(
         shrinkWrap: true,
-        padding: const EdgeInsets.symmetric(horizontal: 16).copyWith(
-          top: context.sectionsTopPadding,
-          bottom: 20 + context.bottomInset,
-        ),
+        padding:
+            const EdgeInsets.symmetric(horizontal: 16).copyWith(
+              top: context.sectionsTopPadding,
+              bottom: 20 + context.bottomInset,
+            ) +
+            context.bodyInsets,
         children: [
           ErrorBanner(message: error),
           ...children,

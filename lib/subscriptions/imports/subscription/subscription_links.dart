@@ -6,6 +6,7 @@ import 'package:crypto/crypto.dart';
 
 import '../config/amnezia_config.dart';
 import '../config/xray_fingerprint.dart';
+import '../config/xray_masque_keys.dart';
 import '../config/xray_security.dart';
 import '../routing/skipped_node.dart';
 import '../transport/xhttp.dart';
@@ -34,6 +35,7 @@ const shareLinkSchemes = [
   'tt',
   'wireguard',
   'wg',
+  'masque',
   'amneziawg',
   'awg',
   'vpn',
@@ -320,6 +322,7 @@ List<Map<String, Object?>> _parseUri(
     'hysteria' => _parseHysteria1(uri),
     'socks' || 'socks5' || 'socks5h' => _parseSocks(uri),
     'wireguard' || 'wg' => _parseWireguard(uri),
+    'masque' => _parseMasque(uri, onLoss: onLoss),
     'http' || 'https' => _parseHttpProxy(uri),
     _ => null,
   };
@@ -423,6 +426,100 @@ Map<String, Object?>? _parseHttpProxy(String uri) {
   };
 }
 
+Map<String, Object?>? _parseMasque(
+  String uri, {
+  required void Function() onLoss,
+}) {
+  final Uri link;
+  try {
+    link = Uri.parse(uri);
+  } on FormatException {
+    return null;
+  }
+  final params = <String, String>{
+    for (final entry in _splitQuery(link.query).entries)
+      entry.key.toLowerCase(): entry.value,
+  };
+  final endpoint =
+      params['endpoint'] ??
+      params['endpoint6'] ??
+      params['host'] ??
+      params['server'];
+  var server = link.host;
+  var port = link.hasPort ? link.port : 443;
+  if (endpoint != null && endpoint.isNotEmpty) {
+    final split = splitMasqueEndpoint(endpoint);
+    if (split == null) return null;
+    (server, port) = split;
+    if (params['endpoint'] != null && params['endpoint6'] != null) {
+      onLoss();
+    }
+  }
+  if (server.isEmpty || port < 1 || port > 65535) return null;
+
+  final privateRaw =
+      params['key'] ??
+      params['privatekey'] ??
+      params['private_key'] ??
+      _decodeComponent(link.userInfo);
+  final publicRaw =
+      params['peer'] ?? params['publickey'] ?? params['public_key'];
+  final addressText =
+      params['address'] ??
+      params['ip'] ??
+      [
+        params['addr'] ?? '',
+        params['addr6'] ?? '',
+      ].where((entry) => entry.isNotEmpty).join(',');
+  final privateKey = normalizeMasquePrivateKey(privateRaw);
+  final publicKey = normalizeMasquePublicKey(publicRaw);
+  final addresses = masqueWarpAddresses(addressText);
+  if (privateKey == null || publicKey == null || addresses == null) {
+    return null;
+  }
+
+  final proxy = <String, Object?>{
+    'name': _displayName(link.fragment).isEmpty
+        ? server
+        : _displayName(link.fragment),
+    'type': 'masque',
+    'server': server,
+    'port': port,
+    'private-key': privateKey,
+    'public-key': publicKey,
+    'ip': addresses.ip,
+    'ipv6': addresses.ipv6,
+    'udp': true,
+    'remote-dns-resolve': true,
+    'dns': const [
+      '1.1.1.1',
+      '1.0.0.1',
+      '2606:4700:4700::1111',
+      '2606:4700:4700::1001',
+    ],
+  };
+  final sni = params['sni'];
+  if (sni != null && sni.isNotEmpty) proxy['sni'] = sni;
+  final transport = (params['transport'] ?? '').toLowerCase();
+  if (transport == 'h2') {
+    proxy['network'] = 'h2';
+  } else if (transport.isNotEmpty && transport != 'h3' && transport != 'auto') {
+    return null;
+  }
+  if (params['insecure'] == '1' ||
+      params['insecure'] == 'true' ||
+      params['allowinsecure'] == '1' ||
+      params['allowinsecure'] == 'true') {
+    proxy['skip-cert-verify'] = true;
+  }
+  final mtu = int.tryParse(params['mtu'] ?? '');
+  if (mtu != null && mtu >= 1280 && mtu <= 65535) proxy['mtu'] = mtu;
+  for (final key in const ['cfdef', 'split', 'license', 'keepalive']) {
+    if (params.containsKey(key)) onLoss();
+  }
+  return proxy;
+}
+
 Map<String, Object?>? _parseWireguard(String uri) {
   final parts = _splitUserinfoUri(uri);
   if (parts == null) return null;
@@ -439,9 +536,9 @@ Map<String, Object?>? _parseWireguard(String uri) {
     'server': server,
     'port': port,
     if ((params['publickey'] ?? '').isNotEmpty)
-      'public-key': params['publickey'],
+      'public-key': normalizeWireGuardKey(params['publickey']!),
     if ((params['presharedkey'] ?? '').isNotEmpty)
-      'pre-shared-key': params['presharedkey'],
+      'pre-shared-key': normalizeWireGuardKey(params['presharedkey']!),
     'allowed-ips': allowedIps,
     'reserved': ?reserved,
   };
@@ -451,7 +548,7 @@ Map<String, Object?>? _parseWireguard(String uri) {
     'type': 'wireguard',
     'server': server,
     'port': port,
-    'private-key': privateKey,
+    'private-key': normalizeWireGuardKey(privateKey),
     'ip': '',
     'ipv6': '',
     if ((params['address'] ?? '').isNotEmpty)
@@ -1475,6 +1572,32 @@ _splitUserinfoUri(String uri, {bool requireUserinfo = true}) {
   return (server, port);
 }
 
+/// A MASQUE endpoint port is optional and an unbracketed IPv6 literal stays whole.
+(String, int)? splitMasqueEndpoint(String value) {
+  final endpoint = value.trim();
+  if (endpoint.isEmpty) return null;
+  if (endpoint.startsWith('[')) {
+    final close = endpoint.indexOf(']');
+    if (close <= 1) return null;
+    final server = endpoint.substring(1, close);
+    final rest = endpoint.substring(close + 1);
+    if (rest.isEmpty) return (server, 443);
+    if (!rest.startsWith(':')) return null;
+    final port = int.tryParse(rest.substring(1));
+    if (port == null || port < 1 || port > 65535) return null;
+    return (server, port);
+  }
+  final colon = endpoint.indexOf(':');
+  if (colon < 0) return (endpoint, 443);
+  if (endpoint.indexOf(':', colon + 1) >= 0) return (endpoint, 443);
+  final server = endpoint.substring(0, colon);
+  final port = int.tryParse(endpoint.substring(colon + 1));
+  if (server.isEmpty || port == null || port < 1 || port > 65535) {
+    return null;
+  }
+  return (server, port);
+}
+
 String _mihomoNetwork(String network) => switch (network) {
   'httpupgrade' => 'ws',
   'http' => 'h2',
@@ -1494,11 +1617,13 @@ const reservedProxyNames = <String>{
 };
 
 const _vlessVisionFlow = 'xtls-rprx-vision';
-const _vmessCiphers = {'auto', 'aes-128-gcm', 'chacha20-poly1305', 'none'};
+const _vmessCiphers = {'auto', 'aes-128-gcm', 'chacha20-poly1305'};
 final _portHopPattern = RegExp(r'^\d{1,5}(-\d{1,5})?(,\d{1,5}(-\d{1,5})?)*$');
 
 String sanitizeVmessCipher(String cipher) {
   final lower = cipher.toLowerCase();
+  // Xray parses an unknown or "none" VMess security as auto; emitting
+  // "none" makes mihomo send an UNKNOWN type the Xray inbound rejects.
   return _vmessCiphers.contains(lower) ? lower : 'auto';
 }
 
@@ -1856,10 +1981,14 @@ String emitProxiesConfig(
   List<Map<String, Object?>> groups = const [],
   List<String> rules = const [],
   List<String>? entries,
+  Map<String, Object?>? sniffer,
 }) {
   final buffer = StringBuffer()..writeln('proxies:');
   for (final proxy in proxies) {
     buffer.writeln('  - {${_emitMap(proxy)}}');
+  }
+  if (sniffer != null && sniffer.isNotEmpty) {
+    buffer.writeln('sniffer: {${_emitMap(sniffer)}}');
   }
 
   final claimed = <String>{

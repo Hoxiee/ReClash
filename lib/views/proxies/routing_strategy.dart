@@ -1,31 +1,45 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:collection/collection.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:reclash/common/common.dart';
 import 'package:reclash/enum/enum.dart';
 import 'package:reclash/features/form/form.dart';
 import 'package:reclash/models/models.dart';
+import 'package:reclash/pages/editor.dart';
 import 'package:reclash/providers/providers.dart';
 import 'package:reclash/ui/icons/icons.dart';
 import 'package:reclash/widgets/widgets.dart';
 import 'package:yaml/yaml.dart';
 
 import 'routing.dart';
+import 'routing_country.dart';
 
 const _hold = 'version: 1\nlevels:\n  - pick: hold\n';
 
-/// Whether [group]'s header opens its behaviour page rather than the legacy
-/// auto-routing sheet. A strategy or a selector the user can script owns the
-/// entry; a group the engine already drives keeps its sheet.
 bool watchGroupBehaviour(WidgetRef ref, Group group) {
-  final report = ref.watch(
-    rcxStatusStateProvider.select((status) => status?.strategies[group.name]),
+  final reported = ref.watch(
+    rcxStatusStateProvider.select(
+      (status) => status?.strategies.containsKey(group.name) == true,
+    ),
   );
-  if (report != null) return true;
-  if (ref.watch(rcxGroupProvider(group.name)) != null) return false;
-  return group.type == GroupType.Selector && ref.watch(canScriptGroupsProvider);
+  final saved = ref.watch(
+    currentRoutingLayerProvider.select(
+      (layer) =>
+          layer.localGroups.containsKey(group.name) ||
+          layer.strategies.containsKey(group.name),
+    ),
+  );
+  if (reported || saved) return true;
+  if (group.name == GroupName.GLOBAL.name ||
+      ref.watch(rcxGroupProvider(group.name)) != null) {
+    return false;
+  }
+  return scriptedGroupsVisible &&
+      ref.watch(appSettingProvider.select((s) => s.editScriptedGroups)) &&
+      ref.watch(canScriptGroupsProvider);
 }
 
 Future<void> showGroupBehaviour(BuildContext context, String group) {
@@ -33,22 +47,59 @@ Future<void> showGroupBehaviour(BuildContext context, String group) {
 }
 
 Future<void> showNewStrategyGroup(BuildContext context) {
-  return BaseNavigator.push<void>(context, const ScriptedGroupEditor());
+  return showFormSheet<void>(
+    context: context,
+    builder: (_) => const ScriptedGroupEditor(),
+  );
 }
 
-class _GroupBehaviourView extends ConsumerWidget {
+class _GroupBehaviourView extends ConsumerStatefulWidget {
   const _GroupBehaviourView({required this.group});
 
   final String group;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_GroupBehaviourView> createState() => _GroupBehaviourState();
+}
+
+class _GroupBehaviourState extends ConsumerState<_GroupBehaviourView> {
+  bool _pending = false;
+  String? _error;
+
+  Future<bool> _run(Future<bool> Function() work) async {
+    if (_pending) return false;
+    setState(() {
+      _pending = true;
+      _error = null;
+    });
+    try {
+      final applied = await work();
+      if (!applied && mounted) {
+        setState(() => _error = context.appLocalizations.rcxStrategyNotApplied);
+      }
+      return applied;
+    } catch (_) {
+      if (mounted) {
+        setState(() => _error = context.appLocalizations.rcxStrategyNotApplied);
+      }
+      return false;
+    } finally {
+      if (mounted) setState(() => _pending = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final group = widget.group;
     final l = context.appLocalizations;
     final status = ref.watch(rcxStatusStateProvider);
     final report = status?.strategies[group];
     final layer = ref.watch(currentRoutingLayerProvider);
     final local = layer.localGroups[group];
     final supported = ref.watch(canScriptGroupsProvider);
+    final profileId = ref.watch(
+      currentProfileProvider.select((profile) => profile?.id),
+    );
     final proxy = ref.watch(
       groupsProvider.select((state) => state.getGroup(group)),
     );
@@ -58,9 +109,7 @@ class _GroupBehaviourView extends ConsumerWidget {
     final active = report?.source ?? '';
     final automatic = active == 'user' && saved?.trim() == _hold.trim();
     Future<void> select(String? source) async {
-      if (!await action.setStrategy(group, source) && context.mounted) {
-        dialogs.showNotifier(l.rcxStrategyNotApplied);
-      }
+      await _run(() => action.setStrategy(group, source));
     }
 
     final issue = switch (report) {
@@ -78,12 +127,12 @@ class _GroupBehaviourView extends ConsumerWidget {
         message: TextSpan(text: l.rcxDeleteProfile(group)),
       );
       if (confirmed != true || !context.mounted) return;
-      final removed = await action.setLocalStrategyGroup(group, null, null);
+      final removed = await _run(
+        () => action.setLocalStrategyGroup(group, null, null),
+      );
       if (!context.mounted) return;
       if (removed) {
         Navigator.of(context).pop();
-      } else {
-        dialogs.showNotifier(l.rcxStrategyNotApplied);
       }
     }
 
@@ -95,12 +144,15 @@ class _GroupBehaviourView extends ConsumerWidget {
             glyph: AppGlyphs.delete,
             label: l.delete,
             danger: true,
-            onPressed: () => unawaited(delete()),
+            onPressed: _pending ? null : () => unawaited(delete()),
           ),
       ],
       body: ListView(
-        padding: EdgeInsets.fromLTRB(16, context.contentTopPadding, 16, 24),
+        padding:
+            EdgeInsets.fromLTRB(16, context.contentTopPadding, 16, 24) +
+            context.bodyInsets,
         children: [
+          ErrorBanner(message: _error ?? issue),
           if (supported)
             generateSection(
               title: l.rcxBehaviour,
@@ -135,26 +187,39 @@ class _GroupBehaviourView extends ConsumerWidget {
                       ? Text(l.rcxFromYours)
                       : null,
                   trailing: const DisclosureIndicator(),
-                  onTap: () async {
-                    final source = saved == null || saved.isEmpty
-                        ? await action.studio({
-                            'op': 'source',
-                            'kind': 'strategy',
-                            'group': group,
-                          })
-                        : null;
-                    if (!context.mounted) return;
-                    await BaseNavigator.push<void>(
-                      context,
-                      ScriptedGroupEditor(
-                        group: group,
-                        local: local,
-                        source: saved?.isNotEmpty == true
-                            ? saved
-                            : source?.text,
-                      ),
-                    );
-                  },
+                  onTap: _pending
+                      ? null
+                      : () async {
+                          String? text = saved;
+                          if (text == null || text.isEmpty) {
+                            final loaded = await _run(() async {
+                              final source = await action.studio({
+                                'op': 'source',
+                                'kind': 'strategy',
+                                'group': group,
+                              });
+                              text = source?.text;
+                              return source != null && source.errors.isEmpty;
+                            });
+                            if (!loaded) return;
+                          }
+                          if (!context.mounted) return;
+                          if (ref.read(currentProfileProvider)?.id !=
+                              profileId) {
+                            setState(
+                              () => _error = l.rcxStrategyProfileChanged,
+                            );
+                            return;
+                          }
+                          await showFormSheet<void>(
+                            context: context,
+                            builder: (_) => ScriptedGroupEditor(
+                              group: group,
+                              local: local,
+                              source: text,
+                            ),
+                          );
+                        },
                 ),
               if (legacy != null)
                 ListItem(
@@ -164,7 +229,6 @@ class _GroupBehaviourView extends ConsumerWidget {
                 ),
             ],
           ),
-          if (issue != null) ListFooter(text: issue),
         ],
       ),
     );
@@ -175,7 +239,7 @@ class _GroupBehaviourView extends ConsumerWidget {
       isSelected: selected,
       title: Text(label),
       trailing: selected ? const SelectionCheck() : null,
-      onPressed: selected ? null : select,
+      onPressed: selected || _pending ? null : select,
     );
   }
 }
@@ -193,22 +257,18 @@ class ScriptedGroupEditor extends ConsumerStatefulWidget {
 
 class _StrategyEditorState extends ConsumerState<ScriptedGroupEditor> {
   late final _name = TextEditingController(text: widget.group);
-  late final _members = TextEditingController(
-    text: widget.local?.members.join('\n'),
-  );
-  late final _providers = TextEditingController(
-    text: widget.local?.providers.join('\n'),
-  );
-  late final _source = TextEditingController(
-    text: widget.source?.isNotEmpty == true ? widget.source : _hold,
-  );
+  late List<String> _members = widget.local?.members ?? [];
+  late List<String> _providers = widget.local?.providers ?? [];
+  late String _source = widget.source?.isNotEmpty == true
+      ? widget.source!
+      : _hold;
 
   late final int? _profileId;
   late bool _includeAll;
   late bool _asText;
   late bool _showFilters;
   final _preferredName = TextEditingController();
-  final _excludedCountries = TextEditingController();
+  List<String> _excludedCountries = [];
   bool _lowestLatency = false;
   RcxStudioResult? _preview;
   bool _pending = false;
@@ -220,41 +280,30 @@ class _StrategyEditorState extends ConsumerState<ScriptedGroupEditor> {
   void initState() {
     super.initState();
     _profileId = ref.read(currentProfileProvider)?.id;
-    _asText = !_readSimpleSource();
+    _asText = !_readSimpleSource(_source);
     _includeAll = widget.local?.includeAll ?? widget.group == null;
     _showFilters =
-        _preferredName.text.isNotEmpty || _excludedCountries.text.isNotEmpty;
+        _preferredName.text.isNotEmpty || _excludedCountries.isNotEmpty;
   }
 
   @override
   void dispose() {
     _name.dispose();
-    _members.dispose();
-    _providers.dispose();
-    _source.dispose();
     _preferredName.dispose();
-    _excludedCountries.dispose();
     super.dispose();
   }
-
-  List<String> _lines(TextEditingController controller) => controller.text
-      .split('\n')
-      .map((line) => line.trim())
-      .where((line) => line.isNotEmpty)
-      .toSet()
-      .toList();
 
   Future<void> _apply({required bool save}) async {
     if (_pending) return;
     final group = _name.text.trim();
-    final source = _asText ? _source.text : _simpleSource();
+    final source = _source;
     FocusScope.of(context).unfocus();
     final spec = !_isLocal
         ? null
         : RcxLocalStrategyGroup(
             includeAll: _includeAll,
-            members: _includeAll ? const [] : _lines(_members),
-            providers: _includeAll ? const [] : _lines(_providers),
+            members: _includeAll ? const [] : _members,
+            providers: _includeAll ? const [] : _providers,
           );
     final action = ref.read(rcxRoutingActionProvider.notifier);
     final l = context.appLocalizations;
@@ -298,9 +347,7 @@ class _StrategyEditorState extends ConsumerState<ScriptedGroupEditor> {
     }
   }
 
-  bool _readSimpleSource() {
-    final input = widget.source;
-    if (input == null || input.isEmpty || input == _hold) return true;
+  bool _readSimpleSource(String input) {
     try {
       final root = loadYaml(input);
       if (root is! Map || root['levels'] is! List) return false;
@@ -310,12 +357,17 @@ class _StrategyEditorState extends ConsumerState<ScriptedGroupEditor> {
       final filter = level['match'];
       final exclude = root['exclude'];
       final countries = exclude is Map ? exclude['countries'] : null;
-      _excludedCountries.text = countries is List ? countries.join(' ') : '';
+      _excludedCountries = countries is List
+          ? countries.map((country) => country.toString()).toList()
+          : [];
       _preferredName.text = filter is Map
           ? filter['name-contains']?.toString() ?? ''
           : '';
       _lowestLatency = level['pick'] == 'latency';
-      return _simpleSource().trim() == input.trim();
+      return const DeepCollectionEquality().equals(
+        loadYaml(_simpleSource()),
+        root,
+      );
     } on YamlException {
       return false;
     }
@@ -323,11 +375,7 @@ class _StrategyEditorState extends ConsumerState<ScriptedGroupEditor> {
 
   String _simpleSource() {
     final preferred = _preferredName.text;
-    final excluded = _excludedCountries.text
-        .split(RegExp(r'[,\s]+'))
-        .where((country) => country.isNotEmpty)
-        .map((country) => country.toUpperCase())
-        .toList();
+    final excluded = _excludedCountries;
     final pick = _lowestLatency ? 'latency' : 'hold';
     return [
       'version: 1',
@@ -347,25 +395,72 @@ class _StrategyEditorState extends ConsumerState<ScriptedGroupEditor> {
     _error = null;
   });
 
-  Widget _field(
-    TextEditingController controller,
-    String label, {
-    int lines = 1,
-  }) {
-    return TextField(
-      controller: controller,
-      enabled: !_pending,
-      onChanged: _clearPreview,
-      minLines: lines,
-      maxLines: lines == 1 ? 1 : null,
-      decoration: InputDecoration(labelText: label),
+  Future<void> _editYaml() async {
+    final text = await BaseNavigator.push<String>(
+      context,
+      EditorPage(
+        title: context.appLocalizations.rcxStrategyYaml,
+        content: _source,
+        schema: EditorSchema.groupStrategy,
+        onSave: (context, _, content) async {
+          final text = await content.readText();
+          if (context.mounted) Navigator.of(context).pop(text);
+        },
+      ),
     );
+    if (!mounted || text == null || text == _source) return;
+    setState(() {
+      _source = text;
+      _asText = !_readSimpleSource(text);
+      _showFilters =
+          _preferredName.text.isNotEmpty || _excludedCountries.isNotEmpty;
+      _preview = null;
+      _error = null;
+    });
+  }
+
+  Future<void> _editNames({required bool providers}) async {
+    final names = await showInSheet<List<String>>(
+      context,
+      builder: (_) => ListEditView(
+        title: providers
+            ? context.appLocalizations.proxyProviders
+            : context.appLocalizations.rcxServers,
+        items: providers ? _providers : _members,
+        titleBuilder: (name) => EmojiText(name),
+        itemMaxLength: TextInputLimits.name,
+      ),
+    );
+    if (!mounted || names == null) return;
+    if (providers) {
+      _providers = names;
+    } else {
+      _members = names;
+    }
+    _clearPreview('');
+  }
+
+  Future<void> _pickCountries() async {
+    final countries = await pickCountries(
+      context,
+      selected: _excludedCountries,
+      groupName: widget.group,
+    );
+    if (!mounted || countries == null) return;
+    _excludedCountries = countries;
+    _changeSimpleSource('');
+  }
+
+  void _changeSimpleSource(String _) {
+    _source = _simpleSource();
+    _clearPreview('');
   }
 
   Widget _input(
     String title,
     TextEditingController controller, {
     String? hint,
+    ValueChanged<String>? onChanged,
   }) {
     return FormRow(
       title: title,
@@ -374,7 +469,9 @@ class _StrategyEditorState extends ConsumerState<ScriptedGroupEditor> {
         child: FormRowTextField(
           controller: controller,
           hintText: hint,
-          onChanged: _clearPreview,
+          autocorrect: false,
+          inputFormatters: TextInputLimits.limit(TextInputLimits.name),
+          onChanged: onChanged ?? _clearPreview,
         ),
       ),
     );
@@ -390,8 +487,23 @@ class _StrategyEditorState extends ConsumerState<ScriptedGroupEditor> {
           ? null
           : () {
               _lowestLatency = latency;
-              _clearPreview('');
+              _changeSimpleSource('');
             },
+    );
+  }
+
+  Widget _namesRow(
+    String title,
+    List<String> names, {
+    required bool providers,
+  }) {
+    return ListItem(
+      title: Text(title),
+      subtitle: names.isEmpty ? null : EmojiText(names.join(', '), maxLines: 2),
+      trailing: const DisclosureIndicator(),
+      onTap: _pending
+          ? null
+          : () => unawaited(_editNames(providers: providers)),
     );
   }
 
@@ -402,147 +514,134 @@ class _StrategyEditorState extends ConsumerState<ScriptedGroupEditor> {
     final filters = [
       if (_preferredName.text.isNotEmpty)
         l.rcxLadderNameHas(_preferredName.text),
-      if (_excludedCountries.text.isNotEmpty)
-        _excludedCountries.text.toUpperCase(),
+      ..._excludedCountries.map((code) => rcxCountryName(context, code)),
     ];
-    return CommonScaffold(
+    final errors = [
+      ?_error,
+      for (final issue in preview?.errors ?? const <RcxIssue>[]) issue.message,
+    ];
+    return FormPage(
       title: widget.group ?? l.rcxAddGroup,
-      menuItems: [
-        if (!_asText)
-          CommonPopupMenuItem(
-            label: l.rcxStrategyYaml,
-            onPressed: _pending
-                ? null
-                : () {
-                    _source.text = _simpleSource();
-                    setState(() => _asText = true);
-                  },
-          ),
+      saveLabel: widget.group == null ? l.rcxAddGroup : l.save,
+      saving: _pending,
+      error: errors.isEmpty ? null : errors.join('\n'),
+      onSave: _pending || _name.text.trim().isEmpty
+          ? null
+          : () => unawaited(_apply(save: true)),
+      actions: [
+        IconButtonData(
+          glyph: AppGlyphs.code,
+          tooltip: l.rcxStrategyYaml,
+          onPressed: _pending ? null : () => unawaited(_editYaml()),
+        ),
       ],
-      confirmationAction: IconButtonData(
-        glyph: AppGlyphs.check,
-        tooltip: widget.group == null ? l.rcxAddGroup : l.save,
-        isLoading: _pending,
-        onPressed: _pending || _name.text.trim().isEmpty
-            ? null
-            : () => unawaited(_apply(save: true)),
-      ),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 720),
-          child: ListView(
-            padding: EdgeInsets.fromLTRB(16, context.contentTopPadding, 16, 24),
-            children: [
-              if (widget.group == null)
-                generateSection(
-                  items: [_input(l.name, _name, hint: l.rcxCheckGroup)],
-                ),
-              if (_isLocal)
-                generateSection(
-                  title: l.rcxServers,
-                  footer: _includeAll ? null : l.rcxStrategyLines,
-                  items: [
-                    DecorationListItem(
-                      title: Text(l.rcxStrategyAllServers),
-                      trailing: Switch(
-                        value: _includeAll,
-                        onChanged: _pending
-                            ? null
-                            : (value) {
-                                _includeAll = value;
-                                _clearPreview('');
-                              },
-                      ),
-                    ),
-                    if (!_includeAll) ...[
-                      _field(_members, l.rcxServers, lines: 2),
-                      _field(_providers, l.proxyProviders, lines: 2),
-                    ],
-                  ],
-                ),
-              if (_asText)
-                _field(_source, 'YAML', lines: 6)
-              else
-                generateSection(
-                  title: l.rcxBehaviour,
-                  items: [
-                    _pick(l.rcxStrategyHold, false),
-                    _pick(l.rcxStrategyLowestLatency, true),
-                  ],
-                ),
-              if (!_asText)
-                generateSection(
-                  items: [
-                    DecorationListItem(
-                      title: Text(l.filter),
-                      subtitle: filters.isNotEmpty && !_showFilters
-                          ? Text(filters.join(' · '), maxLines: 2)
-                          : null,
-                      trailing: GlyphIcon(
-                        _showFilters
-                            ? AppGlyphs.chevronUp
-                            : AppGlyphs.chevronDown,
-                      ),
-                      onPressed: _pending
-                          ? null
-                          : () {
-                              setState(() => _showFilters = !_showFilters);
-                            },
-                    ),
-                    if (_showFilters) ...[
-                      _input(
-                        l.rcxStrategyPreferNames,
-                        _preferredName,
-                        hint: '*',
-                      ),
-                      _input(
-                        l.rcxLadderExceptCountries,
-                        _excludedCountries,
-                        hint: 'RU',
-                      ),
-                    ],
-                  ],
-                ),
-              if (_error case final error?) ListFooter(text: error),
-              if (preview != null) ...[
-                for (final issue in preview.errors)
-                  ListFooter(text: issue.message),
-                for (final (index, members) in preview.strategyLevels.indexed)
-                  generateSection(
-                    title: l.rcxLadderStep(index + 1),
-                    footer: l.rcxLadderFits(members.length),
-                    items: [
-                      if (members.isNotEmpty)
-                        ListItem(
-                          title: Text(members.take(3).join(', '), maxLines: 2),
-                          trailing: const DisclosureIndicator(),
-                          onTap: () => unawaited(
-                            BaseNavigator.push<void>(
-                              context,
-                              _StrategyMembers(
-                                title: l.rcxLadderStep(index + 1),
-                                names: members,
-                              ),
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
-              ],
-              if (_showFilters ||
-                  filters.isNotEmpty ||
-                  _asText ||
-                  !_includeAll && _isLocal)
-                TextButton(
-                  onPressed: _pending
+      children: [
+        if (widget.group == null)
+          generateSection(
+            items: [_input(l.name, _name, hint: l.rcxCheckGroup)],
+          ),
+        if (_isLocal)
+          generateSection(
+            title: l.rcxServers,
+            items: [
+              FormRow(
+                title: l.rcxStrategyAllServers,
+                trailing: CommonSwitch(
+                  value: _includeAll,
+                  onChanged: _pending
                       ? null
-                      : () => unawaited(_apply(save: false)),
-                  child: Text(l.preview),
+                      : (value) {
+                          _includeAll = value;
+                          _clearPreview('');
+                        },
                 ),
+              ),
+              if (!_includeAll) ...[
+                _namesRow(l.rcxServers, _members, providers: false),
+                _namesRow(l.proxyProviders, _providers, providers: true),
+              ],
             ],
           ),
+        generateSection(
+          title: l.rcxBehaviour,
+          items: _asText
+              ? [
+                  ListItem(
+                    title: Text(l.rcxStrategyYaml),
+                    trailing: const DisclosureIndicator(),
+                    onTap: _pending ? null : () => unawaited(_editYaml()),
+                  ),
+                ]
+              : [
+                  _pick(l.rcxStrategyHold, false),
+                  _pick(l.rcxStrategyLowestLatency, true),
+                ],
         ),
-      ),
+        if (!_asText)
+          generateSection(
+            items: [
+              DecorationListItem(
+                title: Text(l.filter),
+                subtitle: filters.isNotEmpty && !_showFilters
+                    ? Text(filters.join(' · '), maxLines: 2)
+                    : null,
+                trailing: GlyphIcon(
+                  _showFilters ? AppGlyphs.chevronUp : AppGlyphs.chevronDown,
+                ),
+                onPressed: _pending
+                    ? null
+                    : () => setState(() => _showFilters = !_showFilters),
+              ),
+              if (_showFilters) ...[
+                _input(
+                  l.rcxStrategyPreferNames,
+                  _preferredName,
+                  hint: l.optional,
+                  onChanged: _changeSimpleSource,
+                ),
+                ListItem(
+                  title: Text(l.rcxLadderExceptCountries),
+                  subtitle: Text(
+                    _excludedCountries.isEmpty
+                        ? l.optional
+                        : _excludedCountries
+                              .map((code) => rcxCountryName(context, code))
+                              .join(', '),
+                    maxLines: 2,
+                  ),
+                  trailing: const DisclosureIndicator(),
+                  onTap: _pending ? null : () => unawaited(_pickCountries()),
+                ),
+              ],
+            ],
+          ),
+        TextButton(
+          onPressed: _pending ? null : () => unawaited(_apply(save: false)),
+          child: Text(l.preview),
+        ),
+        if (preview != null)
+          for (final (index, members) in preview.strategyLevels.indexed)
+            generateSection(
+              title: l.rcxLadderStep(index + 1),
+              footer: l.rcxLadderFits(members.length),
+              items: [
+                if (members.isNotEmpty)
+                  ListItem(
+                    title: EmojiText(members.take(3).join(', '), maxLines: 2),
+                    trailing: const DisclosureIndicator(),
+                    onTap: () => unawaited(
+                      BaseNavigator.push<void>(
+                        context,
+                        _StrategyMembers(
+                          title: l.rcxLadderStep(index + 1),
+                          names: members,
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+      ],
     );
   }
 }
@@ -558,7 +657,9 @@ class _StrategyMembers extends StatelessWidget {
     return CommonScaffold(
       title: title,
       body: ListView.builder(
-        padding: EdgeInsets.fromLTRB(16, context.contentTopPadding, 16, 24),
+        padding:
+            EdgeInsets.fromLTRB(16, context.contentTopPadding, 16, 24) +
+            context.bodyInsets,
         itemCount: names.length,
         itemBuilder: (_, index) => ListItem(title: EmojiText(names[index])),
       ),

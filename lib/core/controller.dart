@@ -486,16 +486,19 @@ class CoreController {
   Future<OutboundIpResult?> outboundIp(OutboundIpParams params) async =>
       sandbox?.outboundIp(params) ?? _interface.outboundIp(params);
 
-  Future<SiteLockReport?> setSiteLocks(List<SiteLock> locks) =>
-      _interface.setSiteLocks(locks);
+  Future<SiteLockReport?> setSiteLocks(
+    List<SiteLock> locks, {
+    String? profileScope,
+  }) => _interface.setSiteLocks(locks, profileScope: profileScope);
 
-  Future<SiteLockReport?> siteLockStatus() => _interface.siteLockStatus();
+  Future<SiteLockReport?> siteLockStatus({String? profileScope}) =>
+      _interface.siteLockStatus(profileScope: profileScope);
 
   Future<SiteLockPolicy?> siteLockPolicy({String known = ''}) =>
       _interface.siteLockPolicy(known: known);
 
-  Future<List<SiteLockExitCandidate>?> siteLockExits() =>
-      _interface.siteLockExits();
+  Future<List<SiteLockExitCandidate>?> siteLockExits({String? profileScope}) =>
+      _interface.siteLockExits(profileScope: profileScope);
 
   Future<List<ServiceCheckItem>> serviceCheck(
     ServiceCheckParams params,

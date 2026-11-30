@@ -112,13 +112,16 @@ mixin CoreInterface {
 
   Future<OutboundIpResult?> outboundIp(OutboundIpParams params);
 
-  Future<SiteLockReport?> setSiteLocks(List<SiteLock> locks);
+  Future<SiteLockReport?> setSiteLocks(
+    List<SiteLock> locks, {
+    String? profileScope,
+  });
 
-  Future<SiteLockReport?> siteLockStatus();
+  Future<SiteLockReport?> siteLockStatus({String? profileScope});
 
   Future<SiteLockPolicy?> siteLockPolicy({String known = ''});
 
-  Future<List<SiteLockExitCandidate>?> siteLockExits();
+  Future<List<SiteLockExitCandidate>?> siteLockExits({String? profileScope});
 
   Future<bool> startSpeedTest(
     SpeedTestSettings settings, {
@@ -1004,18 +1007,24 @@ abstract class CoreHandlerInterface with CoreInterface {
   }
 
   @override
-  Future<SiteLockReport?> setSiteLocks(List<SiteLock> locks) async {
+  Future<SiteLockReport?> setSiteLocks(
+    List<SiteLock> locks, {
+    String? profileScope,
+  }) async {
     final data = await _invokeMethod<Map<String, dynamic>>(
       method: CoreMethod.setSiteLocks,
-      arguments: siteLocksToCore(locks),
+      arguments: profileScope == null
+          ? siteLocksToCore(locks)
+          : {'profileScope': profileScope, 'locks': siteLocksToCore(locks)},
     );
     return data == null ? null : SiteLockReport.fromJson(data);
   }
 
   @override
-  Future<SiteLockReport?> siteLockStatus() async {
+  Future<SiteLockReport?> siteLockStatus({String? profileScope}) async {
     final data = await _invokeMethod<Map<String, dynamic>>(
       method: CoreMethod.siteLockStatus,
+      arguments: profileScope,
     );
     return data == null ? null : SiteLockReport.fromJson(data);
   }
@@ -1030,9 +1039,12 @@ abstract class CoreHandlerInterface with CoreInterface {
   }
 
   @override
-  Future<List<SiteLockExitCandidate>?> siteLockExits() async {
+  Future<List<SiteLockExitCandidate>?> siteLockExits({
+    String? profileScope,
+  }) async {
     final data = await _invokeMethod<List<dynamic>>(
       method: CoreMethod.siteLockExits,
+      arguments: profileScope,
     );
     return data
         ?.map(

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+export 'package:prism_ui/builder.dart' show MemoBuilder;
 
 typedef WidthWidgetBuilder =
     Widget Function(BuildContext context, double width);

@@ -394,8 +394,8 @@ void main() {
     final separator = paints
       ..something(
         (method, arguments) =>
-            method == #drawRect &&
-            (arguments[1] as Paint).color.toARGB32() == color.toARGB32(),
+            method == #drawLine &&
+            (arguments[2] as Paint).color.toARGB32() == color.toARGB32(),
       );
     expect(tester.renderObject(rows.first), separator);
     expect(tester.renderObject(rows.last), isNot(separator));

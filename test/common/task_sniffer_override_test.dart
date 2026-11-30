@@ -62,6 +62,24 @@ void main() {
     expect(sniffer['skip-domain'], ['keep.me']);
   });
 
+  test('overrides the skip threshold and keeps an unselected one', () async {
+    final overridden = await _snifferOf(
+      rawConfig: {'sniffer': jsonDecode('{"skip-threshold": -1}')},
+      overrides: const ProfileOverrides(
+        sniffer: Sniffer(skipThreshold: 9),
+        snifferOverrideKeys: {SnifferOverrideKey.skipThreshold},
+      ),
+    );
+
+    expect(overridden!['skip-threshold'], 9);
+
+    final kept = await _snifferOf(
+      rawConfig: {'sniffer': jsonDecode('{"skip-threshold": -1}')},
+    );
+
+    expect(kept!['skip-threshold'], -1);
+  });
+
   test(
     'an overridden protocol replaces the profile entry of any case',
     () async {

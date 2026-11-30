@@ -24,6 +24,7 @@ bool _atAddress(SiteLockExit exit, SiteLockExitCandidate candidate) =>
 
 bool _sameDefinition(SiteLockExit exit, SiteLockExitCandidate candidate) {
   if (_kind(exit.type) != _kind(candidate.type)) return false;
+  if (exit.type == 'group') return candidate.names.contains(exit.name);
   if (exit.route.isNotEmpty) return exit.route == candidate.route;
   return _atAddress(exit, candidate);
 }
@@ -67,12 +68,14 @@ class SiteLockExitRow extends StatelessWidget {
     required this.name,
     this.subtitle,
     this.selected = false,
+    this.isGroup = false,
     this.onPressed,
   });
 
   final String name;
   final String? subtitle;
   final bool selected;
+  final bool isGroup;
   final VoidCallback? onPressed;
 
   @override
@@ -81,9 +84,11 @@ class SiteLockExitRow extends StatelessWidget {
     return DecorationListItem(
       isSelected: selected,
       onPressed: onPressed,
-      leading: ShapeFlag(code: countryOfHopName(name), size: 32),
+      leading: isGroup
+          ? const GlyphIcon(AppGlyphs.layers)
+          : ShapeFlag(code: countryOfHopName(name), size: 32),
       title: EmojiText(
-        serverTitle(name),
+        isGroup ? name : serverTitle(name),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
       ),
@@ -186,12 +191,14 @@ class _ExitPickerState extends State<_ExitPicker> {
         for (final (exit, candidate) in resolved)
           () => candidate == null
               ? SiteLockExitRow(
+                  isGroup: exit.type == 'group',
                   name: siteLockExitLabel(exit),
                   subtitle: l.siteLockExitMissing,
                   selected: true,
                   onPressed: () => _drop(exit),
                 )
               : SiteLockExitRow(
+                  isGroup: candidate.type == 'group',
                   name: candidate.names.first,
                   subtitle: _subtitle(l, candidate),
                   selected: true,
@@ -199,20 +206,25 @@ class _ExitPickerState extends State<_ExitPicker> {
                 ),
       ]);
     }
-    section(l.siteLockExitsAll, [
-      for (final candidate in shown)
-        () {
-          final selected = chosen.contains(candidate);
-          return SiteLockExitRow(
-            name: candidate.names.first,
-            subtitle: _subtitle(l, candidate),
-            selected: selected,
-            onPressed: selected || !full
-                ? () => _toggle(candidate, selected)
-                : null,
-          );
-        },
-    ]);
+    for (final group in [true, false]) {
+      section(group ? l.proxyGroup : l.siteLockExitsAll, [
+        for (final candidate in shown.where(
+          (c) => (c.type == 'group') == group,
+        ))
+          () {
+            final selected = chosen.contains(candidate);
+            return SiteLockExitRow(
+              isGroup: group,
+              name: candidate.names.first,
+              subtitle: _subtitle(l, candidate),
+              selected: selected,
+              onPressed: selected || !full
+                  ? () => _toggle(candidate, selected)
+                  : null,
+            );
+          },
+      ]);
+    }
     return CommonScaffold(
       title: l.siteLockExitsTitle,
       confirmationAction: IconButtonData(
@@ -226,7 +238,7 @@ class _ExitPickerState extends State<_ExitPicker> {
             SliverPadding(
               padding: EdgeInsets.fromLTRB(
                 16,
-                context.sectionsTopPadding + 8,
+                context.contentTopPadding + 8,
                 16,
                 0,
               ),
@@ -239,7 +251,14 @@ class _ExitPickerState extends State<_ExitPicker> {
               ),
             ),
           SliverPadding(
-            padding: EdgeInsets.fromLTRB(16, 0, 16, 20 + context.bottomInset),
+            padding: EdgeInsets.fromLTRB(
+              16,
+              candidates.length < sheetSearchMinItemCount
+                  ? context.sectionsTopPadding
+                  : 0,
+              16,
+              20 + context.bottomInset,
+            ),
             sliver: entries.isEmpty
                 ? SliverToBoxAdapter(
                     child: ListFooter(text: l.siteLockExitsNoMatch),

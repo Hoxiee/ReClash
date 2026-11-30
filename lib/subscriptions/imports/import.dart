@@ -144,16 +144,22 @@ SubscriptionImportResult _convert(Uint8List input, {required bool encrypted}) {
       _ => null,
     };
     if (converted == null) {
-      final skipped =
-          format == SubscriptionFormat.shareLinks ||
-              format == SubscriptionFormat.amnezia
-          ? probeUnsupportedShareLinks(content)
-          : const <SkippedNode>[];
-      if (skipped.isNotEmpty) {
+      final skipped = switch (format) {
+        SubscriptionFormat.shareLinks ||
+        SubscriptionFormat.amnezia => probeUnsupportedShareLinks(content),
+        SubscriptionFormat.xray => probeUnsupportedXrayConfigValue(json),
+        _ => const <SkippedNode>[],
+      };
+      final reportable = format == SubscriptionFormat.xray
+          ? skipped
+                .where((node) => node.reason != SkippedNodeReason.protocol)
+                .toList(growable: false)
+          : skipped;
+      if (reportable.isNotEmpty) {
         return SubscriptionImportResult(
           bytes: Uint8List.fromList(input),
           format: format,
-          summary: _lossSummary(skipped, const []),
+          summary: _lossSummary(reportable, _ignoredSections(format, json)),
         );
       }
       throw const SubscriptionImportException('Recognized import is invalid');
@@ -251,6 +257,8 @@ SubscriptionFormat _detectFormat(String content, Object? json, Object? yaml) {
                 'socks',
                 'http',
                 'wireguard',
+                'hysteria',
+                'masque',
                 'freedom',
                 'blackhole',
                 'dns',

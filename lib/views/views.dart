@@ -1,14 +1,12 @@
 export 'about.dart';
 export 'access.dart';
 export 'backup_and_restore.dart';
-export 'connection/connections.dart';
 export 'connection/requests.dart';
 export 'dashboard/dashboard.dart';
 export 'dashboard/simple/simple_dashboard.dart' show DashboardPage;
 export 'developer.dart';
 export 'donate.dart';
 export 'disclaimer.dart';
-export 'dns_queries.dart';
 export 'logs.dart';
 export 'profiles/profiles.dart';
 export 'proxies/proxies.dart';

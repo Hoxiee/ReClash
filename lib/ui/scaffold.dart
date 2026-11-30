@@ -84,6 +84,10 @@ class CommonScaffold extends StatefulWidget {
   /// Shown searching or not and never folded; the first two share a button
   /// group and any after them stand alone.
   final List<IconButtonData> selectionActions;
+
+  /// A bar of the page's own under the app bar, such as its segments and
+  /// filters, which scrolls away with nothing.
+  final Widget? header;
   final OnKeywordsUpdateCallback? onKeywordsUpdate;
   final bool? resizeToAvoidBottomInset;
   final VoidCallback? backAction;
@@ -107,6 +111,7 @@ class CommonScaffold extends StatefulWidget {
     this.searchActions = const [],
     this.searchInBar = false,
     this.selectionActions = const [],
+    this.header,
     this.primaryAction,
     this.iconActions = const [],
     this.menuItems = const [],
@@ -1073,6 +1078,8 @@ class CommonScaffoldState extends State<CommonScaffold>
         valueListenable: _keywordsNotifier,
         builder: (context, keywords, _) {
           final hasKeywords = keywords.isNotEmpty;
+          final header = widget.header;
+          final hasHeader = header != null;
           final barInset = MediaQuery.paddingOf(context).top;
           final overlap = barFloats
               ? barInset
@@ -1092,13 +1099,21 @@ class CommonScaffoldState extends State<CommonScaffold>
                     onDeleted: _deleteKeyword,
                   ),
                 ),
+              if (hasHeader)
+                Padding(
+                  padding: EdgeInsets.only(
+                    top: hasKeywords ? 0 : overlap + 4,
+                    bottom: 8,
+                  ),
+                  child: header,
+                ),
               Flexible(
                 fit: hugsContent ? FlexFit.loose : FlexFit.tight,
                 child: MediaQuery.removePadding(
                   context: context,
-                  removeTop: hasKeywords,
+                  removeTop: hasKeywords || hasHeader,
                   child: FloatingBarScope(
-                    inset: hasKeywords ? 0 : overlap,
+                    inset: hasKeywords || hasHeader ? 0 : overlap,
                     child: sortableBody,
                   ),
                 ),
@@ -1106,9 +1121,9 @@ class CommonScaffoldState extends State<CommonScaffold>
             ],
           );
           return TopInsetScope(
-            inset: hasKeywords ? 0 : TopInsetScope.of(context),
+            inset: hasKeywords || hasHeader ? 0 : TopInsetScope.of(context),
             child: FloatingBarScope(
-              inset: overlap,
+              inset: hasKeywords || hasHeader ? 0 : overlap,
               child: overlap > 0
                   ? _FocusClearOfBar(inset: overlap, child: content)
                   : content,

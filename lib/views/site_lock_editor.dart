@@ -84,26 +84,43 @@ List<SiteLock> withSiteLock(List<SiteLock> locks, SiteLock edited) =>
 
 enum _Field { match, exits }
 
-/// Edits [lock] in a form sheet; null when the user backs out.
+/// Edits [lock] in the sheet it was opened from, or in a form sheet of its
+/// own; null when the user backs out.
 Future<SiteLock?> showSiteLockEditor(
   BuildContext context,
   SiteLock lock, {
   required bool isNew,
+  int? profileId,
 }) {
+  final inSheet = isSheetPage(context);
+  final form = _SiteLockForm(
+    lock: lock,
+    isNew: isNew,
+    profileId: profileId,
+    pushedInSheet: inSheet,
+  );
+  if (inSheet) {
+    return showInSheet<SiteLock>(context, builder: (_) => form);
+  }
   return showFormSheet<SiteLock>(
     context: context,
     props: nestedPagedSheetProps,
-    builder: (_) => NestedPagedSheet(
-      builder: (_) => _SiteLockForm(lock: lock, isNew: isNew),
-    ),
+    builder: (_) => NestedPagedSheet(builder: (_) => form),
   );
 }
 
 class _SiteLockForm extends ConsumerStatefulWidget {
-  const _SiteLockForm({required this.lock, required this.isNew});
+  const _SiteLockForm({
+    required this.lock,
+    required this.isNew,
+    required this.profileId,
+    required this.pushedInSheet,
+  });
 
+  final int? profileId;
   final SiteLock lock;
   final bool isNew;
+  final bool pushedInSheet;
 
   @override
   ConsumerState<_SiteLockForm> createState() => _SiteLockFormState();
@@ -140,9 +157,12 @@ class _SiteLockFormState extends ConsumerState<_SiteLockForm> {
 
   Future<void> _loadCandidates() async {
     List<SiteLockExitCandidate>? found;
-    if (ref.read(coreStatusProvider) == CoreStatus.connected) {
+    if (ref.read(currentProfileIdProvider) == widget.profileId &&
+        ref.read(coreStatusProvider) == CoreStatus.connected) {
       try {
-        found = await ref.read(coreHandlerProvider).siteLockExits();
+        found = await ref
+            .read(coreHandlerProvider)
+            .siteLockExits(profileScope: routingProfileScope(widget.profileId));
       } catch (_) {
         found = null;
       }
@@ -190,11 +210,17 @@ class _SiteLockFormState extends ConsumerState<_SiteLockForm> {
     });
     if (_error != null) return;
     final edited = _draft;
-    if (ref.read(coreStatusProvider) == CoreStatus.connected) {
+    if (ref.read(currentProfileIdProvider) == widget.profileId &&
+        ref.read(coreStatusProvider) == CoreStatus.connected) {
       setState(() => _saving = true);
       final report = await ref
           .read(siteLockReportStateProvider.notifier)
-          .push(withSiteLock(ref.read(siteLocksProvider), edited));
+          .push(
+            withSiteLock(
+              ref.read(locksForProfileProvider(widget.profileId)),
+              edited,
+            ),
+          );
       if (!mounted) return;
       setState(() => _saving = false);
       if (report == null) {
@@ -205,6 +231,10 @@ class _SiteLockFormState extends ConsumerState<_SiteLockForm> {
         setState(() => _refuse(report.problems, edited));
         return;
       }
+    }
+    if (widget.pushedInSheet) {
+      Navigator.of(context).pop(edited);
+      return;
     }
     context.safeNestedPop(edited);
   }
@@ -341,6 +371,7 @@ class _SiteLockFormState extends ConsumerState<_SiteLockForm> {
         ),
       ],
       child: SiteLockExitRow(
+        isGroup: exit.type == 'group',
         name: name,
         subtitle: candidates != null && candidate == null
             ? l.siteLockExitMissing
@@ -353,7 +384,9 @@ class _SiteLockFormState extends ConsumerState<_SiteLockForm> {
   }
 
   Widget _exitsSection(AppLocalizations l) {
-    final candidates = _candidates;
+    final candidates = ref.watch(currentProfileIdProvider) == widget.profileId
+        ? _candidates
+        : null;
     final available = candidates != null && candidates.isNotEmpty;
     return generateSection(
       title: l.siteLockExitsTitle,

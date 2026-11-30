@@ -36,6 +36,21 @@ class _FixedSiteLockReport extends SiteLockReportState {
   }
 }
 
+class _GroupLockAction extends RcxRoutingAction {
+  bool refuse = false;
+  final calls = <(String, bool)>[];
+
+  @override
+  Future<bool> setGroupLock(String name, bool enabled) async {
+    calls.add((name, enabled));
+    if (refuse) throw StateError('core disconnected');
+    ref
+        .read(rcxStatusStateProvider.notifier)
+        .apply(RcxStatus(lockedGroups: enabled ? [name] : []));
+    return true;
+  }
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -91,6 +106,47 @@ void main() {
 
   Finder subtitleOf(String title, String text) =>
       find.descendant(of: rowOf(title), matching: find.text(text));
+
+  testWidgets(
+    'group protection follows core confirmation and reports a failed change',
+    (tester) async {
+      final action = _GroupLockAction();
+      await tester.pumpWidget(
+        TestApp(
+          overrides: [
+            rcxStatusStateProvider.overrideWithBuild(
+              (_, _) => const RcxStatus(lockedGroups: []),
+            ),
+            groupsProvider.overrideWithBuild(
+              (_, _) => const [Group(name: 'Video', type: GroupType.Selector)],
+            ),
+            rcxRoutingActionProvider.overrideWith(() => action),
+          ],
+          child: const SiteLockGroupsView(),
+        ),
+      );
+      await tester.pump();
+      final toggle = find.byType(CommonSwitch);
+      expect(tester.widget<CommonSwitch>(toggle).value, isFalse);
+      await tester.tap(toggle);
+      await tester.pumpAndSettle();
+      expect(action.calls, [('Video', true)]);
+      expect(tester.widget<CommonSwitch>(toggle).value, isTrue);
+      action.refuse = true;
+      await tester.tap(toggle);
+      await tester.pumpAndSettle();
+      expect(tester.widget<CommonSwitch>(toggle).value, isTrue);
+      expect(
+        find.text(
+          AppLocalizations.of(tester.element(toggle)).siteLockGroupNotApplied,
+        ),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+      await unmount(tester);
+      await tester.pump(const Duration(seconds: 1));
+    },
+  );
 
   testWidgets('an empty list shows the empty state and no rows', (
     tester,

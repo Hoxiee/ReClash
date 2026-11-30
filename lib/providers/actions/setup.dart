@@ -123,7 +123,7 @@ class SetupAction extends _$SetupAction {
       lockApps: policy?.lockApps,
       vpnEnabled: system.isAndroid && ref.read(vpnSettingProvider).enable,
       excludedApps: applied ? (required.toList()..sort()) : const [],
-      siteLocks: ref.read(siteLocksProvider),
+      siteLocks: ref.read(activeSiteLocksProvider),
     );
   }
 
@@ -174,7 +174,9 @@ class SetupAction extends _$SetupAction {
         ? _restartRunning()
         : applyProfile(force: true);
     ref.read(logsProvider.notifier).value = FixedList(maxLogsLength);
-    ref.read(requestsProvider.notifier).value = FixedList(maxRequestsLength);
+    ref.read(requestsProvider.notifier).value = ConnectionLog(
+      maxRequestsLength,
+    );
     ref.read(dnsQueriesProvider.notifier).value = FixedList(
       maxDnsQueriesLength,
     );
@@ -1297,8 +1299,11 @@ class SetupAction extends _$SetupAction {
           : ref.read(profilesProvider).getProfile(profile.id) ?? profile,
       ref.read(rcxProfilesProvider),
     );
+    List<SiteLock> appliedLocks() =>
+        ref.read(locksForProfileProvider(profile?.id));
     final setupParams = _setupParams.copyWith(
       rcx: appliedRouting(),
+      siteLocks: appliedLocks(),
       base: realProfile?.base,
       policyPath: sourcePath,
       chains: appliedParams.chains,
@@ -1309,7 +1314,10 @@ class SetupAction extends _$SetupAction {
         state,
         realPatchConfig,
         networkSetting,
-        appliedParams.copyWith(rcx: setupParams.rcx),
+        appliedParams.copyWith(
+          rcx: setupParams.rcx,
+          siteLocks: setupParams.siteLocks,
+        ),
       ),
       _ => null,
     };
@@ -1345,6 +1353,7 @@ class SetupAction extends _$SetupAction {
     var setupFailed = false;
     Future<void> pushProfile() async {
       RcxUserLayer? pushedRouting;
+      List<SiteLock>? pushedLocks;
       try {
         if (setupParams.base == null) {
           final configFilePath = await appPath.configFilePath;
@@ -1358,8 +1367,12 @@ class SetupAction extends _$SetupAction {
         pushWatch.start();
         try {
           pushedRouting = appliedRouting();
+          pushedLocks = appliedLocks();
           message = await _core.setupConfig(
-            params: setupParams.copyWith(rcx: pushedRouting),
+            params: setupParams.copyWith(
+              rcx: pushedRouting,
+              siteLocks: pushedLocks,
+            ),
             preloadInvoke: preloadInvoke,
           );
         } finally {
@@ -1396,7 +1409,7 @@ class SetupAction extends _$SetupAction {
           state,
           patch,
           network,
-          params.copyWith(rcx: pushedRouting),
+          params.copyWith(rcx: pushedRouting, siteLocks: pushedLocks),
         ),
         null => null,
       };

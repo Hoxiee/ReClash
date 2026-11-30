@@ -6,6 +6,7 @@ import 'package:reclash/ui/metrics.dart';
 import 'package:reclash/ui/scaffold.dart';
 import 'package:reclash/ui/typography.dart';
 import 'package:reclash/ui/view_scope.dart';
+import 'package:prism_ui/metrics.dart' show ListInsets;
 import 'package:material_ui/material_ui.dart';
 
 extension BuildContextExtension on BuildContext {
@@ -51,7 +52,14 @@ extension BuildContextExtension on BuildContext {
   EdgeInsets get bodyInsets =>
       EdgeInsets.symmetric(horizontal: BodyInsetScope.of(this));
 
+  ListInsets get listInsets => ListInsets.of(this);
+
   ColorScheme get colorScheme => Theme.of(this).colorScheme;
+
+  /// A value at a row's end, set apart from the row's title.
+  TextStyle get listValueStyle => AppTextStyle.subheadline
+      .of(this)
+      .copyWith(color: colorScheme.onSurfaceVariant);
 
   bool get disableAnimations => MediaQuery.disableAnimationsOf(this);
 

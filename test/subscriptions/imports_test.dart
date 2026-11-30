@@ -66,6 +66,34 @@ void main() {
       expect(result.summary.rejectCoreFallback, isTrue);
     });
 
+    test('detects a single Xray object with only a Hysteria outbound', () {
+      final result = convertSubscriptionImport(
+        _bytes(
+          jsonEncode({
+            'outbounds': [
+              {
+                'tag': 'hy',
+                'protocol': 'hysteria',
+                'settings': {
+                  'address': 'hy.example',
+                  'port': 443,
+                  'version': 2,
+                },
+                'streamSettings': {
+                  'network': 'hysteria',
+                  'security': 'tls',
+                  'hysteriaSettings': {'version': 2, 'auth': 'secret'},
+                  'tlsSettings': {'serverName': 'hy.example'},
+                },
+              },
+            ],
+          }),
+        ),
+      );
+      expect(result.format, SubscriptionFormat.xray);
+      expect(result.summary.nodes, 1);
+    });
+
     test('converts a list of Xray subscription profiles', () {
       final result = convertSubscriptionImport(
         _bytes(
@@ -325,6 +353,16 @@ void main() {
         _bytes('proxies:\n  - name: edge\nrules:\n$rules'),
       );
       expect(result.format, SubscriptionFormat.clash);
+    });
+
+    test('reports unsupported Xray transports instead of a generic error', () {
+      const source =
+          '{"remarks":"Unsupported","outbounds":[{"tag":"ss","protocol":"shadowsocks","settings":{"servers":[{"address":"ss.example","port":443,"method":"aes-128-gcm","password":"secret"}]},"streamSettings":{"network":"tcp","security":"tls","tlsSettings":{}}}]}';
+      final result = convertSubscriptionImport(_bytes(source));
+      expect(result.format, SubscriptionFormat.xray);
+      expect(result.summary.nodes, 0);
+      expect(result.summary.hasLosses, isTrue);
+      expect(result.summary.skippedNodes.single.kind, 'shadowsocks');
     });
 
     test('does not expose source credentials in conversion errors', () {

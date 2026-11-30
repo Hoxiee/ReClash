@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'l10n_imports.dart';
 import 'src/l10n/cli.dart';
 
 Future<void> main(List<String> args) async {
@@ -16,6 +17,7 @@ Future<String?> _runIntlUtils(Directory root) async {
     'run',
     'intl_utils:generate',
   ], workingDirectory: root.path);
-  if (result.exitCode == 0) return null;
-  return '${result.stdout}${result.stderr}';
+  if (result.exitCode != 0) return '${result.stdout}${result.stderr}';
+  fixGeneratedL10nImports(root);
+  return null;
 }

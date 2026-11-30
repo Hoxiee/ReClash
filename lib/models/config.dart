@@ -275,6 +275,7 @@ abstract class AppSettingProps with _$AppSettingProps {
     @Default(defaultSimpleDashboardWidgets)
     @JsonKey(fromJson: simpleDashboardWidgetsFromJson)
     List<SimpleDashboardWidget> simpleDashboardWidgets,
+    @Default(false) bool editScriptedGroups,
     @Default(false) bool onlyStatisticsProxy,
     @Default(NotificationSettings())
     @JsonKey(
@@ -727,6 +728,7 @@ abstract class Config with _$Config {
 
     /// Site locks are global: they follow the app, not the selected profile.
     @Default([]) List<SiteLock> siteLocks,
+    @Default({}) Map<String, List<SiteLock>> profileSiteLocks,
     @Default(ProviderSettingsState())
     @JsonKey(fromJson: ProviderSettingsState.safeFromJson)
     ProviderSettingsState providerSettings,

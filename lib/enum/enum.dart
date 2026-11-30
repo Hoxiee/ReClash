@@ -102,12 +102,25 @@ enum ViewMode { mobile, laptop, desktop }
 
 enum LogLevel { debug, info, warning, error, silent }
 
-enum RecordTone { neutral, warning, error }
+enum RecordTone { neutral, success, warning, error }
+
+enum RecordFacetKind {
+  network,
+  rule,
+  app,
+  proxy,
+  level,
+  type,
+  initiator,
+  cache,
+  rcode,
+}
 
 extension RecordToneExt on RecordTone {
   Color? accentColor(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     return switch (this) {
+      RecordTone.success => colorScheme.success,
       RecordTone.warning => colorScheme.warning,
       RecordTone.error => colorScheme.error,
       RecordTone.neutral => null,
@@ -118,6 +131,7 @@ extension RecordToneExt on RecordTone {
     final colorScheme = Theme.of(context).colorScheme;
     return switch (this) {
       RecordTone.neutral => colorScheme.onSurfaceVariant,
+      RecordTone.success => colorScheme.onSuccessContainer,
       RecordTone.warning => colorScheme.onWarningContainer,
       RecordTone.error => colorScheme.onErrorContainer,
     };
@@ -127,10 +141,31 @@ extension RecordToneExt on RecordTone {
     final colorScheme = Theme.of(context).colorScheme;
     return switch (this) {
       RecordTone.neutral => context.raisedSurfaceLevel.colorOf(colorScheme),
+      RecordTone.success => colorScheme.successContainer,
       RecordTone.warning => colorScheme.warningContainer,
       RecordTone.error => colorScheme.errorContainer,
     };
   }
+}
+
+enum ConnectionFailureKind {
+  timeout,
+  refused,
+  unreachable,
+  dns,
+  handshake,
+  other,
+}
+
+enum ConnectionEndReason {
+  local,
+  remote,
+  finished,
+  timeout,
+  reset,
+  core,
+  error,
+  failed,
 }
 
 enum MessageLevel { info, success, warning, error }
@@ -329,13 +364,15 @@ enum SnifferOverrideKey with OverrideKey {
   overrideDest('override-destination'),
   forceDnsMapping('force-dns-mapping'),
   parsePureIp('parse-pure-ip'),
+  skipThreshold('skip-threshold'),
   forceDomain('force-domain'),
   skipDomain('skip-domain'),
   skipSrcAddress('skip-src-address'),
   skipDstAddress('skip-dst-address'),
   sniffHttp('sniff.HTTP'),
   sniffTls('sniff.TLS'),
-  sniffQuic('sniff.QUIC');
+  sniffQuic('sniff.QUIC'),
+  sniffBittorrent('sniff.BITTORRENT');
 
   const SnifferOverrideKey(this.path);
 
@@ -616,6 +653,7 @@ enum RuleAction {
   PROCESS_NAME_WILDCARD('PROCESS-NAME-WILDCARD'),
   UID('UID'),
   NETWORK('NETWORK'),
+  PROTOCOL('PROTOCOL'),
   DSCP('DSCP'),
   RULE_SET('RULE-SET'),
   AND('AND'),
@@ -666,6 +704,7 @@ extension RuleActionExt on RuleAction {
     RuleAction.DOMAIN_REGEX,
     RuleAction.PROCESS_NAME_REGEX,
     RuleAction.PROCESS_PATH_REGEX,
+    RuleAction.PROTOCOL,
   ].contains(this);
 
   String getDesc(BuildContext context) {
@@ -706,6 +745,7 @@ extension RuleActionExt on RuleAction {
         appLocalizations.ruleActionProcessNameWildcardDesc,
       RuleAction.UID => appLocalizations.ruleActionUidDesc,
       RuleAction.NETWORK => appLocalizations.ruleActionNetworkDesc,
+      RuleAction.PROTOCOL => appLocalizations.ruleActionProtocolDesc,
       RuleAction.DSCP => appLocalizations.ruleActionDscpDesc,
       RuleAction.RULE_SET => appLocalizations.ruleActionRuleSetDesc,
       RuleAction.AND => appLocalizations.ruleActionAndDesc,

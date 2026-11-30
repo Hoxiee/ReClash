@@ -455,6 +455,7 @@ func usableChips(chips []Chip, policy *Policy) []Chip {
 }
 
 type UserLayer struct {
+	LockedGroups []string                      `json:"lockedGroups,omitempty"`
 	ProfileScope string                        `json:"profileScope,omitempty"`
 	Strategies   map[string]string             `json:"strategies,omitempty"`
 	LocalGroups  map[string]LocalStrategyGroup `json:"localGroups,omitempty"`

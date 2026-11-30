@@ -74,6 +74,7 @@ abstract class RcxBinding with _$RcxBinding {
 abstract class RcxUserLayer with _$RcxUserLayer {
   const factory RcxUserLayer({
     @Default('') String profileScope,
+    @Default([]) List<String> lockedGroups,
     @Default({}) Map<String, RcxBinding> groups,
     @Default({}) Map<String, String> strategies,
     @Default({}) Map<String, RcxLocalStrategyGroup> localGroups,
@@ -303,6 +304,7 @@ abstract class RcxStatus with _$RcxStatus {
     @Default(false) bool running,
     @Default('stopped') String mode,
     @Default(false) bool strategySupport,
+    List<String>? lockedGroups,
     @Default({}) Map<String, RcxStrategyReport> strategies,
     @Default('') String network,
     @Default([]) List<RcxGroupStatus> groups,

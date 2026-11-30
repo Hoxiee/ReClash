@@ -11,6 +11,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'app.dart';
 import 'config.dart';
 import 'core.dart';
+import 'routing.dart';
 
 part 'generated/site_lock.g.dart';
 
@@ -22,6 +23,11 @@ class SiteLockReportState extends _$SiteLockReportState {
 
   @override
   SiteLockReport? build() {
+    ref.listen(currentProfileIdProvider, (_, _) {
+      _revision++;
+      _applied = null;
+      state = null;
+    });
     ref.listen(coreStatusProvider, (_, next) {
       if (next != CoreStatus.connected) _applied = null;
     });
@@ -32,7 +38,10 @@ class SiteLockReportState extends _$SiteLockReportState {
     if (ref.read(coreStatusProvider) != CoreStatus.connected) return;
     final revision = ++_revision;
     try {
-      final report = await ref.read(coreHandlerProvider).siteLockStatus();
+      final scope = routingProfileScope(ref.read(currentProfileIdProvider));
+      final report = await ref
+          .read(coreHandlerProvider)
+          .siteLockStatus(profileScope: scope);
       if (!ref.mounted || revision != _revision) return;
       state = report;
     } catch (error) {
@@ -50,8 +59,14 @@ class SiteLockReportState extends _$SiteLockReportState {
   Future<SiteLockReport?> push(List<SiteLock> locks) async {
     final revision = ++_revision;
     try {
-      final report = await ref.read(coreHandlerProvider).setSiteLocks(locks);
-      if (!ref.mounted || revision != _revision) return report;
+      final profileId = ref.read(currentProfileIdProvider);
+      final report = await ref
+          .read(coreHandlerProvider)
+          .setSiteLocks(locks, profileScope: routingProfileScope(profileId));
+      if (!ref.mounted || ref.read(currentProfileIdProvider) != profileId) {
+        return null;
+      }
+      if (revision != _revision) return report;
       // A timeout returns no report; the last one answers for the Core until
       // the next refresh, and the next listener push retries the change.
       if (report != null) {
@@ -72,7 +87,7 @@ class SiteLockReportState extends _$SiteLockReportState {
 /// Whether any site lock is on, the notion every lock-scoped policy follows.
 @Riverpod(keepAlive: true)
 bool siteLockActive(Ref ref) => ref.watch(
-  siteLocksProvider.select((locks) => locks.any((lock) => lock.enabled)),
+  activeSiteLocksProvider.select((locks) => locks.any((lock) => lock.enabled)),
 );
 
 /// The prefixes the Android TUN must always route while a lock is on: the

@@ -350,5 +350,6 @@
   "rcxStrategyPreferNames": "この文字を含む名前を優先",
   "rcxStrategyHold": "動作中のサーバーを維持",
   "rcxStrategyYaml": "YAML を編集",
-  "rcxStrategyNotApplied": "戦略を適用できませんでした"
+  "rcxStrategyNotApplied": "戦略を適用できませんでした",
+  "rcxEditScriptedGroups": "新しいグループのスクリプト設定を許可"
 }

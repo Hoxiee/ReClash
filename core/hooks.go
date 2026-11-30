@@ -10,6 +10,7 @@ import (
 	mihomoHttp "github.com/metacubex/mihomo/component/http"
 	"github.com/metacubex/mihomo/component/proxydialer"
 	"github.com/metacubex/mihomo/component/updater"
+	C "github.com/metacubex/mihomo/constant"
 	"github.com/metacubex/mihomo/dns"
 	"github.com/metacubex/mihomo/hub/executor"
 	"github.com/metacubex/mihomo/tunnel"
@@ -17,7 +18,13 @@ import (
 )
 
 func init() {
-	adapter.DialPolicyHook = providerPolicyDial
+	adapter.DialPolicyHook = func(p *adapter.Proxy, m *C.Metadata) error {
+		if err := checkGroupLockDial(p, m); err != nil {
+			return err
+		}
+		return providerPolicyDial(p, m)
+	}
+	tunnel.GroupLockHook = groupLockTestURL
 	tunnel.MetadataPolicyHook = providerPolicyMetadata
 	tunnel.ModeChangeHook = providerPolicyModeChanged
 	statistic.DefaultConnectionAdmission = providerPolicyAdmit
@@ -48,13 +55,20 @@ func init() {
 	statistic.DefaultRequestNotify = func(c statistic.Tracker) {
 		notifyProbeRoute(c)
 		if hasEventListener() {
-			sendMessage(RequestMessage, c)
+			sendMessage(RequestMessage, newRequestInfo(c))
 			watchRequestTraffic(c)
+		}
+	}
+	tunnel.DefaultDialFailureNotify = func(metadata *C.Metadata, rule C.Rule, proxy C.Proxy, err error) {
+		if hasEventListener() {
+			sendMessage(RequestMessage, newFailedRequest(metadata, rule, proxy, err, time.Now()))
 		}
 	}
 	dns.DefaultQueryNotify = func(record dns.QueryRecord) {
 		if hasEventListener() {
-			sendMessage(DnsMessage, newDnsQuery(record))
+			query := newDnsQuery(record)
+			query.Id = currentDnsTrail.note(record)
+			sendMessage(DnsMessage, query)
 		}
 	}
 	executor.DefaultProviderLoadedHook = func(providerName string) {

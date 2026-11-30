@@ -1,0 +1,3 @@
+{
+  "ruleActionProtocolDesc": "Совпадает с протоколом, определённым сниффером: http, tls, quic или bittorrent."
+}

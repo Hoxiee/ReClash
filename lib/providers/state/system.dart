@@ -250,7 +250,8 @@ SharedState sharedState(Ref ref) {
       lockApps: ref.watch(providerPolicyProvider)?.lockApps,
       vpnEnabled: ref.watch(vpnSettingProvider).enable,
       excludedApps: ref.watch(providerRequiredAppsProvider).toList()..sort(),
-      siteLocks: ref.watch(siteLocksProvider),
+      rcx: ref.watch(currentRoutingLayerProvider),
+      siteLocks: ref.watch(activeSiteLocksProvider),
     ),
     vpnOptions: ref.watch(vpnOptionsProvider).value,
   );

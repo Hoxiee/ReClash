@@ -20,8 +20,16 @@ import 'editor.dart';
 import 'issues.dart';
 import 'marks.dart';
 
-Future<void> openChainsPage(BuildContext context) =>
-    BaseNavigator.push<void>(context, const ChainsView());
+const _chainsSheetProps = SheetProps(
+  backgroundColor: Colors.transparent,
+  detents: [0.6, 0.9],
+);
+
+Future<void> openChainsPage(BuildContext context) => showSheet<void>(
+  context: context,
+  props: _chainsSheetProps,
+  builder: (_) => NestedPagedSheet(builder: (_) => const ChainsView()),
+);
 
 /// Every chain of the profile, its state in one line.
 class ChainsView extends ConsumerStatefulWidget {

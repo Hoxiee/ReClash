@@ -7,7 +7,7 @@ RCX is the ReClash server-selection engine: scripted groups pick their own serve
 Open **Tools → Advanced configuration → Auto routing** and choose **Scenarios** or **Scripted groups**.
 
 - **Scenarios** starts off for each subscription. Turn on **Use a scenario** and choose one to control its routes, proxy groups and tunnel mode. Use **Scenario library** to create, edit or import scenarios.
-- **Scripted groups** lists active strategies and the existing behaviour library. Open **Behaviour** on a selector in **Proxies** for **Auto-select server**. To add your own group, choose **Add group** under **Scripted groups** or in the **Proxies** menu. In the group editor, the **Filter** row opens optional name and country rules. **Edit YAML** is in the overflow menu.
+- **Scripted groups** lists configured strategies and the existing behaviour library. By default **Proxies** shows **Behaviour** for groups with a provider or saved strategy. To script an ordinary subscription group, turn on **Allow scripting new groups** here, then open **Proxies → Behaviour** on that group. The switch also reveals **Add group** on this page. Existing strategies keep running when you turn it off. The form uses list editors for server, group and provider names, and a country picker for exclusions. **Edit YAML** opens the app's code editor with strategy-specific completion; saving there updates the draft. **Preview** checks the draft without applying it, and the form's save applies it to the current subscription.
 
 ## Model
 

@@ -526,6 +526,47 @@ void main() {
       );
       expect(tester.takeException(), isNull);
     });
+
+    testWidgets('opens in a sheet and a chain opens as its next page', (
+      tester,
+    ) async {
+      await pump(tester, const ProxiesListView(), report: _report());
+
+      await tester.tap(find.text('All chains'));
+      await tester.pumpAndSettle();
+      expect(find.byType(NestedPagedSheet), findsOneWidget);
+      expect(find.byType(ChainsView), findsOneWidget);
+      expect(
+        tester.getTopLeft(find.byType(SheetDragHandle)).dy,
+        closeTo(
+          tester.view.physicalSize.height /
+              tester.view.devicePixelRatio *
+              (1 - 0.6),
+          1,
+        ),
+      );
+
+      await tester.tap(find.byType(ChainRow));
+      await tester.pumpAndSettle();
+      expect(find.byType(ChainEditor), findsOneWidget);
+      expect(find.byType(NestedPagedSheet), findsOneWidget);
+      expect(
+        Navigator.of(tester.element(find.byType(ChainEditor))).widget,
+        isA<SheetPagesNavigator>(),
+      );
+
+      await tester.tap(find.byTooltip('Back'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ChainEditor), findsNothing);
+      expect(find.byType(ChainsView), findsOneWidget);
+      expect(find.byType(NestedPagedSheet), findsOneWidget);
+
+      await tester.tap(find.byTooltip('Close'));
+      await tester.pumpAndSettle();
+      expect(find.byType(NestedPagedSheet), findsNothing);
+      expect(find.text('All chains'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
   });
 
   group('latency', () {

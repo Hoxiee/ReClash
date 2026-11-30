@@ -9,6 +9,7 @@ import 'package:reclash/subscriptions/metadata/metadata.dart';
 import 'package:reclash/ui/icons/icons.dart';
 import 'package:reclash/views/profiles/custom/custom.dart';
 import 'package:reclash/views/profiles/extend/extend.dart';
+import 'package:reclash/views/site_lock.dart';
 import 'package:reclash/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:prism_ui/common_button.dart' as prism;
@@ -113,7 +114,18 @@ class _ProfilesViewState extends ConsumerState<ProfilesView> {
         return CommonScaffold(
           isLoading: isLoading,
           title: appLocalizations.profiles,
-          iconActions: picker ? const [] : _buildActions(state.profiles),
+          iconActions: picker
+              ? const []
+              : [
+                  ..._buildActions(state.profiles),
+                  if (state.profiles.isEmpty &&
+                      ref.watch(siteLocksProvider).isNotEmpty)
+                    IconButtonData(
+                      glyph: AppGlyphs.lock,
+                      tooltip: appLocalizations.siteLockTitle,
+                      onPressed: () => unawaited(showSiteLockSheet(context)),
+                    ),
+                ],
           actions: state.profiles.isEmpty || picker
               ? null
               : [
@@ -491,11 +503,17 @@ class ProfileItem extends ConsumerWidget {
             updateProfile(ref);
           },
         ),
-      if (!isCustom)
-        CommonPopupMenuItem(
-          glyph: AppGlyphs.moreCircle,
-          label: appLocalizations.more,
-          subItems: [
+      CommonPopupMenuItem(
+        glyph: AppGlyphs.moreCircle,
+        label: appLocalizations.more,
+        subItems: [
+          CommonPopupMenuItem(
+            glyph: AppGlyphs.lock,
+            label: appLocalizations.siteLockTitle,
+            onPressed: () =>
+                unawaited(showSiteLockSheet(context, profileId: profile.id)),
+          ),
+          if (!isCustom) ...[
             CommonPopupMenuItem(
               glyph: AppGlyphs.eye,
               label: appLocalizations.runtimeConfig,
@@ -540,7 +558,8 @@ class ProfileItem extends ConsumerWidget {
               },
             ),
           ],
-        ),
+        ],
+      ),
       CommonPopupMenuItem(
         danger: true,
         glyph: AppGlyphs.delete,

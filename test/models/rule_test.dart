@@ -88,6 +88,15 @@ void main() {
       expect(rule.ruleTarget, 'DIRECT');
     });
 
+    test('keeps protocol lists inside a PROTOCOL payload', () {
+      final rule = Rule.parse('PROTOCOL,bittorrent,tls,PROXY');
+
+      expect(rule.ruleAction, RuleAction.PROTOCOL);
+      expect(rule.content, 'bittorrent,tls');
+      expect(rule.ruleTarget, 'PROXY');
+      expect(rule.rawValue, 'PROTOCOL,bittorrent,tls,PROXY');
+    });
+
     test('keeps commas inside a regex payload', () {
       final rule = Rule.parse(r'DOMAIN-REGEX,^a{1,3}\.example\.com$,PROXY');
 

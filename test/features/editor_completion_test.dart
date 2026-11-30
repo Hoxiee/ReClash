@@ -255,6 +255,34 @@ void main() {
       );
     });
 
+    test('completes group strategies against their selection grammar', () {
+      expect(_labels(_complete('ver|', schema: EditorSchema.groupStrategy)), [
+        'version',
+      ]);
+      expect(
+        _labels(_complete('mix|', schema: EditorSchema.groupStrategy)),
+        isNot(contains('mixed-port')),
+      );
+      expect(
+        _labels(
+          _complete(
+            'version: 1\nlevels:\n  - pick: st|',
+            schema: EditorSchema.groupStrategy,
+          ),
+        ),
+        ['sticky', 'sticky-session'],
+      );
+      expect(
+        _labels(
+          _complete(
+            'version: 1\nlevels:\n  - match:\n      name-|',
+            schema: EditorSchema.groupStrategy,
+          ),
+        ),
+        ['name-contains'],
+      );
+    });
+
     test('falls back to document words where the schema has no keys', () {
       final completion = _complete(
         'hosts:\n  exa|',

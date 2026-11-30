@@ -1,6 +1,8 @@
 export 'app.dart';
 export 'clash_config.dart';
 export 'common.dart';
+export 'connection_log.dart';
+export 'connection_query.dart';
 export 'config.dart';
 export 'notification.dart';
 export 'core.dart';
@@ -9,6 +11,7 @@ export 'profile.dart';
 export 'provider_settings.dart';
 export 'proxy_chain.dart';
 export 'rcx.dart';
+export 'record_filter.dart';
 export 'references.dart';
 export 'site_lock.dart';
 export 'state.dart';

@@ -20,6 +20,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/glyph_finders.dart';
+import '../helpers/hand_over.dart';
 import '../helpers/test_app.dart';
 
 Finder _glyph(Glyph glyph) => find.byGlyph(glyph);
@@ -84,6 +85,58 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('the shell shows the registered page background', (tester) async {
+    tester.view.physicalSize = const Size(1200, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final container = ProviderContainer(
+      overrides: [
+        navigationItemsStateProvider.overrideWithValue(
+          NavigationItemsState(
+            value: [
+              NavigationItem(
+                glyph: AppGlyphs.dashboard,
+                label: PageLabel.dashboard,
+                builder: (_) => const SizedBox.shrink(),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
+    globalState.container = container;
+    container.read(viewSizeProvider.notifier).value = const Size(1200, 800);
+
+    const contentKey = ValueKey('shell-content');
+    const backdrop = Color(0xFF12A45E);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: TestApp(
+          includeNavigatorKey: false,
+          homeBuilder: (child) => PageBackgroundRegistration(
+            builder: (_, _, content) =>
+                ColoredBox(color: backdrop, child: content),
+            child: child,
+          ),
+          child: const AppSidebarContainer(
+            child: SizedBox.expand(key: contentKey),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    final content = tester.getRect(find.byKey(contentKey));
+    expect(
+      await pixelAt(tester, Offset(content.right - 2, content.center.dy)),
+      backdrop,
+    );
+  });
+
   testWidgets(
     'screen-size transition preserves current content and animates navigation',
     (tester) async {
@@ -126,19 +179,18 @@ void main() {
       );
       await tester.pump();
 
-      final sidebarBackground = find.descendant(
-        of: find.byType(AppSidebarContainer),
-        matching: find.byWidgetPredicate(
-          (widget) => widget is Container && widget.child is Row,
-        ),
-      );
-      final sidebarContainer = tester.widget<Container>(
-        sidebarBackground.first,
+      final background = tester.widget<PageBackground>(
+        find
+            .descendant(
+              of: find.byType(AppSidebarContainer),
+              matching: find.byType(PageBackground),
+            )
+            .first,
       );
       final colorScheme = Theme.of(
         tester.element(find.byType(AppSidebarContainer)),
       ).colorScheme;
-      expect(sidebarContainer.color, SurfaceLevel.page.colorOf(colorScheme));
+      expect(background.baseColor, SurfaceLevel.page.colorOf(colorScheme));
       final sidebarSurface = tester.widget<Material>(
         find
             .ancestor(
@@ -148,7 +200,7 @@ void main() {
             .first,
       );
       expect(sidebarSurface.color, colorScheme.chromeSurface);
-      expect(sidebarSurface.color, isNot(sidebarContainer.color));
+      expect(sidebarSurface.color, isNot(background.baseColor));
       expect(
         (sidebarSurface.shape! as BorderDirectional).end,
         Divider.createBorderSide(

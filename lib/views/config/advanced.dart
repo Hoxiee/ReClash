@@ -8,7 +8,6 @@ import 'package:reclash/views/config/dns.dart';
 import 'package:reclash/views/config/network.dart';
 import 'package:reclash/views/config/routing.dart';
 import 'package:reclash/views/config/scripts.dart';
-import 'package:reclash/views/site_lock.dart';
 import 'package:reclash/views/telegram_proxy.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -42,11 +41,6 @@ class AdvancedConfigView extends StatelessWidget {
           widget: const AddedRulesView(),
         ),
       ),
-      ListItem.open(
-        title: Text(appLocalizations.siteLockTitle),
-        leading: const GlyphIcon(AppGlyphs.lock),
-        widget: const SiteLockView(),
-      ),
       SettingTarget(
         spec: advancedToolSettings[2],
         child: ListItem.open(
@@ -74,11 +68,12 @@ class AdvancedConfigView extends StatelessWidget {
                     leading: const GlyphIcon(AppGlyphs.shuffle),
                     widget: const RoutingScenariosView(),
                   ),
-                  ListItem.open(
-                    title: Text(appLocalizations.rcxSmartGroups),
-                    leading: const GlyphIcon(AppGlyphs.layers),
-                    widget: const ScriptedGroupsView(),
-                  ),
+                  if (scriptedGroupsVisible)
+                    ListItem.open(
+                      title: Text(appLocalizations.rcxSmartGroups),
+                      leading: const GlyphIcon(AppGlyphs.layers),
+                      widget: const ScriptedGroupsView(),
+                    ),
                 ],
               ),
               generateSection(

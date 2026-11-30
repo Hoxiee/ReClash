@@ -350,5 +350,6 @@
   "rcxStrategyPreferNames": "Preferir nombres que contengan",
   "rcxStrategyHold": "Mantener el servidor activo",
   "rcxStrategyYaml": "Editar YAML",
-  "rcxStrategyNotApplied": "No se pudo aplicar la estrategia"
+  "rcxStrategyNotApplied": "No se pudo aplicar la estrategia",
+  "rcxEditScriptedGroups": "Permitir configurar scripts en grupos nuevos"
 }

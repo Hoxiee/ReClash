@@ -19,17 +19,15 @@ import 'package:reclash/views/config/routing.dart';
 import 'package:reclash/views/config/rules.dart';
 import 'package:reclash/views/config/scripts.dart';
 import 'package:reclash/views/config/user_agents.dart';
-import 'package:reclash/views/connection/connections.dart';
+import 'package:reclash/features/features.dart';
 import 'package:reclash/views/connection/requests.dart';
 import 'package:reclash/views/developer.dart';
 import 'package:reclash/views/disclaimer.dart';
-import 'package:reclash/views/dns_queries.dart';
 import 'package:reclash/views/hotkey.dart';
 import 'package:reclash/views/hotkey_desktop.dart';
 import 'package:reclash/views/language.dart';
 import 'package:reclash/views/logs.dart';
 import 'package:reclash/views/lovense.dart';
-import 'package:reclash/views/site_lock.dart';
 import 'package:reclash/views/telegram_proxy.dart';
 import 'package:reclash/views/profiles/custom/custom_proxies.dart';
 import 'package:reclash/views/region.dart';
@@ -49,7 +47,6 @@ ToolPage? toolPageOf(Widget widget) => switch (widget) {
     ToolPage.dns,
   OnDemandView() => ToolPage.onDemand,
   TelegramProxyView() => ToolPage.telegram,
-  SiteLockView() => ToolPage.siteLock,
   LovenseView() => ToolPage.lovense,
   RegionView() => ToolPage.appRegion,
   NotificationSettingsView() => ToolPage.notifications,
@@ -70,9 +67,9 @@ ToolPage? toolPageOf(Widget widget) => switch (widget) {
   AboutView() => ToolPage.about,
   DisclaimerView() => ToolPage.disclaimer,
   DeveloperView() => ToolPage.developer,
+  RequestsView(segment: RequestsSegment.dns) => ToolPage.dnsQueries,
+  RequestsView(status: ConnectionStatus.active) => ToolPage.connections,
   RequestsView() => ToolPage.requests,
-  ConnectionsView() => ToolPage.connections,
-  DnsQueriesView() => ToolPage.dnsQueries,
   LogsView() => ToolPage.logs,
   AddedRulesView() => ToolPage.rules,
   ScriptsView() => ToolPage.scripts,
@@ -92,7 +89,6 @@ Widget buildToolPage(ToolPage page, BuildContext context) => switch (page) {
   ToolPage.dns => const DnsView(),
   ToolPage.onDemand => const OnDemandView(),
   ToolPage.telegram => const TelegramProxyView(),
-  ToolPage.siteLock => const SiteLockView(),
   ToolPage.lovense => const LovenseView(),
   ToolPage.appRegion => const RegionView(),
   ToolPage.notifications => const NotificationSettingsView(),
@@ -114,8 +110,8 @@ Widget buildToolPage(ToolPage page, BuildContext context) => switch (page) {
   ToolPage.disclaimer => const DisclaimerView(),
   ToolPage.developer => const DeveloperView(),
   ToolPage.requests => const RequestsView(),
-  ToolPage.connections => const ConnectionsView(),
-  ToolPage.dnsQueries => const DnsQueriesView(),
+  ToolPage.connections => const RequestsView(status: ConnectionStatus.active),
+  ToolPage.dnsQueries => const RequestsView(segment: RequestsSegment.dns),
   ToolPage.logs => const LogsView(),
   ToolPage.rules => const AddedRulesView(),
   ToolPage.scripts => const ScriptsView(),

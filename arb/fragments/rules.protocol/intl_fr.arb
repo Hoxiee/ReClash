@@ -1,0 +1,3 @@
+{
+  "ruleActionProtocolDesc": "Correspond au protocole détecté par le sniffer : http, tls, quic ou bittorrent."
+}

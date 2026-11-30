@@ -350,5 +350,6 @@
   "rcxStrategyPreferNames": "Атауында мына мәтін барларға басымдық беру",
   "rcxStrategyHold": "Жұмыс істеп тұрған серверді сақтау",
   "rcxStrategyYaml": "YAML өңдеу",
-  "rcxStrategyNotApplied": "Стратегия қолданылмады"
+  "rcxStrategyNotApplied": "Стратегия қолданылмады",
+  "rcxEditScriptedGroups": "Жаңа топтарға скрипт баптауға рұқсат беру"
 }

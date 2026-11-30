@@ -139,13 +139,15 @@ RcxUserLayer currentRoutingLayer(Ref ref) {
   );
 }
 
+String routingProfileScope(int? profileId) => profileId?.toString() ?? '-';
+
 RcxUserLayer routingLayerFor(
   Profile? profile,
   Map<String, RcxUserProfile> library,
 ) {
   final layer = profile?.overrides.routing ?? const RcxUserLayer();
   return layer.copyWith(
-    profileScope: profile?.id.toString() ?? '-',
+    profileScope: routingProfileScope(profile?.id),
     scenarioOff: layer.scenarioOff || (layer.scenario?.trim().isEmpty ?? true),
     profiles: {
       for (final MapEntry(:key, :value) in library.entries)
@@ -201,6 +203,39 @@ class RcxRoutingAction extends _$RcxRoutingAction {
       }
       return routing.copyWith(groups: groups);
     });
+  }
+
+  Future<bool> setGroupLock(String name, bool enabled) async {
+    final current = ref.read(currentRoutingLayerProvider);
+    if (ref.read(currentProfileProvider) == null ||
+        ref.read(rcxStatusStateProvider)?.lockedGroups == null) {
+      return false;
+    }
+    final names = {...current.lockedGroups};
+    if (enabled) {
+      names.add(name);
+    } else {
+      names.remove(name);
+    }
+    final updated = names.toList()..sort();
+    final pending = _push(current.copyWith(lockedGroups: updated));
+    final revision = _policyRevision;
+    final result = await pending;
+    if (!ref.mounted ||
+        revision != _policyRevision ||
+        ref.read(currentRoutingLayerProvider).profileScope !=
+            current.profileScope) {
+      return false;
+    }
+    if (result?.lockedGroups?.contains(name) != enabled) {
+      await _push();
+      return false;
+    }
+    await _updateLayer(
+      (layer) => layer.copyWith(lockedGroups: updated),
+      push: false,
+    );
+    return true;
   }
 
   Future<bool> setStrategy(String name, String? source) async {
@@ -396,10 +431,10 @@ class RcxRoutingAction extends _$RcxRoutingAction {
 
   int _policyRevision = 0;
 
-  Future<RcxStatus?> _push() async {
+  Future<RcxStatus?> _push([RcxUserLayer? pending]) async {
     if (ref.read(coreStatusProvider) != CoreStatus.connected) return null;
     final revision = ++_policyRevision;
-    final layer = ref.read(currentRoutingLayerProvider);
+    final RcxUserLayer layer = pending ?? ref.read(currentRoutingLayerProvider);
     try {
       final status = await ref.read(coreHandlerProvider).rcxSetPolicy(layer);
       if (ref.mounted &&

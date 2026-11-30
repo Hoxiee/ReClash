@@ -1,0 +1,5 @@
+{
+  "skipThreshold": "Seuil d'omission",
+  "skipThresholdDesc": "Ignorer une destination lorsque le nombre d'analyses échouées dépasse cette valeur. -1 n'ignore jamais ; la valeur par défaut du cœur est 5.",
+  "bittorrentSnifferDesc": "Détecte les poignées de main BitTorrent, les paquets uTP et de tracker UDP sur les ports indiqués."
+}

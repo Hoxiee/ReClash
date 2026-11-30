@@ -296,7 +296,7 @@ Future<List<String>> _select(_Options options) async {
       '${changed.length} changed path(s).',
     );
   }
-  return tests.keys.toList();
+  return tests.keys.where((test) => File(test).existsSync()).toList();
 }
 
 List<String> _changedPaths() {

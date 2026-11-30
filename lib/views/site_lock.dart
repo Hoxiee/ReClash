@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:reclash/common/common.dart';
 import 'package:reclash/core/desktop/site_lock_policy.dart';
+import 'package:reclash/enum/enum.dart';
+import 'package:reclash/features/form/form.dart';
 import 'package:reclash/l10n/l10n.dart';
 import 'package:reclash/models/models.dart';
 import 'package:reclash/providers/providers.dart';
@@ -20,8 +22,26 @@ import 'package:reclash/widgets/widgets.dart';
 const _maxLocks = 32;
 const _refreshInterval = Duration(seconds: 10);
 
+/// Opens the lock list as a sheet; null [profileId] edits the locks that
+/// apply to every profile.
+Future<void> showSiteLockSheet(BuildContext context, {int? profileId}) {
+  return showSheet<void>(
+    context: context,
+    props: nestedPagedSheetProps,
+    builder: (_) =>
+        NestedPagedSheet(builder: (_) => SiteLockView(profileId: profileId)),
+  );
+}
+
 class SiteLockView extends ConsumerStatefulWidget {
-  const SiteLockView({super.key, this.hostFirewall, this.androidVpn});
+  const SiteLockView({
+    super.key,
+    this.profileId,
+    this.hostFirewall,
+    this.androidVpn,
+  });
+
+  final int? profileId;
 
   /// Whether the host firewall status applies; the current platform when null.
   final bool? hostFirewall;
@@ -61,18 +81,31 @@ class _SiteLockViewState extends ConsumerState<SiteLockView> {
       if (ids.contains(lock.id)) _label(lock),
   ].join(', ');
 
-  void _write(List<SiteLock> locks) =>
+  void _write(List<SiteLock> locks) {
+    final id = widget.profileId;
+    if (id == null) {
       ref.read(siteLocksProvider.notifier).value = locks;
+    } else {
+      ref.read(profileSiteLocksProvider.notifier).setFor(id, locks);
+    }
+  }
 
   Future<void> _edit(SiteLock lock, {bool isNew = false}) async {
-    final edited = await showSiteLockEditor(context, lock, isNew: isNew);
+    final edited = await showSiteLockEditor(
+      context,
+      lock,
+      isNew: isNew,
+      profileId: widget.profileId,
+    );
     if (!mounted) return;
     if (edited == null) {
       // A refused save left its report behind; the core kept the saved locks.
       _refresh();
       return;
     }
-    _write(withSiteLock(ref.read(siteLocksProvider), edited));
+    _write(
+      withSiteLock(ref.read(locksForProfileProvider(widget.profileId)), edited),
+    );
   }
 
   Future<void> _add({SiteLockPreset? preset}) => _edit(
@@ -92,7 +125,7 @@ class _SiteLockViewState extends ConsumerState<SiteLockView> {
   }
 
   void _toggle(SiteLock lock, bool enabled) => _write([
-    for (final item in ref.read(siteLocksProvider))
+    for (final item in ref.read(locksForProfileProvider(widget.profileId)))
       item.id == lock.id ? item.copyWith(enabled: enabled) : item,
   ]);
 
@@ -105,7 +138,7 @@ class _SiteLockViewState extends ConsumerState<SiteLockView> {
     );
     if (confirmed != true || !mounted) return;
     _write([
-      for (final item in ref.read(siteLocksProvider))
+      for (final item in ref.read(locksForProfileProvider(widget.profileId)))
         if (item.id != lock.id) item,
     ]);
   }
@@ -127,7 +160,13 @@ class _SiteLockViewState extends ConsumerState<SiteLockView> {
     final exit = state?.exit;
     return switch (state?.status) {
       SiteLockStatus.ready => (
-        text: exit == null ? l.siteLockReady : l.siteLockThrough(exit),
+        text: exit == null
+            ? l.siteLockReady
+            : lock.exits.any(
+                (item) => item.type == 'group' && item.name == exit,
+              )
+            ? '${l.proxyGroup} · $exit'
+            : l.siteLockThrough(exit),
         color: null,
       ),
       SiteLockStatus.disabled => (text: l.siteLockOff, color: null),
@@ -246,8 +285,9 @@ class _SiteLockViewState extends ConsumerState<SiteLockView> {
     final l = context.appLocalizations;
     final host = widget.hostFirewall ?? (system.isLinux || system.isWindows);
     final android = widget.androidVpn ?? system.isAndroid;
-    final locks = ref.watch(siteLocksProvider);
-    final report = ref.watch(siteLockReportStateProvider);
+    final active = ref.watch(currentProfileIdProvider) == widget.profileId;
+    final locks = ref.watch(locksForProfileProvider(widget.profileId));
+    final report = active ? ref.watch(siteLockReportStateProvider) : null;
     final gap = listHeaderPaddingOf(context).top;
     final visible = _query.isEmpty
         ? locks
@@ -255,6 +295,13 @@ class _SiteLockViewState extends ConsumerState<SiteLockView> {
             for (final lock in locks)
               if (_query.matches([_label(lock), ...lock.entries])) lock,
           ];
+    final showGroups =
+        active &&
+        ref.watch(
+          rcxStatusStateProvider.select((s) => s?.lockedGroups != null),
+        ) &&
+        ref.watch(currentProfileProvider.select((p) => p != null)) &&
+        (_query.isEmpty || _query.matches([l.siteLockGroups]));
     return CommonScaffold(
       title: l.siteLockTitle,
       searchState: AppBarSearchState(
@@ -276,7 +323,7 @@ class _SiteLockViewState extends ConsumerState<SiteLockView> {
         ),
       ],
       body: NullStatusSwitcher(
-        isEmpty: visible.isEmpty,
+        isEmpty: visible.isEmpty && !showGroups,
         isSearching: _query.isNotEmpty,
         nullStatus: NullStatus(
           label: l.siteLockEmpty,
@@ -297,19 +344,34 @@ class _SiteLockViewState extends ConsumerState<SiteLockView> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                for (final banner in _banners(l, locks, report))
-                  Padding(
-                    padding: EdgeInsets.only(top: gap),
-                    child: banner,
+                if (showGroups)
+                  generateSection(
+                    items: [
+                      ListItem.open(
+                        title: Text(l.siteLockGroups),
+                        leading: const GlyphIcon(AppGlyphs.layers),
+                        widget: SiteLockGroupsView(profileId: widget.profileId),
+                      ),
+                    ],
+                    footer: l.siteLockGroupsHint,
                   ),
-                generateSection(
-                  items: [for (final lock in visible) _row(l, lock, report)],
-                  footer: host
-                      ? '${l.siteLockFooter}\n\n${l.siteLockPersistenceNote}'
-                      : l.siteLockFooter,
-                ),
-                if (host) const SiteLockHostGroup(),
-                if (android || host)
+                if (active)
+                  for (final banner in _banners(l, locks, report))
+                    Padding(
+                      padding: EdgeInsets.only(top: gap),
+                      child: banner,
+                    ),
+                if (visible.isNotEmpty)
+                  generateSection(
+                    items: [for (final lock in visible) _row(l, lock, report)],
+                    footer: [
+                      l.siteLockFooter,
+                      if (host) l.siteLockFooterDesktop,
+                      if (android) l.siteLockFooterAndroid,
+                    ].join('\n\n'),
+                  ),
+                if (active && host) const SiteLockHostGroup(),
+                if (active && (android || host))
                   generateSection(
                     items: const [KillSwitchTile()],
                     footer: android
@@ -321,6 +383,98 @@ class _SiteLockViewState extends ConsumerState<SiteLockView> {
           ),
         ),
       ),
+    );
+  }
+}
+
+class SiteLockGroupsView extends ConsumerStatefulWidget {
+  const SiteLockGroupsView({super.key, this.profileId});
+
+  final int? profileId;
+
+  @override
+  ConsumerState<SiteLockGroupsView> createState() => _SiteLockGroupsState();
+}
+
+class _SiteLockGroupsState extends ConsumerState<SiteLockGroupsView> {
+  bool _saving = false;
+  String? _error;
+
+  Future<void> _toggle(String name, bool enabled) async {
+    if (_saving || widget.profileId != ref.read(currentProfileIdProvider)) {
+      return;
+    }
+    setState(() {
+      _saving = true;
+      _error = null;
+    });
+    var applied = false;
+    try {
+      applied = await ref
+          .read(rcxRoutingActionProvider.notifier)
+          .setGroupLock(name, enabled);
+    } catch (error) {
+      commonPrint.log(
+        'Applying group lock failed: $error',
+        logLevel: LogLevel.warning,
+      );
+    } finally {
+      if (mounted) {
+        setState(() {
+          _saving = false;
+          if (!applied) {
+            _error = context.appLocalizations.siteLockGroupNotApplied;
+          }
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.appLocalizations;
+    final applied = ref.watch(
+      rcxStatusStateProvider.select((s) => s?.lockedGroups),
+    );
+    final groups = ref.watch(groupsProvider);
+    final names = {for (final group in groups) group.name, ...?applied}.toList()
+      ..sort();
+    return CommonScaffold(
+      title: l.siteLockGroups,
+      body:
+          applied == null ||
+              widget.profileId != ref.watch(currentProfileIdProvider)
+          ? NullStatus(
+              label: l.rcxHubNeedsCore,
+              illustration: NullStatusIllustration.proxies,
+            )
+          : ListView.builder(
+              padding: EdgeInsets.fromLTRB(
+                16,
+                context.sectionsTopPadding,
+                16,
+                context.bottomInset + 24,
+              ),
+              itemCount: names.length + 1,
+              itemBuilder: (context, index) {
+                if (index == 0) {
+                  return Column(
+                    children: [
+                      ErrorBanner(message: _error),
+                      ListFooter(text: l.siteLockGroupsHint),
+                    ],
+                  );
+                }
+                final name = names[index - 1];
+                return ListItem.toggle(
+                  title: EmojiText(name),
+                  value: applied.contains(name),
+                  onChanged: _saving
+                      ? null
+                      : (enabled) => unawaited(_toggle(name, enabled)),
+                );
+              },
+            ),
     );
   }
 }

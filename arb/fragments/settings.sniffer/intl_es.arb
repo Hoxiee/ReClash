@@ -1,0 +1,5 @@
+{
+  "skipThreshold": "Umbral de omisión",
+  "skipThresholdDesc": "Omitir un destino cuando acumule más análisis fallidos que este valor. -1 nunca omite; el valor predeterminado del núcleo es 5.",
+  "bittorrentSnifferDesc": "Detecta handshakes de BitTorrent, paquetes uTP y de trackers UDP en los puertos indicados."
+}

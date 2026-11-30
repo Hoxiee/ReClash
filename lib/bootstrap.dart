@@ -30,6 +30,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_color_utilities/palettes/tonal_palette.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
+const _preReleaseNoticeEnabled = false;
+
 class Bootstrap {
   static Bootstrap? _instance;
 
@@ -152,7 +154,7 @@ class Bootstrap {
       brightness: WidgetsBinding.instance.platformDispatcher.platformBrightness,
       version: version,
       viewSize: Size.zero,
-      requests: FixedList(maxRequestsLength),
+      requests: ConnectionLog(maxRequestsLength),
       logs: FixedList(maxLogsLength),
       traffics: FixedList(trafficSampleLength),
       totalTraffic: const Traffic(),
@@ -193,7 +195,9 @@ class Bootstrap {
       unawaited(window?.show());
       await bootGuard.markRunning();
       await _handleFailedPreference();
-      unawaited(_maybeShowPreReleaseNotice());
+      if (_preReleaseNoticeEnabled) {
+        unawaited(_maybeShowPreReleaseNotice());
+      }
     } else {
       await _initApp();
     }
@@ -288,7 +292,9 @@ class Bootstrap {
     _container.read(initProvider.notifier).value = true;
     unawaited(_container.read(resourcesActionProvider.notifier).autoUpdate());
     await bootGuard.markRunning();
-    unawaited(_maybeShowPreReleaseNotice());
+    if (_preReleaseNoticeEnabled) {
+      unawaited(_maybeShowPreReleaseNotice());
+    }
     unawaited(_container.read(locationPermissionsProvider.notifier).refresh());
     if (!hasPendingInstall) {
       unawaited(

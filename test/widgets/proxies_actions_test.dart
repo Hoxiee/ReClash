@@ -19,8 +19,13 @@ class _TestRoutingStatus extends RcxStatusState {
   @override
   RcxStatus? build() => const RcxStatus();
 
-  void support() {
-    state = const RcxStatus(strategySupport: true);
+  void support({bool offered = false}) {
+    state = RcxStatus(
+      strategySupport: true,
+      strategies: offered
+          ? {'A': const RcxStrategyReport(source: 'provider', offered: true)}
+          : {},
+    );
   }
 }
 
@@ -131,7 +136,7 @@ void main() {
 
   for (final type in ProxiesType.values) {
     testWidgets(
-      'the ${type.name} actions script a selector once the core supports it',
+      'the ${type.name} actions require a configured scripted group',
       (tester) async {
         await pumpView(tester, type: type);
 
@@ -164,6 +169,35 @@ void main() {
                 as _TestRoutingStatus;
         status.support();
         await tester.pumpAndSettle();
+        expect(await routingAction(), findsNothing);
+        await closeMenu();
+
+        final settings = container.read(appSettingProvider.notifier);
+        settings.update((s) => s.copyWith(editScriptedGroups: true));
+        await tester.pumpAndSettle();
+        expect(await routingAction(), findsNothing);
+        await closeMenu();
+        settings.update((s) => s.copyWith(editScriptedGroups: false));
+        final profile = container.read(currentProfileProvider)!;
+        container
+            .read(profilesProvider.notifier)
+            .put(
+              profile.copyWith(
+                overrides: const ProfileOverrides(
+                  routing: RcxUserLayer(
+                    localGroups: {'A': RcxLocalStrategyGroup(includeAll: true)},
+                    strategies: {'A': ''},
+                  ),
+                ),
+              ),
+            );
+        await tester.pumpAndSettle();
+        expect(await routingAction(), findsOneWidget);
+        await closeMenu();
+        container.read(profilesProvider.notifier).put(profile);
+
+        status.support(offered: true);
+        await tester.pumpAndSettle();
         expect(await routingAction(), findsOneWidget);
         await closeMenu();
 
@@ -174,7 +208,7 @@ void main() {
             of: find.byType(CommonPopupMenu),
             matching: find.text('Add group'),
           ),
-          findsOneWidget,
+          findsNothing,
         );
       },
     );

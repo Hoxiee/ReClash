@@ -35,6 +35,10 @@ const watchExecution = false;
 
 const safeModeBuild = bool.fromEnvironment('SAFE_MODE');
 
+/// Scripted groups are on hold until the feature is decided: the tools
+/// catalog, settings and group actions must not offer the page or a new group.
+const scriptedGroupsVisible = false;
+
 const disclaimerVersion = 1;
 
 String _randomPipeId() {

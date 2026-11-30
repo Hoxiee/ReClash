@@ -10,6 +10,26 @@ final _realityKeys = [
     base64Url.encode(List.filled(32, fill)).replaceAll('=', ''),
 ];
 final _mldsaKey = base64Url.encode(List.filled(1952, 7)).replaceAll('=', '');
+final _wgPrivateKey = base64.encode(List.filled(32, 11));
+final _wgPublicKey = base64.encode(List.filled(32, 12));
+final _wgPresharedKey = base64.encode(List.filled(32, 13));
+final _wgSecondPublicKey = base64.encode(List.filled(32, 14));
+const _masquePrivateKey =
+    'MHcCAQEEILI1eOtnbEIh89Fj4yNDuFR6UjayCKI3NdLl3DhetimWoAoGCCqGSM49'
+    'AwEHoUQDQgAEgyXrE8v+hHsHy3ewSb3WcRjYgCrM9T9hiE0Uv6k2DZ1+4kefrDT'
+    '9v1Q/8wdRigTf6t6gGNUV8W+IUMdrfUt+9g==';
+const _masquePkcs8 =
+    'MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgsjV462dsQiHz0WPj'
+    'I0O4VHpSNrIIojc10uXcOF62KZahRANCAASDJesTy/6EewfLd7BJvdZxGNiAKsz1'
+    'P2GITRS/qTYNnX7iR5+sNP2/VD/zB1GKBN/q3qAY1RXxb4hQx2t9S372';
+const _masquePublicKey =
+    'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG'
+    '7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w==';
+const _masquePublicPem =
+    '-----BEGIN PUBLIC KEY-----\n'
+    'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG\n'
+    '7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w==\n'
+    '-----END PUBLIC KEY-----\n';
 
 const _servers = [
   ('de1.example', '11111111-1111-4111-8111-111111111111'),
@@ -215,6 +235,23 @@ void main() {
       expect(group['timeout'], 5000);
     });
 
+    test('reads the Xray probeURL casing', () {
+      final doc = _convert([
+        _balancerConfig(
+          observatory: {
+            'observatory': {
+              'subjectSelector': ['proxy'],
+              'probeURL': 'https://probe.example/204',
+              'probeInterval': '10s',
+            },
+          },
+        ),
+      ]);
+      final group = _group(doc, '🚀 Авто | Лучший');
+      expect(group['url'], 'https://probe.example/204');
+      expect(group['interval'], 30);
+    });
+
     test('emits no probe settings without an observatory', () {
       final group = _group(_convert([_balancerConfig()]), '🚀 Авто | Лучший');
       expect(group.containsKey('url'), isFalse);
@@ -400,7 +437,7 @@ void main() {
       );
     });
 
-    test('maps a freedom fragment dialer to fragment-opts', () {
+    test('keeps a freedom fragment dialer as a freedom node', () {
       final result = tryConvertXrayConfigValue({
         'remarks': 'Fragmented',
         'outbounds': [
@@ -416,12 +453,85 @@ void main() {
       });
       expect(result, isNotNull);
       expect((result! as LossyConversion).hasOtherLosses, isFalse);
-      expect(result.config, isNot(contains('dialer-proxy')));
-      final proxy = _proxy(loadYaml(result.config) as YamlMap, 'Fragmented');
-      expect(proxy['fragment-opts'], {
+      final config = loadYaml(result.config) as YamlMap;
+      final freedom = _proxy(config, 'frag');
+      expect(freedom['type'], 'freedom');
+      expect(freedom['fragment'], {'packets': 'tlshello', 'length': '10-20'});
+      final exit = _proxy(config, 'Fragmented');
+      expect(exit['dialer-proxy'], 'frag');
+      expect(exit, isNot(contains('fragment-opts')));
+    });
+
+    test('keeps freedom sockopt settings on the freedom node', () {
+      final result = tryConvertXrayConfigValue({
+        'remarks': 'Sockopt',
+        'outbounds': [
+          _vless('exit', 0, sockopt: {'dialerProxy': 'frag'}),
+          {
+            'tag': 'frag',
+            'protocol': 'freedom',
+            'streamSettings': {
+              'sockopt': {
+                'tcpCongestion': 'bbr',
+                'tcpKeepAliveIdle': 300,
+                'customSockopt': [
+                  {'opt': '1', 'type': 'int', 'value': 0},
+                ],
+              },
+            },
+          },
+        ],
+      });
+      expect(result, isNotNull);
+      expect((result! as LossyConversion).hasOtherLosses, isFalse);
+      final config = loadYaml(result.config) as YamlMap;
+      final freedom = _proxy(config, 'frag');
+      expect(freedom['type'], 'freedom');
+      expect(freedom['sockopt'], {
+        'tcp-congestion': 'bbr',
+        'tcp-keep-alive-idle': 300,
+        'custom-sockopt': [
+          {'opt': '1', 'type': 'int', 'value': 0},
+        ],
+      });
+      expect(_proxy(config, 'Sockopt')['dialer-proxy'], 'frag');
+    });
+
+    test('maps a finalmask fragment to the freedom node', () {
+      final result = tryConvertXrayConfigValue({
+        'remarks': 'Finalmask',
+        'outbounds': [
+          _vless('exit', 0, sockopt: {'dialerProxy': 'frag'}),
+          {
+            'tag': 'frag',
+            'protocol': 'freedom',
+            'streamSettings': {
+              'finalmask': {
+                'tcp': [
+                  {
+                    'type': 'fragment',
+                    'settings': {
+                      'packets': 'tlshello',
+                      'length': '10-20',
+                      'delay': '1-2',
+                    },
+                  },
+                ],
+              },
+            },
+          },
+        ],
+      });
+      expect(result, isNotNull);
+      expect((result! as LossyConversion).hasOtherLosses, isFalse);
+      final freedom = _proxy(loadYaml(result.config) as YamlMap, 'frag');
+      expect(freedom['type'], 'freedom');
+      expect(freedom['fragment'], {
         'packets': 'tlshello',
         'length': '10-20',
+        'interval': '1-2',
       });
+      expect(freedom, isNot(contains('finalmask')));
     });
 
     test('is not a loss without dialers', () {
@@ -515,6 +625,178 @@ void main() {
       ]);
     });
 
+    test('maps protocol rules and enables their sniffers', () {
+      final doc = _convert(
+        withRules([
+          {
+            'type': 'field',
+            'protocol': ['bittorrent'],
+            'outboundTag': 'direct',
+          },
+          {
+            'type': 'field',
+            'protocol': ['tls', 'http'],
+            'outboundTag': 'proxy',
+          },
+          {
+            'type': 'field',
+            'domain': ['a.example'],
+            'protocol': ['bittorrent'],
+            'outboundTag': 'direct',
+          },
+        ]),
+      );
+
+      expect(doc['rules'], [
+        'PROTOCOL,bittorrent,DIRECT',
+        'PROTOCOL,tls,PROXY',
+        'PROTOCOL,http,PROXY',
+        'AND,((DOMAIN-SUFFIX,a.example),(PROTOCOL,bittorrent)),DIRECT',
+        'MATCH,PROXY',
+      ]);
+      expect(doc['sniffer'], {
+        'enable': true,
+        'override-destination': false,
+        'sniff': {
+          'BITTORRENT': {
+            'ports': ['1-65535'],
+          },
+          'TLS': <String, Object?>{},
+          'HTTP': <String, Object?>{},
+        },
+      });
+    });
+
+    test('sniffs the ports explicit protocol rules name', () {
+      final doc = _convert(
+        withRules([
+          {
+            'type': 'field',
+            'protocol': ['tls'],
+            'port': '8443',
+            'outboundTag': 'direct',
+          },
+          {
+            'type': 'field',
+            'protocol': ['bittorrent'],
+            'port': '6881',
+            'outboundTag': 'proxy',
+          },
+          {
+            'type': 'field',
+            'protocol': ['http'],
+            'port': ['8080', '8081'],
+            'outboundTag': 'other',
+          },
+        ]),
+      );
+
+      expect(doc['sniffer'], {
+        'enable': true,
+        'override-destination': false,
+        'sniff': {
+          'TLS': {
+            'ports': ['8443'],
+          },
+          'BITTORRENT': {
+            'ports': ['6881'],
+          },
+          'HTTP': {
+            'ports': ['8080', '8081'],
+          },
+        },
+      });
+      expect(
+        doc['rules'],
+        contains('AND,((DST-PORT,8443),(PROTOCOL,tls)),DIRECT'),
+      );
+    });
+
+    test('adds explicit ports to a no-port protocol default', () {
+      final doc = _convert(
+        withRules([
+          {
+            'type': 'field',
+            'protocol': ['tls'],
+            'outboundTag': 'direct',
+          },
+          {
+            'type': 'field',
+            'protocol': ['tls'],
+            'port': '8443',
+            'outboundTag': 'proxy',
+          },
+        ]),
+      );
+
+      expect(doc['sniffer'], {
+        'enable': true,
+        'override-destination': false,
+        'sniff': {
+          'TLS': {
+            'ports': ['443', '8443'],
+          },
+        },
+      });
+    });
+
+    test('drops an unsupported protocol rule without enabling sniffers', () {
+      final result = tryConvertXrayConfigValue(
+        withRules([
+          {
+            'type': 'field',
+            'protocol': ['smtp'],
+            'outboundTag': 'direct',
+          },
+        ]),
+      );
+
+      expect(result, isNotNull);
+      expect((result! as LossyConversion).hasOtherLosses, isTrue);
+      final doc = loadYaml(result.config) as YamlMap;
+      expect(doc['rules'], ['MATCH,PROXY']);
+      expect(doc.containsKey('sniffer'), isFalse);
+    });
+
+    test('does not enable sniffers for a rule with an unresolved target', () {
+      final result = tryConvertXrayConfigValue(
+        withRules([
+          {
+            'type': 'field',
+            'protocol': ['bittorrent'],
+            'outboundTag': 'missing',
+          },
+        ]),
+      );
+
+      expect(result, isNotNull);
+      expect((result! as LossyConversion).hasOtherLosses, isTrue);
+      final doc = loadYaml(result.config) as YamlMap;
+      expect(doc['rules'], ['MATCH,PROXY']);
+      expect(doc.containsKey('sniffer'), isFalse);
+    });
+
+    test('keeps known protocols from a partly unsupported list', () {
+      final result = tryConvertXrayConfigValue(
+        withRules([
+          {
+            'type': 'field',
+            'protocol': ['bittorrent', 'smtp'],
+            'outboundTag': 'direct',
+          },
+        ]),
+      );
+
+      expect(result, isNotNull);
+      expect((result! as LossyConversion).hasOtherLosses, isTrue);
+      final doc = loadYaml(result.config) as YamlMap;
+      expect(doc['rules'], ['PROTOCOL,bittorrent,DIRECT', 'MATCH,PROXY']);
+      expect(
+        (doc['sniffer'] as YamlMap)['sniff'],
+        containsPair('BITTORRENT', isNotNull),
+      );
+    });
+
     test('drops dns targets and rules with only unsupported values', () {
       final config = withRules([
         {
@@ -529,7 +811,7 @@ void main() {
         },
         {
           'type': 'field',
-          'protocol': ['bittorrent'],
+          'protocol': ['smtp'],
           'outboundTag': 'direct',
         },
       ]);
@@ -1317,11 +1599,14 @@ void main() {
               'tag': 'wg',
               'protocol': 'wireguard',
               'settings': {
-                'secretKey': 'secret',
+                'secretKey': _wgPrivateKey,
                 'address': ['10.0.0.2/32'],
                 'reserved': [0, 0, 0],
                 'peers': [
-                  {'publicKey': 'public', 'endpoint': 'engage.example:2408'},
+                  {
+                    'publicKey': _wgPublicKey,
+                    'endpoint': 'engage.example:2408',
+                  },
                 ],
               },
             },
@@ -1331,6 +1616,158 @@ void main() {
       );
       final peer = (proxy['peers'] as YamlList).single as YamlMap;
       expect(peer['reserved'], [0, 0, 0]);
+    });
+
+    test('maps all Xray WireGuard peers, keys, and remote DNS', () {
+      final proxy = _proxy(
+        _convert({
+          'outbounds': [
+            {
+              'tag': 'wg',
+              'protocol': 'wireguard',
+              'settings': {
+                'secretKey': _wgPrivateKey,
+                'address': ['10.0.0.2/32', 'fd00::2/128'],
+                'remoteDNS': ['1.1.1.1', '2606:4700:4700::1111'],
+                'reserved': base64.encode([1, 2, 3]),
+                'peers': [
+                  {
+                    'publicKey': _wgPublicKey,
+                    'preSharedKey': _wgPresharedKey,
+                    'endpoint': 'one.example:51820',
+                    'keepAlive': 25,
+                    'allowedIPs': ['0.0.0.0/0', '::/0'],
+                  },
+                  {
+                    'publicKey': _wgSecondPublicKey,
+                    'endpoint': 'two.example:51821',
+                    'keepAlive': 25,
+                  },
+                ],
+              },
+            },
+          ],
+        }),
+        'wg',
+      );
+      expect(proxy['type'], 'wireguard');
+      expect(proxy['private-key'], _wgPrivateKey);
+      expect(proxy['ip'], '10.0.0.2/32');
+      expect(proxy['ipv6'], 'fd00::2/128');
+      expect(proxy['mtu'], 1420);
+      expect(proxy['persistent-keepalive'], 25);
+      expect(proxy['remote-dns-resolve'], isTrue);
+      expect((proxy['dns'] as YamlList).toList(), [
+        '1.1.1.1',
+        '2606:4700:4700::1111',
+      ]);
+      final peers = (proxy['peers'] as YamlList).cast<YamlMap>();
+      expect(peers, hasLength(2));
+      expect(peers.first['public-key'], _wgPublicKey);
+      expect(peers.first['pre-shared-key'], _wgPresharedKey);
+      expect(peers.first['allowed-ips'], ['0.0.0.0/0', '::/0']);
+      expect((peers.first['reserved'] as YamlList).toList(), [1, 2, 3]);
+      expect(peers.last['server'], 'two.example');
+      expect(peers.last['port'], 51821);
+    });
+
+    test('defaults WireGuard remote DNS and resolution like Xray', () {
+      final proxy = _proxy(
+        _convert({
+          'outbounds': [
+            {
+              'tag': 'wg',
+              'protocol': 'wireguard',
+              'settings': {
+                'secretKey': _wgPrivateKey,
+                'address': ['10.0.0.2/32'],
+                'peers': [
+                  {
+                    'publicKey': _wgPublicKey,
+                    'endpoint': 'engage.example:2408',
+                  },
+                ],
+              },
+            },
+          ],
+        }),
+        'wg',
+      );
+      expect(proxy['remote-dns-resolve'], isTrue);
+      expect((proxy['dns'] as YamlList).toList(), [
+        '1.1.1.1',
+        '1.0.0.1',
+        '2606:4700:4700::1111',
+        '2606:4700:4700::1001',
+      ]);
+    });
+
+    test('normalizes Xray WireGuard hex keys for mihomo', () {
+      String hexKey(int fill) => [
+        for (var i = 0; i < 32; i++) fill.toRadixString(16).padLeft(2, '0'),
+      ].join();
+      final proxy = _proxy(
+        _convert({
+          'outbounds': [
+            {
+              'tag': 'wg',
+              'protocol': 'wireguard',
+              'settings': {
+                'secretKey': hexKey(1),
+                'address': ['10.0.0.2/32'],
+                'peers': [
+                  {'publicKey': hexKey(2), 'endpoint': 'wg.example:51820'},
+                ],
+              },
+            },
+          ],
+        }),
+        'wg',
+      );
+      expect(proxy['private-key'], base64.encode(List.filled(32, 1)));
+      final peer = (proxy['peers'] as YamlList).single as YamlMap;
+      expect(peer['public-key'], base64.encode(List.filled(32, 2)));
+    });
+
+    test('converts flat Xray HTTP and SOCKS endpoints', () {
+      final doc = _convert({
+        'outbounds': [
+          {
+            'tag': 'upstream-http',
+            'protocol': 'http',
+            'settings': {
+              'address': 'http.example',
+              'port': 8080,
+              'user': 'user',
+              'pass': 'pass',
+              'headers': {'X-Edge': 'one'},
+            },
+          },
+          {
+            'tag': 'upstream-socks',
+            'protocol': 'socks',
+            'settings': {
+              'address': 'socks.example',
+              'port': 1080,
+              'user': 'user',
+              'pass': 'pass',
+            },
+          },
+        ],
+      });
+      final http = _proxy(doc, 'upstream-http');
+      expect(http['type'], 'http');
+      expect(http['server'], 'http.example');
+      expect(http['port'], 8080);
+      expect(http['username'], 'user');
+      expect(http['password'], 'pass');
+      expect(http['headers'], {'X-Edge': 'one'});
+      final socks = _proxy(doc, 'upstream-socks');
+      expect(socks['type'], 'socks5');
+      expect(socks['server'], 'socks.example');
+      expect(socks['port'], 1080);
+      expect(socks['username'], 'user');
+      expect(socks['password'], 'pass');
     });
 
     test('handles negative Xray mux concurrency', () {
@@ -1410,6 +1847,549 @@ void main() {
         'edge-a',
       );
       expect((proxy['xhttp-opts'] as YamlMap)['headers'], {'X-Extra': '2'});
+    });
+  });
+
+  group('Remnawave annotations', () {
+    test('reads a rule remarks annotation as metadata', () {
+      final doc = _convert({
+        'outbounds': [_vless('proxy', 0), _direct, _block],
+        'routing': {
+          'rules': [
+            {
+              'domain': ['site.example'],
+              'outboundTag': 'proxy',
+              'remarks': 'Keep this rule',
+            },
+            {'network': 'tcp,udp', 'outboundTag': 'proxy'},
+          ],
+        },
+      });
+      expect(doc['rules'], ['DOMAIN-SUFFIX,site.example,PROXY', 'MATCH,PROXY']);
+    });
+  });
+
+  group('VMess', () {
+    test('maps Xray security none to auto', () {
+      final proxy = _proxy(
+        _convert({
+          'outbounds': [
+            {
+              'tag': 'vmess',
+              'protocol': 'vmess',
+              'settings': {
+                'vnext': [
+                  {
+                    'address': 'vm.example',
+                    'port': 443,
+                    'users': [
+                      {'id': _servers[0].$2, 'security': 'none'},
+                    ],
+                  },
+                ],
+              },
+              'streamSettings': {'network': 'tcp', 'security': 'none'},
+            },
+          ],
+        }),
+        'vmess',
+      );
+      expect(proxy['cipher'], 'auto');
+    });
+  });
+
+  group('Hysteria 2', () {
+    Map<String, Object?> config({
+      int version = 2,
+      String network = 'hysteria',
+      Map<String, Object?>? tls,
+      Map<String, Object?>? finalmask,
+    }) => {
+      'remarks': 'HY2',
+      'outbounds': [
+        {
+          'tag': 'hy2',
+          'protocol': 'hysteria',
+          'settings': {
+            'address': 'hy.example',
+            'port': 443,
+            'version': version,
+          },
+          'streamSettings': {
+            'network': network,
+            'security': 'tls',
+            'tlsSettings':
+                tls ??
+                {
+                  'serverName': 'cdn.example',
+                  'allowInsecure': true,
+                  'alpn': ['h3'],
+                  'pinnedPeerCertSha256': 'pin',
+                  'verifyPeerCertByName': 'cdn.example',
+                },
+            'hysteriaSettings': {'version': 2, 'auth': 'secret'},
+            'finalmask':
+                finalmask ??
+                {
+                  'quicParams': {
+                    'congestion': 'brutal',
+                    'brutalUp': '30 mbps',
+                    'brutalDown': '100 mbps',
+                  },
+                },
+          },
+        },
+      ],
+    };
+
+    test('maps the Xray Hysteria 2 outbound', () {
+      final result = tryConvertXrayConfigValue(config());
+      expect(result, isNotNull);
+      expect((result! as LossyConversion).hasOtherLosses, isFalse);
+      final proxy = _proxy(loadYaml(result.config) as YamlMap, 'HY2');
+      expect(proxy['type'], 'hysteria2');
+      expect(proxy['server'], 'hy.example');
+      expect(proxy['port'], 443);
+      expect(proxy['password'], 'secret');
+      expect(proxy['sni'], 'cdn.example');
+      expect(proxy['skip-cert-verify'], isTrue);
+      expect(proxy['alpn'], ['h3']);
+      expect(proxy['fingerprint'], 'pin');
+      expect(proxy['name-cert-verify'], 'cdn.example');
+      expect(proxy['up'], '30 mbps');
+      expect(proxy['down'], '100 mbps');
+    });
+
+    test('skips an unsupported Hysteria transport or version', () {
+      for (final input in [config(version: 1), config(network: 'tcp')]) {
+        expect(tryConvertXrayConfigValue(input), isNull);
+        final skipped = probeUnsupportedXrayConfigValue(input);
+        expect(skipped.map((node) => node.kind), contains('hysteria'));
+      }
+    });
+
+    test('reports the Hysteria TLS fields mihomo cannot express', () {
+      final result = tryConvertXrayConfigValue(
+        config(
+          tls: {
+            'serverName': 'cdn.example',
+            'fingerprint': 'chrome',
+            'certificates': [
+              {'certificateFile': '/cert.pem'},
+            ],
+          },
+        ),
+      );
+      expect(result, isNotNull);
+      expect((result! as LossyConversion).hasOtherLosses, isTrue);
+    });
+  });
+
+  group('MASQUE', () {
+    Map<String, Object?> config({
+      String privateKey = _masquePrivateKey,
+      String publicKey = _masquePublicKey,
+      int port = 443,
+      Map<String, Object?>? tls,
+      Map<String, Object?>? settings,
+      Map<String, Object?>? finalmask,
+    }) => {
+      'outbounds': [
+        {
+          'tag': 'warp',
+          'protocol': 'masque',
+          'settings': {
+            'address': '162.159.198.1',
+            'port': port,
+            'remoteDNS': ['1.1.1.1'],
+          },
+          'streamSettings': {
+            'network': 'masque',
+            'security': 'tls',
+            'tlsSettings':
+                tls ??
+                const {'serverName': 'consumer-masque.cloudflareclient.com'},
+            'masqueSettings':
+                settings ??
+                {
+                  'warp': {
+                    'privateKey': privateKey,
+                    'publicKey': publicKey,
+                    'address': [
+                      '172.16.0.2',
+                      '2606:4700:110:84c0:163a:4914:a0ad:3342',
+                    ],
+                  },
+                },
+            'finalmask': ?finalmask,
+          },
+        },
+      ],
+    };
+
+    test('maps WARP MASQUE and converts PKCS8 private keys', () {
+      final result = tryConvertXrayConfigValue(
+        config(privateKey: _masquePkcs8),
+      );
+      expect(result, isNotNull);
+      final proxy = _proxy(loadYaml(result!.config) as YamlMap, 'warp');
+      expect(proxy['type'], 'masque');
+      expect(proxy['server'], '162.159.198.1');
+      expect(proxy['port'], 443);
+      expect(proxy['private-key'], _masquePrivateKey);
+      expect(proxy['public-key'], _masquePublicKey);
+      expect(proxy['ip'], '172.16.0.2');
+      expect(proxy['ipv6'], '2606:4700:110:84c0:163a:4914:a0ad:3342');
+      expect(proxy['uri'], 'https://cloudflareaccess.com/');
+      expect(proxy['sni'], 'consumer-masque.cloudflareclient.com');
+      expect((proxy['dns'] as YamlList).toList(), ['1.1.1.1']);
+      expect(proxy['remote-dns-resolve'], isTrue);
+      expect((result as LossyConversion).hasOtherLosses, isFalse);
+    });
+
+    test('accepts a PEM public key and maps h2 ALPN', () {
+      final result = tryConvertXrayConfigValue(
+        config(
+          publicKey: _masquePublicPem,
+          tls: const {
+            'serverName': 'edge.example',
+            'alpn': ['h2'],
+          },
+        ),
+      );
+      expect(result, isNotNull);
+      final proxy = _proxy(loadYaml(result!.config) as YamlMap, 'warp');
+      expect(proxy['public-key'], _masquePublicKey);
+      expect(proxy['network'], 'h2');
+      expect(proxy['sni'], 'edge.example');
+    });
+
+    test('accepts the Xray method alias', () {
+      final input = config();
+      final outbound =
+          (input['outbounds']! as List).single as Map<String, Object?>;
+      final stream = outbound['streamSettings']! as Map<String, Object?>;
+      stream['method'] = stream.remove('network');
+      final proxy = _proxy(_convert(input), 'warp');
+      expect(proxy['type'], 'masque');
+    });
+
+    test('maps generic MASQUE with server-assigned addresses and headers', () {
+      final result = tryConvertXrayConfigValue(
+        config(
+          settings: const {
+            'host': 'edge.example',
+            'path': '/.well-known/masque/ip/{target}/{ipproto}/',
+            'headers': {'Authorization': 'Basic dTpw', 'X-Token': 'token'},
+          },
+          tls: const {
+            'serverName': 'edge.example',
+            'alpn': ['h2'],
+          },
+        ),
+      );
+      expect(result, isNotNull);
+      final proxy = _proxy(loadYaml(result!.config) as YamlMap, 'warp');
+      expect(proxy['type'], 'masque');
+      expect(proxy.containsKey('private-key'), isFalse);
+      expect(proxy.containsKey('public-key'), isFalse);
+      expect(proxy.containsKey('ip'), isFalse);
+      expect(
+        proxy['uri'],
+        'https://edge.example/.well-known/masque/ip/%2A/%2A/',
+      );
+      expect(proxy['network'], 'h2');
+      expect(proxy['sni'], 'edge.example');
+      expect(proxy['headers'], {
+        'Authorization': 'Basic dTpw',
+        'X-Token': 'token',
+      });
+      expect((result as LossyConversion).hasOtherLosses, isFalse);
+    });
+
+    test('maps generic MASQUE user and pass to a Basic header', () {
+      final result = tryConvertXrayConfigValue(
+        config(
+          settings: const {'user': 'u', 'pass': 'p', 'path': '/tunnel'},
+          tls: const {'serverName': 'edge.example'},
+        ),
+      );
+      expect(result, isNotNull);
+      final proxy = _proxy(loadYaml(result!.config) as YamlMap, 'warp');
+      expect(proxy['headers'], {'Authorization': 'Basic dTpw'});
+      expect(proxy['uri'], 'https://edge.example/tunnel');
+    });
+
+    test('maps a custom MASQUE authority and path', () {
+      final result = tryConvertXrayConfigValue(
+        config(
+          tls: const {},
+          settings: const {
+            'host': 'edge.example',
+            'path': '/tunnel',
+            'warp': {
+              'privateKey': _masquePrivateKey,
+              'publicKey': _masquePublicKey,
+              'address': ['172.16.0.2'],
+            },
+          },
+        ),
+      );
+      expect(result, isNotNull);
+      final proxy = _proxy(loadYaml(result!.config) as YamlMap, 'warp');
+      expect(proxy['uri'], 'https://edge.example/tunnel');
+      expect(proxy['sni'], 'edge.example');
+    });
+
+    test('keeps an explicit host without appending the dial port', () {
+      final result = tryConvertXrayConfigValue(
+        config(
+          port: 8443,
+          tls: const {},
+          settings: const {
+            'host': 'edge.example',
+            'path': '/tunnel',
+            'warp': {
+              'privateKey': _masquePrivateKey,
+              'publicKey': _masquePublicKey,
+              'address': ['172.16.0.2'],
+            },
+          },
+        ),
+      );
+      expect(result, isNotNull);
+      final proxy = _proxy(loadYaml(result!.config) as YamlMap, 'warp');
+      expect(proxy['port'], 8443);
+      expect(proxy['uri'], 'https://edge.example/tunnel');
+    });
+
+    test('keeps a bracketed IPv6 host with its own port', () {
+      final result = tryConvertXrayConfigValue(
+        config(
+          port: 8443,
+          tls: const {},
+          settings: const {
+            'host': '[2001:db8::1]:8443',
+            'path': '/tunnel',
+            'warp': {
+              'privateKey': _masquePrivateKey,
+              'publicKey': _masquePublicKey,
+              'address': ['172.16.0.2'],
+            },
+          },
+        ),
+      );
+      expect(result, isNotNull);
+      final proxy = _proxy(loadYaml(result!.config) as YamlMap, 'warp');
+      expect(proxy['uri'], 'https://[2001:db8::1]:8443/tunnel');
+    });
+
+    test('reports MASQUE settings mihomo cannot express', () {
+      final result = tryConvertXrayConfigValue(
+        config(
+          finalmask: const {
+            'quicParams': {'congestion': 'brutal', 'maxIdleTimeout': 30},
+          },
+        ),
+      );
+      expect(result, isNotNull);
+      expect((result! as LossyConversion).hasOtherLosses, isTrue);
+    });
+
+    test('skips WARP MASQUE without addresses or with unsupported auth', () {
+      for (final input in [
+        config(privateKey: 'not-a-key'),
+        config(
+          settings: const {
+            'warp': {
+              'privateKey': _masquePrivateKey,
+              'publicKey': _masquePublicKey,
+              'address': ['not-an-ip'],
+            },
+          },
+        ),
+        config(
+          settings: const {
+            'warp': {
+              'privateKey': _masquePrivateKey,
+              'publicKey': _masquePublicKey,
+              'address': ['172.16.0.2/33'],
+            },
+          },
+        ),
+        config(
+          settings: const {
+            'warp': {
+              'privateKey': _masquePrivateKey,
+              'publicKey': _masquePublicKey,
+              'address': ['172.16.0.2'],
+            },
+            'user': 'u',
+          },
+        ),
+      ]) {
+        expect(tryConvertXrayConfigValue(input), isNull);
+        final skipped = probeUnsupportedXrayConfigValue(input);
+        expect(skipped, isNotEmpty);
+        expect(skipped.first.reason.name, 'transport');
+      }
+    });
+
+    test('skips reserved generic MASQUE headers', () {
+      final input = config(
+        settings: const {
+          'headers': {'Host': 'edge.example'},
+        },
+        tls: const {'serverName': 'edge.example'},
+      );
+      expect(tryConvertXrayConfigValue(input), isNull);
+      expect(probeUnsupportedXrayConfigValue(input).single.kind, 'masque-auth');
+    });
+
+    test('skips MASQUE when certificate verification changes', () {
+      final input = config(
+        tls: const {
+          'serverName': 'edge.example',
+          'pinnedPeerCertSha256': 'pin',
+        },
+      );
+      expect(tryConvertXrayConfigValue(input), isNull);
+      expect(probeUnsupportedXrayConfigValue(input).single.kind, 'masque-tls');
+    });
+
+    test('percent-encodes wildcard URI template values', () {
+      for (final path in const [
+        '/.well-known/masque/ip/{target}/{ipproto}/',
+        '/.well-known/masque/ip/*/*/',
+        '/masque?target={target}&ipproto={ipproto}',
+      ]) {
+        final result = tryConvertXrayConfigValue(
+          config(
+            settings: {'path': path},
+            tls: const {'serverName': 'edge.example'},
+          ),
+        );
+        expect(result, isNotNull, reason: path);
+        final proxy = _proxy(loadYaml(result!.config) as YamlMap, 'warp');
+        expect(proxy['uri'], contains('%2A'), reason: path);
+        expect(proxy['uri'], isNot(contains('/*')), reason: path);
+      }
+    });
+
+    test('uses the RFC default path for generic MASQUE', () {
+      final result = tryConvertXrayConfigValue(
+        config(settings: const {}, tls: const {'serverName': 'edge.example'}),
+      );
+      expect(result, isNotNull);
+      final proxy = _proxy(loadYaml(result!.config) as YamlMap, 'warp');
+      expect(
+        proxy['uri'],
+        'https://edge.example/.well-known/masque/ip/%2A/%2A/',
+      );
+    });
+
+    test('skips malformed MASQUE paths and authorities', () {
+      for (final settings in const [
+        {'path': '/tunnel#fragment'},
+        {'path': '/tunnel with space'},
+        {'path': '/tunnel{unknown}'},
+        {'host': 'edge.example/path'},
+        {'host': 'edge.example@evil.example'},
+        {'host': 'edge.example:bad'},
+        {'host': 'edge.example?x'},
+      ]) {
+        final input = config(
+          settings: settings,
+          tls: const {'serverName': 'edge.example'},
+        );
+        expect(tryConvertXrayConfigValue(input), isNull, reason: '$settings');
+        expect(probeUnsupportedXrayConfigValue(input), isNotEmpty);
+      }
+    });
+
+    test('skips reserved and hop-by-hop MASQUE headers', () {
+      for (final name in const [
+        'Connection',
+        'Proxy-Connection',
+        'Keep-Alive',
+        'Transfer-Encoding',
+        'Upgrade',
+        'TE',
+        'Trailer',
+        'Content-Length',
+        ':protocol',
+      ]) {
+        final input = config(
+          settings: {
+            'headers': {name: 'value'},
+          },
+          tls: const {'serverName': 'edge.example'},
+        );
+        expect(tryConvertXrayConfigValue(input), isNull, reason: name);
+        expect(
+          probeUnsupportedXrayConfigValue(input).single.kind,
+          'masque-auth',
+        );
+      }
+    });
+
+    test('skips TLS policy and unsupported ALPN changes', () {
+      for (final tls in const [
+        {'serverName': 'edge.example', 'disableSystemRoot': true},
+        {'serverName': 'edge.example', 'minVersion': '1.2'},
+        {'serverName': 'edge.example', 'maxVersion': '1.2'},
+        {
+          'serverName': 'edge.example',
+          'cipherSuites': ['TLS_AES_128_GCM_SHA256'],
+        },
+        {
+          'serverName': 'edge.example',
+          'alpn': ['http/1.1'],
+        },
+      ]) {
+        final input = config(settings: const {}, tls: tls);
+        expect(tryConvertXrayConfigValue(input), isNull, reason: '$tls');
+        expect(
+          probeUnsupportedXrayConfigValue(input).single.kind,
+          'masque-tls',
+        );
+      }
+    });
+  });
+
+  group('large Xray subscriptions', () {
+    test('keeps duplicate remarks unique without quadratic allocation', () {
+      final configs = [
+        for (var i = 0; i < 2000; i++)
+          {
+            'remarks': 'Same',
+            'outbounds': [
+              _vless('proxy', 0)
+                ..['settings'] = {
+                  'vnext': [
+                    {
+                      'address': 'node$i.example',
+                      'port': 443,
+                      'users': [
+                        {'id': _servers[0].$2, 'encryption': 'none'},
+                      ],
+                    },
+                  ],
+                },
+            ],
+          },
+      ];
+      final result = tryConvertXrayConfigValue(configs);
+      expect(result, isNotNull);
+      final doc = loadYaml(result!.config) as YamlMap;
+      final names = (doc['proxies'] as YamlList)
+          .cast<YamlMap>()
+          .map((proxy) => proxy['name'])
+          .toList();
+      expect(names, hasLength(2000));
+      expect(names.toSet(), hasLength(2000));
+      expect(names.first, 'Same');
+      expect(names.last, 'Same 2000');
     });
   });
 }

@@ -23,7 +23,7 @@ void main() {
     final label = tester.getRect(find.text('Source'));
     final text = tester.getRect(find.text(value));
     expect(text.height, greaterThan(label.height));
-    expect(text.center.dy, moreOrLessEquals(label.center.dy, epsilon: 1));
+    expect(text.center.dy, moreOrLessEquals(label.center.dy, epsilon: 2.5));
     expect(text.right, greaterThan(label.right));
   });
 

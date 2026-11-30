@@ -2,7 +2,6 @@ package core
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"hash/fnv"
@@ -36,6 +35,7 @@ type scriptedGroup struct {
 	state       atomic.Pointer[strategyRuntime]
 	selectionMu sync.Mutex
 	disableUDP  bool
+	testURL     func() string
 }
 
 type scriptedSelector struct {
@@ -456,7 +456,7 @@ func attachScriptedGroups(cfg *config.Config, disableUDP map[string]bool) {
 		if !ok {
 			continue
 		}
-		wrapper := &scriptedGroup{ProxyGroup: base, disableUDP: disableUDP[p.Name()]}
+		wrapper := &scriptedGroup{ProxyGroup: base, disableUDP: disableUDP[p.Name()], testURL: sync.OnceValue(func() string { return groupTestURL(base) })}
 		if selectable, ok := base.(outboundgroup.SelectAble); ok {
 			outer.ProxyAdapter = &scriptedSelector{scriptedGroup: wrapper, SelectAble: selectable}
 		} else {
@@ -505,16 +505,7 @@ func resolveGroupStrategies(proxies map[string]C.Proxy, provider map[string]stri
 			report[name] = rcx.StrategyReport{Issue: err.Error()}
 			continue
 		}
-		url := C.DefaultTestURL
-		if data, err := g.ProxyGroup.MarshalJSON(); err == nil {
-			var base struct {
-				TestURL string `json:"testUrl"`
-			}
-			if json.Unmarshal(data, &base) == nil && base.TestURL != "" {
-				url = base.TestURL
-			}
-		}
-		runtime := &strategyRuntime{source: source, policy: policy, local: local, url: url}
+		runtime := &strategyRuntime{source: source, policy: policy, local: local, url: g.testURL()}
 		if previous != nil {
 			if prior := scriptedGroupOf(previous.proxies[name]); prior != nil {
 				if old := prior.state.Load(); old != nil {
@@ -705,6 +696,7 @@ func updateLiveGroupStrategies(layer rcx.UserLayer) {
 
 func withStrategyReports(status rcx.Status) rcx.Status {
 	registry := liveStrategyRegistry()
+	reportGroupLocks(&status)
 	status.StrategySupport = registry != nil
 	status.Strategies = strategyReports(registry)
 	return status

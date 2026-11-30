@@ -65,6 +65,18 @@ be checked against the new SDK with a plain `diff` of that file between the two 
 - **Check after a later pin:** build on a Linux host with an NVIDIA GPU and confirm the frame fills the window at
   startup and after a resize, and page transitions show no corrupted layers.
 
+## Group dividers dither under Linux Impeller
+
+- **Bug:** not filed upstream. Impeller's Linux GLES backend draws the device-pixel separators from
+  `plugins/prism_ui/lib/list_row_separator.dart` through MSAA; a row whose bottom lands between device pixels shows
+  the divider as scattered diagonal dashes, or loses it, when the driver dithers sample positions. Windows renders
+  the same rows with Skia (Impeller is disabled there), so the list is clean.
+- **Workaround:** the separator paints one zero-width hairline per device pixel, centred on the half-pixel the
+  overhang snap already computes, instead of a rect. A hairline on that grid leaves no row partly covered, so the
+  MSAA sampler has nothing to dither. The `_PixelRealignment` pass stays for Skia, which does not snap hairlines.
+- **Remove when:** an Impeller Linux build draws the snapped rect without dithering. Paint the rect again, then check
+  a grouped settings list at 1x and at a fractional window scale.
+
 ## Wrong-size back buffer on macOS
 
 - **Bug:** [flutter/flutter#185394](https://github.com/flutter/flutter/issues/185394). `removeSurfaceForSize:` in

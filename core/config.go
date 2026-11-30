@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"maps"
 	"path/filepath"
 	"runtime"
 	"strings"
@@ -235,13 +236,21 @@ func applyConfig(params *SetupParams) error {
 	defer configMu.Unlock()
 
 	params = withLatestRoutingPolicy(params)
-	applySetupSiteLocks(params.SiteLocks)
+	siteLockGroupConfig.Store(nil)
+	if params.SiteLocks != nil && (params.callSequence == 0 || params.callSequence >= lastSiteLockCall || params.Rcx == nil || params.Rcx.ProfileScope != appliedRCXProfileScope) {
+		applySetupSiteLocks(params.SiteLocks)
+		lastSiteLockCall = max(lastSiteLockCall, params.callSequence)
+	}
 	policy, err := loadProviderPolicy(params)
 	if err != nil {
 		return blockProviderPolicy(err)
 	}
 	setTestURL(params.TestURL)
 	skipCertVerify.Store(params.SkipCertVerify)
+	user := rcxCurrentUser()
+	if params.Rcx != nil {
+		user = *params.Rcx
+	}
 	load, err := loadSetupConfig(params)
 	cfg := load.cfg
 	if err != nil && (policy.enforced() || activeProviderPolicy.Load().enforced()) {
@@ -257,7 +266,11 @@ func applyConfig(params *SetupParams) error {
 			"config apply failed, falling back to the built-in default - no proxies will be available: %v",
 			err,
 		)
-		fallback, fallbackErr := config.ParseRawConfig(config.DefaultRawConfig())
+		raw := config.DefaultRawConfig()
+		if len(user.LockedGroups) > 0 {
+			raw.Rule = []string{"MATCH,REJECT"}
+		}
+		fallback, fallbackErr := config.ParseRawConfig(raw)
 		if fallbackErr != nil {
 			return err
 		}
@@ -267,18 +280,26 @@ func applyConfig(params *SetupParams) error {
 	if policyErr := installProviderPolicy(policy); policyErr != nil {
 		return blockProviderPolicy(policyErr)
 	}
-	user := rcxCurrentUser()
-	if params.Rcx != nil {
-		user = *params.Rcx
-	}
 	appliedRCXProfileScope = user.ProfileScope
 	attachScriptedGroups(cfg, load.disableStrategyUDP)
 	useGroupStrategies(cfg.Proxies, cfg.Providers[provider.ReservedName], load.subscription, user, load.strategyIssues)
 	currentConfig = cfg
+	locks := groupLocksFor(user.LockedGroups, cfg.Proxies)
+	// Rules and proxies are installed separately. Keep both profiles protected during the handover.
+	if previous := activeGroupLocks.Load(); previous != nil && len(*previous) > 0 {
+		both := maps.Clone(*previous)
+		maps.Copy(both, locks)
+		activeGroupLocks.Store(&both)
+	} else {
+		activeGroupLocks.Store(&locks)
+	}
 	hub.ApplyConfig(cfg)
+	siteLockGroupConfig.Store(&cfg.Proxies)
+	activeGroupLocks.Store(&locks)
 	siteLockSniffing = false
 	syncSiteLockSniffer()
 	tunnel.SetMode(rcxSetUserMode(cfg.General.Mode))
+	currentRuleTable.observe()
 	patchSelectGroup(params.SelectedMap)
 	bumpRouteEpoch()
 	rcxApplyConfig(params.Rcx, load.subscription, load.routes)

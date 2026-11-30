@@ -8,19 +8,24 @@ import 'package:reclash/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+/// The core's `MaxSkipThreshold`: a uint8 failure counter minus one.
+const maxSnifferSkipThreshold = 0xFF - 1;
+
 extension on SnifferOverrideKey {
   String label(AppLocalizations l) => switch (this) {
     SnifferOverrideKey.enable => l.status,
     SnifferOverrideKey.overrideDest => l.overrideDestination,
     SnifferOverrideKey.forceDnsMapping => l.forceDnsMapping,
     SnifferOverrideKey.parsePureIp => l.parsePureIp,
+    SnifferOverrideKey.skipThreshold => l.skipThreshold,
     SnifferOverrideKey.forceDomain => l.forceDomain,
     SnifferOverrideKey.skipDomain => l.skipDomain,
     SnifferOverrideKey.skipSrcAddress => l.skipSrcAddress,
     SnifferOverrideKey.skipDstAddress => l.skipDstAddress,
     SnifferOverrideKey.sniffHttp ||
     SnifferOverrideKey.sniffTls ||
-    SnifferOverrideKey.sniffQuic => field,
+    SnifferOverrideKey.sniffQuic ||
+    SnifferOverrideKey.sniffBittorrent => field,
   };
 
   ConfigLabel? get description => switch (this) {
@@ -28,6 +33,8 @@ extension on SnifferOverrideKey {
     SnifferOverrideKey.overrideDest => (l) => l.overrideDestinationDesc,
     SnifferOverrideKey.forceDnsMapping => (l) => l.forceDnsMappingDesc,
     SnifferOverrideKey.parsePureIp => (l) => l.parsePureIpDesc,
+    SnifferOverrideKey.skipThreshold => (l) => l.skipThresholdDesc,
+    SnifferOverrideKey.sniffBittorrent => (l) => l.bittorrentSnifferDesc,
     SnifferOverrideKey.forceDomain => (l) => l.forceDomainDesc,
     SnifferOverrideKey.skipDomain => (l) => l.skipDomainDesc,
     _ => null,
@@ -117,6 +124,12 @@ class _SnifferOverrideSpec extends OverrideSpec<SnifferOverrideKey, Sniffer>
       (sniffer) => sniffer.parsePureIp,
       (sniffer, value) => sniffer.copyWith(parsePureIp: value),
     ),
+    SnifferOverrideKey.skipThreshold => NumberOverrideField(
+      (sniffer) => sniffer.skipThreshold,
+      (sniffer, value) => sniffer.copyWith(skipThreshold: value),
+      min: -1,
+      max: maxSnifferSkipThreshold,
+    ),
     SnifferOverrideKey.forceDomain => ListOverrideField(
       (sniffer) => sniffer.forceDomain,
       (sniffer, value) => sniffer.copyWith(forceDomain: value),
@@ -141,7 +154,8 @@ class _SnifferOverrideSpec extends OverrideSpec<SnifferOverrideKey, Sniffer>
     ),
     SnifferOverrideKey.sniffHttp ||
     SnifferOverrideKey.sniffTls ||
-    SnifferOverrideKey.sniffQuic => _SniffField(key),
+    SnifferOverrideKey.sniffQuic ||
+    SnifferOverrideKey.sniffBittorrent => _SniffField(key),
   };
 }
 
@@ -266,17 +280,18 @@ class _SniffView extends ConsumerWidget {
                 itemMaxLength: TextInputLimits.portRange,
                 itemValidator: validatePortRange,
               ),
-              ConfigOptionsItem<_SniffDestination>(
-                title: (l) => l.overrideDestination,
-                options: _SniffDestination.values,
-                textBuilder: (value) => value.label(appLocalizations),
-                selector: _sniffSelector(
-                  (sniff) => _SniffDestination.of(sniff.overrideDest),
+              if (overrideKey != SnifferOverrideKey.sniffBittorrent)
+                ConfigOptionsItem<_SniffDestination>(
+                  title: (l) => l.overrideDestination,
+                  options: _SniffDestination.values,
+                  textBuilder: (value) => value.label(appLocalizations),
+                  selector: _sniffSelector(
+                    (sniff) => _SniffDestination.of(sniff.overrideDest),
+                  ),
+                  onChanged: _sniffWriter(
+                    (sniff, value) => sniff.copyWith(overrideDest: value.value),
+                  ),
                 ),
-                onChanged: _sniffWriter(
-                  (sniff, value) => sniff.copyWith(overrideDest: value.value),
-                ),
-              ),
             ],
           ),
         ],

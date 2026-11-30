@@ -34,6 +34,7 @@ type siteLockState struct {
 }
 
 var siteLocks atomic.Pointer[siteLockState]
+var siteLockGroupConfig atomic.Pointer[map[string]C.Proxy]
 
 // Not the config's REJECT: the fallback config of a failed apply must refuse too.
 var siteLockRefusal = adapter.NewProxy(outbound.NewReject())
@@ -55,15 +56,58 @@ func init() {
 	registerMethod(siteLockPolicyMethod, withArguments(func(params siteLockPolicyParams) *SiteLockPolicy {
 		return siteLockPolicy(params.Known)
 	}))
-	registerMethod(setSiteLocksMethod, withFallible(func(locks []sitelock.Lock) (SiteLockReport, error) {
-		return setSiteLocks(locks), nil
+	registerMethod(setSiteLocksMethod, handleSiteLockEdit)
+	registerMethod(siteLockStatusMethod, readSiteLockProfile(func() any {
+		return siteLockReport(true, nil)
 	}))
-	registerMethod(siteLockStatusMethod, func(*MethodCall) (any, error) {
-		return siteLockReport(true, nil), nil
-	})
-	registerMethod(siteLockExitsMethod, func(*MethodCall) (any, error) {
-		return sitelock.Candidates(tunnel.AllProxies()), nil
-	})
+	registerMethod(siteLockExitsMethod, readSiteLockProfile(func() any {
+		return sitelock.Candidates(tunnel.AllProxies())
+	}))
+}
+
+func readSiteLockProfile(read func() any) methodHandler {
+	return func(call *MethodCall) (any, error) {
+		configMu.Lock()
+		defer configMu.Unlock()
+		if len(call.Arguments) > 0 && string(call.Arguments) != "null" {
+			var scope string
+			if err := call.decodeArguments(&scope); err != nil || scope != appliedRCXProfileScope {
+				return nil, &MethodError{Code: "site_lock_scope_changed", Message: "the active profile changed"}
+			}
+		}
+		return read(), nil
+	}
+}
+
+type siteLockEdit struct {
+	ProfileScope string           `json:"profileScope"`
+	Locks        *[]sitelock.Lock `json:"locks"`
+}
+
+var lastSiteLockCall uint64 // guarded by configMu
+
+func handleSiteLockEdit(call *MethodCall) (any, error) {
+	var edit siteLockEdit
+	if len(call.Arguments) > 0 && call.Arguments[0] == '[' {
+		if err := call.decodeArguments(&edit.Locks); err != nil {
+			return nil, err
+		}
+	} else if err := call.decodeArguments(&edit); err != nil || edit.ProfileScope == "" {
+		return nil, &MethodError{Code: "invalid_arguments", Message: "a site lock edit needs its profile scope"}
+	}
+	if edit.Locks == nil {
+		return nil, &MethodError{Code: "invalid_arguments", Message: "missing site locks"}
+	}
+	configMu.Lock()
+	defer configMu.Unlock()
+	if (edit.ProfileScope != "" && edit.ProfileScope != appliedRCXProfileScope) || (call.seq != 0 && call.seq < lastSiteLockCall) {
+		return nil, &MethodError{Code: "site_lock_superseded", Message: "the active profile or its site locks changed"}
+	}
+	report := applySiteLockEdit(*edit.Locks)
+	if report.Applied {
+		lastSiteLockCall = max(lastSiteLockCall, call.seq)
+	}
+	return report, nil
 }
 
 func siteLockClaim(metadata *C.Metadata, helper C.RuleMatchHelper) (C.Proxy, C.Rule) {
@@ -72,19 +116,23 @@ func siteLockClaim(metadata *C.Metadata, helper C.RuleMatchHelper) (C.Proxy, C.R
 		return nil, nil
 	}
 	proxy, rule, _ := state.set.Claim(metadata, helper, siteLockEnv)
+	if proxy != nil && isProxyGroupType(proxy.Type()) {
+		groups := siteLockGroupConfig.Load()
+		if groups == nil || (*groups)[proxy.Name()] != proxy {
+			return siteLockRefusal, rule
+		}
+		metadata.GroupLockTestURL = proxyGroupTestURL(proxy)
+	}
 	return proxy, rule
 }
 
-// A failed edit keeps the locks in force rather than dropping one.
-func setSiteLocks(locks []sitelock.Lock) SiteLockReport {
+func applySiteLockEdit(locks []sitelock.Lock) SiteLockReport {
 	set, problems := sitelock.Compile(locks)
 	if len(problems) > 0 {
 		return siteLockReport(false, problems)
 	}
 	storeSiteLocks(&siteLockState{set: set})
-	configMu.Lock()
 	syncSiteLockSniffer()
-	configMu.Unlock()
 	return siteLockReport(true, nil)
 }
 
@@ -111,24 +159,62 @@ func siteLockSnifferConfig() *sniffer.Config {
 // Domain entries see only named connections, and one that reached the core
 // as a bare address (browser DoH, a cached answer) is named only by sniffing,
 // so a config without a sniffer gets one while a domain lock is on. A config
-// that sniffs keeps its own. Runs with configMu held.
+// that already sniffs keeps its own sniffers and gains the domain ones the
+// lock needs. Runs with configMu held.
+func mergeSiteLockSniffer(own *sniffer.Config) *sniffer.Config {
+	lock := siteLockSnifferConfig()
+	merged := *own
+	merged.Enable = true
+	merged.ParsePureIp = true
+	merged.Sniffers = make(
+		map[snifferTypes.Type]sniffer.SnifferConfig,
+		len(own.Sniffers)+len(lock.Sniffers),
+	)
+	for tp, cfg := range own.Sniffers {
+		merged.Sniffers[tp] = cfg
+	}
+	for tp, cfg := range lock.Sniffers {
+		if existing, ok := merged.Sniffers[tp]; ok {
+			existing.Ports = append(
+				append(utils.IntRanges[uint16]{}, existing.Ports...),
+				cfg.Ports...,
+			)
+			merged.Sniffers[tp] = existing
+			continue
+		}
+		merged.Sniffers[tp] = cfg
+	}
+	return &merged
+}
+
 func syncSiteLockSniffer() {
 	if currentConfig == nil {
 		siteLockSniffing = false
 		return
 	}
 	own := currentConfig.Sniffer
-	if own == nil {
-		own = &sniffer.Config{}
-	}
 	state := siteLocks.Load()
-	want := !own.Enable && state != nil && len(state.set.Named()) > 0
-	if want == siteLockSniffing {
+	want := state != nil && len(state.set.Named()) > 0
+	if !want {
+		if !siteLockSniffing {
+			return
+		}
+		next := own
+		if next == nil {
+			next = &sniffer.Config{}
+		}
+		dispatcher, err := sniffer.NewDispatcher(next)
+		if err != nil {
+			logError("site lock sniffer not restored: %v", err)
+			return
+		}
+		tunnel.UpdateSniffer(dispatcher)
+		siteLockSniffing = false
 		return
 	}
-	next := own
-	if want {
-		next = siteLockSnifferConfig()
+	next := siteLockSnifferConfig()
+	if own != nil && own.Enable {
+		next = mergeSiteLockSniffer(own)
 	}
 	dispatcher, err := sniffer.NewDispatcher(next)
 	if err != nil {
@@ -136,7 +222,7 @@ func syncSiteLockSniffer() {
 		return
 	}
 	tunnel.UpdateSniffer(dispatcher)
-	siteLockSniffing = want
+	siteLockSniffing = true
 }
 
 // Runs before the listeners are rebuilt; a setup cannot be refused, so a broken lock is only reported.

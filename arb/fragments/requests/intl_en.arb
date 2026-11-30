@@ -1,0 +1,131 @@
+{
+  "addCondition": "Add condition",
+  "clearAll": "Clear all",
+  "closeActiveConnections": "Close all active connections",
+  "closeActiveConnectionsTip": "{count, plural, =1{1 active connection will close.} other{{count} active connections will close.}} Apps using them reconnect on their own, though downloads and calls in progress may drop.",
+  "@closeActiveConnectionsTip": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "closeConnection": "Close connection",
+  "closingTime": "Closed at",
+  "condition": "Condition",
+  "conditionContains": "Contains",
+  "conditionEquals": "Equals",
+  "conditionField": "Field",
+  "conditionNotContains": "Excludes",
+  "conditionNotEquals": "Not equal",
+  "conditionOr": "or",
+  "conditionRows": "Any in a row, every row",
+  "conditionShows": "Connections shown: {count}",
+  "@conditionShows": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "conditionTip": "Conditions on one field match any of them, on different fields all. Search takes the same form, as in host:github.com -app:chrome.",
+  "conditionValuesIn": "{field} in the list",
+  "@conditionValuesIn": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "connectionClosed": "Closed",
+  "connectionEndCore": "Closed by the Core",
+  "connectionEndFinished": "Finished",
+  "connectionEndLocal": "Closed locally",
+  "connectionEndRemote": "Closed by the remote",
+  "connectionEndReset": "Reset",
+  "connectionInfo": "Info",
+  "connectionPath": "Path",
+  "connectionRuleIndex": "#{number}",
+  "@connectionRuleIndex": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "connectionsActive": "Active",
+  "connectionsAll": "All",
+  "connectionsFailed": "Failed",
+  "copyAnswers": "Copy answers",
+  "copyDestination": "Copy destination",
+  "copyDomain": "Copy domain",
+  "copyHost": "Copy host",
+  "copySummary": "Copy summary",
+  "dnsBlockedByRule": "Blocked by a rule",
+  "dnsConditionShows": "Queries shown: {count}",
+  "@dnsConditionShows": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "dnsConditionTip": "Conditions on one field match any of them, on different fields all.",
+  "dnsConditionValuesIn": "{field} in the list",
+  "@dnsConditionValuesIn": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "dnsFromHosts": "From hosts",
+  "dnsNoSuchDomain": "No such domain",
+  "dnsQueryAskedBy": "Asked by {initiator}",
+  "@dnsQueryAskedBy": {
+    "placeholders": {
+      "initiator": {
+        "type": "String"
+      }
+    }
+  },
+  "dnsQueryFields": "Query",
+  "dnsRefused": "Refused by the upstream",
+  "dnsServerFailure": "The upstream failed",
+  "dnsTimedOut": "Query timed out",
+  "editCondition": "Edit condition",
+  "failureDns": "DNS failed",
+  "failureHandshake": "Handshake failed",
+  "failureOther": "Other error",
+  "failureRefused": "Refused",
+  "failureUnreachable": "Unreachable",
+  "fakeIpMapping": "fake-ip mapping",
+  "handshake": "Handshake",
+  "hideThisHost": "Hide this host",
+  "noActiveConnections": "No active connections",
+  "noCachedDnsQueries": "No DNS queries answered from cache",
+  "noFailedConnections": "No failed connections",
+  "noFailedDnsQueries": "No failed DNS queries",
+  "now": "Now",
+  "onlyThisApp": "Only this app",
+  "onlyThisDomain": "Only this domain",
+  "processPath": "Process path",
+  "processUid": "UID {uid}",
+  "@processUid": {
+    "placeholders": {
+      "uid": {
+        "type": "int"
+      }
+    }
+  },
+  "proxyNode": "Node",
+  "relatedConnections": "Related connections",
+  "selectConnection": "Select a connection",
+  "selectConnectionHint": "Its timeline, HTTP requests and connection details appear here",
+  "selectDnsQuery": "Select a query",
+  "selectDnsQueryHint": "Its answers, upstream and related connections appear here",
+  "timeline": "Timeline",
+  "upstream": "Upstream",
+  "connectionRuleGlobal": "Global mode",
+  "connectionRuleNone": "No rule"
+}

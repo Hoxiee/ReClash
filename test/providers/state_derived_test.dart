@@ -451,28 +451,23 @@ void main() {
         .update((_) => const Size(1200, 800));
     container
         .read(currentPageLabelProvider.notifier)
-        .toPage(PageLabel.connections);
+        .toPage(PageLabel.requests);
     final desktop = container.read(navigationStateProvider);
     expect(desktop.viewMode, ViewMode.desktop);
     final desktopLabels = desktop.navigationItems
         .map((item) => item.label)
         .toList();
-    expect(
-      desktopLabels,
-      containsAll([PageLabel.requests, PageLabel.connections, PageLabel.dns]),
-    );
+    expect(desktopLabels, contains(PageLabel.requests));
+    expect(desktopLabels, isNot(contains(PageLabel.connections)));
+    expect(desktopLabels, isNot(contains(PageLabel.dns)));
     expect(
       desktopLabels.indexOf(PageLabel.requests),
-      lessThan(desktopLabels.indexOf(PageLabel.connections)),
-    );
-    expect(
-      desktopLabels.indexOf(PageLabel.connections),
-      lessThan(desktopLabels.indexOf(PageLabel.dns)),
+      lessThan(desktopLabels.indexOf(PageLabel.tools)),
     );
     expect(desktop.currentIndex, greaterThan(0));
     expect(
       desktop.navigationItems[desktop.currentIndex].label,
-      PageLabel.connections,
+      PageLabel.requests,
     );
 
     container

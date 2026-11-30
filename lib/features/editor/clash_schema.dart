@@ -89,6 +89,7 @@ enum EditorSchema {
   sniffer(_sniffer, 'sniffer'),
   proxy(_proxy),
   proxyGroup(_customProxyGroup, 'proxy-groups'),
+  groupStrategy(_groupStrategy),
   rules(_rules),
   shareLinks(_str),
   provider(_providerFile);
@@ -108,6 +109,34 @@ const _strList = YamlSchema.list(_str);
 const _policy = YamlSchema.of(YamlScalar.policy);
 const _outbound = YamlSchema.of(YamlScalar.outbound);
 const _headers = YamlSchema.dict(_strList);
+
+const _strategyMatch = YamlSchema.map({
+  'members': _strList,
+  'name-contains': _str,
+  'countries': _strList,
+});
+const _groupStrategy = YamlSchema.map({
+  'version': YamlSchema.scalar(['1']),
+  'exclude': _strategyMatch,
+  'levels': YamlSchema.list(
+    YamlSchema.map({
+      'match': _strategyMatch,
+      'pick': YamlSchema.scalar([
+        'manual',
+        'first',
+        'hold',
+        'latency',
+        'round-robin',
+        'weighted',
+        'sticky',
+        'sticky-session',
+      ]),
+      'weights': YamlSchema.dict(_str),
+      'return-after': _str,
+      'tolerance-ms': _str,
+    }),
+  ),
+});
 
 const ruleTypes = {
   'DOMAIN': 'example.com',
@@ -140,6 +169,7 @@ const ruleTypes = {
   'PROCESS-PATH-WILDCARD': '/usr/bin/*',
   'UID': '1001',
   'NETWORK': 'udp',
+  'PROTOCOL': 'bittorrent',
   'DSCP': '4',
   'RULE-SET': 'provider',
   'SUB-RULE': '(NETWORK,tcp)',
@@ -196,6 +226,7 @@ const rulePayloadValues = {
   ],
   'SRC-GEOIP': ['CN', 'private', 'LAN'],
   'NETWORK': ['tcp', 'udp'],
+  'PROTOCOL': ['http', 'tls', 'quic', 'bittorrent'],
   'IN-TYPE': [
     'HTTP',
     'HTTPS',
@@ -350,6 +381,7 @@ const _proxyTypes = [
   'tailscale',
   'zerotier',
   'direct',
+  'freedom',
   'dns',
   'reject',
   'rematch',
@@ -1232,6 +1264,7 @@ const _proxyVariants = <String, Map<String, YamlSchema>>{
     'ipv6': _str,
     'uri': _str,
     'sni': _str,
+    'headers': YamlSchema.dict(_str),
     'skip-cert-verify': _bool,
     'network': YamlSchema.scalar(['h2', 'h3-l4proxy']),
     'disable-mtu-discovery': _bool,
@@ -1339,6 +1372,34 @@ const _proxyVariants = <String, Map<String, YamlSchema>>{
     'ip-version': _ipVersion,
     'interface-name': _str,
     'routing-mark': _str,
+  },
+  'freedom': {
+    ..._tcpDial,
+    'fragment': YamlSchema.map({
+      'packets': _str,
+      'length': _str,
+      'interval': _str,
+      'max-split': _str,
+      'split': YamlSchema.scalar(['length', 'sni']),
+      'wait': YamlSchema.scalar(['interval', 'ack']),
+      'fallback-delay': _str,
+    }),
+    'sockopt': YamlSchema.map({
+      'tcp-congestion': _str,
+      'tcp-user-timeout': _str,
+      'tcp-keep-alive-idle': _str,
+      'tcp-keep-alive-interval': _str,
+      'custom-sockopt': YamlSchema.list(
+        YamlSchema.map({
+          'system': _str,
+          'network': _str,
+          'level': _str,
+          'opt': _str,
+          'type': YamlSchema.scalar(['int', 'str']),
+          'value': _str,
+        }),
+      ),
+    }),
   },
   'dns': {},
   'reject': {},
@@ -1578,6 +1639,7 @@ const _sniffer = YamlSchema.map({
     'HTTP': _sniffPorts,
     'TLS': _sniffPorts,
     'QUIC': _sniffPorts,
+    'BITTORRENT': _sniffPorts,
   }),
   'force-domain': _strList,
   'skip-domain': _strList,
