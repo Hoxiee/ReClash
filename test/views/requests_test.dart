@@ -389,4 +389,23 @@ void main() {
 
     await teardownView(tester);
   });
+
+  testWidgets('a wide detail switch sizes to its labels', (tester) async {
+    final request = _tracker(id: 'a');
+    seed([request]);
+
+    await pumpRequests(tester, open: [request]);
+    await tester.tap(find.textContaining('example.com').first);
+    await tester.pumpAndSettle();
+
+    final tabs = find.byKey(const ValueKey('detail-tabs'));
+    expect(tabs, findsOneWidget);
+    expect(
+      tester.getSize(tabs).width,
+      lessThan(tester.getSize(find.byType(RequestsDetailPane)).width / 2),
+    );
+    expect(tester.takeException(), isNull);
+
+    await teardownView(tester);
+  });
 }

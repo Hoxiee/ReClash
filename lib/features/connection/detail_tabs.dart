@@ -1,6 +1,7 @@
 import 'package:reclash/common/common.dart';
 import 'package:reclash/widgets/widgets.dart';
 import 'package:flutter/widgets.dart';
+import 'package:prism_ui/segmented_control.dart' as prism;
 
 const _clearance = 20.0;
 const _phoneHeaderGap = _clearance - 4;
@@ -63,7 +64,10 @@ class _DetailTabsState extends State<DetailTabs> with TickerProviderStateMixin {
     final compact = ViewScope.listInsetsOf(context) == null
         ? MediaQuery.sizeOf(context).width <= maxMobileWidth
         : ViewScope.isMobileOf(context);
-    final control = SegmentedControl<int>(
+    final control = prism.SegmentedControl<int>(
+      key: const ValueKey('detail-tabs'),
+      size: TonalButtonSize.section,
+      stretches: compact,
       segments: [
         for (final (index, (label, _)) in tabs.indexed) (index, label),
       ],
@@ -98,7 +102,10 @@ class _DetailTabsState extends State<DetailTabs> with TickerProviderStateMixin {
                       ? control
                       : Align(
                           alignment: AlignmentDirectional.centerStart,
-                          child: control,
+                          child: SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: control,
+                          ),
                         ),
                 ),
                 Expanded(
