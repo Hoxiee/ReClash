@@ -10,7 +10,6 @@ import 'package:reclash/widgets/widgets.dart';
 import 'package:reclash/widgets/announcement_card.dart';
 import 'package:reclash/widgets/kill_switch_notice.dart';
 import 'package:reclash/widgets/provider_cards.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
