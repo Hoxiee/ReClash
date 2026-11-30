@@ -39,7 +39,7 @@ class _RecordingCoreHandler extends CoreHandlerInterface {
       CoreMethod.initClash || CoreMethod.setOnDemandPaused => true as T,
       CoreMethod.getCoreInfo => {
         'version': '1.19.31-2-gf77b7475',
-        'rainCoreVersion': 'e59cd7dd6a51',
+        'rainCoreVersion': 'v1.19.34-rain.1',
         'mihomoVersion': 'v1.19.34',
         'goVersion': 'go1.27.0',
         'platform': 'linux',
