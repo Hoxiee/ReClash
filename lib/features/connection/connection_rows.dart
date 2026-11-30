@@ -164,6 +164,7 @@ class ConnectionRows extends ChangeNotifier implements MinuteRows<String> {
       return;
     }
     final placing = changes.length <= _placedOneByOne;
+    var reordered = false;
     for (final (:kind, :id) in changes) {
       switch (kind) {
         case ConnectionChangeKind.opened when holdsNew:
@@ -174,11 +175,14 @@ class ConnectionRows extends ChangeNotifier implements MinuteRows<String> {
           }
         case ConnectionChangeKind.opened:
           _open(log, id, placing: placing);
+          if (!placing) reordered = true;
         case ConnectionChangeKind.changed || ConnectionChangeKind.closed:
           final held = _held[id];
           if (held != null) {
             if (_lastOf(log, held) case final trackerInfo?) {
-              _retake(held, trackerInfo, placing: placing);
+              if (_retake(held, trackerInfo, placing: placing) && !placing) {
+                reordered = true;
+              }
             }
           }
         case ConnectionChangeKind.removed:
@@ -186,12 +190,14 @@ class ConnectionRows extends ChangeNotifier implements MinuteRows<String> {
           if (held != null && _following) {
             if (placing) {
               _hide(held);
+            } else {
+              reordered = true;
             }
             _unhold(held);
           }
       }
     }
-    if (!placing) {
+    if (reordered) {
       _reshow();
     }
     notifyListeners();
@@ -324,18 +330,26 @@ class ConnectionRows extends ChangeNotifier implements MinuteRows<String> {
     }
   }
 
-  void _retake(_Held held, TrackerInfo trackerInfo, {required bool placing}) {
-    final moves = placing && !_placedAlike(held.info, trackerInfo);
-    if (moves) {
+  /// True when the caller must reshow the list; a placed row returns false.
+  bool _retake(_Held held, TrackerInfo trackerInfo, {required bool placing}) {
+    final moves = !_placedAlike(held.info, trackerInfo);
+    if (moves && placing) {
       _hide(held);
     }
     _count(held.info, -1);
     held.info = trackerInfo;
     _count(trackerInfo, 1);
+    if (!moves) {
+      return false;
+    }
+    if (!placing) {
+      return true;
+    }
     final shows = _shows;
-    if (moves && (shows == null || shows(trackerInfo))) {
+    if (shows == null || shows(trackerInfo)) {
       _show(held);
     }
+    return false;
   }
 
   bool _placedAlike(TrackerInfo before, TrackerInfo after) {

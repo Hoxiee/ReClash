@@ -5,12 +5,42 @@ import 'package:reclash/l10n/l10n.dart';
 import 'package:reclash/models/models.dart';
 import 'package:reclash/providers/providers.dart';
 import 'package:reclash/widgets/widgets.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'tracker_clock.dart';
 import 'tracker_detail_parts.dart';
 import 'tracker_texts.dart';
+
+/// The queries [ids] name, newest first; equality keeps unrelated DNS arrivals from rebuilding.
+@immutable
+class _LinkedQueries {
+  final List<DnsQuery> queries;
+
+  const _LinkedQueries(this.queries);
+
+  factory _LinkedQueries.of(FixedList<DnsQuery> log, List<int> ids) {
+    final queries = <DnsQuery>[];
+    for (var index = log.length - 1; index >= 0; index--) {
+      final query = log[index];
+      if (query.id != null && ids.contains(query.id)) {
+        queries.add(query);
+        if (queries.length == ids.length) {
+          break;
+        }
+      }
+    }
+    return _LinkedQueries(queries);
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      other is _LinkedQueries && listEquals(other.queries, queries);
+
+  @override
+  int get hashCode => Object.hashAll(queries);
+}
 
 class TimelineEvent {
   final String kind;
@@ -179,10 +209,10 @@ class TrackerTimeline extends ConsumerWidget {
     final dnsQueries = ids.isEmpty
         ? const <DnsQuery>[]
         : ref
-              .watch(dnsQueriesProvider)
-              .list
-              .where((query) => query.id != null && ids.contains(query.id))
-              .toList();
+              .watch(
+                dnsQueriesProvider.select((log) => _LinkedQueries.of(log, ids)),
+              )
+              .queries;
     final chains = trackerInfo.chains;
     final pickedBy = chains.length > 1
         ? ref.watch(groupsProvider).getGroup(chains[1])
