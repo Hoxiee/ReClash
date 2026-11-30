@@ -306,7 +306,9 @@ class ProxiesAction extends _$ProxiesAction {
     final rollbackName =
         _pendingSelectedRollback.remove((profileId, groupName)) ??
         _currentSelectedName(groupName);
-    profilesAction.updateCurrentSelectedMap(groupName, proxyName);
+    profilesAction.mergeCurrentSelectedMap({
+      groupName: proxyName,
+    }, profileId: profileId);
     final ChangeProxyResult result;
     _selectionRevision++;
     _changingGroups.update(groupName, (count) => count + 1, ifAbsent: () => 1);
@@ -322,7 +324,9 @@ class ProxiesAction extends _$ProxiesAction {
         'changeProxy($groupName -> $proxyName) failed: $error',
         logLevel: coreFailureLogLevel(error),
       );
-      profilesAction.updateCurrentSelectedMap(groupName, rollbackName);
+      profilesAction.mergeCurrentSelectedMap({
+        groupName: rollbackName,
+      }, profileId: profileId);
       if (!silence) {
         dialogs.showNotifier(
           error.toString().contains('provider policy:')

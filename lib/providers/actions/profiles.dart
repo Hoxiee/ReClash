@@ -46,28 +46,43 @@ class ProfilesAction extends _$ProfilesAction {
   }
 
   /// Saves several picks as one profile write.
-  void mergeCurrentSelectedMap(Map<String, String> picks) {
-    final currentProfile = ref.read(currentProfileProvider);
-    if (currentProfile == null ||
+  void mergeCurrentSelectedMap(Map<String, String> picks, {int? profileId}) {
+    final target = profileId == null
+        ? ref.read(currentProfileProvider)
+        : ref.read(profilesProvider).getProfile(profileId);
+    if (target == null ||
         picks.entries.every(
-          (pick) => currentProfile.selectedMap[pick.key] == pick.value,
+          (pick) => target.selectedMap[pick.key] == pick.value,
         )) {
       return;
     }
-    final selectedMap = Map<String, String>.from(currentProfile.selectedMap)
+    final selectedMap = Map<String, String>.from(target.selectedMap)
       ..addAll(picks);
     ref
         .read(profilesProvider.notifier)
-        .put(currentProfile.copyWith(selectedMap: selectedMap));
+        .put(target.copyWith(selectedMap: selectedMap));
   }
 
-  Future<void> deleteProfile(int id) async {
+  /// False when the write failed and was reported; the profile stays.
+  Future<bool> deleteProfile(int id) async {
     _subscriptionUpdateIntents[id] = (_subscriptionUpdateIntents[id] ?? 0) + 1;
     _profileUpdateCancellations.remove(id)?.cancel();
-    await serializeProfileMutation(id, () async {
-      await ref.read(profilesProvider.notifier).del(id);
-      await _cleanupDeletedProfile(id);
-    });
+    try {
+      await serializeProfileMutation(id, () async {
+        await ref.read(profilesProvider.notifier).del(id);
+        await _cleanupDeletedProfile(id);
+      });
+    } catch (error, stackTrace) {
+      commonPrint.log(
+        'deleteProfile($id) failed: ${compactError(error)}, $stackTrace',
+        logLevel: LogLevel.warning,
+      );
+      dialogs.showNotifier(
+        currentAppLocalizations.databaseWriteFailedTip,
+        level: MessageLevel.error,
+      );
+      return false;
+    }
     try {
       await (await DeviceIdentityStore.create()).setProfileSendOverride(
         id,
@@ -88,6 +103,7 @@ class ProfilesAction extends _$ProfilesAction {
       }
     }
     ref.read(profileSiteLocksProvider.notifier).remove(id);
+    return true;
   }
 
   Future<void> _cleanupDeletedProfile(int id) async {

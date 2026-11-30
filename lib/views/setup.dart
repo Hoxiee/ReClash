@@ -328,7 +328,10 @@ class _SetupWizardState extends ConsumerState<SetupWizard>
       confirmText: l.delete,
     );
     if (confirmed != true || !mounted) return;
-    await ref.read(profilesActionProvider.notifier).deleteProfile(profile.id);
+    final deleted = await ref
+        .read(profilesActionProvider.notifier)
+        .deleteProfile(profile.id);
+    if (!deleted) return;
     if (!mounted ||
         ref.read(setupSessionProvider).draft.profileId != profile.id) {
       return;

@@ -5,6 +5,7 @@ import 'package:reclash/enum/enum.dart';
 import 'package:reclash/models/models.dart';
 import 'package:reclash/providers/providers.dart';
 import 'package:reclash/state.dart';
+import 'package:reclash/subscriptions/notification/record.dart';
 import 'package:reclash/ui/icons/icons.dart';
 import 'package:reclash/views/dashboard/layout.dart';
 import 'package:reclash/views/dashboard/style.dart';
@@ -32,8 +33,12 @@ _Usage? _usageOf(Profile? profile) {
 }
 
 DateTime? _expiryOf(Profile? profile) {
-  final expire = profile?.subscriptionInfo?.expire ?? 0;
-  return expire > 0 ? DateTime.fromMillisecondsSinceEpoch(expire * 1000) : null;
+  final info = profile?.subscriptionInfo;
+  if (info == null ||
+      profile?.subscriptionSnapshot?.metadata.perpetual == true) {
+    return null;
+  }
+  return subscriptionExpireDate(info.expire);
 }
 
 int _daysLeft(DateTime expiry) =>
@@ -88,7 +93,14 @@ class ProfilesCard extends ConsumerWidget {
     final name = mobile || !compact
         ? AppTextStyle.headline
         : AppTextStyle.callout;
+    final expired =
+        expiry != null &&
+        subscriptionIsExpired(
+          expire: profile?.subscriptionInfo?.expire ?? 0,
+          now: DateTime.now(),
+        );
     final endText = switch ((profile, expiry)) {
+      _ when expired => appLocalizations.walletExpired,
       (_, final expiry?) => appLocalizations.profileDaysLeft(_daysLeft(expiry)),
       (final profile?, null) => _sourceOf(context, profile.type),
       _ => null,
