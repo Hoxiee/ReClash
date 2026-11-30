@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "tag": "v0.1.0-pre.14",
+  "automaticInstall": false,
+  "locales": {
+    "en": {
+      "headline": "Requests, routing and site lock",
+      "spotlight": {
+        "title": "One Requests page",
+        "description": "Connections and DNS share one page, with counted filters, details and quick actions.",
+        "kind": "dashboard"
+      },
+      "highlights": [
+        {
+          "title": "Protect whole groups",
+          "description": "Site lock rejects direct, down or incompatible exits for every site routed through a protected group.",
+          "kind": "shield"
+        },
+        {
+          "title": "Scenarios for every network",
+          "description": "Auto-routing sets proxy groups, routes and per-network tunnel modes, with live status in the hub.",
+          "kind": "link"
+        },
+        {
+          "title": "Modern subscription imports",
+          "description": "MASQUE, Xray and Incy links, mux.cool and WireGuard endpoints import without losing fields.",
+          "kind": "link"
+        },
+        {
+          "title": "Upstream interface and navigation",
+          "description": "Requests and the shared widgets follow upstream 0.9.5, with page swipes off by default.",
+          "kind": "wallpaper"
+        },
+        {
+          "title": "Helper without a Developer ID",
+          "description": "Self-signed macOS builds install the privileged Helper and start the TUN after one prompt.",
+          "kind": "update",
+          "platforms": ["macos"]
+        }
+      ],
+      "warnings": [
+        {
+          "title": "macOS prereleases are ad-hoc",
+          "description": "Allow the app in Gatekeeper once, and expect an administrator prompt for the Helper after an update.",
+          "platforms": ["macos"]
+        }
+      ]
+    },
+    "ru": {
+      "headline": "Запросы, маршрутизация и привязка сайтов",
+      "spotlight": {
+        "title": "Одна страница запросов",
+        "description": "Соединения и DNS на одной странице: счётчики, фильтры, детали и быстрые действия.",
+        "kind": "dashboard"
+      },
+      "highlights": [
+        {
+          "title": "Защита целых групп",
+          "description": "Привязка отклоняет прямой, недоступный или неподдерживаемый выход для всех сайтов защищённой группы.",
+          "kind": "shield"
+        },
+        {
+          "title": "Сценарии для каждой сети",
+          "description": "Автомаршрутизация задаёт группы, маршруты и режим туннеля для каждой сети, а хаб показывает текущее состояние.",
+          "kind": "link"
+        },
+        {
+          "title": "Современные импорты подписок",
+          "description": "MASQUE, ссылки Xray и Incy, mux.cool и WireGuard импортируются без потери полей.",
+          "kind": "link"
+        },
+        {
+          "title": "Интерфейс и навигация как в upstream",
+          "description": "Запросы и общие виджеты следуют upstream 0.9.5, а свайпы между страницами по умолчанию выключены.",
+          "kind": "wallpaper"
+        },
+        {
+          "title": "Helper без Developer ID",
+          "description": "Самоподписанные сборки macOS ставят привилегированный Helper и запускают TUN после одного запроса.",
+          "kind": "update",
+          "platforms": ["macos"]
+        }
+      ],
+      "warnings": [
+        {
+          "title": "Пререлизы macOS подписаны ad-hoc",
+          "description": "Разрешите приложение в Gatekeeper один раз; после обновления Helper снова попросит пароль администратора.",
+          "platforms": ["macos"]
+        }
+      ]
+    }
+  }
+}
