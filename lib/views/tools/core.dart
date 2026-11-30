@@ -107,11 +107,23 @@ class _CoreSectionState extends ConsumerState<CoreSection> {
       title: FutureBuilder<String?>(
         future: _version,
         builder: (_, snapshot) {
-          final version = snapshot.data;
-          return Text(
-            version == null || version.isEmpty
-                ? 'rain-core'
-                : 'rain-core $version',
+          final version = snapshot.data ?? '';
+          return Text.rich(
+            TextSpan(
+              children: [
+                const TextSpan(text: 'rain-core'),
+                if (version.isNotEmpty)
+                  TextSpan(
+                    text: ' $version',
+                    style: AppTextStyle.footnote
+                        .of(context)
+                        .toTabular
+                        .copyWith(color: context.colorScheme.onSurfaceVariant),
+                  ),
+              ],
+            ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
           );
         },
       ),
