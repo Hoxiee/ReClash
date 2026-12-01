@@ -114,5 +114,7 @@
   "walletEdit": "Өзгерту",
   "walletExport": "Экспорт",
   "subscriptionClientDefault": "Әдепкі",
-  "walletCurrent": "Қолданыста"
+  "walletCurrent": "Қолданыста",
+  "profileInvalid": "Жарамсыз конфигурация",
+  "profileInvalidTip": "Жоба ретінде сақталды: ядро әзірге қолдана алмайды. Келесі жаңартуда қайталанады."
 }

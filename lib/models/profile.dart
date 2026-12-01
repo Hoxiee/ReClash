@@ -108,6 +108,8 @@ abstract class Profile with _$Profile {
     @Default('') String url,
     @Default('') String ageSecretKey,
     DateTime? lastUpdateDate,
+
+    @Default('') String validationError,
     required Duration autoUpdateDuration,
     SubscriptionInfo? subscriptionInfo,
     @Default(SubscriptionPreferences())
@@ -404,6 +406,7 @@ extension ProfileExtension on Profile {
     DecryptProfilePayload? decrypt,
     ValidateConfig? validate,
     ResolveProviderGlobalNodes? globalNodes,
+    bool allowInvalid = false,
     String? locale,
   }) async {
     if (type != ProfileType.url) {
@@ -424,6 +427,7 @@ extension ProfileExtension on Profile {
       decrypt: decrypt,
       validate: validate,
       globalNodes: globalNodes,
+      allowInvalid: allowInvalid,
       locale: locale,
     );
     final stored = subscriptionSnapshot?.metadata;
@@ -473,6 +477,7 @@ extension ProfileExtension on Profile {
     DecryptProfilePayload? decrypt,
     ValidateConfig? validate,
     ResolveProviderGlobalNodes? globalNodes,
+    bool allowInvalid = false,
     String? locale,
   }) async {
     final preferences = subscriptionPreferences;
@@ -587,6 +592,7 @@ extension ProfileExtension on Profile {
                   payload,
                   validate: validate,
                   isCancelled: () => requestCancellation.cancelled,
+                  throwOnError: !allowInvalid,
                 );
               }
               // Outrunning the attempt's deadline would fail the update.
@@ -738,6 +744,7 @@ extension ProfileExtension on Profile {
   Future<Profile> commitPreparedUpdate(
     PreparedSubscriptionUpdate prepared, {
     required ValidateConfig validate,
+    bool allowInvalid = false,
     bool acceptLosses = false,
     bool allowProviderLabel = false,
     SubscriptionImportPolicy? importPolicy,
@@ -785,6 +792,7 @@ extension ProfileExtension on Profile {
         ).saveFile(
           prepared.payload.bytes,
           validate: validate,
+          allowInvalid: allowInvalid,
           isCurrent: isCurrent,
           onCommitted: (saved) async {
             // Publishing the profile makes the UI read this file again.
@@ -849,6 +857,7 @@ extension ProfileExtension on Profile {
   Future<Profile> saveFile(
     Uint8List bytes, {
     required ValidateConfig validate,
+    bool allowInvalid = false,
     bool Function()? isCurrent,
     Future<void> Function(Profile saved)? onCommitted,
   }) async {
@@ -857,7 +866,7 @@ extension ProfileExtension on Profile {
     await tempFile.safeWriteAsBytes(bytes);
     try {
       final message = await validate(tempFile.path, ageSecretKey);
-      if (message.isNotEmpty) throw MessageException(message);
+      if (message.isNotEmpty && !allowInvalid) throw MessageException(message);
       final candidate = await tempFile.readAsBytes();
       return await serializeProfileMutation(id, () async {
         void ensureCurrent() {
@@ -883,7 +892,10 @@ extension ProfileExtension on Profile {
           final hadTarget = await target.exists();
           ensureCurrent();
           if (hadTarget) await target.rename(backup.path);
-          final saved = copyWith(lastUpdateDate: DateTime.now());
+          final saved = copyWith(
+            lastUpdateDate: DateTime.now(),
+            validationError: message,
+          );
           try {
             ensureCurrent();
             await staged.rename(target.path);

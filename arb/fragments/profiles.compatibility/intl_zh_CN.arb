@@ -114,5 +114,7 @@
   "walletEdit": "编辑",
   "walletExport": "导出",
   "subscriptionClientDefault": "默认",
-  "walletCurrent": "使用中"
+  "walletCurrent": "使用中",
+  "profileInvalid": "配置无效",
+  "profileInvalidTip": "已保存为草稿：内核暂时无法应用。下次更新时会重试。"
 }

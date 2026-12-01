@@ -114,5 +114,7 @@
   "walletEdit": "Tahrirlash",
   "walletExport": "Eksport",
   "subscriptionClientDefault": "Standart",
-  "walletCurrent": "Ishlatilmoqda"
+  "walletCurrent": "Ishlatilmoqda",
+  "profileInvalid": "Notoʻgʻri konfiguratsiya",
+  "profileInvalidTip": "Qoralama sifatida saqlandi: yadro hozircha qo‘llay olmaydi. Keyingi yangilanishda qayta uriniladi."
 }

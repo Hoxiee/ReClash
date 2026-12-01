@@ -47,6 +47,31 @@ void main() {
       expect(await savedFile.length(), 0);
     });
 
+    test('allowInvalid keeps the file and records the error', () async {
+      final profile = Profile.normal(label: 'draft');
+      final bytes = Uint8List.fromList(utf8.encode('proxies: []'));
+
+      final saved = await profile.saveFile(
+        bytes,
+        validate: (_, _) async => 'proxy 0: missing type',
+        allowInvalid: true,
+      );
+
+      expect(saved.validationError, 'proxy 0: missing type');
+      expect(await (await profile.file).readAsString(), 'proxies: []');
+    });
+
+    test('a later valid save clears the recorded error', () async {
+      final profile = Profile.normal(
+        label: 'draft',
+      ).copyWith(validationError: 'old error');
+      final bytes = Uint8List.fromList(utf8.encode('proxies: []'));
+
+      final saved = await profile.saveFile(bytes, validate: (_, _) async => '');
+
+      expect(saved.validationError, isEmpty);
+    });
+
     test('copies validated bytes and stamps the update time', () async {
       final profile = Profile.normal(label: 'p');
       final bytes = Uint8List.fromList(utf8.encode('proxies: []'));

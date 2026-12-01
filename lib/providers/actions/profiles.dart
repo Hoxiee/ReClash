@@ -153,7 +153,11 @@ class ProfilesAction extends _$ProfilesAction {
 
   void putProfile(Profile profile, {bool select = true}) {
     ref.read(profilesProvider.notifier).put(profile);
-    if (!select || ref.read(currentProfileIdProvider) != null) return;
+    if (!select ||
+        profile.validationError.isNotEmpty ||
+        ref.read(currentProfileIdProvider) != null) {
+      return;
+    }
     ref.read(currentProfileIdProvider.notifier).value = profile.id;
   }
 
@@ -172,7 +176,9 @@ class ProfilesAction extends _$ProfilesAction {
     if (saved == null) {
       throw MessageException(currentAppLocalizations.nullProfileDesc);
     }
-    if (select && ref.read(currentProfileIdProvider) == null) {
+    if (select &&
+        saved.validationError.isEmpty &&
+        ref.read(currentProfileIdProvider) == null) {
       ref.read(currentProfileIdProvider.notifier).value = saved.id;
     }
     return saved;
@@ -530,6 +536,7 @@ class ProfilesAction extends _$ProfilesAction {
     Uint8List bytes, {
     BuildContext? reviewContext,
     bool promptAgeKey = true,
+    bool allowInvalid = false,
     SubscriptionCancellation? cancellation,
     Future<void> Function(Profile saved)? onCommitted,
   }) {
@@ -594,6 +601,7 @@ class ProfilesAction extends _$ProfilesAction {
       return stored.saveFile(
         imported.bytes,
         validate: (path, _) => _core.validateConfig(path),
+        allowInvalid: allowInvalid,
         isCurrent: cancellation == null ? null : () => !cancellation.cancelled,
         onCommitted: onCommitted,
       );
@@ -615,6 +623,7 @@ class ProfilesAction extends _$ProfilesAction {
       Uint8List.fromList(data),
       reviewContext: reviewContext,
       promptAgeKey: false,
+      allowInvalid: true,
       cancellation: cancellation,
       onCommitted: (saved) =>
           _saveImportedProfile(saved, cancellation: cancellation),
@@ -781,6 +790,7 @@ class ProfilesAction extends _$ProfilesAction {
       () => saveImportedProfileFile(
         Profile.normal(label: platformFile.name),
         bytes,
+        allowInvalid: true,
         onCommitted: _saveImportedProfile,
       ),
       title: currentAppLocalizations.addProfile,
@@ -1139,6 +1149,7 @@ class ProfilesAction extends _$ProfilesAction {
       profile,
       request: request,
       cancellation: cancellation,
+      allowInvalid: true,
     );
     if (reviewContext != null && !reviewContext.mounted) {
       throw const SubscriptionUpdateCancelled();
@@ -1167,6 +1178,7 @@ class ProfilesAction extends _$ProfilesAction {
     final saved = await profile.commitPreparedUpdate(
       prepared,
       validate: (path, _) => _core.validateConfig(path),
+      allowInvalid: true,
       acceptLosses: true,
       allowProviderLabel: true,
       importPolicy: approval.rememberedPolicy,

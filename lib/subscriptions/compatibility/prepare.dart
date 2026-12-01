@@ -27,6 +27,7 @@ Future<void> validateSubscriptionImport(
   SubscriptionImportResult payload, {
   required Future<String> Function(String path, String key) validate,
   bool Function()? isCancelled,
+  bool throwOnError = true,
 }) async {
   void checkCurrent() {
     if (isCancelled?.call() ?? false) {
@@ -45,7 +46,7 @@ Future<void> validateSubscriptionImport(
     checkCurrent();
     final message = await validate(temporary.path, '');
     checkCurrent();
-    if (message.isNotEmpty) {
+    if (message.isNotEmpty && throwOnError) {
       throw const SubscriptionImportException(
         'Core rejected subscription import',
       );

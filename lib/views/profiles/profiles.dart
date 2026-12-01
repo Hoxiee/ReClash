@@ -587,6 +587,7 @@ class ProfileItem extends ConsumerWidget {
     final renewUrl = promoExpire == null || isUpdating
         ? null
         : promoRenewUrl(metadata!, promoExpire, now);
+    final invalid = profile.validationError.isNotEmpty;
     return ContextMenuRegion(
       menuItems: isUpdating ? null : menuItems(context, ref),
       child: CommonCard(
@@ -594,6 +595,19 @@ class ProfileItem extends ConsumerWidget {
         radius: AppCorner.xl,
         isSelected: isSelected,
         onPressed: () {
+          if (invalid) {
+            final l10n = context.appLocalizations;
+            unawaited(
+              dialogs.showMessage(
+                title: l10n.profileInvalid,
+                message: TextSpan(
+                  text:
+                      '${l10n.profileInvalidTip}\n\n${profile.validationError}',
+                ),
+              ),
+            );
+            return;
+          }
           onChanged(profile.id);
         },
         child: ListItem(
@@ -604,6 +618,15 @@ class ProfileItem extends ConsumerWidget {
             mainAxisSize: MainAxisSize.min,
             spacing: 8,
             children: [
+              if (invalid)
+                Tooltip(
+                  message: profile.validationError,
+                  child: GlyphIcon(
+                    AppGlyphs.warning,
+                    size: 20,
+                    color: context.colorScheme.error,
+                  ),
+                ),
               if (profile.type == ProfileType.custom)
                 _GroupsCountChip(profileId: profile.id)
               else if (renewUrl != null)

@@ -110,6 +110,28 @@ void main() {
       expect(container.read(profilesProvider), [updatedFirst, second]);
     });
 
+    test('does not select an invalid profile', () {
+      final valid = Profile.normal(label: 'Valid').copyWith(id: 1);
+      final invalid = Profile.normal(
+        label: 'Broken',
+      ).copyWith(id: 2, validationError: 'proxy 0: missing type');
+      final container = ProviderContainer(
+        overrides: [
+          coreHandlerProvider.overrideWithValue(
+            CoreController.scoped(_MockCoreHandlerInterface()),
+          ),
+          profilesProvider.overrideWith(() => TestProfiles([valid])),
+        ],
+      );
+      addTearDown(container.dispose);
+
+      container.read(currentProfileIdProvider.notifier).value = null;
+      container.read(profilesActionProvider.notifier).putProfile(invalid);
+
+      expect(container.read(profilesProvider).getProfile(2), invalid);
+      expect(container.read(currentProfileIdProvider), isNull);
+    });
+
     test(
       'skips profile updates that are disabled, fresh, or file-based',
       () async {

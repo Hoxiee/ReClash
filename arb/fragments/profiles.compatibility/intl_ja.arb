@@ -114,5 +114,7 @@
   "walletEdit": "編集",
   "walletExport": "エクスポート",
   "subscriptionClientDefault": "デフォルト",
-  "walletCurrent": "使用中"
+  "walletCurrent": "使用中",
+  "profileInvalid": "無効な設定",
+  "profileInvalidTip": "下書きとして保存されました。コアはまだ適用できません。次回の更新で再試行します。"
 }

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:reclash/common/common.dart';
 import 'package:reclash/models/models.dart';
 import 'package:reclash/providers/providers.dart';
@@ -66,6 +68,18 @@ class _ProfilesWalletState extends ConsumerState<ProfilesWallet> {
   );
 
   void _activate(Profile profile) {
+    if (profile.validationError.isNotEmpty) {
+      final l10n = context.appLocalizations;
+      unawaited(
+        dialogs.showMessage(
+          title: l10n.profileInvalid,
+          message: TextSpan(
+            text: '${l10n.profileInvalidTip}\n\n${profile.validationError}',
+          ),
+        ),
+      );
+      return;
+    }
     ref.read(currentProfileIdProvider.notifier).value = profile.id;
   }
 

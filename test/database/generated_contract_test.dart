@@ -15,6 +15,7 @@ void main() {
       url: 'https://example.com/profile.yaml',
       ageSecretKey: 'AGE-SECRET-KEY-1',
       lastUpdateDate: date,
+      validationError: 'Core rejected the config',
       extendType: ExtendType.script,
       scriptId: 2,
       matchTarget: 'Proxy',
@@ -36,8 +37,8 @@ void main() {
       ),
     );
 
-    expect(profile.toColumns(true), hasLength(19));
-    expect(profile.toCompanion(true).toColumns(true), hasLength(19));
+    expect(profile.toColumns(true), hasLength(20));
+    expect(profile.toCompanion(true).toColumns(true), hasLength(20));
     expect(RawProfile.fromJson(profile.toJson()).toJson(), profile.toJson());
     expect(profile.copyWith(label: 'Next').label, 'Next');
     expect(
@@ -53,6 +54,7 @@ void main() {
       9,
     );
     expect(profile.copyWith(), profile);
+    expect(profile.toProfile().validationError, 'Core rejected the config');
     expect(profile.hashCode, isNonZero);
     expect(profile.toString(), contains('Profile'));
 
@@ -61,6 +63,7 @@ void main() {
       type: ProfileType.custom,
       label: 'Empty',
       url: '',
+      validationError: '',
       extendType: ExtendType.standard,
       addedRulesOnly: false,
       autoUpdateDurationMillis: 0,
@@ -69,9 +72,9 @@ void main() {
       unfoldSet: {},
       favoriteSet: {},
     );
-    expect(emptyProfile.toColumns(true), hasLength(11));
-    expect(emptyProfile.toColumns(false), hasLength(21));
-    expect(emptyProfile.toCompanion(true).toColumns(true), hasLength(11));
+    expect(emptyProfile.toColumns(true), hasLength(12));
+    expect(emptyProfile.toColumns(false), hasLength(22));
+    expect(emptyProfile.toCompanion(true).toColumns(true), hasLength(12));
 
     final insertedProfile = ProfilesCompanion.insert(
       type: ProfileType.file,

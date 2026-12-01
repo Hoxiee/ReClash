@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:reclash/common/common.dart';
 import 'package:reclash/models/models.dart';
+import 'package:reclash/subscriptions/compatibility/policy.dart';
 import 'package:reclash/subscriptions/metadata/metadata.dart';
 import 'package:reclash/subscriptions/metadata/preferences.dart';
 import 'package:reclash/subscriptions/metadata/provider_policy.dart';
@@ -184,6 +185,32 @@ void main() {
       );
     },
   );
+
+  test('allowInvalid prepares a body the Core rejects', () async {
+    final profile = Profile.normal(url: 'https://subs.example.test/broken');
+    final prepared = await profile.prepareUpdate(
+      defaultUserAgent: 'ReClash/test',
+      transport: _SubscriptionTransport(_nodeBody, const {}),
+      validate: (_, _) async => 'proxy 0: missing type',
+      allowInvalid: true,
+    );
+    expect(prepared.payload.bytes, isNotEmpty);
+
+    await expectLater(
+      profile.prepareUpdate(
+        defaultUserAgent: 'ReClash/test',
+        transport: _SubscriptionTransport(_nodeBody, const {}),
+        validate: (_, _) async => 'proxy 0: missing type',
+      ),
+      throwsA(
+        isA<SubscriptionUpdateRejected>().having(
+          (error) => error.reason,
+          'reason',
+          SubscriptionRetryReason.invalidResponse,
+        ),
+      ),
+    );
+  });
 
   test('required policy follows the manifest and its withdrawal', () async {
     const manifest = 'version: 1\npolicy:\n  apps: required\n';

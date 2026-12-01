@@ -114,5 +114,7 @@
   "walletEdit": "Изменить",
   "walletExport": "Экспорт",
   "subscriptionClientDefault": "По умолчанию",
-  "walletCurrent": "Используемый"
+  "walletCurrent": "Используемый",
+  "profileInvalid": "Невалидный конфиг",
+  "profileInvalidTip": "Сохранено как черновик: ядро пока не может применить конфиг. Повторит при следующем обновлении."
 }

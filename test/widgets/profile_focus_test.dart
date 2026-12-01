@@ -178,6 +178,28 @@ void main() {
     );
   });
 
+  testWidgets('an invalid profile shows its error and cannot be selected', (
+    tester,
+  ) async {
+    const error = 'proxy 0: missing type';
+    final broken = urlProfile('broken').copyWith(validationError: error);
+    final good = urlProfile('good');
+    final container = await pumpProfiles(
+      tester,
+      profiles: [broken, good],
+      currentProfileId: good.id,
+    );
+
+    expect(find.byTooltip(error), findsOneWidget);
+
+    await tester.tap(find.text('broken'));
+    await tester.pumpAndSettle();
+
+    expect(find.text(currentAppLocalizations.profileInvalid), findsOneWidget);
+    expect(find.textContaining(error), findsWidgets);
+    expect(container.read(currentProfileIdProvider), good.id);
+  });
+
   testWidgets('a card without traffic names its source under the title and '
       'has no subscription info button', (tester) async {
     final l = currentAppLocalizations;

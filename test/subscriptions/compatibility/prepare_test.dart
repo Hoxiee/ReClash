@@ -68,6 +68,15 @@ void main() {
     },
   );
 
+  test('a draft import defers the Core error to the save', () async {
+    await validateSubscriptionImport(
+      payload,
+      validate: (_, _) async => 'proxy 0: missing type',
+      throwOnError: false,
+    );
+    expectNoStagedFiles();
+  });
+
   test(
     'cancellation after validation prevents returning a ready result',
     () async {

@@ -64,7 +64,7 @@ part 'traffic_usage.dart';
 class Database extends _$Database {
   Database([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
-  static const _schemaVersion = 26;
+  static const _schemaVersion = 27;
 
   @override
   int get schemaVersion => _schemaVersion;
@@ -200,6 +200,9 @@ class Database extends _$Database {
         }
         if (from < 26) {
           await _addColumnIfMissing(m, profiles, profiles.favoriteSet);
+        }
+        if (from < 27) {
+          await _addColumnIfMissing(m, profiles, profiles.validationError);
         }
       }),
       beforeOpen: (_) => customStatement('PRAGMA foreign_keys = ON'),

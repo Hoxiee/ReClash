@@ -240,5 +240,13 @@
     "description": "Short action label on the active profile pass: export the profile file."
   },
   "subscriptionClientDefault": "Default",
-  "walletCurrent": "In use"
+  "walletCurrent": "In use",
+  "profileInvalid": "Invalid config",
+  "@profileInvalid": {
+    "description": "Badge on a profile whose saved config the Core cannot apply."
+  },
+  "profileInvalidTip": "Saved as a draft: the Core cannot apply it yet. It will retry on the next update.",
+  "@profileInvalidTip": {
+    "description": "Explains that an invalid profile is kept and retried by auto update."
+  }
 }

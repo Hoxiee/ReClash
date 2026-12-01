@@ -48,6 +48,7 @@ extension _SubscriptionProfilePreparation on ProfilesAction {
     Profile candidate, {
     SubscriptionCancellation? cancellation,
     _SubscriptionRequestInputs? request,
+    bool allowInvalid = false,
   }) async {
     if (cancellation?.cancelled ?? false) {
       throw const SubscriptionUpdateCancelled();
@@ -64,6 +65,7 @@ extension _SubscriptionProfilePreparation on ProfilesAction {
       decrypt: _core.decryptProfilePayload,
       validate: (path, _) => _core.validateConfig(path),
       globalNodes: _core.getProviderGlobalNodes,
+      allowInvalid: allowInvalid,
       locale: inputs.locale,
     );
   }

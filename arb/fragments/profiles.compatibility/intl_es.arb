@@ -114,5 +114,7 @@
   "walletEdit": "Editar",
   "walletExport": "Exportar",
   "subscriptionClientDefault": "Predeterminado",
-  "walletCurrent": "En uso"
+  "walletCurrent": "En uso",
+  "profileInvalid": "Configuración no válida",
+  "profileInvalidTip": "Guardado como borrador: el núcleo aún no puede aplicarlo. Se reintentará en la próxima actualización."
 }

@@ -25,6 +25,7 @@ void main() {
         currentGroupName: 'Selector',
         url: 'https://first.example',
         lastUpdateDate: DateTime(2026, 1, 2),
+        validationError: 'proxy 0: missing type',
         autoUpdateDuration: const Duration(hours: 6),
         subscriptionInfo: const SubscriptionInfo(
           upload: 1,

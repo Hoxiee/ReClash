@@ -909,6 +909,30 @@ void main() {
     });
   });
 
+  group('invalid profile drafts', () {
+    test('imports an invalid config as an unselected draft', () async {
+      when(
+        () => core.validateConfig(any()),
+      ).thenAnswer((_) async => 'proxy 0: missing type');
+
+      final profile = await container
+          .read(profilesActionProvider.notifier)
+          .importProfileData('proxies: []'.codeUnits, name: 'Broken');
+
+      expect(profile, isNotNull);
+      expect(profile!.validationError, 'proxy 0: missing type');
+      expect(container.read(currentProfileIdProvider), isNull);
+      expect(
+        container
+            .read(profilesProvider)
+            .getProfile(profile.id)
+            ?.validationError,
+        'proxy 0: missing type',
+      );
+      expect(await (await profile.file).readAsString(), 'proxies: []');
+    });
+  });
+
   group('silent profile imports', () {
     test('imports data without selecting the profile', () async {
       final selected = Profile.normal(label: 'Selected').copyWith(id: 987);

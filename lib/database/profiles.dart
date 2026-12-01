@@ -19,6 +19,8 @@ class Profiles extends Table {
 
   DateTimeColumn get lastUpdateDate => dateTime().nullable()();
 
+  TextColumn get validationError => text().withDefault(const Constant(''))();
+
   TextColumn get extendType => textEnum<ExtendType>()();
 
   IntColumn get scriptId => integer().nullable()();
@@ -221,6 +223,7 @@ extension RawProfilExt on RawProfile {
       url: url,
       ageSecretKey: ageSecretKey ?? '',
       lastUpdateDate: lastUpdateDate,
+      validationError: validationError,
       autoUpdateDuration: Duration(milliseconds: autoUpdateDurationMillis),
       subscriptionInfo: subscriptionInfo,
       subscriptionPreferences:
@@ -250,6 +253,7 @@ extension ProfilesCompanionExt on Profile {
       url: url,
       ageSecretKey: Value(ageSecretKey.isEmpty ? null : ageSecretKey),
       lastUpdateDate: Value(lastUpdateDate),
+      validationError: Value(validationError),
       autoUpdateDurationMillis: autoUpdateDuration.inMilliseconds,
       subscriptionInfo: Value(subscriptionInfo),
       subscriptionPreferences: Value(subscriptionPreferences),
