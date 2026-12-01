@@ -49,6 +49,7 @@ Future<ProviderContainer> pumpProfiles(
   int? currentProfileId,
   ValueListenable<bool>? isActive,
   bool picker = false,
+  ProfilesStyle profilesStyle = ProfilesStyle.list,
   List<Override> overrides = const [],
 }) async {
   tester.view.physicalSize = const Size(900, 800);
@@ -63,7 +64,7 @@ Future<ProviderContainer> pumpProfiles(
         (_, _) => currentProfileId ?? profiles.first.id,
       ),
       appSettingProvider.overrideWithBuild(
-        (_, _) => const AppSettingProps(profilesStyle: ProfilesStyle.list),
+        (_, _) => AppSettingProps(profilesStyle: profilesStyle),
       ),
       ...overrides,
     ],
@@ -191,6 +192,30 @@ void main() {
     );
 
     expect(find.byTooltip(error), findsOneWidget);
+
+    await tester.tap(find.text('broken'));
+    await tester.pumpAndSettle();
+
+    expect(find.text(currentAppLocalizations.profileInvalid), findsOneWidget);
+    expect(find.textContaining(error), findsWidgets);
+    expect(container.read(currentProfileIdProvider), good.id);
+  });
+
+  testWidgets('a wallet card marks an invalid profile as a draft', (
+    tester,
+  ) async {
+    const error = 'proxy 0: missing type';
+    final broken = urlProfile('broken').copyWith(validationError: error);
+    final good = urlProfile('good');
+    final container = await pumpProfiles(
+      tester,
+      profiles: [good, broken],
+      currentProfileId: good.id,
+      profilesStyle: ProfilesStyle.wallet,
+    );
+
+    expect(find.text(currentAppLocalizations.profileDraft), findsOneWidget);
+    expect(find.text(error), findsOneWidget);
 
     await tester.tap(find.text('broken'));
     await tester.pumpAndSettle();

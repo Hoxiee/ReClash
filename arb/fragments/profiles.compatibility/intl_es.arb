@@ -116,5 +116,6 @@
   "subscriptionClientDefault": "Predeterminado",
   "walletCurrent": "En uso",
   "profileInvalid": "Configuración no válida",
-  "profileInvalidTip": "Guardado como borrador: el núcleo aún no puede aplicarlo. Se reintentará en la próxima actualización."
+  "profileInvalidTip": "Guardado como borrador: el núcleo aún no puede aplicarlo. Se reintentará en la próxima actualización.",
+  "profileDraft": "Borrador"
 }

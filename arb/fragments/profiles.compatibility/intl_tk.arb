@@ -116,5 +116,6 @@
   "subscriptionClientDefault": "Adaty",
   "walletCurrent": "Ulanylýar",
   "profileInvalid": "Nädogry konfigurasiýa",
-  "profileInvalidTip": "Garažow görnüşinde saklandy: ýadro entek ulanyp bilmeýär. Indiki täzelenmede gaýtalanar."
+  "profileInvalidTip": "Garažow görnüşinde saklandy: ýadro entek ulanyp bilmeýär. Indiki täzelenmede gaýtalanar.",
+  "profileDraft": "Garažow"
 }

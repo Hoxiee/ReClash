@@ -116,5 +116,6 @@
   "subscriptionClientDefault": "Par défaut",
   "walletCurrent": "Utilisé",
   "profileInvalid": "Configuration invalide",
-  "profileInvalidTip": "Enregistré comme brouillon : le cœur ne peut pas encore l’appliquer. Nouvelle tentative à la prochaine mise à jour."
+  "profileInvalidTip": "Enregistré comme brouillon : le cœur ne peut pas encore l’appliquer. Nouvelle tentative à la prochaine mise à jour.",
+  "profileDraft": "Brouillon"
 }

@@ -116,5 +116,6 @@
   "subscriptionClientDefault": "默认",
   "walletCurrent": "使用中",
   "profileInvalid": "配置无效",
-  "profileInvalidTip": "已保存为草稿：内核暂时无法应用。下次更新时会重试。"
+  "profileInvalidTip": "已保存为草稿：内核暂时无法应用。下次更新时会重试。",
+  "profileDraft": "草稿"
 }

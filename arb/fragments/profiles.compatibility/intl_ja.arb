@@ -116,5 +116,6 @@
   "subscriptionClientDefault": "デフォルト",
   "walletCurrent": "使用中",
   "profileInvalid": "無効な設定",
-  "profileInvalidTip": "下書きとして保存されました。コアはまだ適用できません。次回の更新で再試行します。"
+  "profileInvalidTip": "下書きとして保存されました。コアはまだ適用できません。次回の更新で再試行します。",
+  "profileDraft": "下書き"
 }

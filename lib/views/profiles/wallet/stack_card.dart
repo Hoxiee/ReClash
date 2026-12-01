@@ -6,6 +6,7 @@ import 'package:reclash/common/common.dart';
 import 'package:reclash/enum/enum.dart';
 import 'package:reclash/models/models.dart';
 import 'package:reclash/providers/providers.dart';
+import 'package:reclash/ui/icons/icons.dart';
 import 'package:reclash/views/profiles/profiles.dart';
 import 'package:reclash/widgets/widgets.dart';
 
@@ -56,6 +57,7 @@ class WalletStackCard extends ConsumerWidget {
     final facts = walletFactsOf(profile, DateTime.now());
     final isUrl = profile.type == ProfileType.url;
     final isUpdating = ref.watch(isUpdatingProvider(profile.updatingKey));
+    final invalid = profile.validationError.isNotEmpty;
     final brand = isUrl
         ? ref.watch(profileBrandProvider(profile.id)).value
         : null;
@@ -125,6 +127,13 @@ class WalletStackCard extends ConsumerWidget {
                                   ),
                                 ),
                                 if (kind != null) WalletKindChip(kind: kind),
+                                if (invalid)
+                                  TonalChip(
+                                    label:
+                                        context.appLocalizations.profileDraft,
+                                    color: scheme.error.opacity15,
+                                    foregroundColor: scheme.error,
+                                  ),
                               ],
                             ),
                             _Meta(
@@ -182,6 +191,14 @@ class _Meta extends StatelessWidget {
     if (isUpdating) {
       return text(l.walletUpdating);
     }
+    if (profile.validationError.isNotEmpty) {
+      return Text(
+        profile.validationError,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: style.copyWith(color: context.colorScheme.error),
+      );
+    }
     if (profile.type != ProfileType.url) {
       return Row(
         children: [
@@ -233,6 +250,10 @@ class _Trailing extends ConsumerWidget {
     final l = context.appLocalizations;
     final scheme = context.colorScheme;
     final critical = facts.state == WalletState.critical;
+
+    if (profile.validationError.isNotEmpty) {
+      return GlyphIcon(AppGlyphs.warning, size: 20, color: scheme.error);
+    }
 
     Widget figure(String value, String caption, {Color? color}) => Column(
       mainAxisAlignment: MainAxisAlignment.center,
