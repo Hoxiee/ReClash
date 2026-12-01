@@ -1,7 +1,7 @@
 {
   description = "ReClash Linux development environment (not a packaged application)";
 
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/02c087f3fe673c9e317f206a627cb6b910336dbe";
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/7687e73ff4391c39d61e37f5628756e47bfb0cdf";
 
   outputs =
     { nixpkgs, ... }:
@@ -18,8 +18,8 @@
         let
           pkgs = import nixpkgs { inherit system; };
           lib = pkgs.lib;
-          # The pinned Nixpkgs has no Flutter 3.50 package yet; release CI is 3.50.1.
-          flutter = pkgs.flutter347.override {
+          # Keep the shell on the release SDK: 3.50.1, the same line as CI.
+          flutter = pkgs.flutter.override {
             supportedTargetFlutterPlatforms = [
               "universal"
               "linux"
@@ -90,6 +90,7 @@
             ];
             buildInputs = linuxLibraries;
             GOTOOLCHAIN = "local";
+            FLUTTER_ROOT = "${flutter.sdk}";
             RUSTUP_TOOLCHAIN = rustToolchain;
             LD_LIBRARY_PATH = lib.makeLibraryPath linuxLibraries;
             shellHook = ''

@@ -2,9 +2,13 @@
 
 `flake.nix` exposes `devShells.default` for `x86_64-linux` and `aarch64-linux`.
 It does not expose an application package, overlay, installer, or NixOS service.
-The shell has not been evaluated or built locally: Nix is unavailable on the
-implementation host. The separate Nix workflow evaluates both architectures
-and builds/inspects the shell on x86_64; it does not build or launch ReClash.
+The flake was evaluated for both architectures and the x86_64 shell was built
+in a NixOS container. `flutter pub get`, `flutter analyze` and the shell's SDK
+inspection pass. `dart tool/prepare.dart` reaches `riverpod_generator` but fails
+there on a `dart:ui` type (`Brightness`) under Nixpkgs Flutter, while the same
+clean generation succeeds with the release Flutter. A `flutter build linux`
+from this shell is therefore not yet verified; the separate Nix workflow checks
+evaluation and the shell, not an application build.
 
 ## First Use
 
@@ -40,11 +44,12 @@ Dart is not stored in Git.
 - The Nixpkgs input is pinned to an exact revision, not a floating branch. Generate
   `flake.lock` with real Nix before committing it; no hand-written lock or guessed
   content hash is supplied. CI generates its own lock in a disposable checkout.
-- The pinned Nixpkgs supplies Flutter 3.47.4 / Dart 3.13.3, including only universal
-  and Linux artifacts. It has no Flutter 3.50 package yet, so the devshell stays on
-  3.47.4 while release CI uses 3.50.1. Use the release CI SDK for 3.50 work and
-  release parity; do not substitute an older Flutter for it.
-- Go comes from `go_1_27` (1.27.3 at the pinned revision), satisfying `core/go.mod`.
+- The pinned Nixpkgs supplies Flutter 3.50.1 / Dart 3.14, including only universal
+  and Linux artifacts. It matches release CI, so the shell resolves `prism_ui` and
+  the rest of the application with the release SDK line. The shell exports
+  `FLUTTER_ROOT`; without it, plain `dart pub` cannot resolve the `sdk: flutter`
+  dependency even though `flutter pub` can.
+- Go comes from `go_1_27` (1.27.4 at the pinned revision), satisfying `core/go.mod`.
   `GOTOOLCHAIN=local` prevents Go from silently downloading a different compiler.
 - Rust comes through Nixpkgs' Linux-patched `rustup`, not an unrelated Nixpkgs
   `rustc`. `RUSTUP_TOOLCHAIN` is read from the editor/IPC crate's exact
@@ -64,6 +69,25 @@ Dart is not stored in Git.
 - Privileged TUN additionally requires the real host's systemd and polkit. The
   shell does not install, enable, or bypass the protocol-9 Helper. Safe mode must
   remain the default for local launches next to an installed ReClash.
+
+## NixOS Runtime Boundary
+
+The dev shell is not an installation path. NixOS still lacks all three pieces a
+normal Linux package relies on:
+
+- `flake.nix` exposes no `packages`, `apps`, overlay or NixOS module, so
+  `nix build`/`nix run` have no application to install.
+- The built bundle resolves GTK, AppIndicator, libsecret and X11 through the
+  shell's `LD_LIBRARY_PATH`. Outside the shell it needs `nixGL`/an FHS wrapper,
+  or a derivation that patches the ELF interpreter and RPATH.
+- The privileged Helper installs to `/etc/systemd/system` and `/var/lib`, and
+  invokes `/usr/bin/pkexec` and `/usr/bin/systemctl`. NixOS keeps units
+  declarative and puts those wrappers under `/run/wrappers/bin` and
+  `/run/current-system/sw/bin`, so Helper installation, privileged TUN and the
+  site lock do not work from a plain NixOS install. Do not enable them there;
+  a real module would have to own the unit, state paths and app discovery.
+
+An AppImage started through `appimage-run` is likewise unprivileged only.
 
 ## Packaging Boundary
 

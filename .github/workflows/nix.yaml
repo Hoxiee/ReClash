@@ -37,9 +37,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: cachix/install-nix-action@v31
-      - name: Resolve inputs and evaluate both architectures
+      - name: Evaluate both architectures from the committed lock
         run: |
-          nix flake lock
           nix flake check --all-systems --no-build --no-update-lock-file
           for system in x86_64-linux aarch64-linux; do
             nix eval --raw --no-update-lock-file ".#devShells.$system.default.drvPath"
