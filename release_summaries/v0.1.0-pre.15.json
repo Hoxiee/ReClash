@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "tag": "v0.1.0-pre.15",
+  "automaticInstall": false,
+  "locales": {
+    "en": {
+      "headline": "Safer auto-updates and correct Core version",
+      "spotlight": {
+        "title": "Keep your connection running",
+        "description": "Desktop auto-updates wait for running or starting connections to stop, even when the computer is idle. Automatic and restored connections take priority at launch.",
+        "kind": "update"
+      },
+      "highlights": [
+        {
+          "title": "Correct bundled Core version",
+          "description": "Release builds correctly identify rain-core v1.19.34-rain.2, based on mihomo v1.19.34.",
+          "kind": "shield"
+        },
+        {
+          "title": "Fewer TUN update prompts",
+          "description": "The TUN helper updates without an extra confirmation in ReClash. The system still requests administrator permission when needed.",
+          "kind": "update",
+          "platforms": [
+            "windows",
+            "linux",
+            "macos"
+          ]
+        },
+        {
+          "title": "A burst of snowflakes",
+          "description": "Hold the power button during seasonal snow to scatter snowflakes.",
+          "kind": "dashboard"
+        }
+      ],
+      "warnings": []
+    },
+    "ru": {
+      "headline": "Бережное автообновление и верная версия ядра",
+      "spotlight": {
+        "title": "Подключение продолжает работать",
+        "description": "На компьютере автообновление ждёт остановки работающего или запускающегося подключения, даже при простое. Автоподключение и восстановление соединения имеют приоритет при запуске.",
+        "kind": "update"
+      },
+      "highlights": [
+        {
+          "title": "Верная версия встроенного ядра",
+          "description": "Релизные сборки правильно определяют rain-core v1.19.34-rain.2 на базе mihomo v1.19.34.",
+          "kind": "shield"
+        },
+        {
+          "title": "Меньше запросов при обновлении TUN",
+          "description": "Помощник TUN обновляется без лишнего подтверждения в ReClash. При необходимости система по-прежнему запрашивает права администратора.",
+          "kind": "update",
+          "platforms": [
+            "windows",
+            "linux",
+            "macos"
+          ]
+        },
+        {
+          "title": "Россыпь снежинок",
+          "description": "Удерживайте кнопку подключения во время сезонного снегопада, чтобы рассыпать снежинки.",
+          "kind": "dashboard"
+        }
+      ],
+      "warnings": []
+    }
+  }
+}

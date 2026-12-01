@@ -2,6 +2,22 @@
 
 <!-- Generated from release_notes/ by `dart run tool/changelog.dart changelog`. Edit the notes, not this file. -->
 
+## v0.1.0-pre.15
+
+Desktop auto-updates now wait for connections to stop, and release builds report the correct bundled Core version.
+
+### New
+
+- **Seasonal snow**: hold the power button during seasonal snow to scatter snowflakes.
+
+### Fixed
+
+- Desktop auto-updates no longer interrupt running or starting connections, including paused TUN sessions, when the
+  computer is idle. Automatic and restored connections take priority over installing an update at launch.
+- Updating the TUN helper on Windows, Linux and macOS no longer requires an extra confirmation in ReClash; the system
+  still requests administrator permission when needed.
+- Release builds correctly identify the bundled rain-core as v1.19.34-rain.2, based on mihomo v1.19.34.
+
 ## v0.1.0-pre.14
 
 A new Requests page, completed auto-routing and site-lock group protection land together, with the interface and
