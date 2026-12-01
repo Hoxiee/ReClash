@@ -3,12 +3,16 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:reclash/common/app_ports.dart';
 import 'package:reclash/core/desktop/privilege.dart';
 import 'package:reclash/providers/providers.dart';
 import 'package:reclash/ui/ui.dart';
 import 'package:reclash/widgets/tun_privilege_setup_dialog.dart';
 
 import '../helpers/test_app.dart';
+
+class _Window extends Mock implements WindowPort {}
 
 class _FakeSetupAction extends SetupAction {
   final List<Completer<Object?>> authorizations = [];
@@ -28,15 +32,24 @@ class _FakeSetupAction extends SetupAction {
 void main() {
   late _FakeSetupAction setupAction;
   late ProviderContainer container;
+  late _Window window;
+  WindowPort? previousWindow;
 
   setUp(() {
+    window = _Window();
+    when(window.show).thenAnswer((_) async {});
+    previousWindow = windowPort;
+    windowPort = window;
     setupAction = _FakeSetupAction();
     container = ProviderContainer(
       overrides: [setupActionProvider.overrideWith(() => setupAction)],
     );
   });
 
-  tearDown(() => container.dispose());
+  tearDown(() {
+    windowPort = previousWindow;
+    container.dispose();
+  });
 
   Future<void> open(
     WidgetTester tester, {
@@ -47,16 +60,13 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: TestApp(
-          child: Builder(
-            builder: (context) => Scaffold(
+          child: Consumer(
+            builder: (context, ref, _) => Scaffold(
               body: TextButton(
-                onPressed: () => showFloatingDialog<void>(
-                  context: context,
-                  dismissible: false,
-                  child: TunPrivilegeSetupDialog(
-                    setup: setup,
-                    platform: platform,
-                  ),
+                onPressed: () => showTunPrivilegeSetup(
+                  ref: ref,
+                  setup: setup,
+                  platform: platform,
                 ),
                 child: const Text('open'),
               ),
@@ -81,7 +91,7 @@ void main() {
     expect(setupAction.authorizations, isEmpty);
   });
 
-  testWidgets('an update offers to update and a Windows service', (
+  testWidgets('a Windows update authorizes without a setup dialog', (
     tester,
   ) async {
     await open(
@@ -89,12 +99,15 @@ void main() {
       setup: DesktopPrivilegeSetup.update,
       platform: 'windows',
     );
-    expect(find.text('Update the TUN helper'), findsOneWidget);
-    expect(find.textContaining('ReClash Service'), findsOneWidget);
-    expect(find.widgetWithText(TextButton, 'Update'), findsOneWidget);
+    verify(window.show).called(1);
+    expect(setupAction.authorizations, hasLength(1));
+    expect(find.byType(TunPrivilegeSetupDialog), findsNothing);
+    setupAction.authorizations.single.complete(null);
+    await tester.pumpAndSettle();
+    expect(find.byType(CommonDialog), findsNothing);
   });
 
-  testWidgets('a Windows update hides Without TUN and the one-time point', (
+  testWidgets('a Windows update failure is visible after authorization', (
     tester,
   ) async {
     await open(
@@ -102,11 +115,25 @@ void main() {
       setup: DesktopPrivilegeSetup.update,
       platform: 'windows',
     );
-    expect(find.text('Without TUN'), findsNothing);
-    expect(
-      find.text('Windows asks for confirmation once for this version'),
-      findsNothing,
+    setupAction.authorizations.single.completeError(
+      const DesktopPrivilegeException('windows_cancelled'),
     );
+    await tester.pumpAndSettle();
+    expect(find.byType(CommonDialog), findsOneWidget);
+    expect(find.byType(TunPrivilegeSetupDialog), findsNothing);
+  });
+
+  testWidgets('a hidden window opens before Linux setup asks for input', (
+    tester,
+  ) async {
+    final shown = Completer<void>();
+    when(window.show).thenAnswer((_) => shown.future);
+    await open(tester, setup: DesktopPrivilegeSetup.update);
+    expect(find.byType(TunPrivilegeSetupDialog), findsNothing);
+    shown.complete();
+    await tester.pumpAndSettle();
+    expect(find.byType(TunPrivilegeSetupDialog), findsOneWidget);
+    expect(setupAction.authorizations, isEmpty);
   });
 
   testWidgets('a Windows install keeps Without TUN and the one-time point', (

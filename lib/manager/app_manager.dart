@@ -133,12 +133,10 @@ class _AppStateManagerState extends ConsumerState<AppStateManager>
     }
     _tunPrivilegeSetupOpen = true;
     try {
-      await dialogs.showCommonDialog<void>(
-        dismissible: false,
-        child: TunPrivilegeSetupDialog(
-          setup: setup,
-          platform: Platform.operatingSystem,
-        ),
+      await showTunPrivilegeSetup(
+        ref: ref,
+        setup: setup,
+        platform: Platform.operatingSystem,
       );
     } finally {
       _tunPrivilegeSetupOpen = false;

@@ -349,7 +349,8 @@ which keeps the release-page link.
   automatically, so a broken package cannot loop; only a newer release replaces it.
 - Windows installs per user. `inno_setup.iss` waits on `/WAITPID` because the app closes its window before its Core, runs
   the old machine-wide uninstaller once through UAC, and with `/RELAUNCH` restarts whichever version is on disk. The
-  ReClash Service is not upgraded without elevation; the app sees the stale bundle and prompts when TUN next starts.
+  ReClash Service is not upgraded without elevation; the app sees the stale bundle and requests system authorization
+  directly when TUN next starts.
 - Linux and macOS replace the AppImage or bundle from a detached script that waits for the app's pid. Windows and macOS
   report system idle; Linux reports null, so with the proxy on it applies only at launch or quit.
 
@@ -2049,11 +2050,13 @@ tunnel and shows the system kill switch from the doctor state channel (`DeviceDo
 
 `DesktopPrivilegeCoordinator` selects one desktop launcher through `DesktopCoreLifecycle`. Ordinary Core runs without
 privileges. TUN enable, an explicit start/restart, and the connection wizard may grant one authorization attempt;
-bootstrap, recovery and Safe Mode never raise a system prompt. A ready Linux Helper or Windows service needs no prompt
+Safe Mode never raises a system prompt. A ready Linux Helper or Windows service needs no prompt
 at all, so TUN starts with the app and at login. Installing or updating either needs a separate one-shot install grant
-that only `TunPrivilegeSetupDialog` gives: `SetupAction.requestAdmin` degrades to an unprivileged Core, publishes the
+that the setup flow gives: `SetupAction.requestAdmin` degrades to an unprivileged Core, publishes the
 missing setup (`install`, `update`, `approval`, `unavailable`) through `tunPrivilegeSetupProvider`, and the app shell
-shows the dialog, which `authorizeTun` answers. "Not now" quiets it until the user asks for TUN again. A privileged
+brings its window forward and shows the dialog, which `authorizeTun` answers. On Windows, an `update` goes straight to
+`authorizeTun` without a confirmation dialog; only the system UAC prompt appears if needed, and failures stay visible
+in an alert. "Not now" quiets the dialog until the user asks for TUN again. A privileged
 start that fails is retried once unprivileged by `CoreAction`, and the coordinator stays suspended until an explicit
 grant so a broken Helper cannot loop restarts. Core RPCs answer null at once while the lifecycle is failed or closed. Registration/readiness, an active privileged lease and
 `CoreInfo.tunActive` are separate. System DNS follows applied TUN, not merely the saved switch or authorization.

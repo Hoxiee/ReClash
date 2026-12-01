@@ -9,8 +9,35 @@ import 'package:reclash/providers/providers.dart';
 import 'package:reclash/ui/icons/icons.dart';
 import 'package:reclash/ui/ui.dart';
 
-/// Asks before ReClash installs or updates what TUN runs its Core through, so
-/// the system password or UAC prompt never appears unexplained.
+Future<void> showTunPrivilegeSetup({
+  required WidgetRef ref,
+  required DesktopPrivilegeSetup setup,
+  required String platform,
+}) async {
+  await windowPort?.show();
+  if (!ref.context.mounted) return;
+  if (platform == 'windows' && setup == DesktopPrivilegeSetup.update) {
+    Object? failure;
+    try {
+      failure = await ref.read(setupActionProvider.notifier).authorizeTun();
+    } catch (error) {
+      failure = error;
+    }
+    if (!ref.context.mounted || failure == null) return;
+    await dialogs.showAlert(
+      message: TextSpan(
+        text: userFacingErrorMessage(failure, currentAppLocalizations),
+      ),
+    );
+    return;
+  }
+  await dialogs.showCommonDialog<void>(
+    dismissible: false,
+    child: TunPrivilegeSetupDialog(setup: setup, platform: platform),
+  );
+}
+
+/// Explains first installation and non-Windows TUN setup before authorization.
 class TunPrivilegeSetupDialog extends ConsumerStatefulWidget {
   const TunPrivilegeSetupDialog({
     super.key,
