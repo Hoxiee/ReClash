@@ -6,9 +6,11 @@ The flake was evaluated for both architectures and the x86_64 shell was built
 in a NixOS container. `flutter pub get`, `flutter analyze` and the shell's SDK
 inspection pass. `dart tool/prepare.dart` reaches `riverpod_generator` but fails
 there on a `dart:ui` type (`Brightness`) under Nixpkgs Flutter, while the same
-clean generation succeeds with the release Flutter. A `flutter build linux`
-from this shell is therefore not yet verified; the separate Nix workflow checks
-evaluation and the shell, not an application build.
+clean generation succeeds with the release Flutter. With the host's generated
+sources present, `flutter build linux --release` succeeds, but the bundle's
+`RUNPATH` points into the build host's Nix store, so it is not a portable
+artifact. The separate Nix workflow checks evaluation and the shell, not code
+generation or an application build.
 
 ## First Use
 
@@ -77,9 +79,11 @@ normal Linux package relies on:
 
 - `flake.nix` exposes no `packages`, `apps`, overlay or NixOS module, so
   `nix build`/`nix run` have no application to install.
-- The built bundle resolves GTK, AppIndicator, libsecret and X11 through the
-  shell's `LD_LIBRARY_PATH`. Outside the shell it needs `nixGL`/an FHS wrapper,
-  or a derivation that patches the ELF interpreter and RPATH.
+- A bundle built in the shell embeds absolute `RUNPATH` entries for the build
+  host's Nix store (GTK, AppIndicator, libsecret, X11). Those paths are not a
+  declared runtime closure and are absent on another NixOS machine. A real
+  package needs a derivation that patches the ELF interpreter and RPATH and
+  carries that closure, or an FHS/nixGL wrapper for a prebuilt bundle.
 - The privileged Helper installs to `/etc/systemd/system` and `/var/lib`, and
   invokes `/usr/bin/pkexec` and `/usr/bin/systemctl`. NixOS keeps units
   declarative and puts those wrappers under `/run/wrappers/bin` and
