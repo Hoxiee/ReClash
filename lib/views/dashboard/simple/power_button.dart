@@ -468,6 +468,10 @@ class _PowerButtonState extends State<PowerButton>
             ? colorScheme.primary
             : colorScheme.onPrimary,
     };
+    final frost = switch (widget.egg) {
+      WinterEggConfig(:final frost) => frost,
+      _ => null,
+    };
     final reduced = context.disableAnimations;
     final stateDuration = context.motionDuration(_stateDuration);
     final body = TweenAnimationBuilder<Color?>(
@@ -488,7 +492,7 @@ class _PowerButtonState extends State<PowerButton>
                           math.sin(math.pi * math.min(1, _burst.value / 0.3));
             final color = Color.alphaBlend(
               ink.withValues(alpha: overlay),
-              fill!,
+              frost == null || hollow ? fill! : Color.lerp(fill!, frost, hold)!,
             );
             final painted = CustomPaint(
               painter: _BodyPainter(
@@ -540,7 +544,7 @@ class _PowerButtonState extends State<PowerButton>
                 size: Size.square(size * _haloSize),
                 painter: EggRingPainter(
                   progress: _hold,
-                  color: colorScheme.primary,
+                  color: frost ?? colorScheme.primary,
                 ),
               ),
             ),
@@ -649,7 +653,7 @@ class _PowerButtonState extends State<PowerButton>
                       progress: _burst,
                       particles: _particles,
                       unit: size,
-                      wave: colorScheme.primary,
+                      wave: frost ?? colorScheme.primary,
                     ),
                   ),
                 ),

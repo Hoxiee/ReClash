@@ -40,6 +40,8 @@ class EggConfig {
     this.greeting,
   });
 
+  factory EggConfig.winter(Brightness brightness) = WinterEggConfig;
+
   final bool enabled;
 
   /// How long the press must last once it is recognised.
@@ -83,6 +85,36 @@ const _defaultGlyphs = <Glyph>[
   AppGlyphs.vpn,
 ];
 
+class WinterEggConfig extends EggConfig {
+  WinterEggConfig(Brightness brightness)
+    : super(
+        particles: 40,
+        colors: brightness == Brightness.dark
+            ? const [Color(0xFFD8F8FF), Color(0xFF75DFFF), Color(0xFFAEADFF)]
+            : const [Color(0xFF3769AB), Color(0xFF159FBC), Color(0xFF7763B5)],
+      );
+
+  Color get frost => colors!.first;
+}
+
+final _snowflake = Glyph([
+  for (var arm = 0; arm < 6; arm++) ..._snowflakeArm(arm * math.pi / 3),
+]);
+
+List<GlyphPolyline> _snowflakeArm(double angle) {
+  final axis = Offset.fromDirection(angle);
+  final cross = Offset(-axis.dy, axis.dx);
+  GlyphVertex vertex(double along, [double across = 0]) {
+    final point = const Offset(12, 12) + axis * along + cross * across;
+    return GlyphVertex(point.dx, point.dy);
+  }
+
+  return [
+    GlyphPolyline([vertex(0), vertex(10)]),
+    GlyphPolyline([vertex(7.5, -2.7), vertex(4.5), vertex(7.5, 2.7)]),
+  ];
+}
+
 /// One piece of the burst: a shape or a glyph, launched from the rim.
 @immutable
 class EggParticle {
@@ -117,6 +149,53 @@ class EggParticle {
   final Glyph? glyph;
 }
 
+List<EggParticle> _winterBurst(WinterEggConfig config, math.Random random) {
+  final colors = config.colors!;
+  List<EggParticle> scatter(
+    int count, {
+    required double speed,
+    required double extent,
+    required double delay,
+    Glyph? glyph,
+    RoundedPolygon? shape,
+  }) {
+    final start = random.nextDouble() * 2 * math.pi;
+    final step = 2 * math.pi / count;
+    return [
+      for (var i = 0; i < count; i++)
+        EggParticle(
+          angle: start + (i + 0.62 * random.nextDouble()) * step,
+          speed: speed * (0.74 + 0.52 * random.nextDouble()),
+          delay: delay + 0.075 * random.nextDouble(),
+          extent: extent * (0.82 + 0.36 * random.nextDouble()),
+          turn: random.nextDouble() * 2 * math.pi,
+          spin: (random.nextDouble() - 0.5) * 2.4,
+          color: colors[random.nextInt(colors.length)],
+          shape: shape,
+          glyph: glyph,
+        ),
+    ];
+  }
+
+  return [
+    ...scatter(10, speed: 1.8, extent: 0.29, delay: 0, glyph: _snowflake),
+    ...scatter(
+      8,
+      speed: 1.35,
+      extent: 0.17,
+      delay: 0.05,
+      shape: MaterialShapes.cookie4Sided,
+    ),
+    ...scatter(
+      config.particles - 18,
+      speed: 1.6,
+      extent: 0.08,
+      delay: 0.09,
+      shape: MaterialShapes.diamond,
+    ),
+  ];
+}
+
 /// An even spread of angles with jitter, a random mix of shapes and glyphs,
 /// and tints of the scheme's accents.
 List<EggParticle> buildEggParticles(
@@ -124,6 +203,7 @@ List<EggParticle> buildEggParticles(
   ColorScheme scheme,
   math.Random random,
 ) {
+  if (config is WinterEggConfig) return _winterBurst(config, random);
   final colors =
       config.colors ??
       [

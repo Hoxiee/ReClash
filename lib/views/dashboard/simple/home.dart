@@ -7,6 +7,8 @@ import 'package:reclash/features/doctor/providers.dart';
 import 'package:reclash/features/power/attention.dart';
 import 'package:reclash/features/power/face.dart';
 import 'package:reclash/features/power/providers.dart';
+import 'package:reclash/features/seasonal/calendar.dart';
+import 'package:reclash/features/seasonal/providers.dart';
 import 'package:reclash/models/models.dart';
 import 'package:reclash/providers/providers.dart';
 import 'package:reclash/subscriptions/metadata/provider_conditions.dart';
@@ -156,8 +158,6 @@ class _SimplePowerState extends ConsumerState<SimplePower> {
   /// How long a fix that leaves the app keeps the start it was asked for.
   static const _startIntentFor = Duration(minutes: 10);
 
-  static const _egg = EggConfig();
-
   DateTime? _startWhenClear;
   var _eggStage = EggStage.idle;
 
@@ -245,6 +245,15 @@ class _SimplePowerState extends ConsumerState<SimplePower> {
             profile?.subscriptionSnapshot?.metadata.logoFor(dark: dark) ?? '',
       ),
     );
+    final snowy = ref.watch(
+      seasonalEffectsProvider.select(
+        (effects) =>
+            effects.any((effect) => effect.kind == SeasonalEffectKind.snow),
+      ),
+    );
+    final egg = snowy
+        ? EggConfig.winter(context.colorScheme.brightness)
+        : const EggConfig();
     final look = ref.watch(providerPowerButtonProvider);
     final inputs = ref.watch(powerInputsProvider);
     final slotMachine = ref.watch(
@@ -268,12 +277,12 @@ class _SimplePowerState extends ConsumerState<SimplePower> {
           images: const AppProviderImages(),
           look: look,
           slotMachine: slotMachine,
-          egg: _egg,
+          egg: egg,
           onEggStage: (stage) => setState(() => _eggStage = stage),
           status: _StatusText(
             face: face,
             onFix: act,
-            egg: _egg,
+            egg: egg,
             eggStage: _eggStage,
           ),
         );
