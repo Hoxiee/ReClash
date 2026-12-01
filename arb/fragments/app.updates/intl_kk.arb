@@ -74,7 +74,7 @@
   "changelogImproved": "Жақсартулар",
   "changelogKnownIssues": "Белгілі мәселелер",
   "updateDesktopAutomatic": "Автоматты түрде жаңарту",
-  "updateDesktopAutoDescription": "ReClash жаңартуларды фонда жүктеп, қолданба іске қосылғанда, жабылғанда немесе компьютер бос тұрғанда орнатады. Белсенді қосылым өздігінен қалпына келеді.",
+  "updateDesktopAutoDescription": "Жаңартуларды фонда жүктейді. Қолданбадан шыққанда немесе қосылым өшірулі кезде орнатады. Автоматты жаңарту қосылымды үзбейді.",
   "updateRestartNow": "Жаңарту үшін қайта іске қосу",
   "updateSkippedVersions": "Аралық нұсқалар",
   "autoCheckUpdate": null,

@@ -12,7 +12,7 @@ must:
   consent: Checking, Wi-Fi preloading and automatic installation are independent preferences; dismissing an offer does not disable checks.
   background: Dismissing the sheet leaves transfers observable; pinned partial downloads resume without publishing unchecked APKs.
   vpn: On Android, installation never stops an active or starting VPN without a fresh explicit user action.
-  desktop-silent: A self-updating desktop build downloads in the background and applies at launch, at quit, with the proxy off and the window hidden, or after 15 minutes of system idle, restoring an active proxy; a release with warnings or breaking notes waits for an explicit restart. An applied TUN never restarts unattended, because a new Core can leave it off until its service is confirmed.
+  desktop-silent: A self-updating desktop build downloads in the background and applies at quit, at launch without an automatic or restored connection, or with the connection stopped and the window hidden. Running and starting connections, including a paused TUN session, never restart unattended, regardless of system idle time; connection intent is rechecked after package verification and before installer launch. A release with warnings or breaking notes waits for an explicit restart.
   desktop-recovery: A failed desktop replacement restarts the previous version and is not retried automatically until a newer release appears.
   automatic: On Android, only verified stable releases with an authored safe-install policy and no warnings can install automatically; Android confirmation remains authoritative.
   localization: All update labels and installer errors are owned by feature ARB fragments.

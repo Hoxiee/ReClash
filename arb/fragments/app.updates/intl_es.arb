@@ -74,7 +74,7 @@
   "changelogImproved": "Mejoras",
   "changelogKnownIssues": "Problemas conocidos",
   "updateDesktopAutomatic": "Actualizar automáticamente",
-  "updateDesktopAutoDescription": "ReClash descarga las actualizaciones en segundo plano y las instala al iniciar o cerrar la aplicación, o cuando el equipo está inactivo. Una conexión activa se restablece sola.",
+  "updateDesktopAutoDescription": "Descarga las actualizaciones en segundo plano. Las instala al salir o sin conexión activa. Las actualizaciones automáticas nunca interrumpen una conexión.",
   "updateRestartNow": "Reiniciar para actualizar",
   "updateSkippedVersions": "Versiones intermedias",
   "autoCheckUpdate": null,

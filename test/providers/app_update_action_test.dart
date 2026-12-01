@@ -64,6 +64,14 @@ class _CountingRuntime extends TestUpdateRuntime {
   }
 }
 
+class _PendingCoreAction extends CoreAction {
+  final result = Completer<bool>();
+
+  @override
+  Future<bool> startCore({bool silence = false, bool allowPrompt = false}) =>
+      result.future;
+}
+
 class _FakeSystemAction extends SystemAction {
   int exits = 0;
 
@@ -79,11 +87,13 @@ void main() {
   late AppUpdateAction action;
   late String previousEnv;
 
-  void recreate() {
+  void recreate({CoreAction? coreAction}) {
     container = ProviderContainer(
       overrides: [
         appUpdateRuntimeProvider.overrideWithValue(runtime),
         providerHintsProvider.overrideWithValue(ProviderHints.empty),
+        if (coreAction != null)
+          coreActionProvider.overrideWith(() => coreAction),
         if (runtime.desktopMode)
           systemActionProvider.overrideWith(_FakeSystemAction.new),
       ],
@@ -634,6 +644,14 @@ void main() {
       container.dispose();
       runtime.desktopMode = true;
       recreate();
+      container.listen(
+        patchClashConfigProvider,
+        (_, _) {},
+        fireImmediately: true,
+      );
+      container
+          .read(patchClashConfigProvider.notifier)
+          .update((config) => config.copyWith.tun(enable: false));
     });
 
     test(
@@ -666,36 +684,65 @@ void main() {
     });
 
     test(
-      'a running proxy holds the install until the machine is idle for 15 minutes',
+      'a running proxy waits regardless of idle time and installs after stop',
       () async {
         markInitialized();
         setProxy(true);
         runtime.hidden = true;
-        runtime.idle = const Duration(minutes: 14);
-        final phases = <UpdatePhase>[];
-        container.listen(
-          appUpdateActionProvider,
-          (_, next) => phases.add(next.phase),
-        );
+        runtime.idle = const Duration(minutes: 30);
         runtime.available = testUpdateRelease();
         await action.check(automatic: true);
         await finishDownload();
         await action.check(automatic: true);
         expect(current().phase, UpdatePhase.ready);
         expect(runtime.installations, 0);
-        expect(phases, isNot(contains(UpdatePhase.vpnActive)));
-        runtime.idle = const Duration(minutes: 15);
-        await action.check(automatic: true);
-        expect(runtime.installations, 1);
+        expect(exits(), 0);
+        setProxy(false);
+        await container.pump();
+        expect(container.read(isStartProvider), isFalse);
+        await settleUntil(() => runtime.installations == 1);
         expect(runtime.relaunches, [true]);
-        expect(exits(), 1);
-        expect(phases, isNot(contains(UpdatePhase.vpnActive)));
-        final pending = jsonDecode(
-          await File('${directory.path}/pending-install.json').readAsString(),
-        );
-        expect(pending['resumeProxy'], isTrue);
       },
     );
+
+    test(
+      'starting a connection during verification defers automatic installation',
+      () async {
+        await action.offer(testUpdateRelease());
+        await finishDownload();
+        markInitialized();
+        final verification = Completer<bool>();
+        runtime.verifyOperation = () => verification.future;
+        final previousVerifies = runtime.verifies;
+        final installing = action.installNow(automatic: true);
+        await settleUntil(() => runtime.verifies > previousVerifies);
+        setProxy(true);
+        verification.complete(true);
+        await installing;
+        expect(current().phase, UpdatePhase.ready);
+        expect(runtime.installations, 0);
+        expect(exits(), 0);
+      },
+    );
+
+    test('a pending connection start blocks automatic installation', () async {
+      container.dispose();
+      final coreAction = _PendingCoreAction();
+      recreate(coreAction: coreAction);
+      await action.offer(testUpdateRelease());
+      await finishDownload();
+      markInitialized();
+      final starting = container
+          .read(commonActionProvider.notifier)
+          .setRunning(true);
+      expect(container.read(isStartProvider), isFalse);
+      await action.installNow(automatic: true);
+      expect(await action.applyAtLaunch(), isFalse);
+      expect(runtime.installations, 0);
+      expect(exits(), 0);
+      coreAction.result.complete(false);
+      await starting;
+    });
 
     test(
       'a running TUN holds the idle install until an explicit restart',
@@ -713,6 +760,29 @@ void main() {
         await action.installNow();
         expect(runtime.installations, 1);
         expect(runtime.relaunches, [true]);
+      },
+    );
+
+    test(
+      'a requested TUN blocks idle updates while the tunnel is inactive',
+      () async {
+        markInitialized();
+        setProxy(true);
+        container
+            .read(patchClashConfigProvider.notifier)
+            .update((config) => config.copyWith.tun(enable: true));
+        expect(container.read(tunAppliedProvider), isFalse);
+        runtime.hidden = true;
+        runtime.idle = const Duration(minutes: 30);
+        runtime.available = testUpdateRelease();
+        await action.check(automatic: true);
+        await finishDownload();
+        await action.check(automatic: true);
+        expect(current().phase, UpdatePhase.ready);
+        expect(runtime.installations, 0);
+        expect(exits(), 0);
+        await action.installNow();
+        expect(runtime.installations, 1);
       },
     );
 
@@ -827,6 +897,58 @@ void main() {
         expect(await action.applyAtLaunch(), isTrue);
         expect(runtime.relaunches, [true]);
         expect(exits(), 1);
+      },
+    );
+
+    test(
+      'automatic connection takes priority over an update at launch',
+      () async {
+        await action.offer(testUpdateRelease());
+        await finishDownload();
+        settings(const AppSettingProps(autoRun: true));
+        expect(await action.applyAtLaunch(), isFalse);
+        expect(current().phase, UpdatePhase.ready);
+        expect(runtime.installations, 0);
+        expect(exits(), 0);
+      },
+    );
+
+    test(
+      'restoring a connection takes priority over an update at launch',
+      () async {
+        await action.offer(testUpdateRelease());
+        await finishDownload();
+        final record = File('${directory.path}/pending-install.json');
+        final pending =
+            jsonDecode(await record.readAsString()) as Map<String, dynamic>;
+        pending['resumeProxy'] = true;
+        await record.writeAsString(jsonEncode(pending));
+        container.dispose();
+        recreate();
+        expect(await action.restorePendingInstall(), isTrue);
+        expect(await action.applyAtLaunch(), isFalse);
+        expect(current().phase, UpdatePhase.ready);
+        expect(runtime.installations, 0);
+        expect(exits(), 0);
+      },
+    );
+
+    test(
+      'a connection started during launch verification defers the update',
+      () async {
+        await action.offer(testUpdateRelease());
+        await finishDownload();
+        final verification = Completer<bool>();
+        runtime.verifyOperation = () => verification.future;
+        final previousVerifies = runtime.verifies;
+        final installing = action.applyAtLaunch();
+        await settleUntil(() => runtime.verifies > previousVerifies);
+        setProxy(true);
+        verification.complete(true);
+        expect(await installing, isFalse);
+        expect(current().phase, UpdatePhase.ready);
+        expect(runtime.installations, 0);
+        expect(exits(), 0);
       },
     );
 

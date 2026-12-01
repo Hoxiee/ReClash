@@ -74,7 +74,7 @@
   "changelogImproved": "Yaxshilanishlar",
   "changelogKnownIssues": "Ma'lum muammolar",
   "updateDesktopAutomatic": "Avtomatik yangilash",
-  "updateDesktopAutoDescription": "ReClash yangilanishlarni fonda yuklab oladi va ilova ishga tushganda, yopilganda yoki kompyuter bo‘sh turganda o‘rnatadi. Faol ulanish o‘zi tiklanadi.",
+  "updateDesktopAutoDescription": "Yangilanishlarni fonda yuklab oladi. Dasturdan chiqishda yoki ulanish o‘chirilganda o‘rnatadi. Avtomatik yangilanish ulanishni uzmaydi.",
   "updateRestartNow": "Yangilash uchun qayta ishga tushirish",
   "updateSkippedVersions": "Oraliq versiyalar",
   "autoCheckUpdate": null,

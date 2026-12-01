@@ -91,50 +91,58 @@ void main() {
     expect(setupAction.authorizations, isEmpty);
   });
 
-  testWidgets('a Windows update authorizes without a setup dialog', (
-    tester,
-  ) async {
-    await open(
+  for (final platform in ['windows', 'linux', 'macos']) {
+    testWidgets('a $platform update authorizes without a setup dialog', (
       tester,
-      setup: DesktopPrivilegeSetup.update,
-      platform: 'windows',
-    );
-    verify(window.show).called(1);
-    expect(setupAction.authorizations, hasLength(1));
-    expect(find.byType(TunPrivilegeSetupDialog), findsNothing);
-    setupAction.authorizations.single.complete(null);
-    await tester.pumpAndSettle();
-    expect(find.byType(CommonDialog), findsNothing);
-  });
+    ) async {
+      await open(
+        tester,
+        setup: DesktopPrivilegeSetup.update,
+        platform: platform,
+      );
+      verify(window.show).called(1);
+      expect(setupAction.authorizations, hasLength(1));
+      expect(find.byType(TunPrivilegeSetupDialog), findsNothing);
+      setupAction.authorizations.single.complete(null);
+      await tester.pumpAndSettle();
+      expect(find.byType(CommonDialog), findsNothing);
+    });
 
-  testWidgets('a Windows update failure is visible after authorization', (
-    tester,
-  ) async {
-    await open(
-      tester,
-      setup: DesktopPrivilegeSetup.update,
-      platform: 'windows',
-    );
-    setupAction.authorizations.single.completeError(
-      const DesktopPrivilegeException('windows_cancelled'),
-    );
-    await tester.pumpAndSettle();
-    expect(find.byType(CommonDialog), findsOneWidget);
-    expect(find.byType(TunPrivilegeSetupDialog), findsNothing);
-  });
+    for (final throws in [false, true]) {
+      testWidgets('a $platform update failure is visible (throws: $throws)', (
+        tester,
+      ) async {
+        await open(
+          tester,
+          setup: DesktopPrivilegeSetup.update,
+          platform: platform,
+        );
+        final error = DesktopPrivilegeException('${platform}_cancelled');
+        if (throws) {
+          setupAction.authorizations.single.completeError(error);
+        } else {
+          setupAction.authorizations.single.complete(error);
+        }
+        await tester.pumpAndSettle();
+        expect(find.byType(CommonDialog), findsOneWidget);
+        expect(find.byType(TunPrivilegeSetupDialog), findsNothing);
+      });
+    }
+  }
 
-  testWidgets('a hidden window opens before Linux setup asks for input', (
-    tester,
-  ) async {
-    final shown = Completer<void>();
-    when(window.show).thenAnswer((_) => shown.future);
-    await open(tester, setup: DesktopPrivilegeSetup.update);
-    expect(find.byType(TunPrivilegeSetupDialog), findsNothing);
-    shown.complete();
-    await tester.pumpAndSettle();
-    expect(find.byType(TunPrivilegeSetupDialog), findsOneWidget);
-    expect(setupAction.authorizations, isEmpty);
-  });
+  testWidgets(
+    'a hidden window opens before initial Linux setup asks for input',
+    (tester) async {
+      final shown = Completer<void>();
+      when(window.show).thenAnswer((_) => shown.future);
+      await open(tester);
+      expect(find.byType(TunPrivilegeSetupDialog), findsNothing);
+      shown.complete();
+      await tester.pumpAndSettle();
+      expect(find.byType(TunPrivilegeSetupDialog), findsOneWidget);
+      expect(setupAction.authorizations, isEmpty);
+    },
+  );
 
   testWidgets('a Windows install keeps Without TUN and the one-time point', (
     tester,

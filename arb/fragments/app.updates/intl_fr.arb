@@ -74,7 +74,7 @@
   "changelogImproved": "Améliorations",
   "changelogKnownIssues": "Problèmes connus",
   "updateDesktopAutomatic": "Mettre à jour automatiquement",
-  "updateDesktopAutoDescription": "ReClash télécharge les mises à jour en arrière-plan et les installe au démarrage, à la fermeture ou lorsque l'ordinateur est inactif. Une connexion active se rétablit d'elle-même.",
+  "updateDesktopAutoDescription": "Télécharge les mises à jour en arrière-plan. Les installe à la fermeture ou sans connexion active. Les mises à jour automatiques ne coupent jamais une connexion.",
   "updateRestartNow": "Redémarrer pour mettre à jour",
   "updateSkippedVersions": "Versions intermédiaires",
   "autoCheckUpdate": null,

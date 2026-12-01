@@ -74,7 +74,7 @@
   "changelogImproved": "Gowulandyrmalar",
   "changelogKnownIssues": "Mälim meseleler",
   "updateDesktopAutomatic": "Awtomatik täzelemek",
-  "updateDesktopAutoDescription": "ReClash täzelemeleri arka planda ýükleýär we başlananda, çykanda ýa-da kompýuter boş duranda gurnaýar. Işjeň birikme özi dikelýär.",
+  "updateDesktopAutoDescription": "Täzelemeleri arka planda ýükleýär. Çykanyňyzda ýa-da birikme öçürilen wagty gurnaýar. Awtomatiki täzeleme birikmäni üzmeýär.",
   "updateRestartNow": "Täzelemek üçin gaýtadan işletmek",
   "updateSkippedVersions": "Aradaky wersiýalar",
   "autoCheckUpdate": null,

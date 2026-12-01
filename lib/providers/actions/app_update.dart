@@ -8,7 +8,6 @@ const _updateRetryDelays = [
   Duration(minutes: 30),
 ];
 const _desktopApplyInterval = Duration(minutes: 1);
-const _desktopApplyIdle = Duration(minutes: 15);
 
 @Riverpod(keepAlive: true)
 class AppUpdateAction extends _$AppUpdateAction with WidgetsBindingObserver {
@@ -752,7 +751,9 @@ class AppUpdateAction extends _$AppUpdateAction with WidgetsBindingObserver {
 
   bool get _automaticAllowed {
     if (_runtime.desktop) {
-      return ref.read(initProvider) && _desktopSilentAllowed;
+      return ref.read(initProvider) &&
+          _desktopSilentAllowed &&
+          !_desktopConnectionRequested;
     }
     final release = state.release;
     final setting = ref.read(appSettingProvider);
@@ -785,12 +786,20 @@ class AppUpdateAction extends _$AppUpdateAction with WidgetsBindingObserver {
     await installNow(automatic: true);
   }
 
+  bool get _desktopConnectionRequested =>
+      ref.read(isStartProvider) ||
+      ref.read(tunAppliedProvider) ||
+      ref.read(commonActionProvider.notifier)._pendingToggleRunning == true;
+
+  bool get _desktopLaunchBlocked =>
+      _desktopConnectionRequested ||
+      ref.read(appSettingProvider).autoRun ||
+      _pending?.resumeProxy == true;
+
   Future<bool> _desktopMoment() async {
-    // A new Core can leave TUN off until its service is confirmed, unattended.
-    if (ref.read(tunAppliedProvider)) return false;
-    final idle = _runtime.systemIdle();
-    if (idle != null && idle >= _desktopApplyIdle) return true;
-    return !ref.read(isStartProvider) && await _runtime.windowHidden();
+    if (_desktopConnectionRequested) return false;
+    final hidden = await _runtime.windowHidden();
+    return hidden && !_desktopConnectionRequested;
   }
 
   bool get _desktopReadyToApply =>
@@ -803,7 +812,7 @@ class AppUpdateAction extends _$AppUpdateAction with WidgetsBindingObserver {
 
   /// True means this process is leaving.
   Future<bool> applyAtLaunch() async {
-    if (!_desktopReadyToApply) return false;
+    if (!_desktopReadyToApply || _desktopLaunchBlocked) return false;
     return _launchInstaller(relaunch: true, resumeProxy: _pending!.resumeProxy);
   }
 
@@ -834,9 +843,15 @@ class AppUpdateAction extends _$AppUpdateAction with WidgetsBindingObserver {
         await _recordPhase(directory);
         return false;
       }
+      if (relaunch && _desktopLaunchBlocked) return false;
       _pending = pending.copyWith(resumeProxy: resumeProxy);
       state = state.copyWith(phase: UpdatePhase.installing);
       await _recordPhase(directory);
+      if (relaunch && _desktopLaunchBlocked) {
+        state = state.copyWith(phase: UpdatePhase.ready);
+        await _recordPhase(directory);
+        return false;
+      }
       await _runtime.install(
         path,
         version: pending.release.tag,

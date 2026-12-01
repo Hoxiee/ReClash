@@ -342,9 +342,10 @@ off instead of the Core failing. When the Helper is ready, it owns the Core chil
 `detectDesktopUpdater` returns null for an install it cannot replace (deb, rpm, pacman, portable ZIP, read-only location),
 which keeps the release-page link.
 
-- A verified package waits for a safe moment: launch, quit, proxy off with a hidden window, or 15 minutes of system idle
-  with the proxy on, restoring the connection afterwards. An applied TUN skips the idle moment, because a new Core can
-  leave TUN off until its service is confirmed, and nobody is there to do that. A release with warnings or breaking notes waits for a click.
+- A verified package applies at quit, at launch without an automatic or restored connection, or while the connection
+  is stopped and the window hidden. Running and starting connections, including paused TUN sessions, always defer
+  unattended installation, regardless of system idle time. Connection intent is rechecked after package verification
+  and before launching the installer. A release with warnings or breaking notes waits for a click.
 - A replacement interrupted before the new version reports back restores as `installFailed`. It is never retried
   automatically, so a broken package cannot loop; only a newer release replaces it.
 - Windows installs per user. `inno_setup.iss` waits on `/WAITPID` because the app closes its window before its Core, runs
@@ -2054,8 +2055,8 @@ Safe Mode never raises a system prompt. A ready Linux Helper or Windows service 
 at all, so TUN starts with the app and at login. Installing or updating either needs a separate one-shot install grant
 that the setup flow gives: `SetupAction.requestAdmin` degrades to an unprivileged Core, publishes the
 missing setup (`install`, `update`, `approval`, `unavailable`) through `tunPrivilegeSetupProvider`, and the app shell
-brings its window forward and shows the dialog, which `authorizeTun` answers. On Windows, an `update` goes straight to
-`authorizeTun` without a confirmation dialog; only the system UAC prompt appears if needed, and failures stay visible
+brings its window forward and shows the dialog, which `authorizeTun` answers. On Windows, Linux and macOS, an `update` goes straight to
+`authorizeTun` without a confirmation dialog; only the system authorization prompt appears if needed, and failures stay visible
 in an alert. "Not now" quiets the dialog until the user asks for TUN again. A privileged
 start that fails is retried once unprivileged by `CoreAction`, and the coordinator stays suspended until an explicit
 grant so a broken Helper cannot loop restarts. Core RPCs answer null at once while the lifecycle is failed or closed. Registration/readiness, an active privileged lease and

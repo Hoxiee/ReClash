@@ -16,7 +16,7 @@ Future<void> showTunPrivilegeSetup({
 }) async {
   await windowPort?.show();
   if (!ref.context.mounted) return;
-  if (platform == 'windows' && setup == DesktopPrivilegeSetup.update) {
+  if (setup == DesktopPrivilegeSetup.update) {
     Object? failure;
     try {
       failure = await ref.read(setupActionProvider.notifier).authorizeTun();
@@ -37,7 +37,7 @@ Future<void> showTunPrivilegeSetup({
   );
 }
 
-/// Explains first installation and non-Windows TUN setup before authorization.
+/// Explains first installation or missing system approval before authorization.
 class TunPrivilegeSetupDialog extends ConsumerStatefulWidget {
   const TunPrivilegeSetupDialog({
     super.key,
