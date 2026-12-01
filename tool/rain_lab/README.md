@@ -22,7 +22,7 @@ an HTTP origin and a UDP echo.
 ## Requirements
 
 - `go`, `flutter`, and a repository prepared with `dart tool/prepare.dart`.
-- Xray 26.11.9 at `XRAY_BIN` (default `~/.cache/mihomo-patches/xray/Xray-linux-64-26.11.9/xray`).
+- Xray 26.11.9 at `XRAY_BIN` (default `~/.cache/rain-core/xray/Xray-linux-64-26.11.9/xray`).
 - sing-box 1.13 at `SINGBOX_BIN` (default `tool/rain_lab/cache/sing-box`).
 
 ## Run

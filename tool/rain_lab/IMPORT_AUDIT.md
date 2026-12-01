@@ -165,7 +165,7 @@ pasted-link route is used (`_fromShareLinks`), the missing-key case is saved as
 an ordinary TLS node with no warning: the transport silently weakens from
 REALITY to TLS.
 
-Suspicion: `core/.mihomo/common/convert/v.go:39-62` — `reality-opts` is created
+Suspicion: `core/mihomo/common/convert/v.go:39-62` — `reality-opts` is created
 only when `pbk != ""`, and no validation of `security=reality` or of key/sid
 ever happens. (Contrast Dart `subscription_links.dart:821-851`.)
 
@@ -187,7 +187,7 @@ Observed:
 So one pasted link with an invalid ML-DSA key or a `pbk` without `security`
 poisons the entire profile the user is assembling.
 
-Suspicion: `core/.mihomo/common/convert/v.go:39-62` (no validation, unconditional
+Suspicion: `core/mihomo/common/convert/v.go:39-62` (no validation, unconditional
 `reality-opts` on `pbk`); patched `xray_params.go` only validates JSON shape of
 `fm`.
 
@@ -290,7 +290,7 @@ Observed: Dart → 1 node (`password: rain+pass/1=`). Core
 `%3A` as the user/password separator, `Password()` returns false, the base64
 fallback fails, and the link is skipped.
 
-Suspicion: `core/.mihomo/common/convert/converter.go:446-466`.
+Suspicion: `core/mihomo/common/convert/converter.go:446-466`.
 
 Impact: pasting such a link into an existing profile fails with a generic
 "unreadable link" while the subscription importer accepts the same text.
@@ -312,8 +312,8 @@ accepts it. `adapter/outbound/vless.go` dispatches only ws/h2/grpc/xhttp/xdrive
 and falls through to `dialTCP` (`vless.go:372-390`), so the node silently becomes
 plain TCP. Dart skips `quic`/`kcp` with `reason: transport`.
 
-Suspicion: `core/.mihomo/common/convert/v.go:79-190` (network is copied, no
-whitelist); `core/.mihomo/adapter/outbound/vless.go:372-390` (default TCP).
+Suspicion: `core/mihomo/common/convert/v.go:79-190` (network is copied, no
+whitelist); `core/mihomo/adapter/outbound/vless.go:372-390` (default TCP).
 
 ---
 

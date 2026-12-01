@@ -173,8 +173,8 @@ leaving a repo-wide policy as a comment reaches only the reader of that one file
 
 ## Core API Safety
 
-- `core/mihomo` is pristine upstream and `core/.mihomo` is generated; never edit either by hand. The carried engine
-  changes live in `core/mihomo-patches` and are budgeted for features, not repairs. Fixing a bug there is low priority
+- `upstream/mihomo` is pristine upstream and `core/mihomo` is generated; never edit either by hand. The carried engine
+  changes live in `rain-core` and are budgeted for features, not repairs. Fixing a bug there is low priority
   even when the bug is real and the fix is small: every patch is one more thing to carry across an upstream bump.
   Solve it on the ReClash side of the boundary and note the mihomo behaviour you are working around. Add a patch only
   for a feature that has nowhere else to live, or when the problem is one the FlClash or ReClash patches themselves

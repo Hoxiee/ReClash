@@ -59,7 +59,7 @@
                 echo 'Run reclash-prepare from the ReClash repository root.' >&2
                 exit 1
               fi
-              if [[ ! -f core/mihomo/go.mod ]]; then
+              if [[ ! -f upstream/mihomo/go.mod ]]; then
                 echo 'Initialize the Core first: git submodule update --init --recursive' >&2
                 exit 1
               fi

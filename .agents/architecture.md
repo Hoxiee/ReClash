@@ -69,8 +69,9 @@ stored as JSON in the `profiles.overrides` column, with every key available, and
 `_makeRealProfileTask` merges whatever it is handed; there is no on/off toggle, a picked key is the override.
 
 Each `*OverrideKey` names one Clash key, with `parent.field` paths for nested maps, and covers every yaml key of the
-matching mihomo raw struct; `test/models/{dns,ntp,sniffer}_override_test.dart` read `core/mihomo/config/config.go`
-and fail when a core bump adds or drops one. `overrideJson` builds the fragment in model order and skips a key whose
+matching mihomo raw struct; `test/models/{dns,ntp}_override_test.dart` read `upstream/mihomo/config/config.go`
+and `sniffer_override_test.dart` reads the prepared `core/mihomo`, so each fails when a core bump adds or drops one.
+`overrideJson` builds the fragment in model order and skips a key whose
 value is empty, so a key left without a value writes nothing: the core refuses an empty `nameserver` outright.
 `mergeDnsOverride` merges one level deep so a partial fallback filter keeps the profile's other filter keys; NTP spreads
 over the profile's flat `ntp` map. For a profile whose `dns.enable` is not true, the task first fills `baselineDns` for
@@ -1689,8 +1690,8 @@ English, Russian, Simplified Chinese and Korean; x64 runs on x64-compatible host
 Setup keeps its own cache under `.dart_tool/setup_build_cache/v1/` because it builds a Go core and, on Linux,
 a Rust helper:
 
-- Go fingerprints cover the target-specific `go list -deps` inputs in `core/` and the generated `core/.mihomo`,
-  the `core/mihomo-patches` base/profile/patch files, module files, the effective build configuration,
+- Go fingerprints cover the target-specific `go list -deps` inputs in `core/` and the generated `core/mihomo`,
+  the `rain-core` base/profile/patch files, module files, the effective build configuration,
   `setup_hooks` sources, target flags and the Go toolchain.
   Helper fingerprints cover its Rust sources and manifests, Cargo/Rust toolchains and flags, and the expected Core
   SHA256.
@@ -1717,9 +1718,9 @@ Desktop artifact integrity:
 Build configuration defaults live in `plugins/setup/setup_hooks/lib/src/options.dart` and can be overridden via the root
 `build_config.yaml`.
 
-`core/mihomo` is the pristine upstream submodule at the commit named by `core/mihomo-patches/base.env`; the Go core
-builds against the generated, ignored `core/.mihomo` tree. `tool/mihomo.dart apply` clones the pinned commit locally
-and applies the `reclash` profile from `core/mihomo-patches`; `dart tool/prepare.dart`, `GoBuilder` and the Android
+`upstream/mihomo` is the pristine upstream submodule at the commit named by `rain-core/base.env`; the Go core
+builds against the generated, ignored `core/mihomo` tree. `tool/mihomo.dart apply` clones the pinned commit locally
+and applies the `reclash` profile from `rain-core`; `dart tool/prepare.dart`, `GoBuilder` and the Android
 `prepareMihomo` task run it before compilation. A patch edit changes the generated tree without touching the upstream
 submodule, and the build fingerprint includes both the tree and the patch files.
 
@@ -1751,7 +1752,7 @@ NDK version stands in for the hook's cache.
   share one NDK, and `-androidapi` is the app's `minSdk`.
 - `tags`, `go_ldflags` and `core_version` come from `build_config.yaml`, the file the hook reads. The
   `prepareMihomo` task runs `dart tool/mihomo.dart apply` before `bindCore`, so a direct Gradle build gets
-  `core/.mihomo` without the Flutter hook.
+  `core/mihomo` without the Flutter hook.
 - Both Cores take their GODEBUG defaults from the `go` line of `core/go.mod`, whatever toolchain builds them. The
   desktop Core gets them from the Go command because `core` is its main module. gomobile links the library as the main
   package of a module it generates, whose `go` line is the toolchain's, so `bindCore` hands the desktop Core's

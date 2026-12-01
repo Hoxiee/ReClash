@@ -10,9 +10,9 @@ features:
     review: Review normalization and acceptance policy separately; status is not authority.
   core.integration:
     owners:
-      upstream: ['core/mihomo/**']
+      upstream: ['upstream/mihomo/**']
       downstream: ['lib/core/**', 'core/*.go', tool/mihomo.dart, tool/test_core.dart]
-      shared: [core/mihomo, core/mihomo-patches, .gitmodules, core/go.mod, core/go.sum, 'plugins/setup/setup_hooks/**', android/core/build.gradle.kts, 'plugins/rust_api/**']
+      shared: [upstream/mihomo, rain-core, .gitmodules, core/go.mod, core/go.sum, 'plugins/setup/setup_hooks/**', android/core/build.gradle.kts, 'plugins/rust_api/**']
     evidence:
       source: [integration, security]
       protocol: [integration]
@@ -29,7 +29,7 @@ features:
   releases.identity:
     owners:
       downstream: [pubspec.yaml, CHANGELOG.md, 'release_notes/**', 'release_summaries/**']
-      shared: [android/app/build.gradle.kts, core/mihomo, core/mihomo-patches, .gitmodules, core/go.mod]
+      shared: [android/app/build.gradle.kts, upstream/mihomo, rain-core, .gitmodules, core/go.mod]
     evidence:
       metadata: [structural, integration]
       packages: [platform, security]

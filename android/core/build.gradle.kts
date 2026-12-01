@@ -279,10 +279,8 @@ val bindCore =
                     "**/*_test.go",
                     "**/testdata/**",
                     "cmd/**",
+                    "mihomo/.git/**",
                     "mihomo/.github/**",
-                    "**/.mihomo/.git/**",
-                    "**/.mihomo/.github/**",
-                    "**/mihomo-patches/.git/**",
                 )
             },
         )

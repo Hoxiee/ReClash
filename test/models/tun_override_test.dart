@@ -13,7 +13,7 @@ ProfileOverrides _decode(Map<String, Object?> json) {
 
 void main() {
   test('every TunOverrideKey is a key of the core TUN section', () {
-    final source = File('core/mihomo/config/config.go').readAsStringSync();
+    final source = File('upstream/mihomo/config/config.go').readAsStringSync();
     final body = RegExp(
       'type RawTun struct {([^}]*)}',
     ).firstMatch(source)!.group(1)!;

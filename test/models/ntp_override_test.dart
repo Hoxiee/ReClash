@@ -13,7 +13,7 @@ ProfileOverrides _decode(Map<String, Object?> json) {
 
 void main() {
   test('NtpOverrideKey names every key of the core NTP section', () {
-    final source = File('core/mihomo/config/config.go').readAsStringSync();
+    final source = File('upstream/mihomo/config/config.go').readAsStringSync();
     final body = RegExp(
       'type RawNTP struct {([^}]*)}',
     ).firstMatch(source)!.group(1)!;
@@ -25,7 +25,7 @@ void main() {
   });
 
   test('the model defaults match the core\'s', () {
-    final source = File('core/mihomo/config/config.go').readAsStringSync();
+    final source = File('upstream/mihomo/config/config.go').readAsStringSync();
     final body = RegExp(
       r'NTP: RawNTP\{([^}]*)\}',
     ).firstMatch(source)!.group(1)!;

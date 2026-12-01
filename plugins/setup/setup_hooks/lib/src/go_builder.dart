@@ -153,7 +153,7 @@ class GoBuilder {
     inputs.add(p.join(rootDir, 'tool/mihomo.dart'));
     inputs.addAll(
       collectFiles(
-        p.join(rootDir, 'core', 'mihomo-patches'),
+        p.join(rootDir, 'rain-core'),
         excludedDirectories: {'.git', '.github'},
       ),
     );

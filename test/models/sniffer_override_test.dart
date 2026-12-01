@@ -7,11 +7,9 @@ import 'package:test/test.dart';
 
 /// Only the tree prepared by tool/prepare.dart contains the rain-core keys.
 String _coreFile(String path) {
-  final patched = File('core/.mihomo/$path');
+  final patched = File('core/mihomo/$path');
   if (!patched.existsSync()) {
-    throw StateError(
-      'core/.mihomo is not prepared; run dart tool/prepare.dart',
-    );
+    throw StateError('core/mihomo is not prepared; run dart tool/prepare.dart');
   }
   return patched.readAsStringSync();
 }

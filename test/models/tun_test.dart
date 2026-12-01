@@ -22,7 +22,7 @@ void main() {
 
   test('every Tun key is a key of the core TUN section', () {
     expect(
-      _keysOf('core/mihomo/config/config.go', 'RawTun', 'yaml'),
+      _keysOf('upstream/mihomo/config/config.go', 'RawTun', 'yaml'),
       containsAll(tunKeys),
     );
   });

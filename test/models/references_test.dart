@@ -4,7 +4,7 @@ import 'package:reclash/enum/enum.dart';
 import 'package:reclash/models/models.dart';
 import 'package:test/test.dart';
 
-final _source = File('core/mihomo/config/config.go').readAsStringSync();
+final _source = File('upstream/mihomo/config/config.go').readAsStringSync();
 
 List<String> _firstArguments(String function) => [
   for (final match in RegExp(

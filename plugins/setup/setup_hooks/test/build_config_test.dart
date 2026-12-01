@@ -10,11 +10,11 @@ void main() {
     () {
       final root = p.normalize(p.join(Directory.current.path, '../../..'));
       final config = BuildConfig.load(rootDir: root);
-      final submodule = p.join(root, config.coreDir, 'mihomo');
+      final submodule = p.join(root, 'upstream', 'mihomo');
       // Git searches upward for a repository, so an unchecked-out submodule
       // answers with the tag of the enclosing checkout instead of failing.
       if (!_isRepositoryRoot(submodule)) {
-        markTestSkipped('core/mihomo is not checked out');
+        markTestSkipped('upstream/mihomo is not checked out');
         return;
       }
       final describe = Process.runSync('git', [
@@ -23,16 +23,16 @@ void main() {
         '--abbrev=0',
       ], workingDirectory: submodule);
       if (describe.exitCode != 0) {
-        markTestSkipped('core/mihomo has no tag history: ${describe.stderr}');
+        markTestSkipped(
+          'upstream/mihomo has no tag history: ${describe.stderr}',
+        );
         return;
       }
       expect(config.coreVersion, (describe.stdout as String).trim());
 
-      final baseFile = File(
-        p.join(root, config.coreDir, 'mihomo-patches', 'base.env'),
-      );
+      final baseFile = File(p.join(root, 'rain-core', 'base.env'));
       if (!baseFile.existsSync()) {
-        markTestSkipped('core/mihomo-patches is not checked out');
+        markTestSkipped('rain-core is not checked out');
         return;
       }
       final base = {

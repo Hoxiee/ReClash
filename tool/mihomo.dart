@@ -9,7 +9,7 @@ Prepares the patched mihomo source used by the Go Core.
 
 Usage: dart tool/mihomo.dart <apply|revert|status|verify>
 
-  apply   Clone the pinned upstream source into core/.mihomo and apply the
+  apply   Clone the pinned upstream source into core/mihomo and apply the
           reclash patch profile. Safe to repeat; the generated tree is reset.
   revert  Reset the generated tree to the pinned upstream commit.
   status  Print the pinned commit and the current generated-tree state.
@@ -50,14 +50,14 @@ String get _root => File.fromUri(Platform.script).parent.parent.path;
 String _join(String base, String child) =>
     '$base${Platform.pathSeparator}$child';
 
-Directory get _patches => Directory(_join(_root, 'core/mihomo-patches'));
+Directory get _patches => Directory(_join(_root, 'rain-core'));
 
-Directory get _source => Directory(_join(_root, 'core/mihomo'));
+Directory get _source => Directory(_join(_root, 'upstream/mihomo'));
 
-Directory get _target => Directory(_join(_root, 'core/.mihomo'));
+Directory get _target => Directory(_join(_root, 'core/mihomo'));
 
 File get _stateFile =>
-    File(_join(_join(_root, '.dart_tool'), 'mihomo_patches.json'));
+    File(_join(_join(_root, '.dart_tool'), 'rain_core.json'));
 
 File get _versionFile =>
     File(_join(_join(_root, 'core'), 'version_generated.go'));
@@ -67,7 +67,7 @@ void _apply() {
   final patches = _profilePatches();
   _writeVersionFile(base);
   if (_isPrepared(base.commit, patches)) {
-    stdout.writeln('mihomo: core/.mihomo is already prepared');
+    stdout.writeln('mihomo: core/mihomo is already prepared');
     return;
   }
   _checkSource(base.commit);
@@ -123,7 +123,7 @@ void _apply() {
     }),
   );
   stdout.writeln(
-    'mihomo: core/.mihomo at ${_short(base.commit)} with '
+    'mihomo: core/mihomo at ${_short(base.commit)} with '
     '${patches.length} patches',
   );
 }
@@ -177,18 +177,18 @@ bool _isPrepared(String base, List<String> patches) {
 
 void _revert() {
   if (!_target.existsSync()) {
-    stdout.writeln('mihomo: core/.mihomo is not prepared');
+    stdout.writeln('mihomo: core/mihomo is not prepared');
     return;
   }
   final base = _base();
   if (!_isRepository(_target) || !_hasCommit(base.commit)) {
     _target.deleteSync(recursive: true);
-    stdout.writeln('mihomo: removed an unprepared core/.mihomo');
+    stdout.writeln('mihomo: removed an unprepared core/mihomo');
     return;
   }
   _reset(base.commit);
   if (_stateFile.existsSync()) _stateFile.deleteSync();
-  stdout.writeln('mihomo: core/.mihomo reset to the pinned upstream commit');
+  stdout.writeln('mihomo: core/mihomo reset to the pinned upstream commit');
 }
 
 void _status() {
@@ -314,7 +314,7 @@ String _rainCoreVersion(({String tag, String commit}) base) {
 void _checkSource(String commit) {
   if (!_source.existsSync()) {
     throw const _MihomoException(
-      'core/mihomo is missing; run git submodule update --init --recursive',
+      'upstream/mihomo is missing; run git submodule update --init --recursive',
     );
   }
   final head = _git([
@@ -323,8 +323,8 @@ void _checkSource(String commit) {
   ], cwd: _source.path).stdout.toString().trim();
   if (head != commit) {
     throw _MihomoException(
-      'core/mihomo is at ${_short(head)}, expected ${_short(commit)}; '
-      'run git submodule update --init core/mihomo',
+      'upstream/mihomo is at ${_short(head)}, expected ${_short(commit)}; '
+      'run git submodule update --init upstream/mihomo',
     );
   }
 }

@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent
 STATE = ROOT / 'state'
 CERT = STATE / 'certs'
 UUID = 'b831381d-6324-4d53-ad4f-8cda48b30811'
-XRAY_BIN = Path(os.environ.get('XRAY_BIN', Path.home() / '.cache/mihomo-patches/xray/Xray-linux-64-26.11.9/xray'))
+XRAY_BIN = Path(os.environ.get('XRAY_BIN', Path.home() / '.cache/rain-core/xray/Xray-linux-64-26.11.9/xray'))
 SS_PASSWORD = base64.b64encode(bytes(range(16))).decode()
 ECH_NAME = 'ech.lab.local'
 

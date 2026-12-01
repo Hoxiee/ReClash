@@ -274,7 +274,7 @@ Global Git settings are not modified; per-command rerere autoupdate is disabled.
 block checkout; standard git-lfs filters are allowed with smudge downloads disabled.
 
 Normalization preserves modes, binaries, symlinks and upstream gitlink semantics. It may rename `core/Clash.Meta` to
-`core/mihomo`, but never substitutes our engine base commit or patch profile. Core source changes require review even on clean merges.
+`upstream/mihomo`, but never substitutes our engine base commit or patch profile. Core source changes require review even on clean merges.
 The recipe may list `drop` globs; a matching normalized path (after path mappings) is removed from the snapshot. Use
 drops for upstream-only overlays the product replaces — agent docs, CI, upstream packaging/tooling, the static site,
 generated sources and lockfiles — and keep the vendor observation upstream-equivalent otherwise. The review inventory
@@ -372,14 +372,14 @@ publication is introduced. Root tests do not replace native builds on affected p
 
 ## Engine Source (mihomo)
 
-`core/mihomo` is the pristine upstream submodule. `core/mihomo-patches` is the separate patch repository:
+`upstream/mihomo` is the pristine upstream submodule. `rain-core` is the separate patch repository:
 `base.env` pins the upstream commit, and `profiles/reclash.txt` selects the ReClash engine definition.
-`tool/mihomo.dart apply` clones that commit into the ignored `core/.mihomo` and applies the profile; the Go
+`tool/mihomo.dart apply` clones that commit into the ignored `core/mihomo` and applies the profile; the Go
 Core, gomobile and CI all build from that generated tree.
 
-Do not edit `core/mihomo`, `core/.mihomo`, or turn the patch repository back into a long-lived fork. Change the
-carried behavior in `core/mihomo-patches`; an upstream bump updates `base.env`, rebases the patches and moves the
-submodule gitlink. After any engine change, check that `base.env` matches the `core/mihomo` commit, that the
+Do not edit `upstream/mihomo`, `core/mihomo`, or turn the patch repository back into a long-lived fork. Change the
+carried behavior in `rain-core`; an upstream bump updates `base.env`, rebases the patches and moves the
+submodule gitlink. After any engine change, check that `base.env` matches the `upstream/mihomo` commit, that the
 profile applies to a clean checkout, and that both the desktop and Android Cores compile. Core-source review is
 separate from FlClash replay: a clean vendor merge never authorizes replacing the engine profile.
 

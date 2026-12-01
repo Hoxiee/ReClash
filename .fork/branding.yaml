@@ -8,7 +8,7 @@ preserve:
 paths:
   arb: arb_upstream
   lib/l10n: upstream_l10n
-  core/Clash.Meta: core/mihomo
+  core/Clash.Meta: upstream/mihomo
   android/app/src/main/kotlin/com/follow/clash: android/app/src/main/kotlin/com/reclash
   android/core/src/main/java/com/follow/clash: android/core/src/main/java/com/reclash
   plugins/wifi_ssid/android/src/main/kotlin/com/follow/clash: plugins/wifi_ssid/android/src/main/kotlin/com/reclash
@@ -52,16 +52,16 @@ rules:
   - paths: [pubspec.yaml]
     replace:
       'name: fl_clash': 'name: reclash'
-      core/Clash.Meta: core/mihomo
+      core/Clash.Meta: upstream/mihomo
   - paths: ['.gitmodules']
     replace:
       "url = git@github.com:chen08209/prism_ui.git\n\tbranch = main": "url = https://github.com/Hoxiee/prism_ui.git\n\tbranch = dev"
       'git@github.com:chen08209/prism_ui.git': 'https://github.com/Hoxiee/prism_ui.git'
   - paths: ['core/**', Makefile, '.gitmodules', '.github/**', '.agents/**', 'android/**', 'plugins/**']
     replace:
-      core/Clash.Meta: core/mihomo
+      core/Clash.Meta: upstream/mihomo
       ./Clash.Meta: ./mihomo
-      'path = core/Clash.Meta': 'path = core/mihomo'
+      'path = core/Clash.Meta': 'path = upstream/mihomo'
   - paths: ['android/**', 'linux/**', 'macos/**', 'windows/**']
     replace:
       com.follow.clash: com.reclash
@@ -71,7 +71,7 @@ rules:
       flclash: reclash
   - paths: ['lib/**', 'test/**', 'tool/**']
     replace:
-      core/Clash.Meta: core/mihomo
+      core/Clash.Meta: upstream/mihomo
       com.follow.clash: com.reclash
       fl_clash: reclash
       flclash: reclash

@@ -1,8 +1,8 @@
-[submodule "core/mihomo"]
-	path = core/mihomo
+[submodule "upstream/mihomo"]
+	path = upstream/mihomo
 	url = https://github.com/MetaCubeX/mihomo.git
-[submodule "core/mihomo-patches"]
-	path = core/mihomo-patches
+[submodule "rain-core"]
+	path = rain-core
 	url = https://github.com/Hoxiee/rain-core.git
 	branch = main
 [submodule "plugins/prism_ui"]

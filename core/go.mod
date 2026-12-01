@@ -2,7 +2,7 @@ module core
 
 go 1.27.0
 
-replace github.com/metacubex/mihomo => ./.mihomo
+replace github.com/metacubex/mihomo => ./mihomo
 
 require (
 	github.com/Microsoft/go-winio v0.6.2

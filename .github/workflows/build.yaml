@@ -276,7 +276,7 @@ jobs:
         uses: dart-lang/setup-dart@v1
 
       - name: Fetch rain-core release tags
-        run: git -C core/mihomo-patches fetch --quiet --tags --depth=1 origin
+        run: git -C rain-core fetch --quiet --tags --depth=1 origin
 
       - name: Prepare patched Core sources
         run: |
@@ -352,7 +352,7 @@ jobs:
         run: flutter pub get
 
       - name: Fetch rain-core release tags
-        run: git -C core/mihomo-patches fetch --quiet --tags --depth=1 origin
+        run: git -C rain-core fetch --quiet --tags --depth=1 origin
 
       - name: Prepare patched Core sources
         run: |
@@ -509,7 +509,7 @@ jobs:
           cache-dependency-path: core/go.sum
 
       - name: Fetch rain-core release tags
-        run: git -C core/mihomo-patches fetch --quiet --tags --depth=1 origin
+        run: git -C rain-core fetch --quiet --tags --depth=1 origin
 
       - name: Prepare patched Core sources
         run: |
@@ -696,7 +696,7 @@ jobs:
         run: |
           flutter --version
           sed -i.orig 's/build_assets: true/build_assets: false/' pubspec.yaml
-          git -C core/mihomo-patches fetch --quiet --tags --depth=1 origin
+          git -C rain-core fetch --quiet --tags --depth=1 origin
           dart tool/prepare.dart
           git diff --exit-code -- core/version_generated.go || {
             echo '::error::core/version_generated.go does not match the pinned rain-core; push its release tag and regenerate.'

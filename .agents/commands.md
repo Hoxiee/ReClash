@@ -2,8 +2,8 @@
 
 ## Building
 
-Update submodules first. `core/mihomo/` is pristine upstream; the build uses the generated `core/.mihomo/`
-prepared from `core/mihomo-patches/` by `dart tool/mihomo.dart apply` (or any `dart tool/prepare.dart` run).
+Update submodules first. `upstream/mihomo/` is pristine upstream; the build uses the generated `core/mihomo/`
+prepared from `rain-core/` by `dart tool/mihomo.dart apply` (or any `dart tool/prepare.dart` run).
 
 ```bash
 git submodule update --init --recursive

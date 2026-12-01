@@ -13,7 +13,7 @@ PatchClashConfig _decode(Map<String, Object?> json) {
 
 void main() {
   test('DnsOverrideKey names every key of the core DNS section', () {
-    final source = File('core/mihomo/config/config.go').readAsStringSync();
+    final source = File('upstream/mihomo/config/config.go').readAsStringSync();
     Iterable<String> yamlKeysOf(String struct) {
       final body = RegExp(
         'type $struct struct {([^}]*)}',
@@ -32,7 +32,7 @@ void main() {
   });
 
   test('the model defaults match the core\'s, GeoIP code aside', () {
-    final source = File('core/mihomo/config/config.go').readAsStringSync();
+    final source = File('upstream/mihomo/config/config.go').readAsStringSync();
     final body = RegExp(
       r'DNS: RawDNS\{([\s\S]*?)\n\t\t\},',
     ).firstMatch(source)!.group(1)!;

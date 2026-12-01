@@ -1,13 +1,13 @@
 # Xray-specific surfaces of rain-core, tested against real Xray peers
 
 Date: 2026-12-01. Repo untouched (read-only). All work under `/tmp/xraylab`.
-Core under test: `core/.mihomo` @ `0455d0d2`, loaded through the repo harness
+Core under test: `core/mihomo` @ `0455d0d2`, loaded through the repo harness
 (`tool/rain_lab/harness/lab_harness_test.go`, prebuilt `/tmp/rainlab/lab.test`)
 which applies YAML via the Core's own `ParseRawConfig` + `hub.ApplyConfig` +
 `updateListeners`, then probes HTTP (mixed listener) and SOCKS5 UDP.
 
 Peers:
-- Xray 26.11.9 (`~/.cache/mihomo-patches/xray/Xray-linux-64-26.11.9/xray`), stock.
+- Xray 26.11.9 (`~/.cache/rain-core/xray/Xray-linux-64-26.11.9/xray`), stock.
 - Xray 24.12.31 in Docker (`ghcr.io/xtls/xray-core:24.12.31`).
 - Origin target: container `rain-origin`, HTTP `172.19.0.8:18899`, UDP echo `172.19.0.8:18898`; UDP/443 echo container used for mux tests (`172.19.0.9:443`, stopped afterwards).
 - Ports 22000–22499; every server pid recorded and stopped.
@@ -155,7 +155,7 @@ pB receives nothing. The same request with `Host: origin.lab` (domain target)
 matches `Protocol(http) using pB` (`logs/t10b-client.log`).
 
 **Cause:** two cooperating limits.
-1. `core/.mihomo/component/sniffer/http_sniffer.go:339-366` — `parseHost`
+1. `core/mihomo/component/sniffer/http_sniffer.go:339-366` — `parseHost`
    returns `errHostIsIP` for an IP literal (`:364-365`); `SniffData` surfaces it,
    and `dispatcher.go:445-450` drops the candidate permanently instead of
    accepting an empty host with protocol `http` (the sniffer already does exactly
@@ -188,9 +188,9 @@ proxy/vless/inbound: received request for udp:172.19.0.9:443
 (and `allow` shows the mux carrier, `logs/t7ctl-allow.srv.log`).
 
 **Cause:** the skip branch hands the packet to the base proxy
-(`core/.mihomo/adapter/outbound/muxcool.go:152-160`), but mihomo's VLESS UDP is
+(`core/mihomo/adapter/outbound/muxcool.go:152-160`), but mihomo's VLESS UDP is
 implemented as XUDP over a Mux.Cool carrier
-(`core/.mihomo/adapter/outbound/vless.go:434-461`, `vmessSing.NewXUDPConn`), so
+(`core/mihomo/adapter/outbound/vless.go:434-461`, `vmessSing.NewXUDPConn`), so
 the "plain VLESS" path is still Mux.Cool framing. The pool *is* bypassed (new
 carrier, separate session id), so the functional intent is met, but the wire is
 not what `muxcool.go:32-33` ("skip (UDP/443 goes over plain VLESS)") and Xray
