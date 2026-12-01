@@ -163,7 +163,15 @@ ConvertedSubscription? tryConvertSingboxConfigValue(Object? decoded) {
     );
   }
 
-  if (proxies.isEmpty) return null;
+  if (proxies.isEmpty) {
+    if (skipped.isEmpty) return null;
+    return _SingboxConfigResult(
+      config: emitProxiesConfig(const []),
+      skipped: skipped,
+      hasOtherLosses: hasOtherLosses,
+      hasSecurityLoss: hasSecurityLoss,
+    );
+  }
   seen.add('PROXY');
   final route = _asMap(decoded['route']);
   final plan = _planGroups(
@@ -584,6 +592,14 @@ Map<String, Object?>? _convertOutbound(Map<String, Object?> outbound) {
       _set(proxy, 'plugin', plugin == 'obfs-local' ? 'obfs' : plugin);
       final pluginOpts = _pluginOpts(outbound['plugin_opts']);
       if (pluginOpts != null) proxy['plugin-opts'] = pluginOpts;
+      final udpOverTcp = _asMap(outbound['udp_over_tcp']);
+      if (udpOverTcp?['enabled'] == true) {
+        proxy['udp-over-tcp'] = true;
+        final version = _toInt(udpOverTcp?['version']);
+        if (version != null && version > 0) {
+          proxy['udp-over-tcp-version'] = version;
+        }
+      }
     case 'hysteria2':
       proxy['type'] = 'hysteria2';
       proxy['udp'] = true;

@@ -113,12 +113,12 @@ func TestShareLinksReadBackThroughTheConverter(t *testing.T) {
 				"name": "vless reality", "type": "vless", "server": "d.example", "port": 443,
 				"uuid": "u-1", "flow": "xtls-rprx-vision", "tls": true, "servername": "www.example",
 				"client-fingerprint": "firefox", "network": "tcp",
-				"reality-opts": map[string]any{"public-key": "pk", "short-id": "ab"},
+				"reality-opts": map[string]any{"public-key": "ppQ9FwLrLIa0AOrp1WvcyiaQ37vg2WSy_CD4bIdiTUw", "short-id": "ab"},
 			},
 			want: map[string]string{
 				"name": "vless reality", "uuid": "u-1", "flow": "xtls-rprx-vision", "tls": "true",
 				"servername": "www.example", "client-fingerprint": "firefox", "network": "tcp",
-				"reality-opts.public-key": "pk", "reality-opts.short-id": "ab", "xudp": "<nil>",
+				"reality-opts.public-key": "ppQ9FwLrLIa0AOrp1WvcyiaQ37vg2WSy_CD4bIdiTUw", "reality-opts.short-id": "ab", "xudp": "<nil>",
 			},
 		},
 		{
@@ -158,7 +158,7 @@ func TestShareLinksReadBackThroughTheConverter(t *testing.T) {
 				"protocol": "udp", "obfs": "o",
 			},
 			want: map[string]string{
-				"auth_str": "token", "up": "30 Mbps", "down": "200 Mbps", "sni": "hy.example",
+				"auth-str": "token", "up": "30 Mbps", "down": "200 Mbps", "sni": "hy.example",
 				"protocol": "udp", "obfs": "o",
 			},
 		},

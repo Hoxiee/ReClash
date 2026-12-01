@@ -89,3 +89,7 @@ devtools_options.yaml
 # Generated patched mihomo source and its version; see tool/mihomo.dart.
 /core/.mihomo/
 /core/version_generated.go
+
+# rain-core laboratory state (keys, peer logs, generated cases)
+/tool/rain_lab/state/
+/tool/rain_lab/cache/

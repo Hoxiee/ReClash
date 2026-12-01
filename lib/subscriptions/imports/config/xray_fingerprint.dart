@@ -73,8 +73,7 @@ void applyClientFingerprint(Map<String, Object?> proxy, String raw) {
   final fingerprint = resolveClientFingerprint(raw, reality: reality is Map);
   if (fingerprint == null) return;
   proxy['client-fingerprint'] = fingerprint;
-  // mihomo strips X25519MLKEM768 from REALITY hellos unless this is set.
-  if (fingerprint == 'chrome' && reality is Map<String, Object?>) {
-    reality['support-x25519mlkem768'] = true;
-  }
+  // Leave X25519MLKEM768 adaptive. Forcing it makes a pre-26.9 REALITY
+  // server fail closed instead of letting the memo fall back to classic
+  // X25519; an explicit link parameter still pins it.
 }

@@ -120,7 +120,7 @@ ShareLinksResult? tryConvertShareLinks(String raw) {
   final (proxies, skipped, hasOtherLosses, hasSecurityLoss) = _scanShareLinks(
     raw,
   );
-  if (proxies.isEmpty) return null;
+  if (proxies.isEmpty && skipped.isEmpty) return null;
   return ShareLinksResult(
     config: emitProxiesConfig(proxies),
     skipped: skipped,
@@ -818,6 +818,21 @@ Map<String, Object?>? _parseVless(
 
   final security = _linkSecurity(params, fallback: 'none');
   final sni = params['sni'] ?? params['peer'] ?? server;
+  final realityField =
+      (params['pbk'] ?? params['password'] ?? '').isNotEmpty ||
+      (params['pqv'] ?? '').isNotEmpty ||
+      (params['sid'] ?? '').isNotEmpty;
+  if (security != 'reality' && realityField) {
+    onSecurityLoss();
+    throw _UnsupportedLink(
+      SkippedNode(
+        name: name,
+        kind: 'reality',
+        reason: SkippedNodeReason.protocol,
+      ),
+      security: true,
+    );
+  }
   if (security == 'reality') {
     final publicKey = params['pbk'] ?? params['password'] ?? '';
     final shortId = params['sid'] ?? '';
@@ -860,6 +875,7 @@ Map<String, Object?>? _parseVless(
       security: true,
     );
   }
+  if (ech.isNotEmpty && security == 'reality') onLoss();
   final rawFlow = params['flow'] ?? '';
   final flow = sanitizeVlessFlow(rawFlow);
   if (flow != null) {
@@ -1060,6 +1076,21 @@ Map<String, Object?>? _parseTrojan(
   final security = _linkSecurity(params, fallback: 'tls');
   final sni = params['sni'] ?? params['peer'] ?? server;
   if (sni.isNotEmpty) proxy['sni'] = sni;
+  final realityField =
+      (params['pbk'] ?? params['password'] ?? '').isNotEmpty ||
+      (params['pqv'] ?? '').isNotEmpty ||
+      (params['sid'] ?? '').isNotEmpty;
+  if (security != 'reality' && realityField) {
+    onSecurityLoss();
+    throw _UnsupportedLink(
+      SkippedNode(
+        name: name,
+        kind: 'reality',
+        reason: SkippedNodeReason.protocol,
+      ),
+      security: true,
+    );
+  }
   if (security == 'reality') {
     final publicKey = params['pbk'] ?? params['password'] ?? '';
     final shortId = params['sid'] ?? '';
@@ -1102,6 +1133,7 @@ Map<String, Object?>? _parseTrojan(
       security: true,
     );
   }
+  if (ech.isNotEmpty && security == 'reality') onLoss();
   _applyTlsExtras(
     proxy,
     fingerprint: params['fp'] ?? '',

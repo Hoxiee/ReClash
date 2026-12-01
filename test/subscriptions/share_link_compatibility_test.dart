@@ -541,7 +541,9 @@ void main() {
         _ttLink([_tlv(1, 'tt.example')]),
         'tt://?!!!',
       ]) {
-        expect(tryConvertShareLinks(link), isNull);
+        final result = tryConvertShareLinks(link);
+        expect(result, isNotNull);
+        expect(result!.skipped, hasLength(1));
         expect(probeUnsupportedShareLinks(link), hasLength(1));
       }
     });
@@ -626,7 +628,9 @@ void main() {
 
     test('unknown schemes are still skipped as protocols', () {
       const link = 'nosuchproto://v1/abc';
-      expect(tryConvertShareLinks(link), isNull);
+      final result = tryConvertShareLinks(link);
+      expect(result, isNotNull);
+      expect(result!.skipped, hasLength(1));
       final skipped = probeUnsupportedShareLinks(link);
       expect(skipped, hasLength(1));
       expect(skipped.single.reason, SkippedNodeReason.protocol);

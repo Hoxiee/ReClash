@@ -68,6 +68,58 @@ void main() {
       );
     });
 
+    test('reports ECH as a loss on a REALITY link', () {
+      final result = tryConvertShareLinks(
+        'vless://$_uuid@edge.example:443?security=reality'
+        '&pbk=$_realityKey&sid=ab&ech=${Uri.encodeComponent('udp://1.1.1.1')}#Edge',
+      );
+      expect(result, isNotNull);
+      expect(result!.hasOtherLosses, isTrue);
+      final node =
+          ((loadYaml(result.config) as YamlMap)['proxies'] as YamlList).single
+              as YamlMap;
+      expect(node['reality-opts'], isA<YamlMap>());
+      expect(node['ech-opts'], {
+        'enable': true,
+        'query-server': 'udp://1.1.1.1',
+      });
+    });
+
+    test('keeps the security flag when every link is skipped', () {
+      final result = tryConvertShareLinks(
+        'vless://$_uuid@edge.example:443?security=reality&sid=ab#bad',
+      );
+      expect(result, isNotNull);
+      expect(result!.skipped.single.kind, 'reality');
+      expect((result as SecurityLossyConversion).hasSecurityLoss, isTrue);
+    });
+
+    test('does not drop REALITY fields from a non-REALITY link', () {
+      for (final body in [
+        'vless://$_uuid@edge.example:443?security=none&pbk=$_realityKey&sid=ab#plain',
+        'trojan://pass@edge.example:443?sni=edge.example&pbk=$_realityKey&sid=ab#trojan',
+      ]) {
+        final result = tryConvertShareLinks(body);
+        expect(result, isNotNull, reason: body);
+        expect(result!.skipped, isNotEmpty, reason: body);
+        expect(
+          (result as SecurityLossyConversion).hasSecurityLoss,
+          isTrue,
+          reason: body,
+        );
+      }
+    });
+
+    test('rejects an ECH value the Core cannot decode', () {
+      final result = tryConvertShareLinks(
+        'vless://$_uuid@edge.example:443?security=tls&sni=edge.example'
+        '&ech=not-a-config#ech',
+      );
+      expect(result, isNotNull);
+      expect(result!.skipped.single.kind, 'ech');
+      expect((result as SecurityLossyConversion).hasSecurityLoss, isTrue);
+    });
+
     test('strips the tail from skipped link names', () {
       final result = tryConvertShareLinks(
         'vless://$_uuid@edge.example:443#Ok\n'
@@ -189,12 +241,15 @@ void main() {
     });
 
     test('does not emit MASQUE without a peer public key', () {
+      final result = tryConvertShareLinks(
+        'masque://?key=${Uri.encodeComponent(_masqueKey)}'
+        '&addr=172.16.0.2&endpoint=162.159.198.2:443',
+      );
+      expect(result, isNotNull);
+      expect(result!.skipped, isNotEmpty);
       expect(
-        tryConvertShareLinks(
-          'masque://?key=${Uri.encodeComponent(_masqueKey)}'
-          '&addr=172.16.0.2&endpoint=162.159.198.2:443',
-        ),
-        isNull,
+        (loadYaml(result.config) as YamlMap)['proxies'],
+        anyOf(isNull, isEmpty),
       );
     });
 
@@ -237,7 +292,7 @@ void main() {
       expect(proxy['client-fingerprint'], 'chrome');
     });
 
-    test('adds the hybrid key share to chrome REALITY links', () {
+    test('leaves the hybrid key share adaptive on chrome REALITY links', () {
       final proxy = _one(
         'vless://$_uuid@edge.example:443?security=reality&pbk=$_realityKey&sid=ab'
         '&sni=a.example&flow=xtls-rprx-vision#a',
@@ -245,7 +300,7 @@ void main() {
       expect(proxy['client-fingerprint'], 'chrome');
       final reality = proxy['reality-opts'] as YamlMap;
       expect(reality['public-key'], _realityKey);
-      expect(reality['support-x25519mlkem768'], isTrue);
+      expect(reality.containsKey('support-x25519mlkem768'), isFalse);
     });
 
     test('honors an explicit MLKEM opt-out', () {

@@ -30,6 +30,8 @@ bool applyXraySecurity(
     if (_text(reality?['spiderX']) != null) losses = true;
     proxy['reality-opts'] = options;
     _applyTlsCommon(proxy, tls, type: type, losses: () => losses = true);
+    // REALITY owns the ClientHello; Core ignores ech-opts on that path.
+    if (_text(tls?['echConfigList']) != null) losses = true;
     final serverName =
         _text(reality?['serverName']) ?? _text(tls?['serverName']);
     if (serverName != null) _setServerName(proxy, type, serverName);
@@ -155,6 +157,10 @@ bool xrayEchConfigValid(Object? value) {
   }
   final compact = raw.replaceAll(RegExp(r'\s'), '');
   if (compact.isEmpty || compact.length % 4 != 0) return false;
+  // Core decodes with the strict standard alphabet; Dart's decoder would
+  // accept URL-safe characters and turn a valid-looking import into a
+  // profile the Core refuses to load.
+  if (!RegExp(r'^[A-Za-z0-9+/]+={0,2}$').hasMatch(compact)) return false;
   try {
     return base64.decode(compact).isNotEmpty;
   } on FormatException {

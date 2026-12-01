@@ -369,8 +369,14 @@ void main() {
       const source =
           '{"outbounds":[{"protocol":"vless","settings":{"password":"secret-token"}}]}';
       try {
-        convertSubscriptionImport(_bytes(source));
-        fail('expected conversion to fail');
+        final result = convertSubscriptionImport(_bytes(source));
+        expect(utf8.decode(result.bytes), isNot(contains('secret-token')));
+        expect(
+          result.summary.skippedNodes
+              .map((node) => '${node.name} ${node.kind}')
+              .join(),
+          isNot(contains('secret-token')),
+        );
       } on SubscriptionImportException catch (error) {
         expect(error.toString(), isNot(contains('secret-token')));
       }

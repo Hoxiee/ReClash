@@ -63,6 +63,28 @@ List<String> _rules(Map<String, Object?> yaml) => [
 ];
 
 void main() {
+  test('maps shadowsocks udp_over_tcp instead of dropping it', () {
+    final result = tryConvertSingboxConfigValue({
+      'outbounds': [
+        {
+          'type': 'shadowsocks',
+          'tag': 'ss-ut',
+          'server': 'edge.example',
+          'server_port': 8388,
+          'method': 'aes-128-gcm',
+          'password': 'x',
+          'udp_over_tcp': {'enabled': true, 'version': 2},
+        },
+      ],
+    });
+    expect(result, isNotNull);
+    final proxy =
+        ((loadYaml(result!.config) as YamlMap)['proxies'] as YamlList).single
+            as YamlMap;
+    expect(proxy['udp-over-tcp'], isTrue);
+    expect(proxy['udp-over-tcp-version'], 2);
+  });
+
   group('sing-box groups', () {
     test('keeps the Hiddify selector and urltest as one auto entry', () {
       final yaml = _convert(

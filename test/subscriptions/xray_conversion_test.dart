@@ -878,18 +878,23 @@ void main() {
       'edge-a',
     );
 
-    test('defaults a missing fingerprint to chrome with mlkem on REALITY', () {
-      final proxy = node(outbound(null));
-      expect(proxy['client-fingerprint'], 'chrome');
-      expect(
-        (proxy['reality-opts'] as YamlMap)['support-x25519mlkem768'],
-        true,
-      );
-      expect(
-        (proxy['reality-opts'] as YamlMap).containsKey('spider-x'),
-        isFalse,
-      );
-    });
+    test(
+      'defaults a missing fingerprint to chrome, leaving mlkem adaptive',
+      () {
+        final proxy = node(outbound(null));
+        expect(proxy['client-fingerprint'], 'chrome');
+        expect(
+          (proxy['reality-opts'] as YamlMap).containsKey(
+            'support-x25519mlkem768',
+          ),
+          isFalse,
+        );
+        expect(
+          (proxy['reality-opts'] as YamlMap).containsKey('spider-x'),
+          isFalse,
+        );
+      },
+    );
 
     test('reports spiderX as a conversion loss', () {
       final proxy = _vless('edge-a', 0);
@@ -963,6 +968,58 @@ void main() {
       );
       expect(proxy['fingerprint'], 'AA:BB');
       expect(proxy['name-cert-verify'], 'front.example,alt.example');
+      expect(proxy['ech-opts'], {
+        'enable': true,
+        'query-server': 'udp://1.1.1.1',
+      });
+    });
+
+    test(
+      'keeps skipped reasons and the security flag when all outbounds fail',
+      () {
+        final raw = _vless('bad-reality', 0);
+        final stream = raw['streamSettings']! as Map<String, Object?>;
+        (stream['realitySettings'] = <String, Object?>{
+          'serverName': 'localhost',
+          'fingerprint': 'chrome',
+          'shortId': '0123456789abcdef',
+        });
+        stream['security'] = 'reality';
+        final result = tryConvertXrayConfigValue({
+          'outbounds': [raw],
+        });
+        expect(result, isNotNull);
+        expect(result!.skipped.single.name, 'bad-reality');
+        expect((result as SecurityLossyConversion).hasSecurityLoss, isTrue);
+      },
+    );
+
+    test('skips a lenient ECH value before the Core sees it', () {
+      final raw = _vless('bad-ech', 0);
+      final stream = raw['streamSettings']! as Map<String, Object?>;
+      (stream['tlsSettings'] = <String, Object?>{
+        'echConfigList': 'not-a-config',
+      });
+      final result = tryConvertXrayConfigValue({
+        'outbounds': [raw],
+      });
+      expect(result, isNotNull);
+      expect(result!.skipped.single.kind, 'ech');
+    });
+
+    test('reports ECH as a loss on a REALITY node', () {
+      final raw = _vless('edge-a', 0);
+      final stream = raw['streamSettings']! as Map<String, Object?>;
+      (stream['tlsSettings'] = <String, Object?>{
+        'echConfigList': 'udp://1.1.1.1',
+      });
+      final result = tryConvertXrayConfigValue({
+        'outbounds': [raw],
+      });
+      expect(result, isNotNull);
+      expect((result! as LossyConversion).hasOtherLosses, isTrue);
+      final proxy = _proxy(loadYaml(result.config) as YamlMap, 'edge-a');
+      expect(proxy['reality-opts'], isNotNull);
       expect(proxy['ech-opts'], {
         'enable': true,
         'query-server': 'udp://1.1.1.1',
@@ -1165,6 +1222,7 @@ void main() {
       final proxy = _proxy(loadYaml(result.config) as YamlMap, 'vision-xudp');
       expect(proxy['flow'], 'xtls-rprx-vision');
       expect(proxy['mux.cool'], {
+        'enabled': true,
         'concurrency': 0,
         'xudp-concurrency': 8,
         'xudp-proxy-udp443': 'allow',
@@ -1184,7 +1242,11 @@ void main() {
         'vision-default',
       );
       expect(proxy['flow'], 'xtls-rprx-vision');
-      expect(proxy['mux.cool'], {'concurrency': 0, 'xudp-concurrency': 8});
+      expect(proxy['mux.cool'], {
+        'enabled': true,
+        'concurrency': 0,
+        'xudp-concurrency': 8,
+      });
     });
 
     test('drops Vision mux without an XUDP pool', () {
@@ -1829,7 +1891,7 @@ void main() {
       expect((proxy['reality-opts'] as YamlMap)['public-key'], _realityKeys[1]);
     });
 
-    test('lets an xhttp extra headers block win over sibling headers', () {
+    test('merges xhttp extra headers with the canonical headers', () {
       final raw = _vless('edge-a', 0);
       final stream = raw['streamSettings']! as Map<String, Object?>;
       stream['network'] = 'xhttp';
@@ -1846,7 +1908,32 @@ void main() {
         }),
         'edge-a',
       );
-      expect((proxy['xhttp-opts'] as YamlMap)['headers'], {'X-Extra': '2'});
+      expect((proxy['xhttp-opts'] as YamlMap)['headers'], {
+        'X-Extra': '2',
+        'X-Top': '1',
+      });
+    });
+
+    test('keeps canonical xhttp headers when extra carries only xmux', () {
+      final raw = _vless('edge-a', 0);
+      final stream = raw['streamSettings']! as Map<String, Object?>;
+      stream['network'] = 'xhttp';
+      stream['xhttpSettings'] = {
+        'path': '/x',
+        'headers': {'X-Top': '1'},
+        'extra': {
+          'xmux': {'maxConcurrency': 16},
+        },
+      };
+      final proxy = _proxy(
+        _convert({
+          'outbounds': [raw],
+        }),
+        'edge-a',
+      );
+      final opts = proxy['xhttp-opts'] as YamlMap;
+      expect(opts['headers'], {'X-Top': '1'});
+      expect((opts['reuse-settings'] as YamlMap)['max-concurrency'], '16');
     });
   });
 
@@ -1962,7 +2049,9 @@ void main() {
 
     test('skips an unsupported Hysteria transport or version', () {
       for (final input in [config(version: 1), config(network: 'tcp')]) {
-        expect(tryConvertXrayConfigValue(input), isNull);
+        final result = tryConvertXrayConfigValue(input);
+        expect(result, isNotNull);
+        expect(result!.skipped.map((node) => node.kind), contains('hysteria'));
         final skipped = probeUnsupportedXrayConfigValue(input);
         expect(skipped.map((node) => node.kind), contains('hysteria'));
       }
@@ -2228,7 +2317,9 @@ void main() {
           },
         ),
       ]) {
-        expect(tryConvertXrayConfigValue(input), isNull);
+        final result = tryConvertXrayConfigValue(input);
+        expect(result, isNotNull);
+        expect(result!.skipped, isNotEmpty);
         final skipped = probeUnsupportedXrayConfigValue(input);
         expect(skipped, isNotEmpty);
         expect(skipped.first.reason.name, 'transport');
@@ -2242,8 +2333,9 @@ void main() {
         },
         tls: const {'serverName': 'edge.example'},
       );
-      expect(tryConvertXrayConfigValue(input), isNull);
-      expect(probeUnsupportedXrayConfigValue(input).single.kind, 'masque-auth');
+      final result = tryConvertXrayConfigValue(input);
+      expect(result, isNotNull);
+      expect(result!.skipped.single.kind, 'masque-auth');
     });
 
     test('skips MASQUE when certificate verification changes', () {
@@ -2253,8 +2345,9 @@ void main() {
           'pinnedPeerCertSha256': 'pin',
         },
       );
-      expect(tryConvertXrayConfigValue(input), isNull);
-      expect(probeUnsupportedXrayConfigValue(input).single.kind, 'masque-tls');
+      final result = tryConvertXrayConfigValue(input);
+      expect(result, isNotNull);
+      expect(result!.skipped.single.kind, 'masque-tls');
     });
 
     test('percent-encodes wildcard URI template values', () {
@@ -2302,8 +2395,9 @@ void main() {
           settings: settings,
           tls: const {'serverName': 'edge.example'},
         );
-        expect(tryConvertXrayConfigValue(input), isNull, reason: '$settings');
-        expect(probeUnsupportedXrayConfigValue(input), isNotEmpty);
+        final result = tryConvertXrayConfigValue(input);
+        expect(result, isNotNull, reason: '$settings');
+        expect(result!.skipped, isNotEmpty, reason: '$settings');
       }
     });
 
@@ -2325,11 +2419,9 @@ void main() {
           },
           tls: const {'serverName': 'edge.example'},
         );
-        expect(tryConvertXrayConfigValue(input), isNull, reason: name);
-        expect(
-          probeUnsupportedXrayConfigValue(input).single.kind,
-          'masque-auth',
-        );
+        final result = tryConvertXrayConfigValue(input);
+        expect(result, isNotNull, reason: name);
+        expect(result!.skipped.single.kind, 'masque-auth', reason: name);
       }
     });
 
@@ -2348,11 +2440,9 @@ void main() {
         },
       ]) {
         final input = config(settings: const {}, tls: tls);
-        expect(tryConvertXrayConfigValue(input), isNull, reason: '$tls');
-        expect(
-          probeUnsupportedXrayConfigValue(input).single.kind,
-          'masque-tls',
-        );
+        final result = tryConvertXrayConfigValue(input);
+        expect(result, isNotNull, reason: '$tls');
+        expect(result!.skipped.single.kind, 'masque-tls', reason: '$tls');
       }
     });
   });

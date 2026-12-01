@@ -125,6 +125,27 @@ class _Plan {
   }
 }
 
+class _EmptyXrayResult
+    implements ConvertedSubscription, LossyConversion, SecurityLossyConversion {
+  const _EmptyXrayResult({
+    required this.skipped,
+    required this.hasOtherLosses,
+    required this.hasSecurityLoss,
+  });
+
+  @override
+  final String config = 'proxies: []\n';
+
+  @override
+  final List<SkippedNode> skipped;
+
+  @override
+  final bool hasOtherLosses;
+
+  @override
+  final bool hasSecurityLoss;
+}
+
 class _XrayConversion {
   _XrayConversion(this.configs);
 
@@ -146,7 +167,14 @@ class _XrayConversion {
     for (var index = 0; index < configs.length; index++) {
       _plans.add(_read(index, configs[index]));
     }
-    if (_nodes.isEmpty) return null;
+    if (_nodes.isEmpty) {
+      if (_skipped.isEmpty) return null;
+      return _EmptyXrayResult(
+        skipped: skipped,
+        hasOtherLosses: _otherLosses,
+        hasSecurityLoss: _securityLosses,
+      );
+    }
 
     final names = _NameAllocator(reservedProxyNames);
     for (final entry in _nodes.entries) {
@@ -342,6 +370,7 @@ class _XrayConversion {
             if (concurrency == null || concurrency == 0) {
               if (xudp != null && xudp > 0) {
                 proxy['mux.cool'] = <String, Object?>{
+                  'enabled': true,
                   'concurrency': 0,
                   'xudp-concurrency': xudp,
                   if (udp443.isNotEmpty) 'xudp-proxy-udp443': udp443,
@@ -2592,11 +2621,16 @@ bool _applyXrayTransport(
       );
       final options = converted.options;
       final headers = _stringHeaders(xhttp?['headers']);
-      final rawExtra = xhttp?['extra'];
-      final extraIsEmpty =
-          rawExtra == null || rawExtra is Map && rawExtra.isEmpty;
-      if (headers.isNotEmpty && extraIsEmpty) {
-        options['headers'] = headers;
+      if (headers.isNotEmpty) {
+        final merged = <String, String>{};
+        final fromExtra = options['headers'];
+        if (fromExtra is Map) {
+          for (final entry in fromExtra.entries) {
+            merged[entry.key.toString()] = entry.value.toString();
+          }
+        }
+        merged.addAll(headers);
+        options['headers'] = merged;
       }
       final sessionTable = xhttp?['sessionIDTable'];
       final sessionLength = xhttp?['sessionIDLength'];
