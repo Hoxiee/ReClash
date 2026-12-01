@@ -1,0 +1,495 @@
+[
+ {
+  "id": "clash-plain",
+  "body": "mixed-port: 7890\nproxies:\n  - {name: a, type: ss, server: 127.0.0.1, port: 20005, cipher: aes-128-gcm, password: x}\nproxy-groups:\n  - {name: g, type: select, proxies: [a]}\nrules:\n  - MATCH,g\n"
+ },
+ {
+  "id": "clash-anchors",
+  "body": "base: &b\n  type: ss\n  server: 127.0.0.1\n  port: 20005\n  cipher: aes-128-gcm\n  password: x\nproxies:\n  - {<<: *b, name: a}\n  - {name: b, <<: *b}\nproxy-groups:\n  - name: g\n    type: select\n    proxies: [a, b]\nrules:\n  - MATCH,g\n"
+ },
+ {
+  "id": "clash-dupkeys",
+  "body": "proxies:\n  - {name: a, type: ss, server: 127.0.0.1, port: 20005, cipher: aes-128-gcm, password: x}\nproxies:\n  - {name: b, type: ss, server: 127.0.0.1, port: 20006, cipher: aes-128-gcm, password: x}\nproxy-groups:\n  - {name: g, type: select, proxies: [b]}\nrules:\n  - MATCH,g\n"
+ },
+ {
+  "id": "clash-tabs",
+  "body": "proxies:\n\t- {name: a, type: ss, server: 127.0.0.1, port: 20005, cipher: aes-128-gcm, password: x}\n"
+ },
+ {
+  "id": "clash-bom",
+  "body": ""
+ },
+ {
+  "id": "clash-leak",
+  "body": "allow-lan: true\nbind-address: '*'\nexternal-controller: 0.0.0.0:9090\nsecret: leaked-secret\nhosts:\n  evil.example: 10.0.0.1\ndns:\n  enable: true\n  enhanced-mode: fake-ip\n  fake-ip-range: 198.18.0.1/16\n  fallback:\n    - tls://1.1.1.1\ngeox-url:\n  geoip: https://evil.example/geoip.dat\nscript:\n  code: |\n    def main(ctx, metadata): return 'DIRECT'\ntun:\n  enable: true\n  stack: system\n  auto-route: true\nproxies:\n  - {name: a, type: ss, server: 127.0.0.1, port: 20005, cipher: aes-128-gcm, password: x}\nproxy-groups:\n  - {name: g, type: select, proxies: [a]}\nrules:\n  - MATCH,g\n"
+ },
+ {
+  "id": "clash-dupenames",
+  "body": "proxies:\n  - {name: same, type: ss, server: 127.0.0.1, port: 20005, cipher: aes-128-gcm, password: x}\n  - {name: same, type: ss, server: 127.0.0.1, port: 20006, cipher: aes-128-gcm, password: x}\nproxy-groups:\n  - {name: g, type: select, proxies: [same]}\nrules:\n  - MATCH,g\n"
+ },
+ {
+  "id": "links-base64-std",
+  "body": "dmxlc3M6Ly9iODMxMzgxZC02MzI0LTRkNTMtYWQ0Zi04Y2RhNDhiMzA4MTFAMTI3LjAuMC4xOjIwMDAxP2VuY3J5cHRpb249bm9uZSZ0eXBlPXRjcCNiNjQtbm9kZQ=="
+ },
+ {
+  "id": "links-base64-urlsafe-nopad",
+  "body": "dmxlc3M6Ly9iODMxMzgxZC02MzI0LTRkNTMtYWQ0Zi04Y2RhNDhiMzA4MTFAMTI3LjAuMC4xOjIwMDAxP2VuY3J5cHRpb249bm9uZSZ0eXBlPXRjcCNiNjQtdXJsLW5vZGU"
+ },
+ {
+  "id": "links-base64-lines",
+  "body": "dmxlc3M6Ly9iODMxMzgxZC02MzI0LTRkNTMtYWQ0Zi04Y2RhNDhiMzA4MTFAMTI3LjAuMC4xOjIwMDAxP2VuY3J5cHRpb249bm9uZSZ0eXBlPXRjcCNvbmUKdHJvamFuOi8vcmFpbi1wYXNzQDEyNy4wLjAuMToyMDAwND9zbmk9bG9jYWxob3N0JmFsbG93SW5zZWN1cmU9MSN0d28="
+ },
+ {
+  "id": "links-b64-bom",
+  "body": ""
+ },
+ {
+  "id": "links-mixed-announce",
+  "body": "#announce: hello\n#profile-title: test\n://routing/onadd#foo\nvless://b831381d-6324-4d53-ad4f-8cda48b30811@127.0.0.1:20001?encryption=none&type=tcp#mixed-one\n# a comment line\ntrojan://rain-pass@127.0.0.1:20004?sni=localhost&allowInsecure=1#mixed-two\n"
+ },
+ {
+  "id": "links-whitespace-b64",
+  "body": "  \n\tdmxlc3M6Ly9iODMxMzgxZC02MzI0LTRkNTMtYWQ0Zi04Y2RhNDhiMzA4MTFAMTI3LjAuMC4xOjIwMDAxP2VuY3J5cHRpb249bm9uZSZ0eXBlPXRjcCNiNjQtbm9kZQ==  \n\n"
+ },
+ {
+  "id": "vless-password-alias",
+  "body": "vless://b831381d-6324-4d53-ad4f-8cda48b30811@127.0.0.1:20003?encryption=none&security=reality&sni=localhost&fp=chrome&password=Kpct8XmnqIj7PEnhksxxzGWMEOfRZUZ4QdKhk85Iy0I&sid=0123456789abcdef&type=tcp#pw-alias"
+ },
+ {
+  "id": "vless-password-alias-pqv",
+  "body": "vless://b831381d-6324-4d53-ad4f-8cda48b30811@127.0.0.1:20003?encryption=none&security=reality&sni=localhost&fp=chrome&pbk=Kpct8XmnqIj7PEnhksxxzGWMEOfRZUZ4QdKhk85Iy0I&sid=0123456789abcdef&pqv=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA&type=tcp#pbk-pqv"
+ },
+ {
+  "id": "vless-spx",
+  "body": "vless://b831381d-6324-4d53-ad4f-8cda48b30811@127.0.0.1:20003?encryption=none&security=reality&sni=localhost&fp=chrome&pbk=Kpct8XmnqIj7PEnhksxxzGWMEOfRZUZ4QdKhk85Iy0I&sid=0123456789abcdef&spx=%2Fspider&type=tcp#spx"
+ },
+ {
+  "id": "vless-pbk-no-security",
+  "body": "vless://b831381d-6324-4d53-ad4f-8cda48b30811@127.0.0.1:20003?encryption=none&security=none&sni=localhost&fp=chrome&pbk=Kpct8XmnqIj7PEnhksxxzGWMEOfRZUZ4QdKhk85Iy0I&sid=0123456789abcdef&type=tcp#pbk-none"
+ },
+ {
+  "id": "vless-pbk-tls-security",
+  "body": "vless://b831381d-6324-4d53-ad4f-8cda48b30811@127.0.0.1:20003?encryption=none&security=tls&sni=localhost&fp=chrome&pbk=Kpct8XmnqIj7PEnhksxxzGWMEOfRZUZ4QdKhk85Iy0I&sid=0123456789abcdef&type=tcp#pbk-tls"
+ },
+ {
+  "id": "vless-missing-pbk",
+  "body": "vless://b831381d-6324-4d53-ad4f-8cda48b30811@127.0.0.1:20003?encryption=none&security=reality&sni=localhost&fp=chrome&sid=0123456789abcdef&type=tcp#missing-pbk"
+ },
+ {
+  "id": "vless-bad-pbk",
+  "body": "vless://b831381d-6324-4d53-ad4f-8cda48b30811@127.0.0.1:20003?encryption=none&security=reality&sni=localhost&fp=chrome&pbk=short&sid=0123456789abcdef&type=tcp#bad-pbk"
+ },
+ {
+  "id": "vless-bad-pqv",
+  "body": "vless://b831381d-6324-4d53-ad4f-8cda48b30811@127.0.0.1:20003?encryption=none&security=reality&sni=localhost&fp=chrome&pbk=Kpct8XmnqIj7PEnhksxxzGWMEOfRZUZ4QdKhk85Iy0I&sid=0123456789abcdef&pqv=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA&type=tcp#bad-pqv"
+ },
+ {
+  "id": "vless-ech",
+  "body": "vless://b831381d-6324-4d53-ad4f-8cda48b30811@127.0.0.1:20002?encryption=none&security=tls&sni=localhost&fp=chrome&ech=not-a-config&type=tcp#ech"
+ },
+ {
+  "id": "vless-flow-junk",
+  "body": "vless://b831381d-6324-4d53-ad4f-8cda48b30811@127.0.0.1:20002?encryption=none&security=tls&sni=localhost&fp=chrome&flow=xtls-rprx-vision-udp443&type=tcp#flow-junk"
+ },
+ {
+  "id": "vless-quic",
+  "body": "vless://b831381d-6324-4d53-ad4f-8cda48b30811@127.0.0.1:20001?encryption=none&security=none&type=quic&quicSecurity=aes&key=abc#quic"
+ },
+ {
+  "id": "vless-xhttp-extra",
+  "body": "vless://b831381d-6324-4d53-ad4f-8cda48b30811@127.0.0.1:20012?encryption=none&security=none&type=xhttp&path=%2Fx&mode=auto&extra=%7B%22headers%22%3A%7B%22X-Foo%22%3A%22bar%22%7D%7D#xhttp-extra"
+ },
+ {
+  "id": "vless-fm",
+  "body": "vless://b831381d-6324-4d53-ad4f-8cda48b30811@127.0.0.1:20001?encryption=none&security=none&type=tcp&fm=%7B%22tcp%22%3A%5B%7B%22type%22%3A%22fragment%22%2C%22settings%22%3A%7B%7D%7D%5D%7D#fm"
+ },
+ {
+  "id": "vless-fm-bad-json",
+  "body": "vless://b831381d-6324-4d53-ad4f-8cda48b30811@127.0.0.1:20001?encryption=none&security=none&type=tcp&fm=notjson#fm-bad"
+ },
+ {
+  "id": "vless-emoji-hash",
+  "body": "vless://b831381d-6324-4d53-ad4f-8cda48b30811@127.0.0.1:20001?encryption=none&security=none&type=tcp#%F0%9F%98%80 node %23 with hash"
+ },
+ {
+  "id": "vless-reserved-name",
+  "body": "vless://b831381d-6324-4d53-ad4f-8cda48b30811@127.0.0.1:20001?encryption=none&security=none&type=tcp#DIRECT"
+ },
+ {
+  "id": "vless-ipv6",
+  "body": "vless://b831381d-6324-4d53-ad4f-8cda48b30811@[::1]:20001?encryption=none&security=none&type=tcp#v6"
+ },
+ {
+  "id": "vless-percent-userinfo",
+  "body": "vless://b831381d-6324-4d53-ad4f-8cda48b30811%40x@127.0.0.1:20001?encryption=none&security=none&type=tcp#pct"
+ },
+ {
+  "id": "vless-allowinsecure-text",
+  "body": "vless://b831381d-6324-4d53-ad4f-8cda48b30811@127.0.0.1:20002?encryption=none&security=tls&sni=localhost&allowInsecure=true#ai-true"
+ },
+ {
+  "id": "vless-empty-path",
+  "body": "vless://b831381d-6324-4d53-ad4f-8cda48b30811@127.0.0.1:20008?encryption=none&security=none&type=ws&path=&host=#empty-path"
+ },
+ {
+  "id": "vless-crlf-host",
+  "body": "vless://b831381d-6324-4d53-ad4f-8cda48b30811@127.0.0.1:20008?encryption=none&security=none&type=ws&path=%2Fws%0D%0AInjected%3A%201&host=evil%0D%0Ax#crlf"
+ },
+ {
+  "id": "vmess-nops",
+  "body": "vmess://eyJ2IjogIjIiLCAiYWRkIjogIjEyNy4wLjAuMSIsICJwb3J0IjogIjIwMDA3IiwgImlkIjogImI4MzEzODFkLTYzMjQtNGQ1My1hZDRmLThjZGE0OGIzMDgxMSIsICJhaWQiOiAiMCIsICJuZXQiOiAidGNwIn0="
+ },
+ {
+  "id": "vmess-tls-fp",
+  "body": "vmess://eyJ2IjogIjIiLCAicHMiOiAidi1mcCIsICJhZGQiOiAiMTI3LjAuMC4xIiwgInBvcnQiOiAiMjAwMDciLCAiaWQiOiAiYjgzMTM4MWQtNjMyNC00ZDUzLWFkNGYtOGNkYTQ4YjMwODExIiwgImFpZCI6ICIwIiwgIm5ldCI6ICJ3cyIsICJwYXRoIjogIi92IiwgInRscyI6ICJ0bHMiLCAic25pIjogImxvY2FsaG9zdCIsICJmcCI6ICJjaHJvbWUiLCAiYWxwbiI6ICJoMixodHRwLzEuMSIsICJhbGxvd0luc2VjdXJlIjogdHJ1ZX0="
+ },
+ {
+  "id": "vmess-aid1",
+  "body": "vmess://eyJ2IjogIjIiLCAicHMiOiAidi1haWQiLCAiYWRkIjogIjEyNy4wLjAuMSIsICJwb3J0IjogIjIwMDA3IiwgImlkIjogImI4MzEzODFkLTYzMjQtNGQ1My1hZDRmLThjZGE0OGIzMDgxMSIsICJhaWQiOiAiMSIsICJuZXQiOiAidGNwIiwgInRscyI6ICIifQ=="
+ },
+ {
+  "id": "vmess-invalid-json",
+  "body": "vmess://e25vdCBqc29u"
+ },
+ {
+  "id": "vmess-numeric-port",
+  "body": "vmess://eyJ2IjogIjIiLCAicHMiOiAidi1udW0iLCAiYWRkIjogIjEyNy4wLjAuMSIsICJwb3J0IjogMjAwMDcsICJpZCI6ICJiODMxMzgxZC02MzI0LTRkNTMtYWQ0Zi04Y2RhNDhiMzA4MTEiLCAiYWlkIjogMCwgIm5ldCI6ICJ0Y3AifQ=="
+ },
+ {
+  "id": "vmess-noid",
+  "body": "vmess://eyJ2IjogIjIiLCAicHMiOiAidi1ub2lkIiwgImFkZCI6ICIxMjcuMC4wLjEiLCAicG9ydCI6IDIwMDA3LCAibmV0IjogInRjcCJ9"
+ },
+ {
+  "id": "ss-plain",
+  "body": "ss://YWVzLTEyOC1nY206eA@127.0.0.1:20005#ss-plain"
+ },
+ {
+  "id": "ss-at-password",
+  "body": "ss://aes-128-gcm:rain@pass@127.0.0.1:20005#ss-at"
+ },
+ {
+  "id": "ssr",
+  "body": "ssr://MTI3LjAuMC4xOjIwMDA1OmF1dGhfYWVzMTI4X21kNTphZXMtMTI4LWNmYjpwbGFpbjpjR0Z6Y3c9PS8_b2Jmc3BhcmFtPSZwcm90b3BhcmFtPSZyZW1hcmtzPXNzci1ub2Rl"
+ },
+ {
+  "id": "trojan-plain",
+  "body": "trojan://rain-pass@127.0.0.1:20017?security=none&type=tcp#t-plain"
+ },
+ {
+  "id": "trojan-tls-fp",
+  "body": "trojan://rain-pass@127.0.0.1:20004?sni=localhost&fp=chrome&alpn=h2&allowInsecure=1&type=ws&path=%2Ft#t-fp"
+ },
+ {
+  "id": "hy2",
+  "body": "hysteria2://rain-pass@127.0.0.1:21001/?sni=localhost&insecure=1&obfs=salamander&obfs-password=o#hy2"
+ },
+ {
+  "id": "anytls",
+  "body": "anytls://rain-pass@127.0.0.1:21003/?sni=localhost&insecure=1#anytls"
+ },
+ {
+  "id": "socks5",
+  "body": "socks5://user:pass@127.0.0.1:20001#socks"
+ },
+ {
+  "id": "hysteria1",
+  "body": "hysteria://127.0.0.1:21004?protocol=udp&auth=rain&peer=localhost&insecure=1&upmbps=10&downmbps=20#hy1"
+ },
+ {
+  "id": "masque",
+  "body": "masque://AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA@127.0.0.1:443?peer=AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE&address=10.0.0.2/32&sni=localhost#masque"
+ },
+ {
+  "id": "mieru",
+  "body": "mierus://rain:pass@127.0.0.1?port=8964&protocol=TCP&profile=mieru#mieru"
+ },
+ {
+  "id": "wg-link",
+  "body": "wireguard://AgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgI@127.0.0.1:51820?publickey=AwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwM&address=10.0.0.2/32#wg"
+ },
+ {
+  "id": "ss-pct-userinfo",
+  "body": "ss://aes-128-gcm%3Arain%2Bpass%2F1%3D@127.0.0.1:20005#ss-pct"
+ },
+ {
+  "id": "ss-plugin",
+  "body": "ss://YWVzLTEyOC1nY206eA@127.0.0.1:20005?plugin=obfs-local%3Bobfs%3Dhttp%3Bobfs-host%3Dexample.com#ss-plugin"
+ },
+ {
+  "id": "trojan-with-pbk",
+  "body": "trojan://rain-pass@127.0.0.1:20004?sni=localhost&pbk=Kpct8XmnqIj7PEnhksxxzGWMEOfRZUZ4QdKhk85Iy0I&sid=0123456789abcdef&type=tcp#t-pbk"
+ },
+ {
+  "id": "tuic",
+  "body": "tuic://b831381d-6324-4d53-ad4f-8cda48b30811:rain-pass@127.0.0.1:21002?sni=localhost&alpn=h3&congestion_control=bbr&allow_insecure=1#tuic"
+ },
+ {
+  "id": "dup-links",
+  "body": "vless://b831381d-6324-4d53-ad4f-8cda48b30811@127.0.0.1:20001?encryption=none&security=none&type=tcp#dup\nvless://b831381d-6324-4d53-ad4f-8cda48b30811@127.0.0.1:20002?encryption=none&security=none&type=tcp#dup\nvless://b831381d-6324-4d53-ad4f-8cda48b30811@127.0.0.1:20003?encryption=none&security=none&type=tcp#DIRECT"
+ },
+ {
+  "id": "unknown-html",
+  "body": "<html><body>not a subscription</body></html>\n"
+ },
+ {
+  "id": "unknown-empty",
+  "body": ""
+ },
+ {
+  "id": "unknown-random",
+  "body": "just some random words without structure"
+ },
+ {
+  "id": "encrypted-blob",
+  "body": "",
+  "encrypted": true
+ },
+ {
+  "id": "xray-reality-ok",
+  "body": "{\"outbounds\": [{\"tag\": \"x\", \"protocol\": \"vless\", \"settings\": {\"vnext\": [{\"address\": \"127.0.0.1\", \"port\": 20003, \"users\": [{\"id\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"encryption\": \"none\"}]}]}, \"streamSettings\": {\"network\": \"tcp\", \"security\": \"reality\", \"realitySettings\": {\"serverName\": \"localhost\", \"fingerprint\": \"chrome\", \"password\": \"Kpct8XmnqIj7PEnhksxxzGWMEOfRZUZ4QdKhk85Iy0I\", \"shortId\": \"0123456789abcdef\"}}}]}"
+ },
+ {
+  "id": "xray-reality-missing-pbk",
+  "body": "{\"outbounds\": [{\"tag\": \"x\", \"protocol\": \"vless\", \"settings\": {\"vnext\": [{\"address\": \"127.0.0.1\", \"port\": 20003, \"users\": [{\"id\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"encryption\": \"none\"}]}]}, \"streamSettings\": {\"network\": \"tcp\", \"security\": \"reality\", \"realitySettings\": {\"serverName\": \"localhost\", \"fingerprint\": \"chrome\", \"shortId\": \"0123456789abcdef\"}}}]}"
+ },
+ {
+  "id": "xray-reality-pbk-wrong-field",
+  "body": "{\"outbounds\": [{\"tag\": \"x\", \"protocol\": \"vless\", \"settings\": {\"vnext\": [{\"address\": \"127.0.0.1\", \"port\": 20003, \"users\": [{\"id\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"encryption\": \"none\"}]}]}, \"streamSettings\": {\"network\": \"tcp\", \"security\": \"reality\", \"realitySettings\": {\"serverName\": \"localhost\", \"fingerprint\": \"chrome\", \"pbk\": \"Kpct8XmnqIj7PEnhksxxzGWMEOfRZUZ4QdKhk85Iy0I\", \"sid\": \"0123456789abcdef\"}}}]}"
+ },
+ {
+  "id": "xray-reality-in-tls-settings",
+  "body": "{\"outbounds\": [{\"tag\": \"x\", \"protocol\": \"vless\", \"settings\": {\"vnext\": [{\"address\": \"127.0.0.1\", \"port\": 20003, \"users\": [{\"id\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"encryption\": \"none\"}]}]}, \"streamSettings\": {\"network\": \"tcp\", \"security\": \"reality\", \"realitySettings\": {\"serverName\": \"localhost\", \"fingerprint\": \"chrome\"}, \"tlsSettings\": {\"serverName\": \"localhost\", \"publicKey\": \"Kpct8XmnqIj7PEnhksxxzGWMEOfRZUZ4QdKhk85Iy0I\"}}}]}"
+ },
+ {
+  "id": "xray-reality-bad-pbk-mldsa",
+  "body": "{\"outbounds\": [{\"tag\": \"x\", \"protocol\": \"vless\", \"settings\": {\"vnext\": [{\"address\": \"127.0.0.1\", \"port\": 20003, \"users\": [{\"id\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"encryption\": \"none\"}]}]}, \"streamSettings\": {\"network\": \"tcp\", \"security\": \"reality\", \"realitySettings\": {\"serverName\": \"localhost\", \"fingerprint\": \"chrome\", \"password\": \"short\", \"shortId\": \"0123456789abcdef\", \"mldsa65Verify\": \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"}}}]}"
+ },
+ {
+  "id": "xray-reality-good-mldsa-bad",
+  "body": "{\"outbounds\": [{\"tag\": \"x\", \"protocol\": \"vless\", \"settings\": {\"vnext\": [{\"address\": \"127.0.0.1\", \"port\": 20003, \"users\": [{\"id\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"encryption\": \"none\"}]}]}, \"streamSettings\": {\"network\": \"tcp\", \"security\": \"reality\", \"realitySettings\": {\"serverName\": \"localhost\", \"fingerprint\": \"chrome\", \"password\": \"Kpct8XmnqIj7PEnhksxxzGWMEOfRZUZ4QdKhk85Iy0I\", \"shortId\": \"0123456789abcdef\", \"mldsa65Verify\": \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"}}}]}"
+ },
+ {
+  "id": "xray-reality-spiderx",
+  "body": "{\"outbounds\": [{\"tag\": \"x\", \"protocol\": \"vless\", \"settings\": {\"vnext\": [{\"address\": \"127.0.0.1\", \"port\": 20003, \"users\": [{\"id\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"encryption\": \"none\"}]}]}, \"streamSettings\": {\"network\": \"tcp\", \"security\": \"reality\", \"realitySettings\": {\"serverName\": \"localhost\", \"fingerprint\": \"chrome\", \"password\": \"Kpct8XmnqIj7PEnhksxxzGWMEOfRZUZ4QdKhk85Iy0I\", \"shortId\": \"0123456789abcdef\", \"spiderX\": \"/\"}}}]}"
+ },
+ {
+  "id": "xray-tls-conflict-none",
+  "body": "{\"outbounds\": [{\"tag\": \"x\", \"protocol\": \"vless\", \"settings\": {\"vnext\": [{\"address\": \"127.0.0.1\", \"port\": 20003, \"users\": [{\"id\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"encryption\": \"none\"}]}]}, \"streamSettings\": {\"network\": \"tcp\", \"security\": \"none\", \"tlsSettings\": {\"serverName\": \"localhost\", \"allowInsecure\": true}}}]}"
+ },
+ {
+  "id": "xray-tls-allowinsecure",
+  "body": "{\"outbounds\": [{\"tag\": \"x\", \"protocol\": \"vless\", \"settings\": {\"vnext\": [{\"address\": \"127.0.0.1\", \"port\": 20003, \"users\": [{\"id\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"encryption\": \"none\"}]}]}, \"streamSettings\": {\"network\": \"tcp\", \"security\": \"tls\", \"tlsSettings\": {\"serverName\": \"localhost\", \"allowInsecure\": true, \"alpn\": [\"h2\", \"http/1.1\"]}}}]}"
+ },
+ {
+  "id": "xray-tls-pin",
+  "body": "{\"outbounds\": [{\"tag\": \"x\", \"protocol\": \"vless\", \"settings\": {\"vnext\": [{\"address\": \"127.0.0.1\", \"port\": 20003, \"users\": [{\"id\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"encryption\": \"none\"}]}]}, \"streamSettings\": {\"network\": \"tcp\", \"security\": \"tls\", \"tlsSettings\": {\"serverName\": \"localhost\", \"pinnedPeerCertSha256\": \"deadbeef\"}}}]}"
+ },
+ {
+  "id": "xray-ech",
+  "body": "{\"outbounds\": [{\"tag\": \"x\", \"protocol\": \"vless\", \"settings\": {\"vnext\": [{\"address\": \"127.0.0.1\", \"port\": 20003, \"users\": [{\"id\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"encryption\": \"none\"}]}]}, \"streamSettings\": {\"network\": \"tcp\", \"security\": \"tls\", \"tlsSettings\": {\"serverName\": \"localhost\", \"echConfigList\": \"notbase64\"}}}]}"
+ },
+ {
+  "id": "xray-chain",
+  "body": "{\"outbounds\": [{\"tag\": \"hop\", \"protocol\": \"socks\", \"settings\": {\"servers\": [{\"address\": \"127.0.0.1\", \"port\": 20001}]}}, {\"tag\": \"exit\", \"protocol\": \"vless\", \"settings\": {\"vnext\": [{\"address\": \"127.0.0.1\", \"port\": 20003, \"users\": [{\"id\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"encryption\": \"none\"}]}]}, \"streamSettings\": {\"network\": \"tcp\", \"security\": \"none\", \"sockopt\": {\"dialerProxy\": \"hop\"}}}]}"
+ },
+ {
+  "id": "xray-freedom-blackhole-dns-tor",
+  "body": "{\"outbounds\": [{\"tag\": \"direct\", \"protocol\": \"freedom\", \"settings\": {}}, {\"tag\": \"block\", \"protocol\": \"blackhole\", \"settings\": {}}, {\"tag\": \"dns\", \"protocol\": \"dns\", \"settings\": {}}, {\"tag\": \"tor\", \"protocol\": \"tor\", \"settings\": {}}, {\"tag\": \"x\", \"protocol\": \"vless\", \"settings\": {\"vnext\": [{\"address\": \"127.0.0.1\", \"port\": 20003, \"users\": [{\"id\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"encryption\": \"none\"}]}]}, \"streamSettings\": {\"network\": \"tcp\", \"security\": \"none\"}}]}"
+ },
+ {
+  "id": "xray-inbounds-only",
+  "body": "{\"inbounds\": [{\"port\": 10809, \"protocol\": \"socks\", \"settings\": {}}], \"outbounds\": []}"
+ },
+ {
+  "id": "xray-freedom-only",
+  "body": "{\"outbounds\": [{\"tag\": \"direct\", \"protocol\": \"freedom\", \"settings\": {}}]}"
+ },
+ {
+  "id": "xray-http-header",
+  "body": "{\"outbounds\": [{\"tag\": \"x\", \"protocol\": \"vless\", \"settings\": {\"vnext\": [{\"address\": \"127.0.0.1\", \"port\": 20003, \"users\": [{\"id\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"encryption\": \"none\"}]}]}, \"streamSettings\": {\"network\": \"tcp\", \"security\": \"none\", \"tcpSettings\": {\"header\": {\"type\": \"http\", \"request\": {\"path\": [\"/x\"], \"headers\": {\"Host\": [\"evil.example\"], \"X-Injected\": [\"1\"]}}}}}}]}"
+ },
+ {
+  "id": "xray-xhttp",
+  "body": "{\"outbounds\": [{\"tag\": \"x\", \"protocol\": \"vless\", \"settings\": {\"vnext\": [{\"address\": \"127.0.0.1\", \"port\": 20003, \"users\": [{\"id\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"encryption\": \"none\"}]}]}, \"streamSettings\": {\"network\": \"xhttp\", \"security\": \"tls\", \"tlsSettings\": {\"serverName\": \"localhost\", \"allowInsecure\": true}, \"xhttpSettings\": {\"path\": \"/x\", \"host\": \"h.example\", \"mode\": \"auto\", \"extra\": {\"headers\": {\"X-Foo\": \"bar\"}, \"xPaddingBytes\": \"100-200\"}, \"headers\": {\"X-Extra\": \"1\"}}}}]}"
+ },
+ {
+  "id": "xray-xhttp-h2flow",
+  "body": "{\"outbounds\": [{\"tag\": \"x\", \"protocol\": \"vless\", \"settings\": {\"vnext\": [{\"address\": \"127.0.0.1\", \"port\": 20003, \"users\": [{\"id\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"encryption\": \"none\"}]}]}, \"streamSettings\": {\"network\": \"xhttp\", \"security\": \"tls\", \"tlsSettings\": {\"serverName\": \"localhost\", \"alpn\": [\"h3\"]}, \"xhttpSettings\": {\"path\": \"/x\", \"mode\": \"stream-up\", \"extra\": {\"h2Flow\": true}}}}]}"
+ },
+ {
+  "id": "xray-mux",
+  "body": "{\"outbounds\": [{\"tag\": \"x\", \"protocol\": \"vless\", \"settings\": {\"vnext\": [{\"address\": \"127.0.0.1\", \"port\": 20003, \"users\": [{\"id\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"encryption\": \"none\"}]}]}, \"streamSettings\": {\"network\": \"tcp\", \"security\": \"none\"}, \"mux\": {\"enabled\": true, \"concurrency\": 8, \"xudpConcurrency\": 16, \"xudpProxyUDP443\": \"reject\"}}]}"
+ },
+ {
+  "id": "xray-mux-bad",
+  "body": "{\"outbounds\": [{\"tag\": \"x\", \"protocol\": \"vless\", \"settings\": {\"vnext\": [{\"address\": \"127.0.0.1\", \"port\": 20003, \"users\": [{\"id\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"encryption\": \"none\"}]}]}, \"streamSettings\": {\"network\": \"tcp\", \"security\": \"none\"}, \"mux\": {\"enabled\": true, \"concurrency\": \"many\"}}]}"
+ },
+ {
+  "id": "xray-dup-tags",
+  "body": "{\"outbounds\": [{\"tag\": \"same\", \"protocol\": \"vless\", \"settings\": {\"vnext\": [{\"address\": \"127.0.0.1\", \"port\": 20003, \"users\": [{\"id\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"encryption\": \"none\"}]}]}, \"streamSettings\": {\"network\": \"tcp\", \"security\": \"none\"}}, {\"tag\": \"same\", \"protocol\": \"vless\", \"settings\": {\"vnext\": [{\"address\": \"127.0.0.1\", \"port\": 20003, \"users\": [{\"id\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"encryption\": \"none\"}]}]}, \"streamSettings\": {\"network\": \"tcp\", \"security\": \"none\"}}]}"
+ },
+ {
+  "id": "xray-torvless",
+  "body": "{\"outbounds\": [{\"tag\": \"torss\", \"protocol\": \"shadowsocks\", \"settings\": {\"servers\": [{\"address\": \"127.0.0.1\", \"port\": 20005, \"method\": \"aes-128-gcm\", \"password\": \"x\"}]}}, {\"tag\": \"x\", \"protocol\": \"vless\", \"settings\": {\"vnext\": [{\"address\": \"127.0.0.1\", \"port\": 20003, \"users\": [{\"id\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"encryption\": \"none\"}]}]}, \"streamSettings\": {\"network\": \"tcp\", \"security\": \"none\"}}]}"
+ },
+ {
+  "id": "xray-list",
+  "body": "[{\"outbounds\": [{\"tag\": \"x\", \"protocol\": \"vless\", \"settings\": {\"vnext\": [{\"address\": \"127.0.0.1\", \"port\": 20003, \"users\": [{\"id\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"encryption\": \"none\"}]}]}, \"streamSettings\": {\"network\": \"tcp\", \"security\": \"none\"}}]}]"
+ },
+ {
+  "id": "xray-no-settings",
+  "body": "{\"outbounds\": [{\"tag\": \"x\", \"protocol\": \"vless\", \"streamSettings\": {\"network\": \"tcp\", \"security\": \"none\"}}]}"
+ },
+ {
+  "id": "xray-server-in-settings",
+  "body": "{\"outbounds\": [{\"tag\": \"x\", \"protocol\": \"shadowsocks\", \"settings\": {\"servers\": [{\"address\": \"127.0.0.1\", \"port\": 20005, \"method\": \"aes-128-gcm\", \"password\": \"x\"}]}, \"streamSettings\": {\"network\": \"tcp\", \"security\": \"none\", \"sockopt\": {\"dialerProxy\": \"missing\"}}}]}"
+ },
+ {
+  "id": "singbox-mixed",
+  "body": "{\"outbounds\": [{\"type\": \"direct\", \"tag\": \"direct\"}, {\"type\": \"block\", \"tag\": \"block\"}, {\"type\": \"dns\", \"tag\": \"dns\"}, {\"type\": \"tor\", \"tag\": \"tor\"}, {\"type\": \"selector\", \"tag\": \"sel\", \"outbounds\": [\"vless\"], \"default\": \"vless\"}, {\"type\": \"urltest\", \"tag\": \"auto\", \"outbounds\": [\"vless\"], \"url\": \"http://x\"}, {\"type\": \"vless\", \"tag\": \"vless\", \"server\": \"127.0.0.1\", \"server_port\": 20003, \"uuid\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"tls\": {\"enabled\": true, \"server_name\": \"localhost\", \"insecure\": true, \"reality\": {\"enabled\": true, \"public_key\": \"Kpct8XmnqIj7PEnhksxxzGWMEOfRZUZ4QdKhk85Iy0I\", \"short_id\": \"0123456789abcdef\"}}}]}"
+ },
+ {
+  "id": "singbox-chain",
+  "body": "{\"outbounds\": [{\"type\": \"socks\", \"tag\": \"hop\", \"server\": \"127.0.0.1\", \"server_port\": 20001}, {\"type\": \"vless\", \"tag\": \"vless\", \"server\": \"127.0.0.1\", \"server_port\": 20003, \"uuid\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"detour\": \"hop\"}, {\"type\": \"vless\", \"tag\": \"tls-sb\", \"server\": \"127.0.0.1\", \"server_port\": 20002, \"uuid\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"tls\": {\"enabled\": true, \"server_name\": \"localhost\", \"alpn\": [\"h2\"]}, \"multiplex\": {\"enabled\": true, \"protocol\": \"smux\", \"max_streams\": 8}, \"transport\": {\"type\": \"ws\", \"path\": \"/ws\", \"headers\": {\"Host\": \"h\"}}}, {\"type\": \"hysteria2\", \"tag\": \"hy2\", \"server\": \"127.0.0.1\", \"server_port\": 21001, \"password\": \"rain\", \"obfs\": {\"type\": \"salamander\", \"password\": \"o\"}}]}"
+ },
+ {
+  "id": "singbox-udp-over-tcp",
+  "body": "{\"outbounds\": [{\"type\": \"shadowsocks\", \"tag\": \"ss-ut\", \"server\": \"127.0.0.1\", \"server_port\": 20005, \"method\": \"aes-128-gcm\", \"password\": \"x\", \"udp_over_tcp\": {\"enabled\": true, \"version\": 2}}, {\"type\": \"anytls\", \"tag\": \"at\", \"server\": \"127.0.0.1\", \"server_port\": 21003, \"password\": \"rain\"}]}"
+ },
+ {
+  "id": "singbox-unsupported",
+  "body": "{\"outbounds\": [{\"type\": \"wireguard\", \"tag\": \"w\", \"server\": \"127.0.0.1\", \"server_port\": 51820}, {\"type\": \"vless\", \"tag\": \"v\", \"server\": \"127.0.0.1\", \"server_port\": 20003, \"uuid\": \"b831381d-6324-4d53-ad4f-8cda48b30811\"}]}"
+ },
+ {
+  "id": "singbox-reality-bad",
+  "body": "{\"outbounds\": [{\"type\": \"vless\", \"tag\": \"v\", \"server\": \"127.0.0.1\", \"server_port\": 20003, \"uuid\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"tls\": {\"enabled\": true, \"reality\": {\"enabled\": true, \"public_key\": \"short\", \"short_id\": \"0123456789abcdef\"}}}]}"
+ },
+ {
+  "id": "singbox-dupmames",
+  "body": "{\"outbounds\": [{\"type\": \"vless\", \"tag\": \"same\", \"server\": \"127.0.0.1\", \"server_port\": 20003, \"uuid\": \"b831381d-6324-4d53-ad4f-8cda48b30811\"}, {\"type\": \"vless\", \"tag\": \"same\", \"server\": \"127.0.0.1\", \"server_port\": 20002, \"uuid\": \"b831381d-6324-4d53-ad4f-8cda48b30811\"}]}"
+ },
+ {
+  "id": "singbox-selector-missing",
+  "body": "{\"outbounds\": [{\"type\": \"selector\", \"tag\": \"sel\", \"outbounds\": [\"ghost\"]}, {\"type\": \"vless\", \"tag\": \"v\", \"server\": \"127.0.0.1\", \"server_port\": 20003, \"uuid\": \"b831381d-6324-4d53-ad4f-8cda48b30811\"}]}"
+ },
+ {
+  "id": "wg-conf",
+  "body": "[Interface]\nPrivateKey = AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=\nAddress = 10.7.0.2/32, fd00:7::2/128\nDNS = 1.1.1.1\nMTU = 1420\n\n[Peer]\nPublicKey = ICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj8=\nAllowedIPs = 0.0.0.0/0, ::/0\nEndpoint = 127.0.0.1:51820\n"
+ },
+ {
+  "id": "awg-conf",
+  "body": "[Interface]\nPrivateKey = AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=\nAddress = 10.7.0.2/32\nJc = 4\nJmin = 40\nJmax = 70\nS1 = 20\nH1 = 1\nH2 = 2\nH3 = 3\nH4 = 4\n\n[Peer]\nPublicKey = ICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj8=\nAllowedIPs = 0.0.0.0/0\nEndpoint = 127.0.0.1:51820\n"
+ },
+ {
+  "id": "wg-conf-tabs-crlf",
+  "body": "[Interface]\r\nPrivateKey = AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=\r\nAddress = 10.7.0.2/32\r\n\r\n[Peer]\r\nPublicKey = ICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj8=\r\nAllowedIPs = 0.0.0.0/0\r\nEndpoint = 127.0.0.1:51820\r\n"
+ },
+ {
+  "id": "xray-reality-missing-pbk-mixed",
+  "body": "{\"outbounds\": [{\"tag\": \"bad-reality\", \"protocol\": \"vless\", \"settings\": {\"vnext\": [{\"address\": \"127.0.0.1\", \"port\": 20003, \"users\": [{\"id\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"encryption\": \"none\"}]}]}, \"streamSettings\": {\"network\": \"tcp\", \"security\": \"reality\", \"realitySettings\": {\"serverName\": \"localhost\", \"fingerprint\": \"chrome\", \"shortId\": \"0123456789abcdef\"}}}, {\"tag\": \"good-tls\", \"protocol\": \"vless\", \"settings\": {\"vnext\": [{\"address\": \"127.0.0.1\", \"port\": 20003, \"users\": [{\"id\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"encryption\": \"none\"}]}]}, \"streamSettings\": {\"network\": \"tcp\", \"security\": \"tls\", \"tlsSettings\": {\"serverName\": \"localhost\", \"allowInsecure\": true}}}]}"
+ },
+ {
+  "id": "xray-reality-missing-settings-mixed",
+  "body": "{\"outbounds\": [{\"tag\": \"no-settings\", \"protocol\": \"vless\", \"settings\": {\"vnext\": [{\"address\": \"127.0.0.1\", \"port\": 20003, \"users\": [{\"id\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"encryption\": \"none\"}]}]}, \"streamSettings\": {\"network\": \"tcp\", \"security\": \"reality\"}}, {\"tag\": \"good\", \"protocol\": \"vless\", \"settings\": {\"vnext\": [{\"address\": \"127.0.0.1\", \"port\": 20003, \"users\": [{\"id\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"encryption\": \"none\"}]}]}, \"streamSettings\": {\"network\": \"tcp\", \"security\": \"none\"}}]}"
+ },
+ {
+  "id": "xray-dup-tags-diff",
+  "body": "{\"outbounds\": [{\"tag\": \"same\", \"protocol\": \"vless\", \"settings\": {\"vnext\": [{\"address\": \"127.0.0.1\", \"port\": 20003, \"users\": [{\"id\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"encryption\": \"none\"}]}]}, \"streamSettings\": {\"network\": \"tcp\", \"security\": \"none\"}}, {\"tag\": \"same\", \"protocol\": \"vless\", \"settings\": {\"vnext\": [{\"address\": \"127.0.0.2\", \"port\": 20003, \"users\": [{\"id\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"encryption\": \"none\"}]}]}, \"streamSettings\": {\"network\": \"tcp\", \"security\": \"none\"}}]}"
+ },
+ {
+  "id": "xray-reality-valid-mldsa",
+  "body": "{\"outbounds\": [{\"tag\": \"x\", \"protocol\": \"vless\", \"settings\": {\"vnext\": [{\"address\": \"127.0.0.1\", \"port\": 20003, \"users\": [{\"id\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"encryption\": \"none\"}]}]}, \"streamSettings\": {\"network\": \"tcp\", \"security\": \"reality\", \"realitySettings\": {\"serverName\": \"localhost\", \"fingerprint\": \"chrome\", \"password\": \"Kpct8XmnqIj7PEnhksxxzGWMEOfRZUZ4QdKhk85Iy0I\", \"shortId\": \"0123456789abcdef\", \"mldsa65Verify\": \"291frwGhU2gL8aSdzOD_P6oAHvwkn5kQ44FaWRCz4pXqsOu2VivpUBnZfmH0LeVMKApgI942RfzLRUMc4HrsFouqMNEHrTDH5t3S_l-_PmJZn82j6umrslhC7npmsirvfsXJcrib_7wFRxfzlmVGDx10z8coAmLskfMhdQIP4xm4B4KR5oa0lbNSAdb_d3bFHV0eRxoCadptJf-t9Mz2mB-59eh8W2hwwsXyhzJiERrNWqt0xHekL-cAiVTv5V6JDArKCghjzJEt8dsAU_hmLr_ctd0rrw17YrNZ2B7vyWpclAHlmZXtT3qfNVM1iScROe9blAdKDBNJtLunqhUwrOb2N7iQqPOuBAto7_3J0-tnhLdXXVY6qExBGK_TOt7AMXt4xAf4vn96yrA5d-9RKG4_EKPySRhbSji2oH6tsPAldsc14xutFQGeR14GccM21TDVbyVPw6hnSg2v3Ar0OgDEvsNdcyw6vDoJQ2NI-4ltMFZS0pQ1zW1ZUs9KEfD5_edIPRgW-wpIgqWQRCdH-ONimJO24oY8cBrqB-zijwlrDMi6H9LAxNRskwwkhXY6KV1-bQNU8ok1kGV4aHFOOKH6tbIIolKPhyjCI7ORA8W6v6tz9v3lZ8bsKULnYG0jKVyWooOW_PFhWSE9RwVfNnsaPEbDjon0DGWlFHxHZ64syLspXWnTcjyKO009uiLlnPYUycLE9r8Z5KLkCnuQY2luVy23O7e7Jr6f9JZaQslaeJBj-YdzHslkD6znadd61grBda8LOQ3l4j_H1khJPxkY3q6cqAP0iH7TfDUx8y1ezwsD5xvNsurBM8vh0lYwwJJcCT2pUbVEZKRiVbNg3uAQrdeYhSkdmpUDbKbjguw7zuEVxDG5EghqR_8ROvt9R04YPX92ETXCu1nQwiMTtNCZ8jHyUJeBYk3ZMBP5DWebfTSH9qSfWFOTQ1CCw6-hKXQOOmgwFRDgLYfadHa28_KPeOnhN5fH2aiuR6KIdK9qwzk-REharoTnUjZCoz-8dD-E7W8_ryrj7KBIyYrxliPzfrR0Yt3kk4uORtA3AbuHiTXSfRc3Oz6hT-nViKWa5VvQWZiLoVGa8NKx6H3vIlDJ1OyYZQeWVjfTapmz-PAS3g07uBxxyMTa7Que_Ee0bxj_ntpcWJk1mYOiLv-OPdVwStW0f38l1vmOPtCjzOx5QUlgbmbbpkbGxZTH1r-HAhE3AYi3hPU0cQ0ViNL_CYYMEAn51Kub6iLdC_RL3QWn1KhoUjRet2ZqO4rX29hupX8BiAbsv0_bti1zXwecTLqs1x-cyfqwaiuEF4afsZnwxPjrj0pGJyqksVKyaHhFMPThMjIsyw25oeQcIoG_fniFhb32-Ye1IiGjBaKwavwXe9OXqxelzxMrjZ4XTI67Q0wHiip5khARFKRrtD6sNHOlTgaUJbI7Zaq-USarsUdV6-id_qnv_9ZHeeYf8JvxOVNsHY8Nt0PYR-vux8dkgalEUkZl0yIVo0DXEIfqZbdA5_PD_48DQFjAPubEY0F2x1zxxjGoU-kRdwOm4yqAh-e2KnsTwGduZcEgvadxxnkPFrtvr-WEgplUZiXURT2xQKC0dm0N6Slj0Wjqvmcux9x9ntb4bdIqfXuXzOHNGaG6mt_hD_lFXitpGs3Xab07XYCrQeckfeyjMej1be8VrAfQCBJLNJ4-RZIzTTWmLo90XfaMF14NvvKau7cEsQP9zq2O2H2S3OKVCIIT9ioELajkFtBweD--qchmUhsxx8x5IStufTjyzoj8NioHVyDs64EJ5L7D8X5r_ILjqcDpCbsM9b1SwvbPjpQ5b7fY0gRDAuD-ZaNZ3p-9YaTXlge_56CksSoK_jXrdQPeqkuefWmeIh44rIm2O_6DQ-GkYdQbAwUvNr-oHve0M0lZxH5P4DQ4agiOvIaO_AQnbWWCiYMGBSI0NZIkEbbCOnQF2AF01N-4c26vDDAo1Ef1b2CYnLM0mUUSi_JxqWfBTJCt4ydEW1bBULlbJRygGZDboTeUJLFJTndui5NPECn7_kWgy9UHhwMQPKR3WVswCoZrLdmTI4nFHlY_tpsD1rkR651wDjh5S5cO6evze-7_Z6VlItOpJbFIYMMJZkN499ceYk9P_LBRcpkZBE9djwlbSpleY5Rh53h6vJMbphQD-ZjzwWHpGbymoLWSyiiytNLJG_NJ6g3etUwvIfmGblKWAWPCHZLqZqKW_sbO1MGcFsAp1R5osGJgLzHXAjLXevTfn_7IXAUJbo-AL7mu-p30N29Iqf4Aiyl0mGWenfAPEBG7ur-V7xiX1WOkHXBoeuipsDaSXC42vPU8vcYLQY3w6kUKjyO_anVw6e8Tv6EA3ZSiuQfxGTNUcNOH4T9whdwfEaid1luTW9YGr_ApzGM0X1IyDAjppp3X2sa1jRocMv5MnCCMH2i-A4tBzkUX4_Rb87d81ck2-p5RR_tKCT_KoL8FBOV9YT1-F-ahgBiA3HuUoWsYLJn7ZAQ3LIwFbKxNmT5IPGvQlCaztLitp5i1vyi2TvfXYK23RcoMhP9ct-MuS8HqVftyV6fVFiBL9UQ5Ko9pZ6Aw-nAAlzq9rCu-gXo\"}}}]}"
+ },
+ {
+  "id": "xray-tls-sni-empty",
+  "body": "{\"outbounds\": [{\"tag\": \"x\", \"protocol\": \"vless\", \"settings\": {\"vnext\": [{\"address\": \"127.0.0.1\", \"port\": 20003, \"users\": [{\"id\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"encryption\": \"none\"}]}]}, \"streamSettings\": {\"network\": \"tcp\", \"security\": \"tls\", \"tlsSettings\": {}}}]}"
+ },
+ {
+  "id": "xray-unknown-security",
+  "body": "{\"outbounds\": [{\"tag\": \"x\", \"protocol\": \"vless\", \"settings\": {\"vnext\": [{\"address\": \"127.0.0.1\", \"port\": 20003, \"users\": [{\"id\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"encryption\": \"none\"}]}]}, \"streamSettings\": {\"network\": \"tcp\", \"security\": \"xtls\", \"tlsSettings\": {\"serverName\": \"localhost\"}}}]}"
+ },
+ {
+  "id": "xray-reality-password-bad-shortid",
+  "body": "{\"outbounds\": [{\"tag\": \"x\", \"protocol\": \"vless\", \"settings\": {\"vnext\": [{\"address\": \"127.0.0.1\", \"port\": 20003, \"users\": [{\"id\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"encryption\": \"none\"}]}]}, \"streamSettings\": {\"network\": \"tcp\", \"security\": \"reality\", \"realitySettings\": {\"serverName\": \"localhost\", \"fingerprint\": \"chrome\", \"password\": \"Kpct8XmnqIj7PEnhksxxzGWMEOfRZUZ4QdKhk85Iy0I\", \"shortId\": \"zz\"}}}]}"
+ },
+ {
+  "id": "xray-xhttp-extra-xmux",
+  "body": "{\"outbounds\": [{\"tag\": \"x\", \"protocol\": \"vless\", \"settings\": {\"vnext\": [{\"address\": \"127.0.0.1\", \"port\": 20003, \"users\": [{\"id\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"encryption\": \"none\"}]}]}, \"streamSettings\": {\"network\": \"xhttp\", \"security\": \"tls\", \"tlsSettings\": {\"serverName\": \"localhost\"}, \"xhttpSettings\": {\"path\": \"/x\", \"extra\": {\"xmux\": {\"maxConcurrency\": \"16-32\", \"maxConnections\": 0, \"cMaxReuseTimes\": \"64-128\"}, \"scMaxEachPostBytes\": \"1000000\", \"noGRPCHeader\": true}}}}]}"
+ },
+ {
+  "id": "xray-vless-encryption-invalid",
+  "body": "{\"outbounds\": [{\"tag\": \"e\", \"protocol\": \"vless\", \"settings\": {\"vnext\": [{\"address\": \"127.0.0.1\", \"port\": 20003, \"users\": [{\"id\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"encryption\": \"mlkem768x25519plus.bad\"}]}]}, \"streamSettings\": {\"network\": \"tcp\", \"security\": \"none\"}}]}"
+ },
+ {
+  "id": "xray-vless-flow-direct",
+  "body": "{\"outbounds\": [{\"tag\": \"f\", \"protocol\": \"vless\", \"settings\": {\"vnext\": [{\"address\": \"127.0.0.1\", \"port\": 20003, \"users\": [{\"id\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"encryption\": \"none\", \"flow\": \"xtls-rprx-vision-udp443\"}]}]}, \"streamSettings\": {\"network\": \"tcp\", \"security\": \"reality\", \"realitySettings\": {\"serverName\": \"localhost\", \"fingerprint\": \"chrome\", \"password\": \"Kpct8XmnqIj7PEnhksxxzGWMEOfRZUZ4QdKhk85Iy0I\", \"shortId\": \"0123456789abcdef\"}}}]}"
+ },
+ {
+  "id": "singbox-selector-missing-multi",
+  "body": "{\"outbounds\": [{\"type\": \"selector\", \"tag\": \"sel\", \"outbounds\": [\"ghost\", \"v\"]}, {\"type\": \"urltest\", \"tag\": \"auto\", \"outbounds\": [\"ghost\"]}, {\"type\": \"vless\", \"tag\": \"v\", \"server\": \"127.0.0.1\", \"server_port\": 20003, \"uuid\": \"b831381d-6324-4d53-ad4f-8cda48b30811\"}]}"
+ },
+ {
+  "id": "singbox-reality-missing-key-multi",
+  "body": "{\"outbounds\": [{\"type\": \"vless\", \"tag\": \"bad\", \"server\": \"127.0.0.1\", \"server_port\": 20003, \"uuid\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"tls\": {\"enabled\": true, \"reality\": {\"enabled\": true, \"short_id\": \"0123456789abcdef\"}}}, {\"type\": \"vless\", \"tag\": \"good\", \"server\": \"127.0.0.1\", \"server_port\": 20002, \"uuid\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"tls\": {\"enabled\": true, \"server_name\": \"localhost\", \"insecure\": true}}]}"
+ },
+ {
+  "id": "singbox-unknown-type",
+  "body": "{\"outbounds\": [{\"type\": \"madeup\", \"tag\": \"u\", \"server\": \"127.0.0.1\", \"server_port\": 1}]}"
+ },
+ {
+  "id": "links-b64-truncated",
+  "body": "dmxlc3M6Ly9iODMxMzgxZC02MzI0LTRkNTMtYWQ0Zi04Y2RhNDhiMzA4MTFAMTI3LjAuMC4xOjIwMDAxP2VuY3J5cHRpb249bm9uZSZ0eXBl"
+ },
+ {
+  "id": "links-mixed-b64-links",
+  "body": "dmxlc3M6Ly9iODMxMzgxZC02MzI0LTRkNTMtYWQ0Zi04Y2RhNDhiMzA4MTFAMTI3LjAuMC4xOjIwMDAxP2VuY3J5cHRpb249bm9uZSZ0eXBlPXRjcCNiMQojYW5ub3VuY2U6IHgKdHJvamFuOi8vcmFpbi1wYXNzQDEyNy4wLjAuMToyMDAwND9zbmk9bG9jYWxob3N0JmFsbG93SW5zZWN1cmU9MSNiMg=="
+ },
+ {
+  "id": "vmess-truncated",
+  "body": "vmess://eyJ2IjoiMiIsInBzIjo="
+ },
+ {
+  "id": "links-control-chars",
+  "body": "vless://b831381d-6324-4d53-ad4f-8cda48b30811@127.0.0.1:20001?encryption=none&type=tcp#a\\u0007b\\u0000c"
+ },
+ {
+  "id": "singbox-ech-invalid",
+  "body": "{\"outbounds\": [{\"type\": \"vless\", \"tag\": \"e\", \"server\": \"127.0.0.1\", \"server_port\": 20003, \"uuid\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"tls\": {\"enabled\": true, \"server_name\": \"localhost\", \"ech\": {\"enabled\": true, \"config\": \"not-a-config\"}}}]}"
+ },
+ {
+  "id": "singbox-unknown-fields",
+  "body": "{\"outbounds\": [{\"type\": \"vless\", \"tag\": \"u\", \"server\": \"127.0.0.1\", \"server_port\": 20003, \"uuid\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"tcp_fast_open\": true, \"tcp_multi_path\": true, \"udp_fragment\": true, \"routing_mark\": 255, \"domain_strategy\": \"prefer_ipv4\", \"bind_interface\": \"eth0\", \"tls\": {\"enabled\": true, \"server_name\": \"localhost\", \"fragment\": true, \"record_fragment\": true, \"utls\": {\"enabled\": true, \"fingerprint\": \"chrome\"}}}]}"
+ },
+ {
+  "id": "singbox-tls-disabled-reality",
+  "body": "{\"outbounds\": [{\"type\": \"vless\", \"tag\": \"r\", \"server\": \"127.0.0.1\", \"server_port\": 20003, \"uuid\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"tls\": {\"enabled\": false, \"reality\": {\"enabled\": true, \"public_key\": \"Kpct8XmnqIj7PEnhksxxzGWMEOfRZUZ4QdKhk85Iy0I\", \"short_id\": \"0123456789abcdef\"}}}]}"
+ },
+ {
+  "id": "links-control-real",
+  "body": "vless://b831381d-6324-4d53-ad4f-8cda48b30811@127.0.0.1:20001?encryption=none&security=none&type=tcp#a%07b%00c%0Ad"
+ },
+ {
+  "id": "clash-proxies-map",
+  "body": "proxies:\n  a: {type: ss, server: 127.0.0.1, port: 20005, cipher: aes-128-gcm, password: x}\nrules:\n  - MATCH,DIRECT\n"
+ },
+ {
+  "id": "clash-null-proxies",
+  "body": "proxies:\nproxy-groups:\nrules:\n  - MATCH,DIRECT\n"
+ },
+ {
+  "id": "yaml-alias-bomb",
+  "body": "a: &a [x,x,x,x,x,x,x,x,x,x]\nb: &b [*a,*a,*a,*a,*a,*a,*a,*a,*a,*a]\nc: &c [*b,*b,*b,*b,*b,*b,*b,*b,*b,*b]\nd: &d [*c,*c,*c,*c,*c,*c,*c,*c,*c,*c]\ne: &e [*d,*d,*d,*d,*d,*d,*d,*d,*d,*d]\nf: &f [*e,*e,*e,*e,*e,*e,*e,*e,*e,*e]\nproxies: *f\n"
+ },
+ {
+  "id": "xray-ech-lenient",
+  "body": "{\"outbounds\": [{\"tag\": \"x\", \"protocol\": \"vless\", \"settings\": {\"vnext\": [{\"address\": \"127.0.0.1\", \"port\": 20003, \"users\": [{\"id\": \"b831381d-6324-4d53-ad4f-8cda48b30811\", \"encryption\": \"none\"}]}]}, \"streamSettings\": {\"network\": \"tcp\", \"security\": \"tls\", \"tlsSettings\": {\"serverName\": \"localhost\", \"echConfigList\": \"not-a-config\"}}}]}"
+ },
+ {
+  "id": "links-mixed-security",
+  "body": "vless://b831381d-6324-4d53-ad4f-8cda48b30811@127.0.0.1:20003?encryption=none&security=reality&sni=localhost&fp=chrome&sid=0123456789abcdef&type=tcp#bad-reality\nvless://b831381d-6324-4d53-ad4f-8cda48b30811@127.0.0.1:20001?encryption=none&security=none&type=tcp#good"
+ },
+ {
+  "id": "oversized-16mb-b64",
+  "body": ""
+ }
+]
