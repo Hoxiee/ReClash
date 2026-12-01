@@ -3,7 +3,6 @@ package core
 import (
 	"encoding/json"
 	"errors"
-	"fmt"
 	"maps"
 	"path/filepath"
 	"runtime"
@@ -99,19 +98,7 @@ func handleGetProxyDefinition(name string) (map[string]any, error) {
 }
 
 func handleValidateConfig(path string) error {
-	raw, err := handleGetConfig(path)
-	if err != nil {
-		return err
-	}
-	if err := checkGroupFilters(raw); err != nil {
-		return err
-	}
-	for index, message := range handleValidateProxies(raw.Proxy) {
-		if message != "" {
-			return fmt.Errorf("proxy %d: %s", index, message)
-		}
-	}
-	return nil
+	return validateConfigFile(path)
 }
 
 func handleDecryptConfig(params DecryptConfigParams) (string, error) {

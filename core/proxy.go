@@ -3,8 +3,6 @@ package core
 import (
 	"encoding/json"
 	"errors"
-	"maps"
-	"strings"
 	"sync"
 
 	"core/extensions"
@@ -268,16 +266,9 @@ const validationNameSuffix = "\x00validate"
 func handleValidateProxies(mappings []map[string]any) []string {
 	results := make([]string, len(mappings))
 	for i, mapping := range mappings {
-		name, _ := mapping["name"].(string)
-		probe := mapping
-		switch mapping["type"] {
-		case "tailscale", "easytier":
-			probe = maps.Clone(mapping)
-			probe["name"] = name + validationNameSuffix
-		}
-		proxy, err := adapter.ParseProxy(probe)
+		proxy, message, err := parseProxyIsolated(mapping)
 		if err != nil {
-			results[i] = strings.ReplaceAll(err.Error(), validationNameSuffix, "")
+			results[i] = message
 			continue
 		}
 		_ = proxy.Close()
