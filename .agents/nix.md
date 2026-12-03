@@ -1,18 +1,12 @@
 # Nix Linux Development
 
-`flake.nix` exposes `devShells.default` for `x86_64-linux` and `aarch64-linux`.
-It does not expose an application package, overlay, installer, or NixOS service.
-The flake was evaluated for both architectures and the x86_64 shell was built
-in a NixOS container. `flutter pub get`, `flutter analyze` and the shell's SDK
-inspection pass. `dart tool/prepare.dart` reaches `riverpod_generator` but fails
-there on a `dart:ui` type (`Brightness`) under Nixpkgs Flutter, while the same
-clean generation succeeds with the release Flutter. With the host's generated
-sources present, `flutter build linux --release` succeeds, but the bundle's
-`RUNPATH` points into the build host's Nix store, so it is not a portable
-artifact. The separate Nix workflow checks evaluation and the shell, not code
-generation or an application build.
+`flake.nix` exposes `devShells.default`, `packages.default` and
+`nixosModules.default` for `x86_64-linux` and `aarch64-linux`. The x86_64 shell's
+Flutter SDK and the application package were built with Nix 2.20.6 against the
+committed lock; both architectures evaluate. CI checks evaluation on both
+architectures and runs the x86_64 shell.
 
-## First Use
+## Dev Shell
 
 Run from the repository root with Nix flakes enabled:
 
@@ -43,14 +37,23 @@ Dart is not stored in Git.
 
 ## Toolchains And Host Integration
 
-- The Nixpkgs input is pinned to an exact revision, not a floating branch. Generate
-  `flake.lock` with real Nix before committing it; no hand-written lock or guessed
-  content hash is supplied. CI generates its own lock in a disposable checkout.
-- The pinned Nixpkgs supplies Flutter 3.50.1 / Dart 3.14, including only universal
-  and Linux artifacts. It matches release CI, so the shell resolves `prism_ui` and
-  the rest of the application with the release SDK line. The shell exports
-  `FLUTTER_ROOT`; without it, plain `dart pub` cannot resolve the `sdk: flutter`
-  dependency even though `flutter pub` can.
+- `x86_64-linux` uses the official Flutter 3.50.1 Linux tarball, hash-pinned in
+  `nix/flutter-official.nix`. The tarball's launchers write
+  `bin/cache/engine.stamp` on every run and cannot live in the read-only store,
+  so the derivation replaces `bin/flutter` with a wrapper around the bundled
+  `flutter_tools.snapshot` and `bin/dart` with a link to the bundled Dart SDK.
+  The wrapper sets `FLUTTER_ROOT`, `FLUTTER_ALREADY_LOCKED=true` and a
+  `~/.pub-cache` default, and puts `which` and `git` on its path. `aarch64-linux`
+  stays on the pinned Nixpkgs Flutter because Flutter publishes no official
+  Linux tarball for that architecture. Both carry the 3.50.1 line that release
+  CI uses. On aarch64 the Nixpkgs SDK previously failed
+  `dart tool/prepare.dart` at `riverpod_generator` on a `dart:ui` type;
+  that is not re-tested and is the main reason x86_64 moved to the
+  official tarball.
+- The Nixpkgs input is pinned to an exact revision and `flake.lock` is
+  committed; CI resolves nothing. Do not hand-write a lock or a content hash:
+  the Flutter tarball hash is the published stable checksum and the package
+  hashes come from the release assets.
 - Go comes from `go_1_27` (1.27.4 at the pinned revision), satisfying `core/go.mod`.
   `GOTOOLCHAIN=local` prevents Go from silently downloading a different compiler.
 - Rust comes through Nixpkgs' Linux-patched `rustup`, not an unrelated Nixpkgs
@@ -63,62 +66,99 @@ Dart is not stored in Git.
   servers. Other target toolchains are outside this Linux-only shell's scope.
 - Clang, CMake, Ninja, pkg-config, GTK, AppIndicator, libsecret, X11 and runtime
   libraries support both the Flutter runner and the Rust editor/script/IPC/hotkey
-  library. There is no separate code_forge Rust artifact to fetch.
+  library.
 - A graphical session and its D-Bus/keyring are host services, not supplied by the
   shell. Global hotkeys require X11/XWayland. Hardware graphics drivers remain a
   host concern; on non-NixOS, a host-compatible graphics wrapper such as nixGL
   may be necessary. Neither native graphics nor Wayland behavior is verified.
-- Privileged TUN additionally requires the real host's systemd and polkit. The
-  shell does not install, enable, or bypass the protocol-9 Helper. Safe mode must
-  remain the default for local launches next to an installed ReClash.
+- Privileged TUN additionally requires the real host's systemd and polkit. Safe
+  mode must remain the default for local launches next to an installed ReClash.
 
-## NixOS Runtime Boundary
+## Application Package
 
-The dev shell is not an installation path. NixOS still lacks all three pieces a
-normal Linux package relies on:
+`packages.default` (`nix/package.nix`) wraps the release `.deb` from GitHub; it
+does not build the application from source. It extracts the release, lets
+`autoPatchelf` patch the app and the Helper for the Nix store, then rewrites
+`manifest.json` with the patched Helper hash. That rewrite is load-bearing: the
+Helper hashes both installed executables against its bundle manifest on startup
+and refuses a bundle that does not match.
 
-- `flake.nix` exposes no `packages`, `apps`, overlay or NixOS module, so
-  `nix build`/`nix run` have no application to install.
-- A bundle built in the shell embeds absolute `RUNPATH` entries for the build
-  host's Nix store (GTK, AppIndicator, libsecret, X11). Those paths are not a
-  declared runtime closure and are absent on another NixOS machine. A real
-  package needs a derivation that patches the ELF interpreter and RPATH and
-  carries that closure, or an FHS/nixGL wrapper for a prebuilt bundle.
-- The privileged Helper installs to `/etc/systemd/system` and `/var/lib`, and
-  invokes `/usr/bin/pkexec` and `/usr/bin/systemctl`. NixOS keeps units
-  declarative and puts those wrappers under `/run/wrappers/bin` and
-  `/run/current-system/sw/bin`, so Helper installation, privileged TUN and the
-  site lock do not work from a plain NixOS install. Do not enable them there;
-  a real module would have to own the unit, state paths and app discovery.
+The Core must stay byte-identical to the release manifest, so the build asserts
+it; the Helper embeds the Core hash at build time and refuses to spawn a Core
+that differs. Never make the Core dynamic with patching. Bumping the release
+needs only `version`, the two `.deb` URLs and their `sha256` SRI hashes.
 
-An AppImage started through `appimage-run` is likewise unprivileged only.
+Installing the package outside the module gives an unprivileged GUI only: the
+Helper refuses to run outside
+`/var/lib/reclash-helper-<uid>/bundles/<coreSha>-<helperSha>`, and a store path
+never has that shape.
+
+## NixOS Module
+
+```nix
+services.reclash = {
+  enable = true;
+  helperUsers.alice = {
+    uid = 1000;
+    gid = 1000;
+  };
+};
+```
+
+The module installs the package and one systemd unit per listed user, named
+`reclash-helper-<uid>.service`. Activation, after user creation, resolves the
+bundle id from the packaged manifest, copies the Helper, Core and manifest into a
+root-owned `0555` directory, points `bundles/current` at it, and prunes stale
+hash-addressed bundles. The unit executes through `current`, which the kernel
+resolves to the real bundle path that the Helper validates. Each unit runs as the
+owner with only `CAP_NET_ADMIN` and `CAP_NET_RAW`, under the same sandbox the
+Helper installs for itself, with `STATE_DIRECTORY` in a user-owned `state`
+directory. `restartTriggers` restarts the unit when the packaged manifest
+changes.
+
+The app's own Helper installer is deliberately not used: it writes
+`/etc/systemd/system` and an `active.json` registration, which a declarative unit
+would conflict with. With the module's service already running, the app's
+readiness probe succeeds and it never calls the installer. Do not use the app's
+uninstall action against a declarative Helper; remove the user from
+`helperUsers` instead. The UID and GID must match the NixOS account because the
+Helper checks its own real IDs and its socket and bundle paths.
 
 ## Packaging Boundary
 
-A reproducible `nix build` application is intentionally not advertised. Completing
-it requires real Nix builds and fixed-output dependency materialization for Pub
-(including the remaining `launch_at_startup` Git pin), Go's local mihomo submodule, its generated patched tree and the patch submodule,
-and both Cargo lockfiles. Native hook downloads, including SQLite assets, must
-also be made sandbox-safe without disabling the editor's Rust code assets.
-
-The application build must preserve the existing hook contract: Core first,
-Helper embedding the final Core SHA256, and a manifest containing final Core and
-Helper hashes plus string protocol `9`. It must assemble the ignored ARBs and
-include submodule assets. Post-build ELF patching cannot invalidate those embedded
-hashes. It must not stub an obsolete buildkit script, invent Helper Cargo features,
-ship placeholder hashes, or claim the dev shell is an offline/reproducible app
-package. Actual systemd/polkit and both native architectures still need acceptance.
+The package is a fixed-output wrapper, not a reproducible source build. A source
+build would still need fixed-output materialization for Pub (including the
+`launch_at_startup` Git pin), Go's local mihomo submodule and generated patched
+tree, both Cargo lockfiles, and sandbox-safe native hook downloads. Do not claim
+the dev shell is an offline or reproducible application build. A bundle built in
+the shell embeds the build host's Nix store in its RUNPATH and is not portable.
 
 ## Verification
 
-Locally performed checks are recorded in the implementation handoff, not implied
-by this document. On a Nix host, run:
+Performed locally with Nix 2.20.6 (nix-portable) against the committed lock:
+
+```bash
+nix build .#packages.x86_64-linux.default
+nix flake check --all-systems --no-build --no-update-lock-file
+nix eval --raw .#devShells.x86_64-linux.default.drvPath
+nix eval --raw .#devShells.aarch64-linux.default.drvPath
+```
+
+The built package's manifest carries the patched Helper hash and the released
+Core hash. The official Flutter derivation was built and its `flutter --version`
+and `dart --version` run from the read-only store. A `nixosSystem` using the
+module, `services.reclash.enable = true` and one `helperUsers` entry evaluated to
+a system derivation with its assertions; the generated
+`reclash-helper-1000.service` passes `systemd-analyze verify` (with `ExecStart`
+pointed at an existing binary, because activation creates the real path).
+
+Not verified here: a full `nix develop` on a NixOS host, `dart tool/prepare.dart`,
+`flutter build linux`, and both native architectures at runtime. On a Nix host,
+run:
 
 ```bash
 nix flake lock
 nix flake check --all-systems --no-build --no-update-lock-file
-nix eval --raw --no-update-lock-file .#devShells.x86_64-linux.default.drvPath
-nix eval --raw --no-update-lock-file .#devShells.aarch64-linux.default.drvPath
 nix develop --no-update-lock-file --command nixfmt --check flake.nix
 nix develop --no-update-lock-file --command actionlint .github/workflows/nix.yaml
 ```
@@ -127,5 +167,4 @@ Nix ignores untracked files in a Git flake. Before using these commands on an
 uncommitted implementation, stage the new Nix files or use `path:.` as the flake
 reference. The latter copies the working directory, including ignored caches,
 so a clean throwaway checkout is preferable. Never commit build outputs or SDK
-caches. Once Nix is installed elsewhere, the two architecture evaluations are
-not substitutes for native application builds and runtime checks.
+caches.

@@ -7,6 +7,7 @@ on:
     paths:
       - flake.nix
       - flake.lock
+      - nix/**
       - .github/workflows/nix.yaml
       - .agents/nix.md
       - plugins/rust_api/rust/rust-toolchain.toml
@@ -14,6 +15,7 @@ on:
     paths:
       - flake.nix
       - flake.lock
+      - nix/**
       - .github/workflows/nix.yaml
       - .agents/nix.md
       - plugins/rust_api/rust/rust-toolchain.toml
@@ -31,7 +33,7 @@ concurrency:
 
 jobs:
   evaluate:
-    name: Evaluate Linux shells
+    name: Evaluate Linux shells and package
     if: github.event_name == 'workflow_dispatch' || !github.event.repository.private
     runs-on: ubuntu-latest
     steps:

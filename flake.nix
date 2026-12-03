@@ -1,10 +1,10 @@
 {
-  description = "ReClash Linux development environment (not a packaged application)";
+  description = "ReClash Linux development environment and NixOS package";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/7687e73ff4391c39d61e37f5628756e47bfb0cdf";
 
   outputs =
-    { nixpkgs, ... }:
+    { self, nixpkgs, ... }:
     let
       systems = [
         "x86_64-linux"
@@ -19,12 +19,19 @@
           pkgs = import nixpkgs { inherit system; };
           lib = pkgs.lib;
           # Keep the shell on the release SDK: 3.50.1, the same line as CI.
-          flutter = pkgs.flutter.override {
-            supportedTargetFlutterPlatforms = [
-              "universal"
-              "linux"
-            ];
-          };
+          # The official Linux tarball exists for x86_64 only; aarch64 stays on
+          # Nixpkgs until Flutter publishes that artifact.
+          flutter =
+            if system == "x86_64-linux" then
+              import ./nix/flutter-official.nix { inherit pkgs; }
+            else
+              pkgs.flutter.override {
+                supportedTargetFlutterPlatforms = [
+                  "universal"
+                  "linux"
+                ];
+              };
+          flutterRoot = if system == "x86_64-linux" then flutter else flutter.sdk;
           rustToolchain =
             (builtins.fromTOML (builtins.readFile ./plugins/rust_api/rust/rust-toolchain.toml))
             .toolchain.channel;
@@ -90,7 +97,7 @@
             ];
             buildInputs = linuxLibraries;
             GOTOOLCHAIN = "local";
-            FLUTTER_ROOT = "${flutter.sdk}";
+            FLUTTER_ROOT = "${flutterRoot}";
             RUSTUP_TOOLCHAIN = rustToolchain;
             LD_LIBRARY_PATH = lib.makeLibraryPath linuxLibraries;
             shellHook = ''
@@ -103,5 +110,27 @@
           };
         }
       );
+
+      packages = forAllSystems (
+        system:
+        let
+          pkgs = import nixpkgs { inherit system; };
+        in
+        {
+          default = import ./nix/package.nix { inherit pkgs system; };
+        }
+      );
+
+      nixosModules.default =
+        {
+          config,
+          lib,
+          pkgs,
+          ...
+        }:
+        import ./nix/nixos-module.nix {
+          inherit config lib pkgs;
+          packageDefault = self.packages.${pkgs.stdenv.hostPlatform.system}.default;
+        };
     };
 }
