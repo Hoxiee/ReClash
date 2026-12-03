@@ -4,7 +4,7 @@
   "automaticInstall": false,
   "locales": {
     "en": {
-      "headline": "ReClash starts a new release line",
+      "headline": "RainClash starts a new release line",
       "spotlight": {
         "title": "Auto-routing",
         "description": "Profiles, scenarios and import choose the route for each connection without manual rules.",
@@ -41,7 +41,7 @@
       ]
     },
     "ru": {
-      "headline": "ReClash начинает новую линейку релизов",
+      "headline": "RainClash начинает новую линейку релизов",
       "spotlight": {
         "title": "Авто-маршрутизация",
         "description": "Профили, сценарии и импорт выбирают маршрут для каждого соединения без ручных правил.",

@@ -18,7 +18,7 @@
         },
         {
           "title": "Fewer TUN update prompts",
-          "description": "The TUN helper updates without an extra confirmation in ReClash. The system still requests administrator permission when needed.",
+          "description": "The TUN helper updates without an extra confirmation in RainClash. The system still requests administrator permission when needed.",
           "kind": "update",
           "platforms": [
             "windows",
@@ -49,7 +49,7 @@
         },
         {
           "title": "Меньше запросов при обновлении TUN",
-          "description": "Помощник TUN обновляется без лишнего подтверждения в ReClash. При необходимости система по-прежнему запрашивает права администратора.",
+          "description": "Помощник TUN обновляется без лишнего подтверждения в RainClash. При необходимости система по-прежнему запрашивает права администратора.",
           "kind": "update",
           "platforms": [
             "windows",

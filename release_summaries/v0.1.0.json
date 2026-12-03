@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "tag": "v0.1.0",
+  "automaticInstall": false,
+  "locales": {
+    "en": {
+      "headline": "RainClash replaces ReClash",
+      "spotlight": {
+        "title": "Install RainClash manually",
+        "description": "The new application identity cannot auto-update from ReClash. Back up first, install RainClash, then restore.",
+        "kind": "update"
+      },
+      "highlights": [],
+      "warnings": [
+        {
+          "title": "Breaking migration",
+          "description": "RainClash installs beside ReClash. Remove the old app, Helper or service after restoring your backup."
+        }
+      ]
+    },
+    "ru": {
+      "headline": "RainClash заменяет ReClash",
+      "spotlight": {
+        "title": "Установите RainClash вручную",
+        "description": "Новая identity приложения не обновляется с ReClash автоматически. Сделайте backup, установите RainClash и восстановите данные.",
+        "kind": "update"
+      },
+      "highlights": [],
+      "warnings": [
+        {
+          "title": "Ломающая миграция",
+          "description": "RainClash ставится рядом с ReClash. Удалите старую программу, Helper или службу после восстановления backup."
+        }
+      ]
+    }
+  }
+}

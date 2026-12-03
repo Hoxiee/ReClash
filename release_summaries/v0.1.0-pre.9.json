@@ -19,7 +19,7 @@
         },
         {
           "title": "Default request client",
-          "description": "New profiles start on Default, which sends the app's main User-Agent; the separate ReClash entry is gone.",
+          "description": "New profiles start on Default, which sends the app's main User-Agent; the separate RainClash entry is gone.",
           "kind": "update"
         },
         {
@@ -53,7 +53,7 @@
         },
         {
           "title": "Клиент Default",
-          "description": "Новые профили начинают с Default, который отправляет основной User-Agent приложения; отдельный ReClash убран.",
+          "description": "Новые профили начинают с Default, который отправляет основной User-Agent приложения; отдельный RainClash убран.",
           "kind": "update"
         },
         {

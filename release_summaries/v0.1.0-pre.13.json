@@ -7,7 +7,7 @@
       "headline": "Quieter diagnostics, cleaner stops and starts",
       "spotlight": {
         "title": "No Wi-Fi sign-in on mobile data",
-        "description": "ReClash no longer asks you to sign in to a Wi-Fi network when your carrier shows a portal on mobile data, and follows a network switch at once.",
+        "description": "RainClash no longer asks you to sign in to a Wi-Fi network when your carrier shows a portal on mobile data, and follows a network switch at once.",
         "kind": "shield"
       },
       "highlights": [
@@ -69,7 +69,7 @@
       "headline": "Спокойная диагностика, чистая остановка и запуск",
       "spotlight": {
         "title": "Без входа в Wi-Fi на мобильной сети",
-        "description": "ReClash больше не просит войти в Wi-Fi, если оператор показывает портал на мобильной сети, и сразу учитывает смену сети.",
+        "description": "RainClash больше не просит войти в Wi-Fi, если оператор показывает портал на мобильной сети, и сразу учитывает смену сети.",
         "kind": "shield"
       },
       "highlights": [

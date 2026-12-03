@@ -12,7 +12,7 @@ dart run tool/changelog.dart render release --tag <exact-tag> --out release.md
 ```
 
 `render release` puts the notes between the visible markers and appends the validated overview under
-`<!-- reclash:update:json ... -->`. Stable and prerelease tags have separate files. The generated release body uses the
+`<!-- rainclash:update:json ... -->`. Stable and prerelease tags have separate files. The generated release body uses the
 same request the updater already makes.
 
 ## Schema
