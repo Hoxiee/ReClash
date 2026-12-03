@@ -79,8 +79,9 @@ Sources: the [browser default patch](rain-core/patches/xray/0044-default-browser
 
 ## What it does for you
 
-- **ChatGPT, Claude and Gemini never see the wrong country.** [Site lock](docs/en/site-lock/README.md) sends chosen sites only through the
-  exit servers you pick, or nowhere, whatever the mode or rules. Everything else keeps its usual route.
+- **Choose the exit servers for important sites.** [Site lock](docs/en/site-lock/README.md) routes matching traffic through
+  your selected servers inside the core, ahead of modes and rules. It does not control provider-side exit IP changes
+  or guarantee a fixed country. System protection has [platform and configuration limits](docs/en/site-lock/README.md#limitations).
 - **Won't load? You see why.** Service checks show whether Google, YouTube, ChatGPT, Netflix and other services open
   through the current route, and how fast, so you know whether the server or the site is at fault.
 - **Know if your data will last.** Remaining traffic and expiry are in plain sight, and a forecast tells you

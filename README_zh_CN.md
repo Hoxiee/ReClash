@@ -76,8 +76,8 @@ Xray 与 sing-box 配置会转换为 rain-core 配置，兼容范围取决于导
 
 ## RainClash 替你做什么
 
-- **ChatGPT、Claude 和 Gemini 不会看到错误的国家。** [站点锁定](docs/en/site-lock/README.md)只让指定网站经由你选的出口服务器发出，
-  否则不发出，无论模式和规则如何。其余流量照常。
+- **为重要网站选择出口服务器。** [站点锁定](docs/en/site-lock/README.md)在内核中将匹配流量路由到所选服务器，优先于模式和规则。
+  它无法控制服务商更改出口 IP，也不保证国家始终不变。系统防护受[平台和配置限制](docs/en/site-lock/README.md#limitations)。
 - **打不开？马上知道原因。** 服务检测显示 Google、YouTube、ChatGPT、Netflix 等服务能否通过当前线路打开以及延迟，
   一眼看出是服务器的问题还是网站的问题。
 - **流量够不够，提前知道。** 剩余流量和到期时间一目了然，流量预测会告诉你能否撑到周期结束。配置像钱包里的卡片一样叠放。
