@@ -4,10 +4,12 @@
 
 # RainClash
 
-**In touch with the internet — and with whoever provides it.**
+**Xray compatibility. Clash routing. Tested with real servers.**
 
-A proxy client for Android, Windows, macOS and Linux on the mihomo (Clash Meta) core.
-Free, open source and ad-free.
+RainClash is a free, open-source proxy client for Android, Windows, macOS and Linux,
+powered by **rain-core**, its patched mihomo (Clash Meta) engine. VLESS REALITY, XHTTP,
+Xray JSON and sing-box JSON import, rule routing and provider integration in one app.
+No ads, account or registration. Bring your own server or subscription.
 
 **English** · [Русский](README_ru.md) · [简体中文](README_zh_CN.md)
 
@@ -15,7 +17,7 @@ Free, open source and ad-free.
 [![Downloads](https://img.shields.io/github/downloads/Hoxiee/RainClash/total?style=flat-square&logo=github)](https://github.com/Hoxiee/RainClash/releases)
 [![License](https://img.shields.io/github/license/Hoxiee/RainClash?style=flat-square)](LICENSE)
 
-[Website](https://rainclash.pages.dev) · [Download](#download) · [Documentation](#documentation) · [Changelog](CHANGELOG.md) ·
+[Website](https://rainclash.pages.dev) · [Download](#download) · [Documentation](#documentation) · [Compatibility](docs/en/compatibility/README.md) · [Changelog](CHANGELOG.md) ·
 [Build from source](#build-from-source)
 
 <a href="https://t.me/RainClashApp"><img alt="Telegram channel" src="https://img.shields.io/badge/Channel-releases_%26_news-26A5E4?style=for-the-badge&logo=telegram&logoColor=white"></a>
@@ -34,6 +36,46 @@ New releases land in the channel first. Questions, setups and ideas go to the ch
 
 > [!NOTE]
 > RainClash 0.1.0 is the first release under the new application identity. ReClash installs do not auto-update; install RainClash manually and restore a backup.
+
+## Xray compatibility, with evidence
+
+RainClash ships [rain-core](https://github.com/Hoxiee/rain-core), a reviewable patch series on mihomo.
+It adds client-side Xray features including REALITY with ML-DSA-65 verification, XHTTP,
+VLESS Mux.Cool and XUDP, ECH, finalmask and fragmentation. Imported Xray and sing-box configurations
+are converted to rain-core's configuration; support is bounded by the fields and transports the importer preserves.
+
+The [rain-core laboratory](tool/rain_lab/README.md) checks the full path: **import → Core parse/apply → TCP and UDP**
+against stock Xray and sing-box servers. A latency response alone does not pass: each live node must return the
+expected HTTP body and UDP echo. The [recorded run of December 1, 2026](tool/rain_lab/RESULTS.md) covers
+26 live nodes, 5 rejected adversarial links and format assertions. Separate peer audits cover additional surfaces.
+The results are dated and scoped to the peer versions and configurations in the report.
+
+- [Compatibility and limits](docs/en/compatibility/README.md): supported families, import behavior and test scope.
+- [Reproduce the lab](tool/rain_lab/README.md) and [inspect the results](tool/rain_lab/RESULTS.md).
+- This is a mihomo-based client with Xray compatibility. It does not embed the full Xray engine or support every Xray setting.
+
+## TLS fingerprints and versions
+
+The bundled rain-core is based on mihomo v1.19.34 and pins metacubex/utls v1.9.0-alpha.1. These are TLS ClientHello templates selected by `client-fingerprint`, not HTTP User-Agent strings or installed browser versions.
+
+| Configuration name | ClientHello template |
+| --- | --- |
+| `chrome` / `chrome155` | Chrome 155 |
+| `firefox` / `firefox160` | Firefox 160 |
+| `firefox156` | Firefox 156 |
+| `chrome133` | Chrome 133 |
+| `firefox148` | Firefox 148 |
+| `chrome120` / `firefox120` | Chrome 120 / Firefox 120 |
+| `safari` | Safari 26.3 |
+| `safari16` | Safari 16.0 |
+| `ios` | iOS 14 |
+| `android` | Android 11 OkHttp |
+| `edge` | Edge 85 |
+| `360` / `qq` | 360 7.5 / QQ 11.1 |
+
+`firefox156` and `firefox160` use the same ClientHello layout in this series. Xray-style aliases include `hellochrome_155`, `hellofirefox_160` and their `_auto` names. `random` chooses Chrome, Safari or Firefox once per Core process; `randomized` generates a template without a fixed browser version. REALITY can adapt key shares according to its ML-KEM policy. These names do not promise a constant JA3/JA4 value or identical behavior to a browser.
+
+Sources: the [browser default patch](rain-core/patches/xray/0044-default-browser-fingerprints.patch), [Firefox templates](rain-core/patches/xray/0043-tls-firefox160.patch) and the [pinned uTLS profile map](https://github.com/MetaCubeX/utls/blob/v1.9.0-alpha.1/u_common.go).
 
 ## What it does for you
 

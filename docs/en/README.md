@@ -1,6 +1,10 @@
 # RainClash documentation
 
-Technical reference for subscription providers integrating with RainClash and for RCX, the client's auto-routing language.
+Guides to rain-core, Xray compatibility and the real-server laboratory, alongside RCX auto routing and subscription provider integration.
+
+## Core and compatibility
+
+[What rain-core supports and how it is tested](compatibility/README.md): VLESS REALITY, XHTTP, Xray and sing-box import, the real-peer laboratory and its limits.
 
 ## Machine-readable sources
 

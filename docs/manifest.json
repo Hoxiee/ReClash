@@ -14,6 +14,28 @@
   "home": "README.md",
   "sections": [
     {
+      "id": "compatibility",
+      "dir": "compatibility",
+      "slug": "compatibility",
+      "title": {
+        "ru": "Ядро и совместимость",
+        "en": "Core and compatibility",
+        "zh-CN": "内核与兼容性"
+      },
+      "groups": [
+        {
+          "title": {
+            "ru": "Возможности и проверки",
+            "en": "Features and verification",
+            "zh-CN": "功能与验证"
+          },
+          "pages": [
+            "README.md"
+          ]
+        }
+      ]
+    },
+    {
       "id": "providers",
       "dir": "providers",
       "slug": "providers",

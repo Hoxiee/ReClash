@@ -4,10 +4,12 @@
 
 # RainClash
 
-**На связи с интернетом — и с тем, кто его даёт.**
+**Совместимость с Xray. Маршрутизация Clash. Проверки на реальных серверах.**
 
-Прокси-клиент для Android, Windows, macOS и Linux на ядре mihomo (Clash Meta).
-Бесплатный, с открытым кодом и без рекламы.
+RainClash — бесплатный прокси-клиент с открытым кодом для Android, Windows, macOS и Linux
+на **rain-core**, собственном пропатченном ядре mihomo (Clash Meta). VLESS REALITY, XHTTP,
+импорт Xray JSON и sing-box JSON, правила маршрутизации и интеграция провайдеров в одном приложении.
+Без рекламы, аккаунта и регистрации. Сервер или подписку вы выбираете сами.
 
 [English](README.md) · **Русский** · [简体中文](README_zh_CN.md)
 
@@ -15,7 +17,7 @@
 [![Downloads](https://img.shields.io/github/downloads/Hoxiee/RainClash/total?style=flat-square&logo=github)](https://github.com/Hoxiee/RainClash/releases)
 [![License](https://img.shields.io/github/license/Hoxiee/RainClash?style=flat-square)](LICENSE)
 
-[Сайт](https://rainclash.pages.dev) · [Скачать](#скачать) · [Документация](#документация) · [Список изменений](CHANGELOG.md) ·
+[Сайт](https://rainclash.pages.dev) · [Скачать](#скачать) · [Документация](#документация) · [Совместимость](docs/ru/compatibility/README.md) · [Список изменений](CHANGELOG.md) ·
 [Сборка из исходников](#сборка-из-исходников)
 
 <a href="https://t.me/RainClashApp"><img alt="Telegram-канал" src="https://img.shields.io/badge/%D0%9A%D0%B0%D0%BD%D0%B0%D0%BB-%D1%80%D0%B5%D0%BB%D0%B8%D0%B7%D1%8B_%D0%B8_%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D0%B8-26A5E4?style=for-the-badge&logo=telegram&logoColor=white"></a>
@@ -34,6 +36,46 @@
 
 > [!NOTE]
 > RainClash 0.1.0 — первый релиз с новой identity приложения. ReClash не обновляется автоматически: установите RainClash вручную и восстановите backup.
+
+## Совместимость с Xray подтверждается проверками
+
+RainClash использует [rain-core](https://github.com/Hoxiee/rain-core) — обозримую серию патчей к mihomo.
+Ядро добавляет клиентские возможности Xray: REALITY с проверкой ML-DSA-65, XHTTP,
+VLESS Mux.Cool и XUDP, ECH, finalmask и фрагментацию. Конфигурации Xray и sing-box при импорте
+преобразуются в формат rain-core; совместимость ограничена сохраняемыми полями и транспортами.
+
+[Лаборатория rain-core](tool/rain_lab/README.md) проверяет весь путь: **импорт → разбор и применение в Core → TCP и UDP**
+с реальными серверами Xray и sing-box. Ответа теста задержки недостаточно: каждый рабочий узел должен
+вернуть ожидаемое тело HTTP и UDP-эхо. [Зафиксированный прогон от 1 декабря 2026 года](tool/rain_lab/RESULTS.md)
+охватывает 26 рабочих узлов, 5 отклонённых опасных ссылок и проверки форматов. Дополнительные возможности
+проверены отдельными аудитами серверной совместимости. Это результаты записанного прогона.
+
+- [Совместимость и ограничения](docs/ru/compatibility/README.md): протоколы, импорт и границы проверок.
+- [Как повторить лабораторию](tool/rain_lab/README.md) и [результаты](tool/rain_lab/RESULTS.md).
+- Это клиент на mihomo с совместимостью с Xray. Полное ядро Xray не встроено; поддерживаются не все его настройки.
+
+## TLS-отпечатки и версии
+
+Встроенное rain-core основано на mihomo v1.19.34 и использует metacubex/utls v1.9.0-alpha.1. Ниже — шаблоны TLS ClientHello, выбираемые через `client-fingerprint`, а не HTTP User-Agent и не версии установленного браузера.
+
+| Имя в конфигурации | Шаблон ClientHello |
+| --- | --- |
+| `chrome` / `chrome155` | Chrome 155 |
+| `firefox` / `firefox160` | Firefox 160 |
+| `firefox156` | Firefox 156 |
+| `chrome133` | Chrome 133 |
+| `firefox148` | Firefox 148 |
+| `chrome120` / `firefox120` | Chrome 120 / Firefox 120 |
+| `safari` | Safari 26.3 |
+| `safari16` | Safari 16.0 |
+| `ios` | iOS 14 |
+| `android` | Android 11 OkHttp |
+| `edge` | Edge 85 |
+| `360` / `qq` | 360 7.5 / QQ 11.1 |
+
+`firefox156` и `firefox160` в этой серии используют одинаковую структуру ClientHello. Поддерживаются имена Xray, в том числе `hellochrome_155`, `hellofirefox_160` и их варианты `_auto`. `random` один раз на процесс Core выбирает Chrome, Safari или Firefox; `randomized` создаёт шаблон без фиксированной версии браузера. REALITY может адаптировать key share по своей политике ML-KEM. Эти имена не обещают постоянный JA3/JA4 или полное совпадение с поведением браузера.
+
+Источники: [патч браузерных значений по умолчанию](rain-core/patches/xray/0044-default-browser-fingerprints.patch), [шаблоны Firefox](rain-core/patches/xray/0043-tls-firefox160.patch) и [карта профилей закреплённой uTLS](https://github.com/MetaCubeX/utls/blob/v1.9.0-alpha.1/u_common.go).
 
 ## Что RainClash делает за вас
 

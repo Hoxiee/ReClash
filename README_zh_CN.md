@@ -4,10 +4,12 @@
 
 # RainClash
 
-**与互联网保持联系——也与提供它的人保持联系。**
+**Xray 兼容性，Clash 路由，真实服务器验证。**
 
-基于 mihomo（Clash Meta）内核的代理客户端，支持 Android、Windows、macOS 和 Linux。
-免费、开源、无广告。
+RainClash 是适用于 Android、Windows、macOS 和 Linux 的免费开源代理客户端，
+搭载 **rain-core**，即项目维护的 mihomo（Clash Meta）补丁内核。支持 VLESS REALITY、XHTTP、
+Xray JSON 与 sing-box JSON 导入、规则路由和服务商集成。
+无广告，无需账号或注册。服务器或订阅由你自行提供。
 
 [English](README.md) · [Русский](README_ru.md) · **简体中文**
 
@@ -15,7 +17,7 @@
 [![Downloads](https://img.shields.io/github/downloads/Hoxiee/RainClash/total?style=flat-square&logo=github)](https://github.com/Hoxiee/RainClash/releases)
 [![License](https://img.shields.io/github/license/Hoxiee/RainClash?style=flat-square)](LICENSE)
 
-[网站](https://rainclash.pages.dev) · [下载](#下载) · [文档](#文档) · [更新日志](CHANGELOG.md) · [从源码构建](#从源码构建)
+[网站](https://rainclash.pages.dev) · [下载](#下载) · [文档](#文档) · [兼容性](docs/zh-CN/compatibility/README.md) · [更新日志](CHANGELOG.md) · [从源码构建](#从源码构建)
 
 <a href="https://t.me/RainClashApp"><img alt="Telegram 频道" src="https://img.shields.io/badge/%E9%A2%91%E9%81%93-%E7%89%88%E6%9C%AC%E4%B8%8E%E6%96%B0%E9%97%BB-26A5E4?style=for-the-badge&logo=telegram&logoColor=white"></a>
 <a href="https://t.me/+YcBp-q29GIU5ODcy"><img alt="Telegram 群组" src="https://img.shields.io/badge/%E7%BE%A4%E7%BB%84-%E6%8F%90%E9%97%AE%E4%B8%8E%E4%BA%A4%E6%B5%81-26A5E4?style=for-the-badge&logo=telegram&logoColor=white"></a>
@@ -33,6 +35,44 @@
 
 > [!NOTE]
 > RainClash 0.1.0 是新应用身份下的首个版本。ReClash 不会自动更新；请手动安装 RainClash 并恢复备份。
+
+## 有测试证据的 Xray 兼容性
+
+RainClash 搭载 [rain-core](https://github.com/Hoxiee/rain-core)，一套可审查的 mihomo 补丁。
+客户端扩展包括 REALITY 的 ML-DSA-65 验证、XHTTP、VLESS Mux.Cool 与 XUDP、ECH、finalmask 和分片。
+Xray 与 sing-box 配置会转换为 rain-core 配置，兼容范围取决于导入器保留的字段与传输方式。
+
+[rain-core 实验室](tool/rain_lab/README.md)使用真实的 Xray 和 sing-box 服务器，验证完整的
+**导入 → Core 解析与应用 → TCP 和 UDP** 路径。仅延迟测试成功不算通过：每个在线节点必须返回指定 HTTP 响应体与 UDP 回显。
+[2026 年 12 月 1 日的记录](tool/rain_lab/RESULTS.md)涵盖 26 个在线节点、5 条被拒绝的恶意链接与格式断言；
+独立服务器审计覆盖其他功能。这是已记录的测试结果，并非本次文档修改重新运行的结果。
+
+- [兼容性与限制](docs/zh-CN/compatibility/README.md)：协议、导入行为及验证范围。
+- [复现实验](tool/rain_lab/README.md)与[测试结果](tool/rain_lab/RESULTS.md)。
+- RainClash 基于 mihomo 提供 Xray 兼容性，不内嵌完整 Xray 内核，也不支持所有 Xray 设置。
+
+## TLS 指纹与版本
+
+随附的 rain-core 基于 mihomo v1.19.34，固定使用 metacubex/utls v1.9.0-alpha.1。下表是通过 `client-fingerprint` 选择的 TLS ClientHello 模板，不是 HTTP User-Agent，也不是已安装浏览器的版本。
+
+| 配置名称 | ClientHello 模板 |
+| --- | --- |
+| `chrome` / `chrome155` | Chrome 155 |
+| `firefox` / `firefox160` | Firefox 160 |
+| `firefox156` | Firefox 156 |
+| `chrome133` | Chrome 133 |
+| `firefox148` | Firefox 148 |
+| `chrome120` / `firefox120` | Chrome 120 / Firefox 120 |
+| `safari` | Safari 26.3 |
+| `safari16` | Safari 16.0 |
+| `ios` | iOS 14 |
+| `android` | Android 11 OkHttp |
+| `edge` | Edge 85 |
+| `360` / `qq` | 360 7.5 / QQ 11.1 |
+
+本补丁系列中的 `firefox156` 与 `firefox160` 使用相同的 ClientHello 结构。支持 `hellochrome_155`、`hellofirefox_160` 及其 `_auto` 等 Xray 名称。`random` 在每个 Core 进程中选择一次 Chrome、Safari 或 Firefox；`randomized` 生成没有固定浏览器版本的模板。REALITY 可以根据 ML-KEM 策略调整 key share。这些名称不保证固定 JA3/JA4 值，也不代表与浏览器行为完全相同。
+
+来源：[浏览器默认值补丁](rain-core/patches/xray/0044-default-browser-fingerprints.patch)、[Firefox 模板](rain-core/patches/xray/0043-tls-firefox160.patch)和[固定版本 uTLS 的配置映射](https://github.com/MetaCubeX/utls/blob/v1.9.0-alpha.1/u_common.go)。
 
 ## RainClash 替你做什么
 

@@ -1,0 +1,21 @@
+{
+  "description": "Open-source proxy client for Android, Windows, macOS and Linux. Patched mihomo core with VLESS REALITY, XHTTP and Xray compatibility verified in a reproducible lab.",
+  "homepage": "https://rainclash.pages.dev",
+  "topics": [
+    "rainclash",
+    "rain-core",
+    "mihomo",
+    "clash-meta",
+    "xray",
+    "vless",
+    "reality",
+    "xhttp",
+    "proxy-client",
+    "android",
+    "windows",
+    "macos",
+    "linux",
+    "flutter",
+    "open-source"
+  ]
+}

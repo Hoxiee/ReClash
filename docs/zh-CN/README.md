@@ -1,6 +1,10 @@
 # RainClash 文档
 
-面向与 RainClash 集成的订阅提供商，以及客户端自动路由语言 RCX 的技术参考。
+rain-core、Xray 兼容性与真实服务器实验室指南，以及 RCX 自动路由和订阅服务商集成参考。
+
+## 内核与兼容性
+
+[rain-core 支持什么及其验证方式](compatibility/README.md)：VLESS REALITY、XHTTP、Xray 与 sing-box 导入、真实服务器实验室及其限制。
 
 ## 机器可读来源
 
