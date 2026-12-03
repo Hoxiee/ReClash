@@ -51,6 +51,19 @@ void main() {
           '(flutter/flutter#195885, fixed in 3.50.1)',
     );
   });
+  test('the Nix SDK pin follows the release Flutter', () {
+    final workflow =
+        loadYaml(File('.github/workflows/build.yaml').readAsStringSync())
+            as YamlMap;
+    final pinned = (workflow['env'] as YamlMap)['FLUTTER_VERSION'] as String;
+    final nix = File('nix/flutter-official.nix').readAsStringSync();
+    final match = RegExp(
+      r'^  version = "([^"]+)";$',
+      multiLine: true,
+    ).firstMatch(nix);
+    expect(match?.group(1), pinned);
+  });
+
   test('maintenance runs the same Flutter as release builds', () {
     final build =
         loadYaml(File('.github/workflows/build.yaml').readAsStringSync())

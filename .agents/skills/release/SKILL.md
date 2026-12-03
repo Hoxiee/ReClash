@@ -30,6 +30,9 @@ Run this on `dev` with a clean tree, as a task of its own, never inside a featur
 5. Once the user asks for the publication: `tool/release.sh tag --push`. It refuses unless HEAD carries both committed
    files for the pubspec version, then tags and pushes the branch and the tag by name. CI renders the body from the
    tag and publishes it.
+6. Watch the tag run's `nix-pin` job. It hashes the published `.deb` assets, builds the Nix package and commits
+   `nix/release.nix` to the default branch. If it is red, the release is published but the Nix pin is stale: run
+   `dart run tool/nix_release.dart bump --version <tag>` and commit the result yourself.
 
 `prepare` can run again on the same untagged tag; it only advances the build number. To abandon a prepare, restore
 `pubspec.yaml` and delete the skeletons it created.
@@ -90,3 +93,4 @@ The update sheet reads the edited body on its next check; the Telegram post stay
 - Edit `CHANGELOG.md` by hand; it is generated from `release_notes/`.
 - Paste the digest, or let a summary highlight appear without a notes bullet behind it.
 - Commit, tag or push without the user asking for that step.
+- Hand-edit `nix/release.nix`; `tool/nix_release.dart` owns it.

@@ -8,6 +8,8 @@ on:
       - flake.nix
       - flake.lock
       - nix/**
+      - tool/nix_release.dart
+      - test/tool/nix_release_test.dart
       - .github/workflows/nix.yaml
       - .agents/nix.md
       - plugins/rust_api/rust/rust-toolchain.toml
@@ -16,6 +18,8 @@ on:
       - flake.nix
       - flake.lock
       - nix/**
+      - tool/nix_release.dart
+      - test/tool/nix_release_test.dart
       - .github/workflows/nix.yaml
       - .agents/nix.md
       - plugins/rust_api/rust/rust-toolchain.toml
@@ -45,9 +49,12 @@ jobs:
           for system in x86_64-linux aarch64-linux; do
             nix eval --raw --no-update-lock-file ".#devShells.$system.default.drvPath"
           done
+      - name: Build the application package
+        run: nix build --no-link --no-update-lock-file .#packages.x86_64-linux.default
       - name: Check Nix formatting and workflow syntax
         run: |
-          nix develop --no-update-lock-file --command nixfmt --check flake.nix
+          nix develop --no-update-lock-file --command nixfmt --check \
+            flake.nix nix/flutter-official.nix nix/package.nix nix/nixos-module.nix nix/release.nix
           nix develop --no-update-lock-file --command actionlint .github/workflows/nix.yaml
       - name: Inspect development SDKs
         run: |

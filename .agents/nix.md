@@ -4,7 +4,7 @@
 `nixosModules.default` for `x86_64-linux` and `aarch64-linux`. The x86_64 shell's
 Flutter SDK and the application package were built with Nix 2.20.6 against the
 committed lock; both architectures evaluate. CI checks evaluation on both
-architectures and runs the x86_64 shell.
+architectures, builds the x86_64 package and runs the x86_64 shell.
 
 ## Dev Shell
 
@@ -49,11 +49,15 @@ Dart is not stored in Git.
   CI uses. On aarch64 the Nixpkgs SDK previously failed
   `dart tool/prepare.dart` at `riverpod_generator` on a `dart:ui` type;
   that is not re-tested and is the main reason x86_64 moved to the
-  official tarball.
+  official tarball. `test/tool/flutter_pin_test.dart` fails when the Nix SDK
+  version drifts from `FLUTTER_VERSION`; the tarball hash remains the published
+  stable checksum and a wrong hash fails the Nix CI shell build.
 - The Nixpkgs input is pinned to an exact revision and `flake.lock` is
   committed; CI resolves nothing. Do not hand-write a lock or a content hash:
   the Flutter tarball hash is the published stable checksum and the package
-  hashes come from the release assets.
+  hashes come from the release assets. Updating `flake.lock` stays manual
+  (`nix flake update nixpkgs`) because the revision moves Flutter, GTK and the
+  toolchains; run the Nix workflow on the branch before merging it.
 - Go comes from `go_1_27` (1.27.4 at the pinned revision), satisfying `core/go.mod`.
   `GOTOOLCHAIN=local` prevents Go from silently downloading a different compiler.
 - Rust comes through Nixpkgs' Linux-patched `rustup`, not an unrelated Nixpkgs
@@ -85,8 +89,23 @@ and refuses a bundle that does not match.
 
 The Core must stay byte-identical to the release manifest, so the build asserts
 it; the Helper embeds the Core hash at build time and refuses to spawn a Core
-that differs. Never make the Core dynamic with patching. Bumping the release
-needs only `version`, the two `.deb` URLs and their `sha256` SRI hashes.
+that differs. Never make the Core dynamic with patching.
+
+The release pin lives in `nix/release.nix`: one version and one SRI hash per
+system, generated, never edited for a bump. The `nix-pin` job in `build.yaml`
+runs after a tag release is published, hashes the built `.deb` artifacts with
+`tool/nix_release.dart bump --version <tag> --dist dist`, builds the x86_64
+package from the published URL, rechecks both published assets with
+`tool/nix_release.dart check`, and commits the pin to the default branch. A
+failed pin job leaves the release published but the workflow red, so a release
+is not complete until that job is green. Manually:
+
+```bash
+dart run tool/nix_release.dart bump --version 0.1.0-pre.15
+dart run tool/nix_release.dart check --version 0.1.0-pre.15
+```
+
+Without `--dist` both commands download the assets from the release.
 
 Installing the package outside the module gives an unprivileged GUI only: the
 Helper refuses to run outside
@@ -142,6 +161,9 @@ nix build .#packages.x86_64-linux.default
 nix flake check --all-systems --no-build --no-update-lock-file
 nix eval --raw .#devShells.x86_64-linux.default.drvPath
 nix eval --raw .#devShells.aarch64-linux.default.drvPath
+dart run tool/nix_release.dart check --version 0.1.0-pre.15
+dart run tool/nix_release.dart bump --version 0.1.0-pre.15
+flutter test test/tool/nix_release_test.dart test/tool/flutter_pin_test.dart
 ```
 
 The built package's manifest carries the patched Helper hash and the released

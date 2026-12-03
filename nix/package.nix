@@ -4,16 +4,11 @@
 }:
 
 let
-  release =
+  release = import ./release.nix;
+  packageArch =
     {
-      x86_64-linux = {
-        url = "https://github.com/Hoxiee/ReClash/releases/download/v0.1.0-pre.15/ReClash-0.1.0-pre.15-linux-amd64.deb";
-        hash = "sha256-byRCLqnLW46MTYxebHlVBhG+t+theNLzVGSdHWE4jJo=";
-      };
-      aarch64-linux = {
-        url = "https://github.com/Hoxiee/ReClash/releases/download/v0.1.0-pre.15/ReClash-0.1.0-pre.15-linux-arm64.deb";
-        hash = "sha256-Var5uDGEYxZhYu/CaWFoEy2WigVru1b5LARDGz9qGuU=";
-      };
+      x86_64-linux = "amd64";
+      aarch64-linux = "arm64";
     }
     .${system} or (throw "reclash: unsupported system ${system}");
 
@@ -46,10 +41,11 @@ let
 in
 pkgs.stdenv.mkDerivation {
   pname = "reclash";
-  version = "0.1.0-pre.15";
+  inherit (release) version;
 
   src = pkgs.fetchurl {
-    inherit (release) url hash;
+    url = "https://github.com/Hoxiee/ReClash/releases/download/v${release.version}/ReClash-${release.version}-linux-${packageArch}.deb";
+    hash = release.hashes.${system};
     name = "reclash.deb";
   };
 
@@ -103,9 +99,6 @@ pkgs.stdenv.mkDerivation {
     homepage = "https://github.com/Hoxiee/ReClash";
     license = licenses.gpl3Plus;
     mainProgram = "ReClash";
-    platforms = [
-      "x86_64-linux"
-      "aarch64-linux"
-    ];
+    platforms = builtins.attrNames release.hashes;
   };
 }
