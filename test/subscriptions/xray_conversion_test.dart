@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/subscriptions/imports/config/xray_config.dart';
-import 'package:reclash/subscriptions/imports/subscription/subscription_links.dart';
+import 'package:rainclash/subscriptions/imports/config/xray_config.dart';
+import 'package:rainclash/subscriptions/imports/subscription/subscription_links.dart';
 import 'package:yaml/yaml.dart';
 
 final _realityKeys = [

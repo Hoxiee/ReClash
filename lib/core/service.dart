@@ -1,10 +1,10 @@
 import 'dart:async';
 
-import 'package:reclash/common/constant.dart';
-import 'package:reclash/common/path.dart';
-import 'package:reclash/common/system.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/core.dart';
+import 'package:rainclash/common/constant.dart';
+import 'package:rainclash/common/path.dart';
+import 'package:rainclash/common/system.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/core.dart';
 import 'package:flutter/foundation.dart';
 
 import 'desktop/helper_client.dart';

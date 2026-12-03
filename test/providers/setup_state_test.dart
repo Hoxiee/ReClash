@@ -1,9 +1,9 @@
 import 'package:drift/native.dart';
-import 'package:reclash/database/database.dart' as db;
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/database.dart';
-import 'package:reclash/providers/state.dart';
+import 'package:rainclash/database/database.dart' as db;
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/database.dart';
+import 'package:rainclash/providers/state.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

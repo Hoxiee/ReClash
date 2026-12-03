@@ -177,7 +177,7 @@ void main() {
             return BuildReport(
               inputs: [goFile],
               outputs: [
-                p.join(coreDir, 'ReClashCore'),
+                p.join(coreDir, 'RainClashCore'),
                 p.join(coreDir, 'manifest.json'),
               ],
               rebuilt: true,
@@ -252,7 +252,7 @@ void main() {
           built = true;
           throw StateError('unreachable');
         },
-        environment: const {'RECLASH_SKIP_BUILD': '1'},
+        environment: const {'RAINCLASH_SKIP_BUILD': '1'},
       );
       final output = BuildOutputBuilder();
 
@@ -270,7 +270,7 @@ void main() {
       final log = File(
         p.join(repository.path, '.dart_tool', 'setup_build_cache', 'hook.log'),
       ).readAsStringSync();
-      expect(log, contains('skipped: RECLASH_SKIP_BUILD=1'));
+      expect(log, contains('skipped: RAINCLASH_SKIP_BUILD=1'));
     });
 
     test('builds when the user-define holds any other value', () {

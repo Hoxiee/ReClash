@@ -1,6 +1,6 @@
-package com.reclash.updates
+package com.rainclash.updates
 
-import com.reclash.common.RunIntentArbiter
+import com.rainclash.common.RunIntentArbiter
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test

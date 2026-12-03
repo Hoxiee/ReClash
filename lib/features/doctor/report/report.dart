@@ -87,14 +87,14 @@ final reportIdPattern = RegExp(
 
 abstract final class ReportSchema {
   static const version = 1;
-  static const data = 'reclash.report@1';
-  static const manifest = 'reclash.report.manifest@1';
-  static const findings = 'reclash.report.findings@1';
-  static const path = 'reclash.report.path@1';
-  static const services = 'reclash.report.services@1';
-  static const environment = 'reclash.report.environment@1';
-  static const profile = 'reclash.report.profile@1';
-  static const history = 'reclash.report.history@1';
+  static const data = 'rainclash.report@1';
+  static const manifest = 'rainclash.report.manifest@1';
+  static const findings = 'rainclash.report.findings@1';
+  static const path = 'rainclash.report.path@1';
+  static const services = 'rainclash.report.services@1';
+  static const environment = 'rainclash.report.environment@1';
+  static const profile = 'rainclash.report.profile@1';
+  static const history = 'rainclash.report.history@1';
 }
 
 /// Plain JSON-able data, so it crosses into the redaction isolate and the

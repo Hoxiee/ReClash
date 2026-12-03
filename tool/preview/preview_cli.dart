@@ -15,7 +15,7 @@ A scenario is a Dart file defining top-level functions:
   Future<void> previewSetUp()                       optional, runs before each image
   Future<void> previewAct(WidgetTester tester)      optional taps and scrolls
 
-It imports package:reclash/..., package:flutter_test/flutter_test.dart,
+It imports package:rainclash/..., package:flutter_test/flutter_test.dart,
 package:flutter_riverpod/misc.dart for Override and, by relative path or file
 URI, helpers under test/helpers/. Each image gets a fresh ProviderContainer as
 globalState.container with viewSizeProvider, theme mode and locale set, and
@@ -233,7 +233,7 @@ List<String> compactFailure(String log) {
     (line) => line.startsWith('The following ') && line.contains(' was thrown'),
   );
   if (thrown >= 0) {
-    final frame = RegExp(r'\(((?:file://|package:reclash/)[^)]+:\d+:\d+)\)');
+    final frame = RegExp(r'\(((?:file://|package:rainclash/)[^)]+:\d+:\d+)\)');
     final message = lines
         .skip(thrown + 1)
         .takeWhile((line) => line.trim().isNotEmpty && !line.startsWith('#'))

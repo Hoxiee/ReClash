@@ -1,11 +1,11 @@
 import 'dart:async';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:reclash/manager/connectivity_manager.dart';
-import 'package:reclash/providers/app.dart';
-import 'package:reclash/providers/config.dart';
-import 'package:reclash/providers/on_demand.dart';
-import 'package:reclash/state.dart';
+import 'package:rainclash/manager/connectivity_manager.dart';
+import 'package:rainclash/providers/app.dart';
+import 'package:rainclash/providers/config.dart';
+import 'package:rainclash/providers/on_demand.dart';
+import 'package:rainclash/state.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

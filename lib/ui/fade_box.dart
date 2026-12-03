@@ -1,6 +1,6 @@
 import 'package:animations/animations.dart';
-import 'package:reclash/ui/context.dart';
-import 'package:reclash/ui/metrics.dart';
+import 'package:rainclash/ui/context.dart';
+import 'package:rainclash/ui/metrics.dart';
 import 'package:material_ui/material_ui.dart';
 
 class FadeBox extends StatelessWidget {

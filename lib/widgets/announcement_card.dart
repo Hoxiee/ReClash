@@ -4,15 +4,15 @@ import 'dart:ui' show lerpDouble;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/subscriptions/metadata/hints.dart';
-import 'package:reclash/views/dashboard/layout.dart';
-import 'package:reclash/views/dashboard/style.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/ui.dart';
-import 'package:reclash/views/dashboard/widgets/card.dart';
-import 'package:reclash/widgets/announcement_card_view.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/subscriptions/metadata/hints.dart';
+import 'package:rainclash/views/dashboard/layout.dart';
+import 'package:rainclash/views/dashboard/style.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/ui.dart';
+import 'package:rainclash/views/dashboard/widgets/card.dart';
+import 'package:rainclash/widgets/announcement_card_view.dart';
 
 class AnnouncementCard extends ConsumerWidget {
   const AnnouncementCard({super.key, this.expandable = false});

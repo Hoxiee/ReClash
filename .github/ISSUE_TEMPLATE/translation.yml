@@ -1,13 +1,13 @@
 name: Translation fix / Исправление перевода
-description: Suggest a better wording for a ReClash translation / Предложить улучшение перевода ReClash
+description: Suggest a better wording for a RainClash translation / Предложить улучшение перевода RainClash
 title: '[Translation] '
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for helping improve ReClash translations. Submit one phrase per issue and search existing issues first to avoid duplicates.
+        Thanks for helping improve RainClash translations. Submit one phrase per issue and search existing issues first to avoid duplicates.
 
-        Спасибо за помощь с переводом ReClash. Предлагайте одну фразу в одном обращении и сначала поищите похожие issues.
+        Спасибо за помощь с переводом RainClash. Предлагайте одну фразу в одном обращении и сначала поищите похожие issues.
 
   - type: dropdown
     id: language

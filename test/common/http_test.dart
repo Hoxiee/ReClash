@@ -1,11 +1,11 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:reclash/common/constant.dart';
-import 'package:reclash/common/http.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/app.dart';
-import 'package:reclash/providers/config.dart';
+import 'package:rainclash/common/constant.dart';
+import 'package:rainclash/common/http.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/app.dart';
+import 'package:rainclash/providers/config.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:riverpod/riverpod.dart';
 
@@ -61,7 +61,7 @@ void main() {
     final container = buildContainer();
 
     expect(
-      ReClashHttpOverrides.findProxyFor(
+      RainClashHttpOverrides.findProxyFor(
         container,
         Uri.parse('http://$localhost:9090/ui'),
       ),
@@ -73,7 +73,7 @@ void main() {
     final container = buildContainer(mixedPort: 7891);
 
     expect(
-      ReClashHttpOverrides.findProxyFor(container, remote),
+      RainClashHttpOverrides.findProxyFor(container, remote),
       'PROXY localhost:7891',
     );
   });
@@ -90,7 +90,7 @@ void main() {
         );
 
     expect(
-      ReClashHttpOverrides.findProxyFor(container, remote),
+      RainClashHttpOverrides.findProxyFor(container, remote),
       'PROXY user:pass@localhost:7890',
     );
 
@@ -102,7 +102,7 @@ void main() {
           ),
         );
     expect(
-      ReClashHttpOverrides.findProxyFor(container, remote),
+      RainClashHttpOverrides.findProxyFor(container, remote),
       'PROXY localhost:7890',
     );
   });
@@ -110,7 +110,7 @@ void main() {
   test('bypasses the proxy when the core is not running', () {
     final container = buildContainer(running: false);
 
-    expect(ReClashHttpOverrides.findProxyFor(container, remote), 'DIRECT');
+    expect(RainClashHttpOverrides.findProxyFor(container, remote), 'DIRECT');
   });
 
   test('bypasses the proxy on an excluded SSID', () {
@@ -119,7 +119,7 @@ void main() {
       excludeSSIDs: const ['Office Wi-Fi'],
     );
 
-    expect(ReClashHttpOverrides.findProxyFor(container, remote), 'DIRECT');
+    expect(RainClashHttpOverrides.findProxyFor(container, remote), 'DIRECT');
   });
 
   test('keeps proxying when the current SSID is not excluded', () {
@@ -129,7 +129,7 @@ void main() {
     );
 
     expect(
-      ReClashHttpOverrides.findProxyFor(container, remote),
+      RainClashHttpOverrides.findProxyFor(container, remote),
       'PROXY localhost:7890',
     );
   });
@@ -138,7 +138,7 @@ void main() {
     final container = buildContainer();
 
     expect(
-      ReClashHttpOverrides.allowBadCertificate(
+      RainClashHttpOverrides.allowBadCertificate(
         container,
         _FakeCertificate(),
         'example.com',
@@ -152,7 +152,7 @@ void main() {
     final container = buildContainer(checkCertificate: false);
 
     expect(
-      ReClashHttpOverrides.allowBadCertificate(
+      RainClashHttpOverrides.allowBadCertificate(
         container,
         _FakeCertificate(),
         'example.com',

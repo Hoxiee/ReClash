@@ -3,7 +3,7 @@ import 'dart:io';
 import 'import_policy.dart';
 
 enum SubscriptionClientPreset {
-  reclash,
+  rainclash,
   auto,
   flClashX,
   clashMeta,
@@ -16,7 +16,7 @@ enum SubscriptionClientPreset {
 }
 
 const subscriptionClientPresetOrder = [
-  SubscriptionClientPreset.reclash,
+  SubscriptionClientPreset.rainclash,
   SubscriptionClientPreset.flClashX,
   SubscriptionClientPreset.clashMeta,
   SubscriptionClientPreset.clash,
@@ -37,7 +37,7 @@ Map<String, String> subscriptionClientRequestHeaders(
   final headers = <String, String>{
     'User-Agent': switch (preset) {
       SubscriptionClientPreset.auto => defaultUserAgent,
-      SubscriptionClientPreset.reclash => defaultUserAgent,
+      SubscriptionClientPreset.rainclash => defaultUserAgent,
       SubscriptionClientPreset.flClashX =>
         'FlClash X/v0.4.2 core/v1.19.28 Platform/$os',
       SubscriptionClientPreset.clashMeta => 'ClashMetaForAndroid/2.11.36.Meta',
@@ -99,14 +99,14 @@ String _validatedCustomSubscriptionUserAgent(String value) {
 
 class SubscriptionClientSettings {
   const SubscriptionClientSettings({
-    this.preset = SubscriptionClientPreset.reclash,
+    this.preset = SubscriptionClientPreset.rainclash,
     this.customUserAgent = '',
     this.importPolicy = const SubscriptionImportPolicy(),
     this.sendDeviceIdentity,
   });
 
   const SubscriptionClientSettings.forNewProfile()
-    : preset = SubscriptionClientPreset.reclash,
+    : preset = SubscriptionClientPreset.rainclash,
       customUserAgent = '',
       importPolicy = const SubscriptionImportPolicy(),
       sendDeviceIdentity = null;

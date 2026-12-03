@@ -1,11 +1,11 @@
 #!/bin/bash
 set -euo pipefail
 
-output="$DERIVED_FILE_DIR/ReClashHelperMetadata"
+output="$DERIVED_FILE_DIR/RainClashHelperMetadata"
 mkdir -p "$output"
 version="$(sed -n 's/^version: \([^ ]*\).*/\1/p' "$SRCROOT/../pubspec.yaml")"
 version="${version/+/.}"
-app_id="$RECLASH_APP_IDENTIFIER"
+app_id="$RAINCLASH_APP_IDENTIFIER"
 helper_id="$app_id.helper"
 team="${DEVELOPMENT_TEAM:-}"
 if [[ -n "$team" && ! "$team" =~ ^[A-Z0-9]{10}$ ]]; then
@@ -25,12 +25,12 @@ cat > "$output/info.plist" <<PLIST
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
 <key>CFBundleIdentifier</key><string>$helper_id</string>
-<key>CFBundleName</key><string>ReClash Privileged Helper</string>
+<key>CFBundleName</key><string>RainClash Privileged Helper</string>
 <key>CFBundleExecutable</key><string>$helper_id</string>
 <key>CFBundleVersion</key><string>$version</string>
 <key>CFBundleShortVersionString</key><string>$version</string>
-<key>ReClashAppIdentifier</key><string>$app_id</string>
-<key>ReClashCoreRequirement</key><string>$core_requirement</string>
+<key>RainClashAppIdentifier</key><string>$app_id</string>
+<key>RainClashCoreRequirement</key><string>$core_requirement</string>
 <key>SMAuthorizedClients</key><array><string>$app_requirement</string></array>
 </dict></plist>
 PLIST

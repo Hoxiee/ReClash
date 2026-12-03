@@ -1,9 +1,9 @@
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/providers/app.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/ui/ui.dart';
-import 'package:reclash/views/about.dart';
-import 'package:reclash/views/donate.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/providers/app.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/ui/ui.dart';
+import 'package:rainclash/views/about.dart';
+import 'package:rainclash/views/donate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -50,8 +50,8 @@ Future<void> _pumpAbout(
 void main() {
   setUp(() {
     globalState.packageInfo = PackageInfo(
-      appName: 'ReClash',
-      packageName: 'com.reclash',
+      appName: 'RainClash',
+      packageName: 'com.rainclash',
       version: '0.0.0',
       buildNumber: '1',
     );

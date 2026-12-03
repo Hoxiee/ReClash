@@ -1,7 +1,7 @@
-import 'package:reclash/common/tray.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/common/tray.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/models/models.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';

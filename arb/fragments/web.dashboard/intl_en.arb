@@ -11,7 +11,7 @@
   "webDashboardAccessTip": "Access is local and protected by a secret. Opening a dashboard does not change your saved external controller settings.",
   "webDashboardNoAccess": "No dashboard session",
   "webDashboardEmbeddedAccess": "Access ends when the dashboard closes",
-  "webDashboardBrowserAccess": "Browser access stays active until you end it or quit ReClash",
+  "webDashboardBrowserAccess": "Browser access stays active until you end it or quit RainClash",
   "webDashboardEndAccess": "End dashboard access",
   "webDashboardAccessEnded": "Dashboard access ended",
   "webDashboardDownloading": "Downloading dashboard",

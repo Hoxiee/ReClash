@@ -1,5 +1,5 @@
-import 'package:reclash/common/common.dart';
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/models/models.dart';
 
 import 'cause.dart';
 import 'kernel.dart';

@@ -1,4 +1,4 @@
-import 'package:reclash/state.dart';
+import 'package:rainclash/state.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

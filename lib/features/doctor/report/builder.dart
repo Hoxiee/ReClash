@@ -2,7 +2,7 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:path/path.dart' as p;
-import 'package:reclash/common/path.dart';
+import 'package:rainclash/common/path.dart';
 import 'package:riverpod/riverpod.dart';
 
 import 'archive.dart';
@@ -90,7 +90,7 @@ final class ReportBuilder {
       final cutoff = _now().subtract(_staleArchive);
       await for (final entity in dir.list()) {
         if (entity is File &&
-            p.basename(entity.path).startsWith('reclash-report-') &&
+            p.basename(entity.path).startsWith('rainclash-report-') &&
             (await entity.lastModified()).isBefore(cutoff)) {
           await entity.delete();
         }
@@ -106,6 +106,6 @@ final reportBuilderProvider = Provider<ReportBuilder>(
     collector: ReportCollector(RefReportSources(ref)),
     registry: ref.read(fileReportRegistryProvider),
     directory: () async =>
-        Directory(p.join(await appPath.tempPath, 'reclash-reports')),
+        Directory(p.join(await appPath.tempPath, 'rainclash-reports')),
   ),
 );

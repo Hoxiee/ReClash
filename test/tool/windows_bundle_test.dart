@@ -131,12 +131,12 @@ Map<String, Uint8List> _bundle({bool delay = false, Uint8List? service}) {
       service ?? _pe(imports: [const PeImport('kernel32.dll', name: 'Sleep')]);
   final imports = [const PeImport('MSVCP140.dll', name: 'run')];
   return {
-    'ReClash.exe': _pe(
+    'RainClash.exe': _pe(
       imports: delay ? [] : imports,
       delayImports: delay ? imports : [],
     ),
-    'ReClashCore.exe': core,
-    'ReClashService.exe': serviceImage,
+    'RainClashCore.exe': core,
+    'RainClashService.exe': serviceImage,
     'rust_api.dll': _pe(),
     'sqlite3.dll': _pe(),
     'flutter_windows.dll': _pe(),
@@ -180,7 +180,7 @@ void main() {
       _bundle(),
     ).validate(machine: windowsMachineAmd64);
     expect(report.nativeFiles, 7);
-    expect(report.unsigned, contains('reclash.exe'));
+    expect(report.unsigned, contains('rainclash.exe'));
   });
 
   test(
@@ -227,7 +227,7 @@ void main() {
 
   test('requires correct Core manifest and assets', () {
     final files = _bundle();
-    files['ReClashCore.exe'] = _pe(machine: windowsMachineArm64);
+    files['RainClashCore.exe'] = _pe(machine: windowsMachineArm64);
     expect(() => validate(files), throwsFormatException);
     final missing = _bundle()..remove('data/app.so');
     expect(() => validate(missing), throwsFormatException);
@@ -243,17 +243,17 @@ void main() {
     },
   );
 
-  test('requires the service its manifest attests with protocol 10', () {
-    final missing = _bundle()..remove('ReClashService.exe');
+  test('requires the service its manifest attests with protocol 11', () {
+    final missing = _bundle()..remove('RainClashService.exe');
     expect(() => validate(missing), throwsFormatException);
     final files = _bundle();
-    final core = files['ReClashCore.exe']!;
+    final core = files['RainClashCore.exe']!;
     files['manifest.json'] = _manifest(core, _pe());
     expect(() => validate(files), throwsFormatException);
     files['manifest.json'] = _manifest(
       core,
-      files['ReClashService.exe']!,
-      protocol: '9',
+      files['RainClashService.exe']!,
+      protocol: '10',
     );
     expect(() => validate(files), throwsFormatException);
     final arm = _pe(machine: windowsMachineArm64);
@@ -265,12 +265,12 @@ void main() {
     final service = _pe(imports: [const PeImport('MSVCP140.dll', name: 'run')]);
     expect(() => validate(_bundle(service: service)), throwsFormatException);
     final files = _bundle();
-    files['ReClashCore.exe'] = _pe(
+    files['RainClashCore.exe'] = _pe(
       delayImports: [const PeImport('msvcp140.dll', name: 'run')],
     );
     files['manifest.json'] = _manifest(
-      files['ReClashCore.exe']!,
-      files['ReClashService.exe']!,
+      files['RainClashCore.exe']!,
+      files['RainClashService.exe']!,
     );
     expect(() => validate(files), throwsFormatException);
   });
@@ -278,7 +278,7 @@ void main() {
   test('rejects helper in any subdirectory and unsigned required payload', () {
     final files = _bundle();
     expect(() => validate(files, signed: true), throwsFormatException);
-    files['nested/ReClashHelperService.exe'] = _pe();
+    files['nested/RainClashHelperService.exe'] = _pe();
     expect(() => validate(files), throwsFormatException);
   });
 

@@ -30,7 +30,7 @@ part 'code_area/renderer_highlights.dart';
 const int kExactWrappedHeightThreshold = 512;
 const int kWrappedHeightSampleSize = 64;
 
-/// ReClash's code editor, with syntax highlighting, code folding, a line
+/// RainClash's code editor, with syntax highlighting, code folding, a line
 /// number gutter, auto-indentation, bracket pairing, undo/redo, word
 /// completion and search.
 class CodeForge extends StatefulWidget {

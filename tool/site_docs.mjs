@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict'
-import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -9,8 +8,6 @@ export const siteSources = [
   ['provider-config.schema.json', 'public/schemas/provider-config.schema.json'],
   ['rcx-profile.schema.json', 'public/schemas/rcx-profile.schema.json'],
 ]
-
-const hash = bytes => createHash('sha256').update(bytes).digest('hex')
 
 function markdownFiles(directory, prefix = '') {
   return readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
@@ -22,10 +19,10 @@ function markdownFiles(directory, prefix = '') {
 }
 
 export function synchronizeSite(root, { write = false } = {}) {
-  const site = resolve(root, '../reclash-site')
+  const site = resolve(root, '../rainclash-site')
   const sitePackage = join(site, 'package.json')
-  assert.ok(existsSync(sitePackage), 'Clone Hoxiee/reclash-site beside ReClash at ../reclash-site')
-  assert.equal(JSON.parse(readFileSync(sitePackage, 'utf8')).name, 'reclash-site', 'The sibling website must be the reclash-site repository')
+  assert.ok(existsSync(sitePackage), 'Clone Hoxiee/rainclash-site beside RainClash at ../rainclash-site')
+  assert.equal(JSON.parse(readFileSync(sitePackage, 'utf8')).name, 'rainclash-site', 'The sibling website must be the rainclash-site repository')
   const failures = []
   for (const [source, target] of siteSources) {
     const bytes = readFileSync(join(root, source))
@@ -35,25 +32,28 @@ export function synchronizeSite(root, { write = false } = {}) {
       mkdirSync(dirname(destination), { recursive: true })
       writeFileSync(destination, bytes)
     } else {
-      failures.push(`${source} differs from ../reclash-site/${target}; run node tool/site_docs.mjs --sync`)
+      failures.push(`${source} differs from ../rainclash-site/${target}; run node tool/site_docs.mjs --sync`)
     }
   }
 
   const content = join(site, 'content/docs')
-  const sync = `after committing the source, run npm --prefix ../reclash-site run docs:sync -- "${root}"`
+  const sync = `after committing the source, run npm --prefix ../rainclash-site run docs:sync -- "${root}"`
   const manifest = readFileSync(join(root, 'docs/manifest.json'))
   const snapshotManifest = join(content, 'manifest.json')
   if (!existsSync(snapshotManifest) || !readFileSync(snapshotManifest).equals(manifest)) failures.push(`docs/manifest.json is stale; ${sync}`)
   const languages = Object.entries(JSON.parse(manifest).languages).filter(([, state]) => state.published).map(([language]) => language)
   const catalogue = JSON.parse(readFileSync(join(content, 'catalogue.json'), 'utf8'))
-  assert.equal(catalogue.source.repository, 'https://github.com/Hoxiee/ReClash')
+  assert.equal(catalogue.source.repository, 'https://github.com/Hoxiee/RainClash')
   assert.match(catalogue.source.commit, /^[a-f0-9]{40}$/)
+  assert.ok(Array.isArray(catalogue.pages), 'Website catalogue has no page inventory; synchronize the website documentation')
+  const pageFiles = [...new Set(catalogue.pages.map(page => page.file))].sort()
   const files = languages.flatMap(language => markdownFiles(join(root, 'docs', language)).map(file => `${language}/${file}`)).sort()
-  assert.deepEqual(Object.keys(catalogue.files).sort(), files, 'Documentation inventory changed; synchronize the website documentation')
+  const catalogueFiles = languages.flatMap(language => pageFiles.map(file => `${language}/${file}`)).sort()
+  assert.deepEqual(catalogueFiles, files, 'Documentation inventory changed; synchronize the website documentation')
   for (const file of files) {
     const source = join(root, 'docs', ...file.split('/'))
     const destination = join(content, ...file.split('/'))
-    if (!existsSync(destination) || hash(readFileSync(source)) !== catalogue.files[file] || hash(readFileSync(destination)) !== catalogue.files[file]) {
+    if (!existsSync(destination) || !readFileSync(destination).equals(readFileSync(source))) {
       failures.push(`docs/${file} is stale; ${sync}`)
     }
   }

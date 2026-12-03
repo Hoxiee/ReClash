@@ -2,9 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/subscriptions/metadata/metadata.dart';
-import 'package:reclash/subscriptions/page_preview.dart';
-import 'package:reclash/subscriptions/transport/transport.dart';
+import 'package:rainclash/subscriptions/metadata/metadata.dart';
+import 'package:rainclash/subscriptions/page_preview.dart';
+import 'package:rainclash/subscriptions/transport/transport.dart';
 
 void main() {
   test('Remnawave page exposes account data without importing links', () {
@@ -188,17 +188,17 @@ void main() {
   test('provider API discovery is explicit, unique and same-origin', () {
     final base = Uri.parse('https://panel.test/sub/token');
     for (final link in [
-      '<link rel="reclash-preview" href="https://other.test/api">',
-      '<link rel="reclash-preview" href="javascript:alert(1)">',
-      '<link rel="reclash-preview" href="/sub/token">',
-      '<link rel="reclash-preview" href="/api#fragment">',
-      '<link rel="reclash-preview" href="/a"><link rel="reclash-preview" href="/b">',
+      '<link rel="rainclash-preview" href="https://other.test/api">',
+      '<link rel="rainclash-preview" href="javascript:alert(1)">',
+      '<link rel="rainclash-preview" href="/sub/token">',
+      '<link rel="rainclash-preview" href="/api#fragment">',
+      '<link rel="rainclash-preview" href="/a"><link rel="rainclash-preview" href="/b">',
     ]) {
       expect(parseSubscriptionPage(link, baseUri: base).apiUri, isNull);
     }
     expect(
       parseSubscriptionPage(
-        '<link rel="reclash-preview" href="/api">',
+        '<link rel="rainclash-preview" href="/api">',
         baseUri: base,
       ).apiUri,
       Uri.parse('https://panel.test/api'),
@@ -280,7 +280,7 @@ void main() {
             );
             request.response.write(
               '<title>Generic</title><div id="sbpg" data-panel="$panel"></div>'
-              '<link rel="reclash-preview" href="/preview">',
+              '<link rel="rainclash-preview" href="/preview">',
             );
           case '/assets/.app-config-v2.json':
             expect(request.headers.value('cookie'), 'session=page.jwt.token');

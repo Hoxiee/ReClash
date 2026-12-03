@@ -14,7 +14,7 @@ const _fixture = {
   'lib/common/other.dart': 'const otherValue = 1;',
   'lib/common/common.dart': "export 'leaf.dart';\nexport 'other.dart';",
   'lib/models/model.dart': '''
-import 'package:reclash/common/common.dart';
+import 'package:rainclash/common/common.dart';
 
 part 'generated/model.g.dart';
 
@@ -36,37 +36,37 @@ final modelProvider = Model();
 ''',
   'lib/models/models.dart': "export 'model.dart';",
   'test/helpers/app.dart': '''
-import 'package:reclash/common/common.dart';
+import 'package:rainclash/common/common.dart';
 
 final appValue = otherValue;
 ''',
   'test/leaf_test.dart': '''
-import 'package:reclash/common/common.dart';
+import 'package:rainclash/common/common.dart';
 
 void main() => leafHelper();
 ''',
   'test/other_test.dart': '''
-import 'package:reclash/common/common.dart';
+import 'package:rainclash/common/common.dart';
 
 void main() => otherValue;
 ''',
   'test/model_test.dart': '''
-import 'package:reclash/models/model.dart';
+import 'package:rainclash/models/model.dart';
 
 void main() => unrelated;
 ''',
   'test/provider_test.dart': '''
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/models/models.dart';
 
 void main() => modelProvider;
 ''',
   'test/shout_test.dart': '''
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/models/models.dart';
 
 void main() => '\${value.shout}';
 ''',
   'test/unrelated_test.dart': '''
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/models/models.dart';
 
 // modelProvider is only named in this comment.
 void main() => unrelated;

@@ -1,14 +1,14 @@
 import 'dart:io';
 
-import 'package:reclash/common/app_localizations.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/pages/error.dart';
+import 'package:rainclash/common/app_localizations.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/pages/error.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-final _stack = StackTrace.fromString('#0 boot (package:reclash/main.dart:1)');
+final _stack = StackTrace.fromString('#0 boot (package:rainclash/main.dart:1)');
 
 Widget _screen({
   ThemeData? theme,

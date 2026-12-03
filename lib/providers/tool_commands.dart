@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/tools.dart';
-import 'package:reclash/providers/providers.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/tools.dart';
+import 'package:rainclash/providers/providers.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'generated/tool_commands.g.dart';

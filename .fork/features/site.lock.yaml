@@ -14,7 +14,7 @@ must:
   core-dns-exempt: Only the Helper's own cgroup, which holds the core, resolves off the TUN past the DNS filter.
   core-only-warning: Entries the host cannot mirror are reported as core-only rather than silently dropped.
   untouched: Traffic that matches no lock is neither routed nor filtered differently, except that a domain lock over a profile without a sniffer turns sniffing on, so the profile's own domain rules also see sniffed names, and on Android an enabled lock turns VPN bypass off for every app.
-  host-visible: On Linux and Windows the page shows what the Helper enforces, its problem and its live rules, and warns that the lock outlives ReClash until every lock is off or the Helper is removed.
+  host-visible: On Linux and Windows the page shows what the Helper enforces, its problem and its live rules, and warns that the lock outlives RainClash until every lock is off or the Helper is removed.
   android-vpn: On Android an enabled lock turns VPN bypass off and routes the locked prefixes and fake-ip ranges into the TUN past a partial route list; Flutter computes the options, the service only applies them, and a running VPN changes them only through the restart notice.
 watch:
   - core/group_lock.go

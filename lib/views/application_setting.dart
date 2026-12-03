@@ -1,19 +1,19 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/common/regional/region_labels.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/models/tool_route.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/widgets/widgets.dart';
-import 'package:reclash/widgets/update_sheet.dart';
-import 'package:reclash/widgets/settings/setting_spec.dart';
-import 'package:reclash/views/config/on_demand.dart';
-import 'package:reclash/views/region.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/common/regional/region_labels.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/models/tool_route.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/widgets/widgets.dart';
+import 'package:rainclash/widgets/update_sheet.dart';
+import 'package:rainclash/widgets/settings/setting_spec.dart';
+import 'package:rainclash/views/config/on_demand.dart';
+import 'package:rainclash/views/region.dart';
 import 'application_notification.dart';
-import 'package:reclash/widgets/settings/setting_target.dart';
+import 'package:rainclash/widgets/settings/setting_target.dart';
 
 class ApplicationSettings {
   static final all = <SettingSpec>[

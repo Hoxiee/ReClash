@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/ui.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/ui.dart';
 
 /// Explains once per installed build that a pre-release runs ahead of stable.
 class PreReleaseNoticeDialog extends StatelessWidget {

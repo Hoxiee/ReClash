@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:reclash/common/proxy.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/providers/providers.dart';
+import 'package:rainclash/common/proxy.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/providers/providers.dart';
 import 'package:riverpod/riverpod.dart';
 
 import '../kernel.dart';
@@ -51,13 +51,13 @@ const scanDebounce = Duration(milliseconds: 500);
 const _dnsRetryTimeout = Duration(seconds: 2);
 
 /// Exact by Core pid when both pids are known; otherwise our Core runs as
-/// `ReClashCore`, and a hidden name counts as ours only while connected.
+/// `RainClashCore`, and a hidden name counts as ours only while connected.
 bool _isOurs(PortOwner owner, ScanInputs inputs) {
   if (owner.pid != null && inputs.corePid != null) {
     return owner.pid == inputs.corePid;
   }
   final name = owner.name.toLowerCase();
-  if (name.isNotEmpty) return name.startsWith('reclashcore');
+  if (name.isNotEmpty) return name.startsWith('rainclashcore');
   return inputs.coreConnected;
 }
 

@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-const releaseSummaryMarker = '<!-- reclash:update:json';
+const releaseSummaryMarker = '<!-- rainclash:update:json';
 const _summaryLimit = 65536;
 const _platforms = {'android', 'windows', 'macos', 'linux'};
 const _kinds = {'wallpaper', 'link', 'dashboard', 'shield', 'speed', 'update'};

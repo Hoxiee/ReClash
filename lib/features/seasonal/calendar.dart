@@ -1,6 +1,6 @@
-import 'package:reclash/subscriptions/metadata/provider_seasonal.dart';
+import 'package:rainclash/subscriptions/metadata/provider_seasonal.dart';
 
-export 'package:reclash/subscriptions/metadata/provider_seasonal.dart';
+export 'package:rainclash/subscriptions/metadata/provider_seasonal.dart';
 
 /// The app's own calendar, read against the device's local date. Later
 /// entries override earlier ones of the same kind.

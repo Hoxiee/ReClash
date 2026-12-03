@@ -3,11 +3,11 @@ import 'dart:typed_data';
 
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/features/doctor/environment/domains.dart';
-import 'package:reclash/features/doctor/environment/reader.dart';
-import 'package:reclash/features/doctor/environment/scanner.dart';
-import 'package:reclash/features/doctor/kernel.dart';
-import 'package:reclash/features/doctor/snapshot.dart';
+import 'package:rainclash/features/doctor/environment/domains.dart';
+import 'package:rainclash/features/doctor/environment/reader.dart';
+import 'package:rainclash/features/doctor/environment/scanner.dart';
+import 'package:rainclash/features/doctor/kernel.dart';
+import 'package:rainclash/features/doctor/snapshot.dart';
 
 class _Sink implements FactSink {
   final values = <String, Object?>{};
@@ -239,10 +239,10 @@ void main() {
       );
     });
 
-    test('a different pid is foreign even when named ReClashCore', () {
+    test('a different pid is foreign even when named RainClashCore', () {
       expect(
         oursFor(
-          const PortOwner(pid: 43, name: 'ReClashCore'),
+          const PortOwner(pid: 43, name: 'RainClashCore'),
           const ScanInputs(mixedPort: 7890, corePid: 42),
         ),
         isFalse,
@@ -252,7 +252,7 @@ void main() {
     test('without a Core pid the name decides', () {
       const inputs = ScanInputs(mixedPort: 7890);
       expect(
-        oursFor(const PortOwner(pid: 43, name: 'ReClashCore'), inputs),
+        oursFor(const PortOwner(pid: 43, name: 'RainClashCore'), inputs),
         isTrue,
       );
       expect(oursFor(const PortOwner(pid: 43, name: 'nginx'), inputs), isFalse);

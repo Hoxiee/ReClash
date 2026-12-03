@@ -1,10 +1,10 @@
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/subscriptions/metadata/hints.dart';
-import 'package:reclash/widgets/announcement_card.dart';
-import 'package:reclash/views/dashboard/dashboard.dart';
-import 'package:reclash/views/dashboard/widgets/traffic.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/subscriptions/metadata/hints.dart';
+import 'package:rainclash/widgets/announcement_card.dart';
+import 'package:rainclash/views/dashboard/dashboard.dart';
+import 'package:rainclash/views/dashboard/widgets/traffic.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';

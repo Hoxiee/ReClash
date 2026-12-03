@@ -1,8 +1,8 @@
 import 'dart:io';
 
-import 'package:reclash/common/common.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/ui/list.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/ui/list.dart';
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

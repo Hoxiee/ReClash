@@ -3,9 +3,9 @@ import 'dart:io';
 
 import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/features/doctor/report/archive.dart';
-import 'package:reclash/features/doctor/report/redact.dart';
-import 'package:reclash/features/doctor/report/report.dart';
+import 'package:rainclash/features/doctor/report/archive.dart';
+import 'package:rainclash/features/doctor/report/redact.dart';
+import 'package:rainclash/features/doctor/report/report.dart';
 
 const _salt = [1, 2, 3, 4];
 const _subscription =

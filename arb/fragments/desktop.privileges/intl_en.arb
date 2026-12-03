@@ -6,9 +6,9 @@
   "desktopAuthorizationDenied": "Authorization was not granted. TUN has not started.",
   "desktopAuthorizationAgentUnavailable": "No graphical authorization agent is available. Start one for this desktop session and try again.",
   "desktopHelperUnavailable": "The TUN Helper is unavailable. Check the installed package and service, then try again.",
-  "desktopHelperApprovalRequired": "Allow the ReClash Helper in System Settings → General → Login Items & Extensions, then try again.",
-  "desktopSigningRequired": "TUN requires a correctly signed ReClash app and Helper. An unsigned or ad-hoc build cannot be authorized.",
-  "desktopBundleInvalid": "The Core or Helper failed integrity verification. Reinstall a complete ReClash package.",
+  "desktopHelperApprovalRequired": "Allow the RainClash Helper in System Settings → General → Login Items & Extensions, then try again.",
+  "desktopSigningRequired": "TUN requires a correctly signed RainClash app and Helper. An unsigned or ad-hoc build cannot be authorized.",
+  "desktopBundleInvalid": "The Core or Helper failed integrity verification. Reinstall a complete RainClash package.",
   "desktopLaunchPending": "The previous authorization or Core shutdown is still pending. Wait for it to finish before trying again.",
   "desktopAuthorizationTimeout": "Authorization timed out. Try again from the connection button.",
   "desktopBootstrapFailed": "The authorized Core could not complete a verified startup. Check the package and system logs.",
@@ -33,23 +33,23 @@
   "@tunSetupUnavailableTitle": {
     "description": "Title of the alert shown when TUN cannot start"
   },
-  "tunSetupLinuxInstall": "To route all system traffic through ReClash, TUN needs a system helper: a systemd service that starts the core with network permissions only.",
+  "tunSetupLinuxInstall": "To route all system traffic through RainClash, TUN needs a system helper: a systemd service that starts the core with network permissions only.",
   "@tunSetupLinuxInstall": {
     "description": "Body of the install alert on Linux: explains the systemd helper service"
   },
-  "tunSetupLinuxUpdate": "ReClash has been updated, and the TUN helper needs to update with it to keep working.",
+  "tunSetupLinuxUpdate": "RainClash has been updated, and the TUN helper needs to update with it to keep working.",
   "@tunSetupLinuxUpdate": {
-    "description": "Body of the update alert on Linux: the helper must update together with ReClash"
+    "description": "Body of the update alert on Linux: the helper must update together with RainClash"
   },
-  "tunSetupWindowsInstall": "To route all system traffic through ReClash, TUN needs ReClash Service, a Windows service that runs the core with the rights the network adapter requires.",
+  "tunSetupWindowsInstall": "To route all system traffic through RainClash, TUN needs RainClash Service, a Windows service that runs the core with the rights the network adapter requires.",
   "@tunSetupWindowsInstall": {
-    "description": "Body of the install alert on Windows: explains the ReClash Service"
+    "description": "Body of the install alert on Windows: explains the RainClash Service"
   },
-  "tunSetupWindowsUpdate": "ReClash has been updated, and ReClash Service needs to update with it to keep TUN working.",
+  "tunSetupWindowsUpdate": "RainClash has been updated, and RainClash Service needs to update with it to keep TUN working.",
   "@tunSetupWindowsUpdate": {
-    "description": "Body of the update alert on Windows: ReClash Service must update together with ReClash"
+    "description": "Body of the update alert on Windows: RainClash Service must update together with RainClash"
   },
-  "tunSetupMacosInstall": "TUN needs the ReClash helper. macOS will ask you to allow it once.",
+  "tunSetupMacosInstall": "TUN needs the RainClash helper. macOS will ask you to allow it once.",
   "@tunSetupMacosInstall": {
     "description": "Body of the install alert on macOS: the system asks for approval once"
   },
@@ -65,17 +65,17 @@
   "@tunSetupInstantStart": {
     "description": "Note in the TUN setup alert: TUN starts right away after setup, including at login"
   },
-  "tunSetupLinuxScope": "The helper starts only the verified ReClash core and grants it network permissions only",
+  "tunSetupLinuxScope": "The helper starts only the verified RainClash core and grants it network permissions only",
   "@tunSetupLinuxScope": {
     "description": "Note in the TUN setup alert on Linux: what the helper is allowed to do"
   },
-  "tunSetupWindowsScope": "The service starts only the verified ReClash core and accepts only your account",
+  "tunSetupWindowsScope": "The service starts only the verified RainClash core and accepts only your account",
   "@tunSetupWindowsScope": {
-    "description": "Note in the TUN setup alert on Windows: what ReClash Service is allowed to do"
+    "description": "Note in the TUN setup alert on Windows: what RainClash Service is allowed to do"
   },
-  "tunSetupPasswordPrivacy": "Enter the password only in the system window: ReClash never sees it.",
+  "tunSetupPasswordPrivacy": "Enter the password only in the system window: RainClash never sees it.",
   "@tunSetupPasswordPrivacy": {
-    "description": "Note in the TUN setup alert: ReClash never sees the administrator password"
+    "description": "Note in the TUN setup alert: RainClash never sees the administrator password"
   },
   "tunSetupConfirm": "Set up",
   "@tunSetupConfirm": {

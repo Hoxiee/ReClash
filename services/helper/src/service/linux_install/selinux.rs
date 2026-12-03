@@ -139,7 +139,7 @@ mod tests {
 
     #[test]
     fn administrator_defined_executable_types_are_preserved() {
-        let context = "system_u:object_r:reclash_exec_t:s0";
+        let context = "system_u:object_r:rainclash_exec_t:s0";
         assert_eq!(
             executable_context(context.as_bytes()).unwrap().to_bytes(),
             context.as_bytes()

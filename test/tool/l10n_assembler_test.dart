@@ -57,11 +57,11 @@ void main() {
     );
     writeArb(
       'fragments/identity.branding/intl_en.arb',
-      '{"shared":"ReClash","@shared":{"description":"brand"},"removed":null}',
+      '{"shared":"RainClash","@shared":{"description":"brand"},"removed":null}',
     );
     writeArb(
       'fragments/identity.branding/intl_es.arb',
-      '{"shared":"ReClash","@shared":{"description":"marca"},"removed":null}',
+      '{"shared":"RainClash","@shared":{"description":"marca"},"removed":null}',
     );
     writeArb('fragments/tools.catalog/intl_en.arb', '{"tool":"Tool"}');
     writeArb('fragments/tools.catalog/intl_es.arb', '{"tool":"Herramienta"}');
@@ -69,7 +69,7 @@ void main() {
     final output = assembler.assemble();
     final en = jsonDecode(output['intl_en.arb']!) as Map<String, dynamic>;
     expect(en['hello'], 'Hello');
-    expect(en['shared'], 'ReClash');
+    expect(en['shared'], 'RainClash');
     expect(en['@shared'], {'description': 'brand'});
     expect(en.containsKey('removed'), isFalse);
     expect(en['tool'], 'Tool');

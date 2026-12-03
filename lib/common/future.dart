@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'dart:ui';
 
-import 'package:reclash/common/print.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/ui/ui.dart';
+import 'package:rainclash/common/print.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/ui/ui.dart';
 import 'package:flutter/foundation.dart' show ComputeCallback, compute;
 
 extension FutureExt<T> on Future<T> {

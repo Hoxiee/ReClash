@@ -141,11 +141,13 @@ impl FilterPlan {
     pub(super) fn summary(&self, tun: Option<&str>) -> Vec<String> {
         let mut lines = Vec::new();
         if let Some(tun) = tun {
-            lines.push(format!("permit every connection on ReClash ({tun})"));
+            lines.push(format!("permit every connection on RainClash ({tun})"));
         }
         let locked = ranges_text(&self.v4, &self.v6);
         if !locked.is_empty() {
-            lines.push(format!("block {locked} on every interface except ReClash"));
+            lines.push(format!(
+                "block {locked} on every interface except RainClash"
+            ));
         }
         let fake = ranges_text(&self.fake_v4, &self.fake_v6);
         if !fake.is_empty() {
@@ -234,7 +236,7 @@ pub(super) mod system {
     const SITE_LOCK: WfpObjects = WfpObjects {
         provider: GUID::from_u128(0x5c1d7e1a_0b5e_4e1a_9c1d_000000000001),
         sublayer: GUID::from_u128(0x5c1d7e1a_0b5e_4e1a_9c1d_000000000002),
-        name: "ReClash site lock",
+        name: "RainClash site lock",
         weight: u16::MAX,
     };
     pub(in crate::service) const LAYERS: [GUID; 2] = [
@@ -1079,8 +1081,8 @@ mod tests {
         assert_eq!(
             plan.summary(Some("Meta")),
             strings(&[
-                "permit every connection on ReClash (Meta)",
-                "block 203.0.113.0/24 on every interface except ReClash",
+                "permit every connection on RainClash (Meta)",
+                "block 203.0.113.0/24 on every interface except RainClash",
                 "block 198.18.0.0/16 on ethernet, Wi-Fi and PPP interfaces",
             ])
         );
@@ -1096,7 +1098,7 @@ mod tests {
         let plan = FilterPlan::new(&locked, None);
         assert_eq!(
             plan.summary(None),
-            strings(&["block 2001:db8::/32 on every interface except ReClash"])
+            strings(&["block 2001:db8::/32 on every interface except RainClash"])
         );
     }
 
@@ -1109,7 +1111,7 @@ mod tests {
         let plan = FilterPlan::new(&locked, None);
         let line = plan.summary(None).remove(0);
         assert!(line.starts_with("block 0.0.0.0/24, 0.0.1.0/24, "));
-        assert!(line.ends_with(", … 10 more on every interface except ReClash"));
+        assert!(line.ends_with(", … 10 more on every interface except RainClash"));
         assert_eq!(line.matches('/').count(), 50);
     }
 

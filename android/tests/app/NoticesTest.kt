@@ -1,4 +1,4 @@
-package com.reclash
+package com.rainclash
 
 import androidx.core.app.NotificationCompat
 import org.junit.Assert.assertEquals

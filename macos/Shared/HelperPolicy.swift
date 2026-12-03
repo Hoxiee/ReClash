@@ -49,7 +49,7 @@ struct HelperIdentity {
     var installedHelperPath: String { "/Library/PrivilegedHelperTools/\(helperIdentifier)" }
     var installedPlistPath: String { "/Library/LaunchDaemons/\(helperIdentifier).plist" }
     var manifestPath: String {
-        "/Library/Application Support/ReClash/Helper/\(helperIdentifier)/manifest.json"
+        "/Library/Application Support/RainClash/Helper/\(helperIdentifier)/manifest.json"
     }
 
     var appRequirement: String? { requirement(appIdentifier) }
@@ -69,14 +69,14 @@ struct HelperIdentity {
         }
         let appID: String
         if isHelper {
-            guard let configured = Bundle.main.object(forInfoDictionaryKey: "ReClashAppIdentifier") as? String,
-                  configured == "com.reclash" || configured == "com.reclash.debug",
+            guard let configured = Bundle.main.object(forInfoDictionaryKey: "RainClashAppIdentifier") as? String,
+                  configured == "com.rainclash" || configured == "com.rainclash.debug",
                   identifier == "\(configured).helper" else {
                 throw HelperFailure(code: "bundleInvalid", detail: "The privileged Helper identity is invalid.")
             }
             appID = configured
         } else {
-            guard identifier == "com.reclash" || identifier == "com.reclash.debug" else {
+            guard identifier == "com.rainclash" || identifier == "com.rainclash.debug" else {
                 throw HelperFailure(code: "bundleInvalid", detail: "The app signing identifier is invalid.")
             }
             appID = identifier
@@ -231,7 +231,7 @@ enum CodeTrust {
         guard info[kSecCodeInfoIdentifier as String] as? String == identifier,
               let fingerprint = certificateSHA256(info),
               fingerprint.caseInsensitiveCompare(sha256) == .orderedSame else {
-            throw HelperFailure(code: "clientRejected", detail: "The peer certificate is not the ReClash signing certificate.")
+            throw HelperFailure(code: "clientRejected", detail: "The peer certificate is not the RainClash signing certificate.")
         }
         try validateIntegrity(code)
     }
@@ -241,7 +241,7 @@ enum CodeTrust {
         guard info[kSecCodeInfoIdentifier as String] as? String == identifier,
               let fingerprint = certificateSHA256(info),
               fingerprint.caseInsensitiveCompare(sha256) == .orderedSame else {
-            throw HelperFailure(code: "bundleInvalid", detail: "A bundled executable is not signed by the ReClash certificate.")
+            throw HelperFailure(code: "bundleInvalid", detail: "A bundled executable is not signed by the RainClash certificate.")
         }
         try validateIntegrity(at: url)
     }
@@ -258,7 +258,7 @@ enum CodeTrust {
                               appExecutableSha256: String? = nil) throws {
         let info = try signingInformation(code)
         guard info[kSecCodeInfoIdentifier as String] as? String == identifier else {
-            throw HelperFailure(code: "clientRejected", detail: "The peer identifier is not ReClash.")
+            throw HelperFailure(code: "clientRejected", detail: "The peer identifier is not RainClash.")
         }
         guard isAdHoc(info) else {
             throw HelperFailure(code: "clientRejected", detail: "The peer is not ad-hoc signed.")
@@ -267,7 +267,7 @@ enum CodeTrust {
             let executable = try location(code)
             let actual = try hash(executable)
             guard actual.caseInsensitiveCompare(expected) == .orderedSame else {
-                throw HelperFailure(code: "clientRejected", detail: "The peer build differs from the installed ReClash bundle.")
+                throw HelperFailure(code: "clientRejected", detail: "The peer build differs from the installed RainClash bundle.")
             }
         }
         try validateIntegrity(code)
@@ -318,7 +318,7 @@ enum CodeTrust {
             let info = try signingInformation(at: url)
             guard isAdHoc(info),
                   info[kSecCodeInfoIdentifier as String] as? String == identity.helperIdentifier else {
-                throw HelperFailure(code: "helperUnavailable", detail: "The installed Helper is not ad-hoc signed as ReClash.")
+                throw HelperFailure(code: "helperUnavailable", detail: "The installed Helper is not ad-hoc signed as RainClash.")
             }
             try validateIntegrity(at: url)
         }
@@ -346,7 +346,7 @@ enum CodeTrust {
                   (info[kSecCodeInfoMainExecutable as String] as? URL)?.path == helperExecutable,
                   let manifest,
                   helperHash == manifest.helperSha256 else {
-                throw HelperFailure(code: "bootstrapInvalid", detail: "The managed Helper parent is not the installed ReClash Helper.")
+                throw HelperFailure(code: "bootstrapInvalid", detail: "The managed Helper parent is not the installed RainClash Helper.")
             }
             try validateIntegrity(code)
         }
@@ -485,7 +485,7 @@ struct HelperBundle {
         manifest: HelperManifest?
     ) throws -> HelperBundle {
         guard app.path.hasSuffix(".app"), app.path == app.standardizedFileURL.path else {
-            throw HelperFailure(code: "bundleInvalid", detail: "ReClash must run from its intact application bundle.")
+            throw HelperFailure(code: "bundleInvalid", detail: "RainClash must run from its intact application bundle.")
         }
         try SecurePaths.noSymlinks(app.path)
         let appInfo: [String: Any]
@@ -504,18 +504,18 @@ struct HelperBundle {
             appInfo = try CodeTrust.signingInformation(at: app)
             guard CodeTrust.isAdHoc(appInfo),
                   appInfo[kSecCodeInfoIdentifier as String] as? String == identity.appIdentifier else {
-                throw HelperFailure(code: "bundleInvalid", detail: "The unsigned app is not ad-hoc signed as ReClash.")
+                throw HelperFailure(code: "bundleInvalid", detail: "The unsigned app is not ad-hoc signed as RainClash.")
             }
         }
         let appCertificate = CodeTrust.certificateSHA256(appInfo)
         if case .certificate(let sha256) = identity.trustMode {
             guard let fingerprint = appCertificate,
                   fingerprint.caseInsensitiveCompare(sha256) == .orderedSame else {
-                throw HelperFailure(code: "bundleInvalid", detail: "The app certificate is not the ReClash signing certificate.")
+                throw HelperFailure(code: "bundleInvalid", detail: "The app certificate is not the RainClash signing certificate.")
             }
         }
 
-        let core = app.appendingPathComponent("Contents/MacOS/ReClashCore")
+        let core = app.appendingPathComponent("Contents/MacOS/RainClashCore")
         let helper = app.appendingPathComponent("Contents/Library/LaunchServices/\(identity.helperIdentifier)")
         let manifestURL = app.appendingPathComponent("Contents/Resources/manifest.json")
         try SecurePaths.noSymlinks(core.path)
@@ -528,7 +528,7 @@ struct HelperBundle {
               value["helperProtocolVersion"] as? Int == 1,
               expectedCore.range(of: "^[0-9a-f]{64}$", options: .regularExpression) != nil,
               expectedHelper.range(of: "^[0-9a-f]{64}$", options: .regularExpression) != nil else {
-            throw HelperFailure(code: "bundleInvalid", detail: "The Core/Helper manifest is missing. Reinstall ReClash.")
+            throw HelperFailure(code: "bundleInvalid", detail: "The Core/Helper manifest is missing. Reinstall RainClash.")
         }
 
         switch identity.trustMode {
@@ -549,7 +549,7 @@ struct HelperBundle {
                   CodeTrust.isAdHoc(helperInfo),
                   coreInfo[kSecCodeInfoIdentifier as String] as? String == "\(identity.appIdentifier).core",
                   helperInfo[kSecCodeInfoIdentifier as String] as? String == identity.helperIdentifier else {
-                throw HelperFailure(code: "bundleInvalid", detail: "The unsigned Core or Helper is not ad-hoc signed as ReClash.")
+                throw HelperFailure(code: "bundleInvalid", detail: "The unsigned Core or Helper is not ad-hoc signed as RainClash.")
             }
             try CodeTrust.validateIntegrity(at: core)
             try CodeTrust.validateIntegrity(at: helper)
@@ -624,7 +624,7 @@ enum SecurePaths {
         let account = try accountHome(uid: uid)
         let expected = "\(account.home)/Library/Application Support/\(appIdentifier)"
         guard supplied == expected else {
-            throw HelperFailure(code: "homeInvalid", detail: "Core home must be the authenticated client's ReClash application-support directory.")
+            throw HelperFailure(code: "homeInvalid", detail: "Core home must be the authenticated client's RainClash application-support directory.")
         }
         try noSymlinks(supplied)
         var info = stat()
@@ -636,8 +636,8 @@ enum SecurePaths {
     }
 
     static func socket(_ address: String, uid: uid_t) throws {
-        guard address.range(of: "^/tmp/ReClashSocket_[0-9a-f]{32}\\.sock$", options: .regularExpression) != nil else {
-            throw HelperFailure(code: "addressInvalid", detail: "The Core socket address is outside ReClash's IPC namespace.")
+        guard address.range(of: "^/tmp/RainClashSocket_[0-9a-f]{32}\\.sock$", options: .regularExpression) != nil else {
+            throw HelperFailure(code: "addressInvalid", detail: "The Core socket address is outside RainClash's IPC namespace.")
         }
         var info = stat()
         let resolved = "/private\(address)"

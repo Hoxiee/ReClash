@@ -2,13 +2,13 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/common/update.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/features/form/form.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/ui/ui.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/common/update.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/features/form/form.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/ui/ui.dart';
 
 class UpdatePreferences extends ConsumerStatefulWidget {
   const UpdatePreferences({

@@ -1,18 +1,18 @@
-import 'package:reclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/icons/icons.dart';
 import 'dart:async';
 
-import 'package:reclash/common/common.dart';
-import 'package:reclash/common/tools_search.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/tools.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/widgets/widgets.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/common/tools_search.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/tools.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/widgets/widgets.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:reclash/providers/tool_commands.dart';
-import 'package:reclash/views/theme.dart' show slotMachineSettingId;
+import 'package:rainclash/providers/tool_commands.dart';
+import 'package:rainclash/views/theme.dart' show slotMachineSettingId;
 import 'catalog.dart';
 import 'core.dart';
 

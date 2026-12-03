@@ -11,7 +11,7 @@ import (
 	"github.com/metacubex/mihomo/log"
 )
 
-var debugStderr = os.Getenv("RECLASH_CORE_DEBUG") != ""
+var debugStderr = os.Getenv("RAINCLASH_CORE_DEBUG") != ""
 
 func logError(format string, args ...any) {
 	log.Errorln(format, args...)

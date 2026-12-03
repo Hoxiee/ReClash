@@ -1,13 +1,13 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:reclash/subscriptions/protocol/registry.dart';
-import 'package:reclash/core/event.dart';
-import 'package:reclash/core/desktop/model.dart';
-import 'package:reclash/core/interface.dart';
-import 'package:reclash/core/method.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/subscriptions/protocol/registry.dart';
+import 'package:rainclash/core/event.dart';
+import 'package:rainclash/core/desktop/model.dart';
+import 'package:rainclash/core/interface.dart';
+import 'package:rainclash/core/method.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class _RecordingCoreHandler extends CoreHandlerInterface {
@@ -46,8 +46,8 @@ class _RecordingCoreHandler extends CoreHandlerInterface {
         'architecture': 'amd64',
         'buildTime': '2026-10-02T08:05:06.123Z',
         'tags': ['with_gvisor'],
-        'workingDirectory': '/home/reclash/.config',
-        'executablePath': '/usr/bin/ReClashCore',
+        'workingDirectory': '/home/rainclash/.config',
+        'executablePath': '/usr/bin/RainClashCore',
         'tunActive': false,
         'extensionProtocol': [1],
       },
@@ -275,7 +275,9 @@ void main() {
   test('core interface sends structured request parameters', () async {
     final handler = _RecordingCoreHandler();
 
-    await handler.init(const InitParams(homeDir: '/tmp/reclash', version: 35));
+    await handler.init(
+      const InitParams(homeDir: '/tmp/rainclash', version: 35),
+    );
     await handler.setupConfig(
       const SetupParams(selectedMap: {'GLOBAL': 'DIRECT'}, testUrl: 'test'),
     );

@@ -24,7 +24,7 @@ import (
 
 func TestWindowsStartupRejectsWrongElevationMode(t *testing.T) {
 	if windows.GetCurrentProcessToken().IsElevated() {
-		if _, _, err := prepareDesktopStartup([]string{`\\.\pipe\ReClashCore_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa`}); err == nil {
+		if _, _, err := prepareDesktopStartup([]string{`\\.\pipe\RainClashCore_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa`}); err == nil {
 			t.Fatal("elevated Core accepted an unmanaged launch")
 		}
 		return
@@ -39,14 +39,14 @@ func windowsBootstrapArgs(t *testing.T, home string) []string {
 	t.Helper()
 	identity := windowsTestIdentity(t)
 	session := "0123456789abcdef0123456789abcdef"
-	return []string{"--managed-windows", fmt.Sprintf(`\\.\pipe\ReClash.bootstrap.%d.%s`, identity.parentPID, session),
+	return []string{"--managed-windows", fmt.Sprintf(`\\.\pipe\RainClash.bootstrap.%d.%s`, identity.parentPID, session),
 		strconv.FormatUint(uint64(identity.parentPID), 10), strconv.FormatUint(identity.parentCreated, 10), identity.sid,
-		strconv.FormatUint(uint64(identity.terminalSession), 10), `\\.\pipe\ReClashCore_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa`, session, home}
+		strconv.FormatUint(uint64(identity.terminalSession), 10), `\\.\pipe\RainClashCore_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa`, session, home}
 }
 
 func TestWindowsBootstrapSurvivesNoUnownedPhase(t *testing.T) {
 	if !windows.GetCurrentProcessToken().IsElevated() {
-		if os.Getenv("RECLASH_REQUIRE_WINDOWS_BOOTSTRAP") == "1" {
+		if os.Getenv("RAINCLASH_REQUIRE_WINDOWS_BOOTSTRAP") == "1" {
 			t.Fatal("managed bootstrap integration requires an elevated Windows test host")
 		}
 		t.Skip("managed bootstrap integration requires an elevated Windows test host")
@@ -56,11 +56,11 @@ func TestWindowsBootstrapSurvivesNoUnownedPhase(t *testing.T) {
 		t.Fatal(err)
 	}
 	directory := t.TempDir()
-	guiPath := filepath.Join(directory, "ReClash.exe")
+	guiPath := filepath.Join(directory, "RainClash.exe")
 	if err := os.WriteFile(guiPath, image, 0700); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.Link(guiPath, filepath.Join(directory, "ReClashCore.exe")); err != nil {
+	if err := os.Link(guiPath, filepath.Join(directory, "RainClashCore.exe")); err != nil {
 		t.Fatal(err)
 	}
 	for _, phase := range []string{"before-job", "joined", "committed", "bad-commit", "timeout"} {
@@ -68,8 +68,8 @@ func TestWindowsBootstrapSurvivesNoUnownedPhase(t *testing.T) {
 			ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
 			defer cancel()
 			gui := exec.CommandContext(ctx, guiPath, "-test.run=^TestWindowsBootstrapHarness$")
-			gui.Env = append(os.Environ(), "RECLASH_BOOTSTRAP_ROLE=gui", "RECLASH_BOOTSTRAP_PHASE="+phase,
-				"RECLASH_BOOTSTRAP_HOME="+t.TempDir())
+			gui.Env = append(os.Environ(), "RAINCLASH_BOOTSTRAP_ROLE=gui", "RAINCLASH_BOOTSTRAP_PHASE="+phase,
+				"RAINCLASH_BOOTSTRAP_HOME="+t.TempDir())
 			var diagnostics bytes.Buffer
 			gui.Stderr = &diagnostics
 			out, err := gui.StdoutPipe()
@@ -134,10 +134,10 @@ func TestWindowsBootstrapSurvivesNoUnownedPhase(t *testing.T) {
 }
 
 func TestWindowsBootstrapHarness(t *testing.T) {
-	switch os.Getenv("RECLASH_BOOTSTRAP_ROLE") {
+	switch os.Getenv("RAINCLASH_BOOTSTRAP_ROLE") {
 	case "core":
 		var args []string
-		if err := json.Unmarshal([]byte(os.Getenv("RECLASH_BOOTSTRAP_ARGS")), &args); err != nil {
+		if err := json.Unmarshal([]byte(os.Getenv("RAINCLASH_BOOTSTRAP_ARGS")), &args); err != nil {
 			t.Fatal(err)
 		}
 		address, cleanup, err := prepareDesktopStartup(args)
@@ -157,7 +157,7 @@ func TestWindowsBootstrapHarness(t *testing.T) {
 
 func windowsBootstrapGUI(t *testing.T) {
 	t.Helper()
-	args := windowsBootstrapArgs(t, os.Getenv("RECLASH_BOOTSTRAP_HOME"))
+	args := windowsBootstrapArgs(t, os.Getenv("RAINCLASH_BOOTSTRAP_HOME"))
 	listener, err := winio.ListenPipe(args[1], &winio.PipeConfig{SecurityDescriptor: "D:P(A;;GA;;;" + args[4] + ")"})
 	if err != nil {
 		t.Fatal(err)
@@ -173,8 +173,8 @@ func windowsBootstrapGUI(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	core := exec.CommandContext(ctx, filepath.Join(filepath.Dir(os.Args[0]), "ReClashCore.exe"), "-test.run=^TestWindowsBootstrapHarness$")
-	core.Env = append(os.Environ(), "RECLASH_BOOTSTRAP_ROLE=core", "RECLASH_BOOTSTRAP_ARGS="+string(encoded))
+	core := exec.CommandContext(ctx, filepath.Join(filepath.Dir(os.Args[0]), "RainClashCore.exe"), "-test.run=^TestWindowsBootstrapHarness$")
+	core.Env = append(os.Environ(), "RAINCLASH_BOOTSTRAP_ROLE=core", "RAINCLASH_BOOTSTRAP_ARGS="+string(encoded))
 	core.Stderr = os.Stderr
 	out, err := core.StdoutPipe()
 	if err != nil {
@@ -201,7 +201,7 @@ func windowsBootstrapGUI(t *testing.T) {
 	if _, err := io.ReadFull(pipe, hello[:]); err != nil || string(hello[:8]) != "RCXWIN01" {
 		t.Fatalf("missing bootstrap hello: %v", err)
 	}
-	phase := os.Getenv("RECLASH_BOOTSTRAP_PHASE")
+	phase := os.Getenv("RAINCLASH_BOOTSTRAP_PHASE")
 	if phase == "before-job" {
 		fmt.Println("done:" + phase)
 		os.Exit(0)

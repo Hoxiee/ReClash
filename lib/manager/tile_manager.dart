@@ -1,10 +1,10 @@
 import 'dart:async';
 
-import 'package:reclash/common/app_localizations.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/plugins/app.dart';
-import 'package:reclash/plugins/tile.dart';
-import 'package:reclash/providers/providers.dart';
+import 'package:rainclash/common/app_localizations.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/plugins/app.dart';
+import 'package:rainclash/plugins/tile.dart';
+import 'package:rainclash/providers/providers.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

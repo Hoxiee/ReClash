@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/common.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/common.dart';
 
 int? linuxKeyvalForUsage(int usage) {
   return switch (usage) {

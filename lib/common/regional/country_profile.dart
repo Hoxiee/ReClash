@@ -1,4 +1,4 @@
-import 'package:reclash/models/clash_config.dart';
+import 'package:rainclash/models/clash_config.dart';
 
 const regionalDefaultTunMtu = 1500;
 

@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:reclash/core/method.dart';
-import 'package:reclash/enum/enum.dart';
+import 'package:rainclash/core/method.dart';
+import 'package:rainclash/enum/enum.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

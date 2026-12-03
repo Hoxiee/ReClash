@@ -2,14 +2,14 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:reclash/common/common.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/models/speed_test.dart';
-import 'package:reclash/subscriptions/metadata/provider_policy.dart';
-import 'package:reclash/subscriptions/transport/header_policy.dart';
-import 'package:reclash/subscriptions/protocol/registry.dart';
-import 'package:reclash/subscriptions/transport/transport.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/models/speed_test.dart';
+import 'package:rainclash/subscriptions/metadata/provider_policy.dart';
+import 'package:rainclash/subscriptions/transport/header_policy.dart';
+import 'package:rainclash/subscriptions/protocol/registry.dart';
+import 'package:rainclash/subscriptions/transport/transport.dart';
 
 import 'desktop/model.dart';
 import 'desktop/privilege.dart';

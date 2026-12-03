@@ -1,16 +1,16 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:proxy/proxy.dart';
-import 'package:reclash/common/proxy.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/features/doctor/cause.dart';
-import 'package:reclash/features/doctor/journal.dart';
-import 'package:reclash/features/doctor/kernel.dart';
-import 'package:reclash/features/doctor/probes/scheduler.dart';
-import 'package:reclash/features/doctor/remedies/environment.dart';
-import 'package:reclash/features/doctor/remedies/remedy.dart';
-import 'package:reclash/features/doctor/rules/rules.dart';
-import 'package:reclash/features/doctor/snapshot.dart';
-import 'package:reclash/models/models.dart' hide Proxy;
+import 'package:rainclash/common/proxy.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/features/doctor/cause.dart';
+import 'package:rainclash/features/doctor/journal.dart';
+import 'package:rainclash/features/doctor/kernel.dart';
+import 'package:rainclash/features/doctor/probes/scheduler.dart';
+import 'package:rainclash/features/doctor/remedies/environment.dart';
+import 'package:rainclash/features/doctor/remedies/remedy.dart';
+import 'package:rainclash/features/doctor/rules/rules.dart';
+import 'package:rainclash/features/doctor/snapshot.dart';
+import 'package:rainclash/models/models.dart' hide Proxy;
 
 final _now = DateTime(2026, 11, 3, 12);
 
@@ -168,11 +168,11 @@ void main() {
 
     test('the device name takes the next suffix nobody uses', () async {
       final patch = _Patch()
-        ..value = defaultClashConfig.copyWith.tun(device: 'ReClash');
+        ..value = defaultClashConfig.copyWith.tun(device: 'RainClash');
       const tunnels = TunnelsFact(
         foreign: [
-          TunnelAdapter(name: 'ReClash', kind: TunnelKind.wintun),
-          TunnelAdapter(name: 'reclash-2', kind: TunnelKind.wintun),
+          TunnelAdapter(name: 'RainClash', kind: TunnelKind.wintun),
+          TunnelAdapter(name: 'rainclash-2', kind: TunnelKind.wintun),
         ],
       );
 
@@ -180,7 +180,7 @@ void main() {
         patch.access,
       ).apply(_request({Facts.tunnels: tunnels}));
 
-      expect(patch.value.tun.device, 'ReClash-3');
+      expect(patch.value.tun.device, 'RainClash-3');
     });
   });
 

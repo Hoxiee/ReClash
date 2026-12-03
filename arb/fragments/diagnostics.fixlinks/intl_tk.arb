@@ -40,6 +40,6 @@
   "fixLinkActionFreePort": "Boş porta geçmek",
   "fixLinkActionFreeDeviceName": "TUN enjamyna boş at bermek",
   "fixLinkActionTunnelRestart": "Tuneli täzeden işletmek",
-  "fixLinkActionClearOwnProxy": "ReClash-yň galdyran ulgam proksisini aýyrmak",
+  "fixLinkActionClearOwnProxy": "RainClash-yň galdyran ulgam proksisini aýyrmak",
   "fixLinkActionOther": "«{id}» düzedişini ýerine ýetirmek"
 }

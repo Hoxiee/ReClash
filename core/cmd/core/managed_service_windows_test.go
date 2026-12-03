@@ -16,7 +16,7 @@ import (
 func windowsServiceArgs(t *testing.T, home string) []string {
 	t.Helper()
 	identity := windowsTestIdentity(t)
-	return []string{"--managed-service", `\\.\pipe\ReClashCore_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa`,
+	return []string{"--managed-service", `\\.\pipe\RainClashCore_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa`,
 		"0123456789abcdef0123456789abcdef", home, strconv.FormatUint(uint64(identity.parentPID), 10),
 		strconv.FormatUint(identity.parentCreated, 10), identity.sid}
 }
@@ -37,8 +37,8 @@ func TestWindowsServiceLaunchArguments(t *testing.T) {
 		index int
 		value string
 	}{
-		{0, "--managed-windows"}, {1, `\\remote\pipe\ReClashCore_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa`},
-		{1, `\\.\pipe\ReClash.bootstrap.1.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa`}, {1, `\\.\pipe\ReClashCore_` + strings.Repeat("A", 32)},
+		{0, "--managed-windows"}, {1, `\\remote\pipe\RainClashCore_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa`},
+		{1, `\\.\pipe\RainClash.bootstrap.1.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa`}, {1, `\\.\pipe\RainClashCore_` + strings.Repeat("A", 32)},
 		{2, strings.Repeat("A", 32)}, {2, "short"}, {3, "relative"}, {3, `\\server\share\home`}, {3, `C:\`},
 		{3, `C:\Users\..\Windows`}, {3, `C:\home\`}, {4, "0"}, {4, "-1"}, {4, "4294967296"}, {5, "0"}, {5, "x"},
 		{6, "invalid"}, {6, strings.ToLower(args[6])},

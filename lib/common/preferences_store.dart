@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:reclash/common/file.dart';
-import 'package:reclash/common/print.dart';
-import 'package:reclash/enum/enum.dart';
+import 'package:rainclash/common/file.dart';
+import 'package:rainclash/common/print.dart';
+import 'package:rainclash/enum/enum.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';
 import 'package:shared_preferences_platform_interface/types.dart';
 

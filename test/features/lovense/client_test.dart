@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:reclash/features/lovense/client.dart';
-import 'package:reclash/features/lovense/models.dart';
+import 'package:rainclash/features/lovense/client.dart';
+import 'package:rainclash/features/lovense/models.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class _Transport implements LovenseTransport {
@@ -321,7 +321,7 @@ void main() {
             final response = await http.send({'command': 'GetToys'});
             expect(response['code'], 200);
             expect(received!.uri.path, '/command');
-            expect(received!.headers.value('X-platform'), 'ReClash');
+            expect(received!.headers.value('X-platform'), 'RainClash');
             expect(received!.headers.contentType!.mimeType, 'application/json');
             expect(body, {'command': 'GetToys'});
           } finally {

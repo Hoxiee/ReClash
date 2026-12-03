@@ -1,12 +1,12 @@
 import 'dart:async';
 
-import 'package:reclash/common/common.dart';
-import 'package:reclash/features/form/form.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/ui.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/features/form/form.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -431,7 +431,7 @@ class _ClauseSectionState extends State<_ClauseSection> {
           onPressed: () => widget.onChanged(
             _clause.copyWith(ignoreCase: !_clause.ignoreCase),
           ),
-          trailing: Switch(
+          trailing: CommonSwitch(
             value: _clause.ignoreCase,
             onChanged: (value) =>
                 widget.onChanged(_clause.copyWith(ignoreCase: value)),

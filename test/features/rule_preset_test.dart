@@ -1,8 +1,8 @@
-import 'package:reclash/common/regional/country_profile.dart';
-import 'package:reclash/features/form/rule_preset.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/models/clash_config.dart';
-import 'package:reclash/providers/app.dart';
+import 'package:rainclash/common/regional/country_profile.dart';
+import 'package:rainclash/features/form/rule_preset.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/models/clash_config.dart';
+import 'package:rainclash/providers/app.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 

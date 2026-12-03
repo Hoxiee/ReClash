@@ -1,4 +1,4 @@
-package com.reclash.plugins
+package com.rainclash.plugins
 
 import android.content.pm.PackageManager
 import org.junit.Assert.assertEquals
@@ -17,8 +17,8 @@ class LauncherIconAliasesTest {
 
     @Test
     fun classNamesMatchManifestAliases() {
-        assertEquals("com.reclash.icons.StandardAlias", LauncherIconAliases.className("standard"))
-        assertEquals("com.reclash.icons.BlueprintAlias", LauncherIconAliases.className("blueprint"))
+        assertEquals("com.rainclash.icons.StandardAlias", LauncherIconAliases.className("standard"))
+        assertEquals("com.rainclash.icons.BlueprintAlias", LauncherIconAliases.className("blueprint"))
     }
 
     @Test

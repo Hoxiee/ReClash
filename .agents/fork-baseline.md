@@ -46,7 +46,7 @@ The remaining deltas are intentional group-owned content, not simply remaining r
   F-Droid and website configuration are retained policy, not claims that those external destinations are live.
 - Credits include retained upstream and third-party identities, removed/replaced product avatars, license registration
   and bundled notices. Plugin README/license attribution is preserved rather than globally branded.
-- Upstream locale files are kept in `arb_upstream/`; ReClash-owned translations live in
+- Upstream locale files are kept in `arb_upstream/`; RainClash-owned translations live in
   `arb/fragments/<feature>/`. Flat `arb/intl_<locale>.arb` and generated Dart outputs are assembled artifacts;
   never hand-edit them.
 - Source and test pairs for profile imports, tab defaults, tools, settings and feedback retain real behavior changes.
@@ -62,7 +62,7 @@ The settings apply-semantics invariant is exercised through specification routes
 ## Preparation Repairs
 
 The identity/rebrand history retains the current-code resolutions for architecture guidance, the release workflow and
-`SharedStateTest.kt`: TUN core-owned fields and include-all behavior, ReClash release gating/dependencies, and no removed
+`SharedStateTest.kt`: TUN core-owned fields and include-all behavior, RainClash release gating/dependencies, and no removed
 `crashlytics` field assertion. No conflict markers are retained. Tests parse the release workflow and pin the public
 target/dependency gates.
 Unused style/import leftovers and handwritten formatting are cleaned without changing runtime behavior. Generated
@@ -76,4 +76,4 @@ from settings specifications and the Tools catalog.
 Before activating: commit the intended maintenance source, inspect that exact dev/source/recipe combination, require no
 markers or unexplained residuals, and run full plus affected-platform checks. A temporary-repository structural
 bootstrap rehearsal is not final candidate verification, acceptance, native-platform evidence or publication authority.
-The normalized product line starts at `0.1.0-pre.1`; ReClash-Alpha version history is unrelated. No release tags exist before `v0.1.0-pre.1`; the earlier tags and GitHub releases were removed.
+The normalized product line starts at `0.1.0-pre.1`; RainClash-Alpha version history is unrelated. No release tags exist before `v0.1.0-pre.1`; the earlier tags and GitHub releases were removed.

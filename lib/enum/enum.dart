@@ -1,9 +1,9 @@
 // ignore_for_file: constant_identifier_names
 
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/ui/color.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/surface.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/ui/color.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/surface.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';

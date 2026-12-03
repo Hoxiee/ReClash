@@ -1,9 +1,9 @@
 import 'package:collection/collection.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/widgets/widgets.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/widgets/widgets.dart';
 import 'package:prism_ui/metrics.dart' show infoSectionSpacing;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

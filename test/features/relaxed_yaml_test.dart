@@ -1,7 +1,7 @@
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/features/editor/clash_schema.dart';
-import 'package:reclash/features/editor/relaxed_yaml.dart';
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/features/editor/clash_schema.dart';
+import 'package:rainclash/features/editor/relaxed_yaml.dart';
+import 'package:rainclash/models/models.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yaml/yaml.dart';
 

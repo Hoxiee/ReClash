@@ -1,17 +1,17 @@
 import 'dart:math' as math;
 import 'dart:ui' show lerpDouble;
 
-import 'package:reclash/ui/context.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/inherited.dart';
-import 'package:reclash/ui/l10n.dart';
-import 'package:reclash/ui/nav_slots.dart';
-import 'package:reclash/ui/scroll_behavior.dart';
-import 'package:reclash/ui/shape.dart';
-import 'package:reclash/ui/spring.dart';
-import 'package:reclash/ui/surface.dart';
-import 'package:reclash/ui/tooltip.dart';
-import 'package:reclash/ui/typography.dart';
+import 'package:rainclash/ui/context.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/inherited.dart';
+import 'package:rainclash/ui/l10n.dart';
+import 'package:rainclash/ui/nav_slots.dart';
+import 'package:rainclash/ui/scroll_behavior.dart';
+import 'package:rainclash/ui/shape.dart';
+import 'package:rainclash/ui/spring.dart';
+import 'package:rainclash/ui/surface.dart';
+import 'package:rainclash/ui/tooltip.dart';
+import 'package:rainclash/ui/typography.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 

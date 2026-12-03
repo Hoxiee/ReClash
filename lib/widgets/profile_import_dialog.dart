@@ -1,20 +1,20 @@
 import 'dart:async';
 
-import 'package:reclash/common/common.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/features/form/form_row.dart';
-import 'package:reclash/models/profile.dart';
-import 'package:reclash/subscriptions/compatibility/client_labels.dart';
-import 'package:reclash/subscriptions/compatibility/clients.dart';
-import 'package:reclash/subscriptions/compatibility/policy.dart';
-import 'package:reclash/subscriptions/external_link.dart';
-import 'package:reclash/subscriptions/imports/import.dart';
-import 'package:reclash/subscriptions/metadata/metadata.dart';
-import 'package:reclash/subscriptions/page_preview.dart';
-import 'package:reclash/subscriptions/transport/transport.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/widgets/profile_import_parts.dart';
-import 'package:reclash/widgets/widgets.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/features/form/form_row.dart';
+import 'package:rainclash/models/profile.dart';
+import 'package:rainclash/subscriptions/compatibility/client_labels.dart';
+import 'package:rainclash/subscriptions/compatibility/clients.dart';
+import 'package:rainclash/subscriptions/compatibility/policy.dart';
+import 'package:rainclash/subscriptions/external_link.dart';
+import 'package:rainclash/subscriptions/imports/import.dart';
+import 'package:rainclash/subscriptions/metadata/metadata.dart';
+import 'package:rainclash/subscriptions/page_preview.dart';
+import 'package:rainclash/subscriptions/transport/transport.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/widgets/profile_import_parts.dart';
+import 'package:rainclash/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
 typedef ProfileLinkPreviewer =
@@ -467,10 +467,10 @@ class _ProfileImportSheetState extends State<_ProfileImportSheet> {
                         ])
                           _FormatOption(
                             title: preset == SubscriptionClientPreset.auto
-                                ? l10n.subscriptionClientReclash
+                                ? l10n.subscriptionClientRainClash
                                 : preset.label,
                             description: preset == SubscriptionClientPreset.auto
-                                ? l10n.profileImportFormatReclash
+                                ? l10n.profileImportFormatRainClash
                                 : l10n.profileImportFormatClient(preset.label),
                             selected: preset == _preset,
                             onPressed: () => _select(preset),

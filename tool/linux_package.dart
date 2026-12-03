@@ -10,12 +10,12 @@ String normalizePackageMetadata(
   required bool rpm,
 }) {
   final identity = RegExp(
-    rpm ? r'^Name: ReClash$' : r'^Package: reclash$',
+    rpm ? r'^Name: RainClash$' : r'^Package: rainclash$',
     multiLine: true,
   );
   final field = RegExp(r'^Version: .+$', multiLine: true);
   if (!identity.hasMatch(source) || field.allMatches(source).length != 1) {
-    throw const FormatException('Unexpected ReClash package metadata');
+    throw const FormatException('Unexpected RainClash package metadata');
   }
   final normalized = source.replaceFirst(
     field,
@@ -31,9 +31,20 @@ String normalizePackageMetadata(
 
 String linuxHelperPackageRemovalScript({required bool rpm}) => rpm
     ? '[ "\$1" = 0 ] || exit 0\n'
-          '%{_datadir}/%{name}/ReClashHelperService package-uninstall --package rpm\n'
+          '%{_datadir}/%{name}/RainClashHelperService package-uninstall --package rpm\n'
     : 'case "\${1:-}" in remove) ;; *) exit 0 ;; esac\n'
-          '/opt/ReClash/ReClashHelperService package-uninstall --package deb\n';
+          '/opt/RainClash/RainClashHelperService package-uninstall --package deb\n';
+
+/// The RPM maker stages its payload beside the spec, while rpmbuild runs
+/// `%install` from a versioned build directory. Point the maker's relative
+/// copies at that staged payload. Its icon also inherits the executable
+/// attribute; a launcher image must stay a regular data file.
+String normalizeRpmSpec(String source) => source
+    .replaceAll('cp -r RainClash', 'cp -r %{_topdir}/BUILD/RainClash')
+    .replaceAll(
+      '%attr(4755, root, root) %{_datadir}/pixmaps/%{name}.png',
+      '%attr(0644, root, root) %{_datadir}/pixmaps/%{name}.png',
+    );
 
 String withRpmHelperPackageHooks(String source) {
   final existing = RegExp(r'^%preun(?:[ \t].*)?$', multiLine: true);
@@ -51,7 +62,7 @@ String withRpmHelperPackageHooks(String source) {
   return source
       .replaceFirst(
         '%post\n',
-        "printf 'rpm\\n' > %{buildroot}%{_datadir}/%{name}/reclash-package\n%post\n",
+        "printf 'rpm\\n' > %{buildroot}%{_datadir}/%{name}/rainclash-package\n%post\n",
       )
       .replaceFirst(
         section,
@@ -107,8 +118,8 @@ String normalizePacmanPkgInfo(
     if (!recognized.contains(key)) continue;
     var value = line.substring(split + 1).trim();
     if (key == 'pkgname') {
-      if (value != 'reclash') {
-        throw const FormatException('Unexpected ReClash pacman metadata');
+      if (value != 'rainclash') {
+        throw const FormatException('Unexpected RainClash pacman metadata');
       }
       sawName = true;
     }
@@ -128,7 +139,7 @@ String normalizePacmanPkgInfo(
     }
   }
   if (!sawName) {
-    throw const FormatException('Unexpected ReClash pacman metadata');
+    throw const FormatException('Unexpected RainClash pacman metadata');
   }
   if (installedSize != null && !sawSize) output.add('size = $installedSize');
   return '${output.join('\n')}\n';
@@ -201,15 +212,17 @@ Future<void> main(List<String> args) async {
         rpm: rpm,
       );
       await metadata.writeAsString(
-        rpm ? withRpmHelperPackageHooks(normalized) : normalized,
+        rpm
+            ? withRpmHelperPackageHooks(normalizeRpmSpec(normalized))
+            : normalized,
       );
       if (!rpm) {
         final marker = File(
           p.join(
             metadata.parent.parent.path,
             'opt',
-            'ReClash',
-            'reclash-package',
+            'RainClash',
+            'rainclash-package',
           ),
         );
         await marker.create(recursive: true);

@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:reclash/features/proxy_chains/proxy_chains.dart';
-import 'package:reclash/providers/providers.dart';
+import 'package:rainclash/features/proxy_chains/proxy_chains.dart';
+import 'package:rainclash/providers/providers.dart';
 
 import 'marks.dart';
 

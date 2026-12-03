@@ -1,13 +1,13 @@
 import 'dart:async';
 
-import 'package:reclash/common/common.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/subscriptions/branding/brand.dart';
-import 'package:reclash/subscriptions/branding/resolver.dart';
-import 'package:reclash/subscriptions/branding/store.dart';
-import 'package:reclash/subscriptions/metadata/metadata.dart';
-import 'package:reclash/subscriptions/transport/transport.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/subscriptions/branding/brand.dart';
+import 'package:rainclash/subscriptions/branding/resolver.dart';
+import 'package:rainclash/subscriptions/branding/store.dart';
+import 'package:rainclash/subscriptions/metadata/metadata.dart';
+import 'package:rainclash/subscriptions/transport/transport.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import 'database.dart';

@@ -1,4 +1,4 @@
-import 'package:reclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/icons/icons.dart';
 import 'package:flutter/foundation.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 

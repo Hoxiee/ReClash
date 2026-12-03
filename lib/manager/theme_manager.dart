@@ -1,15 +1,15 @@
 import 'dart:math';
 
-import 'package:reclash/common/common.dart';
-import 'package:reclash/common/frame_load.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/state.dart';
-import 'package:reclash/providers/action.dart';
-import 'package:reclash/providers/app.dart';
-import 'package:reclash/providers/config.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/ui/app_theme.dart';
-import 'package:reclash/ui/ui.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/common/frame_load.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/state.dart';
+import 'package:rainclash/providers/action.dart';
+import 'package:rainclash/providers/app.dart';
+import 'package:rainclash/providers/config.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/ui/app_theme.dart';
+import 'package:rainclash/ui/ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/scheduler.dart';

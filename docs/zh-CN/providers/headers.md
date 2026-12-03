@@ -1,8 +1,8 @@
 # 响应头
 
-订阅响应可以携带的标准 HTTP 响应头、它们的值格式，以及指向提供商清单的 `reclash-config` 响应头。
+订阅响应可以携带的标准 HTTP 响应头、它们的值格式，以及指向提供商清单的 `rainclash-config` 响应头。
 
-所有响应头、别名和限制都在[标准注册表](standard.md)中。提供商告知 ReClash 的其他一切都在[提供商清单](manifest.md)中；设备响应头见[请求头](request.md#device-status)。
+所有响应头、别名和限制都在[标准注册表](standard.md)中。提供商告知 RainClash 的其他一切都在[提供商清单](manifest.md)中；设备响应头见[请求头](request.md#device-status)。
 
 ## 解析
 
@@ -13,7 +13,7 @@
 - 单个响应头值超过 8 KiB，或所有响应头合计超过 64 KiB，会导致获取失败。
 - 响应中缺失的字段会被撤回，用量字段除外，它们会变为过期（[元数据生命周期](README.md#metadata-lifetime)）。
 - 空的 `text` 值是有效的，并会替换已存储的值。`url`、`integer` 和 `boolean` 字段无法清除。
-- 元数据只从响应头读取。正文不携带元数据。除 `reclash-config`、`reclash-aliases` 和 `reclash-update` 之外的 `reclash-*` 响应头会被忽略，并在订阅检查器中给出 `Unsupported provider field` 警告。
+- 元数据只从响应头读取。正文不携带元数据。除 `rainclash-config`、`rainclash-aliases` 和 `rainclash-update` 之外的 `rainclash-*` 响应头会被忽略，并在订阅检查器中给出 `Unsupported provider field` 警告。
 
 ## 值格式
 
@@ -66,18 +66,18 @@ Subscription-Userinfo: upload=455727941; download=6174315083; total=107374182400
 
 ## 来自其他客户端的响应头
 
-其他 VPN 客户端已经发送的响应头会被读作现有字段的别名，因此提供商无需添加 ReClash 专用的响应头。
+其他 VPN 客户端已经发送的响应头会被读作现有字段的别名，因此提供商无需添加 RainClash 专用的响应头。
 
 - 字段先从其标准响应头读取，再按下面列出的顺序从其别名读取。第一个有效值生效；无效值会带警告被丢弃，然后尝试下一个。
-- 托管的清单（[`reclash-config`](manifest.md)）会覆盖两者。
-- 带清单指针的响应仅以清单为准：除非它同时发送 `reclash-aliases: 1`，否则别名处于关闭状态。客户端无法使用的指针（非 `https` 响应）不计入。
-- 没有清单指针时别名处于开启状态；`reclash-aliases: 0` 将其关闭。`1`、`true`、`yes`、`0`、`false` 或 `no` 之外的值在任何情况下都会将其关闭，并给出 `Invalid provider field` 警告。
+- 托管的清单（[`rainclash-config`](manifest.md)）会覆盖两者。
+- 带清单指针的响应仅以清单为准：除非它同时发送 `rainclash-aliases: 1`，否则别名处于关闭状态。客户端无法使用的指针（非 `https` 响应）不计入。
+- 没有清单指针时别名处于开启状态；`rainclash-aliases: 0` 将其关闭。`1`、`true`、`yes`、`0`、`false` 或 `no` 之外的值在任何情况下都会将其关闭，并给出 `Invalid provider field` 警告。
 - 主机别名（`transport.*`）仅从 `https` 响应中读取。
 - 别名只携带显示和传输提示。设置、应用、路由和策略永远不会从它们读取；`flclashx-view`、`flclashx-widgets`、`flclashx-settings`、`flclashx-special`、Happ 路由以及按应用的响应头等都会被忽略。
-- `profile-update-interval` 无需换算：在所有已检查的客户端中它都以小时为单位，与 ReClash 相同。
+- `profile-update-interval` 无需换算：在所有已检查的客户端中它都以小时为单位，与 RainClash 相同。
 - 迁移到清单的提供商可以继续为其他客户端发送这些响应头。
 
-| 别名响应头 | 客户端 | ReClash 字段 | 说明 |
+| 别名响应头 | 客户端 | RainClash 字段 | 说明 |
 | --- | --- | --- | --- |
 | `flclashx-servicename` | FlClashX | `provider.name` | 文本；允许 `base64:` 前缀。 |
 | `isp-name` | Karing | `provider.name` | 百分号编码的文本。 |
@@ -98,27 +98,27 @@ Subscription-Userinfo: upload=455727941; download=6174315083; total=107374182400
 ## 清单指针
 
 ```http
-reclash-config: https://example.net/reclash.yaml
+rainclash-config: https://example.net/rainclash.yaml
 ```
 
-它是承载清单的 `reclash-*` 响应头。它是 `url`，只在 `https` 响应中生效。交付规则见[清单交付](manifest.md#delivery)。其他客户端会忽略它。
+它是承载清单的 `rainclash-*` 响应头。它是 `url`，只在 `https` 响应中生效。交付规则见[清单交付](manifest.md#delivery)。其他客户端会忽略它。
 
 ## 更新镜像
 
 ```http
-reclash-update: https://updates.example.net/update-manifest.json
+rainclash-update: https://updates.example.net/update-manifest.json
 ```
 
-一个仅在 `https` 下生效的 `url`。它指向由提供商托管的、ReClash 已签名更新清单的副本，并从当前配置文件的订阅响应中读取。
+一个仅在 `https` 下生效的 `url`。它指向由提供商托管的、RainClash 已签名更新清单的副本，并从当前配置文件的订阅响应中读取。
 
-- 默认情况下，ReClash 先检查官方签名发布目录，目录不可用时再检查 GitHub。如果官方来源均不可用，应用会尝试提供商镜像。
-- 在托管配置中设置 [`updates.prefer-mirror: true`](manifest.md#updates) 可优先检查提供商镜像。在此顺序下，如果镜像正常返回且没有更新的版本，ReClash 会接受这个结果。镜像出现故障时会尝试官方来源。
+- 默认情况下，RainClash 先检查官方签名发布目录，目录不可用时再检查 GitHub。如果官方来源均不可用，应用会尝试提供商镜像。
+- 在托管配置中设置 [`updates.prefer-mirror: true`](manifest.md#updates) 可优先检查提供商镜像。在此顺序下，如果镜像正常返回且没有更新的版本，RainClash 会接受这个结果。镜像出现故障时会尝试官方来源。
 - 应用自己从条目中选择其渠道（稳定版或预发布版）和平台资源。资源 URL 必须为 `https`。
-- 对镜像的轮询开销很小：ReClash 会发送 `If-None-Match` 和 `If-Modified-Since`，因此返回 `304` 的静态主机几乎没有成本。请为该文件提供 `ETag` 或 `Last-Modified`。
+- 对镜像的轮询开销很小：RainClash 会发送 `If-None-Match` 和 `If-Modified-Since`，因此返回 `304` 的静态主机几乎没有成本。请为该文件提供 `ETag` 或 `Last-Modified`。
 
 ### 清单格式
 
-每个 ReClash 版本都会把 `update-manifest.json` 作为发布资源发布：
+每个 RainClash 版本都会把 `update-manifest.json` 作为发布资源发布：
 
 ```json
 {
@@ -134,11 +134,11 @@ reclash-update: https://updates.example.net/update-manifest.json
 }
 ```
 
-Ed25519 签名由 ReClash 持有的密钥生成，并用内置于应用的公钥校验，覆盖标签、渠道、说明以及每个资源的 `name`、`size` 和 `sha256`。镜像可以改写 `url` 字段，并把多个清单的条目（例如最新的稳定版和最新的预发布版）合并到同一个 `releases` 数组中。可选字段 `published_at` 用于显示发布日期。修改签名覆盖的字段会导致该条目被忽略。
+Ed25519 签名由 RainClash 持有的密钥生成，并用内置于应用的公钥校验，覆盖标签、渠道、说明以及每个资源的 `name`、`size` 和 `sha256`。镜像可以改写 `url` 字段，并把多个清单的条目（例如最新的稳定版和最新的预发布版）合并到同一个 `releases` 数组中。可选字段 `published_at` 用于显示发布日期。修改签名覆盖的字段会导致该条目被忽略。
 
 ```sh
 # Point every asset at the mirror
-jq --arg base https://cdn.example/reclash '.releases[].assets[] |= (.url = ($base + "/" + .name))' update-manifest.json
+jq --arg base https://cdn.example/rainclash '.releases[].assets[] |= (.url = ($base + "/" + .name))' update-manifest.json
 
 # Merge two manifests
 jq -s '{releases: map(.releases[]) }' stable.json pre.json
@@ -148,9 +148,9 @@ jq -s '{releases: map(.releases[]) }' stable.json pre.json
 
 ### 检查时机
 
-ReClash 在启动和回到前台时检查更新。上次检查成功后，启用内置发布目录的构建至少间隔 15 分钟，其他构建至少间隔一小时。检查失败后，再次回到前台时可按 2、5、15 或 30 分钟的间隔重试，连接 VPN 时可立即重试。启用内置发布目录时，每个渠道每小时最多通过 GitHub 进行一次备用检查。
+RainClash 在启动和回到前台时检查更新。上次检查成功后，启用内置发布目录的构建至少间隔 15 分钟，其他构建至少间隔一小时。检查失败后，再次回到前台时可按 2、5、15 或 30 分钟的间隔重试，连接 VPN 时可立即重试。启用内置发布目录时，每个渠道每小时最多通过 GitHub 进行一次备用检查。
 
-如果 GitHub 和内置镜像均提供同一个安装包，ReClash 会测量各来源下载一小段数据所需的时间。应用优先从最快的来源下载，失败时切换来源，并在安装前校验 SHA-256。
+如果 GitHub 和内置镜像均提供同一个安装包，RainClash 会测量各来源下载一小段数据所需的时间。应用优先从最快的来源下载，失败时切换来源，并在安装前校验 SHA-256。
 
 ## 设备状态
 

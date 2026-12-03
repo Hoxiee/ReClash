@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/features/seasonal/calendar.dart';
-import 'package:reclash/features/seasonal/layer.dart';
-import 'package:reclash/features/seasonal/painter.dart';
-import 'package:reclash/features/seasonal/providers.dart';
+import 'package:rainclash/features/seasonal/calendar.dart';
+import 'package:rainclash/features/seasonal/layer.dart';
+import 'package:rainclash/features/seasonal/painter.dart';
+import 'package:rainclash/features/seasonal/providers.dart';
 
 const _snow = SeasonalEffect(SeasonalEffectKind.snow, SeasonalDensity.medium);
 

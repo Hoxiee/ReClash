@@ -1,12 +1,12 @@
 import 'dart:async';
 
 import 'package:dio/dio.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/common/ip_quality.dart';
-import 'package:reclash/common/ip_sources.dart';
-import 'package:reclash/database/database.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/common/ip_quality.dart';
+import 'package:rainclash/common/ip_sources.dart';
+import 'package:rainclash/database/database.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 

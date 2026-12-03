@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:reclash/common/path.dart';
+import 'package:rainclash/common/path.dart';
 
 /// Resolves every directory [appPath] hands out to [root].
 Future<void> useAppPaths(Directory root) {

@@ -1,11 +1,11 @@
 import 'dart:math' as math;
 
-import 'package:reclash/ui/color.dart';
-import 'package:reclash/ui/inherited.dart';
-import 'package:reclash/ui/metrics.dart';
-import 'package:reclash/ui/scaffold.dart';
-import 'package:reclash/ui/typography.dart';
-import 'package:reclash/ui/view_scope.dart';
+import 'package:rainclash/ui/color.dart';
+import 'package:rainclash/ui/inherited.dart';
+import 'package:rainclash/ui/metrics.dart';
+import 'package:rainclash/ui/scaffold.dart';
+import 'package:rainclash/ui/typography.dart';
+import 'package:rainclash/ui/view_scope.dart';
 import 'package:prism_ui/metrics.dart' show ListInsets;
 import 'package:material_ui/material_ui.dart';
 

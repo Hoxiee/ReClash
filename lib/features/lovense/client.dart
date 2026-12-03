@@ -45,7 +45,7 @@ class LovenseHttpTransport implements LovenseTransport {
       outgoing
         ..followRedirects = false
         ..headers.contentType = ContentType.json
-        ..headers.set('X-platform', 'ReClash')
+        ..headers.set('X-platform', 'RainClash')
         ..headers.set(HttpHeaders.acceptHeader, 'application/json')
         ..write(jsonEncode(command));
       final response = await outgoing.close();

@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 
-import 'package:reclash/subscriptions/metadata/metadata.dart';
-import 'package:reclash/subscriptions/metadata/provider_conditions.dart';
-import 'package:reclash/subscriptions/notification/record.dart';
+import 'package:rainclash/subscriptions/metadata/metadata.dart';
+import 'package:rainclash/subscriptions/metadata/provider_conditions.dart';
+import 'package:rainclash/subscriptions/notification/record.dart';
 
 import 'face.dart';
 

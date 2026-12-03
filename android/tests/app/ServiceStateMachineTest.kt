@@ -1,11 +1,11 @@
-package com.reclash
+package com.rainclash
 
-import com.reclash.common.AccessControlMode
-import com.reclash.models.SharedState
-import com.reclash.service.models.AccessControlProps
-import com.reclash.service.models.NotificationParams
-import com.reclash.service.PhysicalNetworks
-import com.reclash.service.models.VpnOptions
+import com.rainclash.common.AccessControlMode
+import com.rainclash.models.SharedState
+import com.rainclash.service.models.AccessControlProps
+import com.rainclash.service.models.NotificationParams
+import com.rainclash.service.PhysicalNetworks
+import com.rainclash.service.models.VpnOptions
 import com.google.gson.Gson
 import com.google.gson.JsonParser
 import kotlinx.coroutines.CoroutineScope
@@ -107,7 +107,7 @@ private class FakeHost(override val scope: CoroutineScope) : ServiceStateHost {
     override var vpnStoppedByUser = false
 
     override var runtime: ServiceRuntime? = null
-    override val homeDirPath = "/data/user/0/com.reclash/files"
+    override val homeDirPath = "/data/user/0/com.rainclash/files"
     override val sdkInt = 34
 
     val toasts = mutableListOf<String>()

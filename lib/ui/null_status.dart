@@ -2,14 +2,14 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' show lerpDouble;
 
-import 'package:reclash/ui/context.dart';
-import 'package:reclash/ui/fade_box.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/inherited.dart';
-import 'package:reclash/ui/l10n.dart';
-import 'package:reclash/ui/metrics.dart';
-import 'package:reclash/ui/navigator.dart';
-import 'package:reclash/ui/typography.dart';
+import 'package:rainclash/ui/context.dart';
+import 'package:rainclash/ui/fade_box.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/inherited.dart';
+import 'package:rainclash/ui/l10n.dart';
+import 'package:rainclash/ui/metrics.dart';
+import 'package:rainclash/ui/navigator.dart';
+import 'package:rainclash/ui/typography.dart';
 import 'package:material_new_shapes/material_new_shapes.dart';
 import 'package:material_ui/material_ui.dart';
 

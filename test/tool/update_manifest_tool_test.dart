@@ -8,7 +8,7 @@ void main() {
   late String script;
 
   setUp(() {
-    root = Directory.systemTemp.createTempSync('reclash-update-manifest-');
+    root = Directory.systemTemp.createTempSync('rainclash-update-manifest-');
     script = File('tool/update_manifest.dart').absolute.path;
     Directory('${root.path}/dist').createSync();
     File('${root.path}/dist/app-one.apk').writeAsStringSync('apk-bytes');

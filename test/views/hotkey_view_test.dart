@@ -1,11 +1,11 @@
-import 'package:reclash/common/common.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/ui/ui.dart';
-import 'package:reclash/providers/app.dart';
-import 'package:reclash/providers/config.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/views/hotkey.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/ui/ui.dart';
+import 'package:rainclash/providers/app.dart';
+import 'package:rainclash/providers/config.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/views/hotkey.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -159,8 +159,8 @@ void main() {
           tester,
           platform: const HotkeyPlatformState(
             systemSupported: false,
-            applicationId: 'com.reclash',
-            exportDirectory: '/tmp/reclash-hotkeys',
+            applicationId: 'com.rainclash',
+            exportDirectory: '/tmp/rainclash-hotkeys',
           ),
         );
         await _pumpView(tester, container);

@@ -2,8 +2,8 @@ import 'dart:math' as math;
 
 import 'package:material_new_shapes/material_new_shapes.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/views/dashboard/widgets/card.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/views/dashboard/widgets/card.dart';
 
 /// Where a long press on the running power button stands. Only [fired] and
 /// the two holds change what the status text says.

@@ -2,18 +2,18 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:drift/native.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/core/controller.dart';
-import 'package:reclash/core/interface.dart';
-import 'package:reclash/database/database.dart' as db;
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/action.dart';
-import 'package:reclash/providers/core.dart';
-import 'package:reclash/providers/database.dart';
-import 'package:reclash/providers/state.dart';
-import 'package:reclash/state.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/core/controller.dart';
+import 'package:rainclash/core/interface.dart';
+import 'package:rainclash/database/database.dart' as db;
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/action.dart';
+import 'package:rainclash/providers/core.dart';
+import 'package:rainclash/providers/database.dart';
+import 'package:rainclash/providers/state.dart';
+import 'package:rainclash/state.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
@@ -732,7 +732,7 @@ tun:
 
     setUp(() async {
       await AppLocalizations.load(const Locale('en'));
-      home = Directory.systemTemp.createTempSync('reclash-custom-import-');
+      home = Directory.systemTemp.createTempSync('rainclash-custom-import-');
       await useAppPaths(home);
       testDatabase = db.Database(NativeDatabase.memory());
       db.database = testDatabase;

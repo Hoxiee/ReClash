@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/subscriptions/compatibility/clients.dart';
-import 'package:reclash/subscriptions/compatibility/policy.dart';
+import 'package:rainclash/subscriptions/compatibility/clients.dart';
+import 'package:rainclash/subscriptions/compatibility/policy.dart';
 
 void main() {
   group('remainingSubscriptionAttemptTimeout', () {
@@ -28,7 +28,7 @@ void main() {
         subscriptionClientAttempts(
           selected: SubscriptionClientPreset.happ,
           lastSuccessful: SubscriptionClientPreset.clashMeta,
-          defaultUserAgent: 'ReClash/test',
+          defaultUserAgent: 'RainClash/test',
         ),
         [SubscriptionClientPreset.happ],
       );
@@ -38,9 +38,9 @@ void main() {
       expect(
         subscriptionClientAttempts(
           selected: SubscriptionClientPreset.auto,
-          defaultUserAgent: 'ReClash/test',
+          defaultUserAgent: 'RainClash/test',
         ),
-        automaticSubscriptionAttempts(defaultUserAgent: 'ReClash/test'),
+        automaticSubscriptionAttempts(defaultUserAgent: 'RainClash/test'),
       );
     });
   });
@@ -50,19 +50,19 @@ void main() {
       expect(
         automaticSubscriptionAttempts(
           lastSuccessful: SubscriptionClientPreset.clashMeta,
-          defaultUserAgent: 'ReClash/test',
+          defaultUserAgent: 'RainClash/test',
         ).take(3),
         [
           SubscriptionClientPreset.clashMeta,
-          SubscriptionClientPreset.reclash,
+          SubscriptionClientPreset.rainclash,
           SubscriptionClientPreset.flClashX,
         ],
       );
     });
 
-    test('places FlClashX directly after ReClash', () {
+    test('places FlClashX directly after RainClash', () {
       expect(subscriptionClientPresetOrder.take(3), [
-        SubscriptionClientPreset.reclash,
+        SubscriptionClientPreset.rainclash,
         SubscriptionClientPreset.flClashX,
         SubscriptionClientPreset.clashMeta,
       ]);
@@ -70,7 +70,9 @@ void main() {
 
     test('caps the automatic request budget', () {
       expect(
-        automaticSubscriptionAttempts(defaultUserAgent: 'ReClash/test').length,
+        automaticSubscriptionAttempts(
+          defaultUserAgent: 'RainClash/test',
+        ).length,
         maxAutomaticSubscriptionAttempts,
       );
     });
@@ -78,10 +80,10 @@ void main() {
     test('does not probe the custom preset automatically', () {
       final attempts = automaticSubscriptionAttempts(
         lastSuccessful: SubscriptionClientPreset.custom,
-        defaultUserAgent: 'ReClash/test',
+        defaultUserAgent: 'RainClash/test',
       );
       expect(attempts, isNot(contains(SubscriptionClientPreset.custom)));
-      expect(attempts.first, SubscriptionClientPreset.reclash);
+      expect(attempts.first, SubscriptionClientPreset.rainclash);
     });
   });
 
@@ -90,12 +92,12 @@ void main() {
       final tried = <SubscriptionClientPreset>[];
       final result = await negotiateSubscriptionClients<String>(
         attempts: [
-          SubscriptionClientPreset.reclash,
+          SubscriptionClientPreset.rainclash,
           SubscriptionClientPreset.clashMeta,
         ],
         runAttempt: (client, timeout, _) async {
           tried.add(client);
-          if (client == SubscriptionClientPreset.reclash) {
+          if (client == SubscriptionClientPreset.rainclash) {
             return const SubscriptionClientRejected(
               SubscriptionRetryReason.unsupportedMediaType,
             );
@@ -104,7 +106,7 @@ void main() {
         },
       );
       expect(tried, [
-        SubscriptionClientPreset.reclash,
+        SubscriptionClientPreset.rainclash,
         SubscriptionClientPreset.clashMeta,
       ]);
       expect(result, isA<SubscriptionNegotiationReady<String>>());
@@ -121,7 +123,7 @@ void main() {
           );
         },
       );
-      expect(tried, [SubscriptionClientPreset.reclash]);
+      expect(tried, [SubscriptionClientPreset.rainclash]);
       expect(result, isA<SubscriptionNegotiationFailed<String>>());
     });
 
@@ -151,11 +153,11 @@ void main() {
     test('prefers a complete candidate after a lossy conversion', () async {
       final result = await negotiateSubscriptionClients<String>(
         attempts: [
-          SubscriptionClientPreset.reclash,
+          SubscriptionClientPreset.rainclash,
           SubscriptionClientPreset.clashMeta,
         ],
         runAttempt: (client, _, _) async =>
-            client == SubscriptionClientPreset.reclash
+            client == SubscriptionClientPreset.rainclash
             ? const SubscriptionClientReady('nodes', requiresReview: true)
             : const SubscriptionClientReady('native'),
       );
@@ -177,11 +179,11 @@ void main() {
       () async {
         final result = await negotiateSubscriptionClients<String>(
           attempts: [
-            SubscriptionClientPreset.reclash,
+            SubscriptionClientPreset.rainclash,
             SubscriptionClientPreset.clashMeta,
           ],
           runAttempt: (client, _, _) async =>
-              client == SubscriptionClientPreset.reclash
+              client == SubscriptionClientPreset.rainclash
               ? const SubscriptionClientReady('nodes', requiresReview: true)
               : const SubscriptionClientRejected(
                   SubscriptionRetryReason.forbidden,
@@ -205,7 +207,7 @@ void main() {
         var elapsed = Duration.zero;
         final result = await negotiateSubscriptionClients<String>(
           attempts: [
-            SubscriptionClientPreset.reclash,
+            SubscriptionClientPreset.rainclash,
             SubscriptionClientPreset.clashMeta,
           ],
           budget: const Duration(milliseconds: 40),
@@ -235,7 +237,7 @@ void main() {
       final request = Completer<SubscriptionClientAttempt<String>>();
       SubscriptionClientCancellation? cancellation;
       final result = await negotiateSubscriptionClients<String>(
-        attempts: [SubscriptionClientPreset.reclash],
+        attempts: [SubscriptionClientPreset.rainclash],
         budget: const Duration(milliseconds: 20),
         runAttempt: (client, timeout, token) {
           cancellation = token;

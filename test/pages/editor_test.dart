@@ -1,6 +1,6 @@
-import 'package:reclash/pages/editor.dart';
-import 'package:reclash/providers/app.dart';
-import 'package:reclash/ui/icons/icons.dart';
+import 'package:rainclash/pages/editor.dart';
+import 'package:rainclash/providers/app.dart';
+import 'package:rainclash/ui/icons/icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:prism_ui/common_button.dart' as prism;
 import 'package:flutter/services.dart';

@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:reclash/common/common.dart';
-import 'package:reclash/core/method.dart';
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/core/method.dart';
+import 'package:rainclash/models/models.dart';
 import 'package:flutter/foundation.dart';
 import 'package:riverpod/riverpod.dart';
 

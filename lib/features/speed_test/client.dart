@@ -1,5 +1,5 @@
-import 'package:reclash/core/controller.dart';
-import 'package:reclash/models/speed_test.dart';
+import 'package:rainclash/core/controller.dart';
+import 'package:rainclash/models/speed_test.dart';
 
 import 'types.dart';
 

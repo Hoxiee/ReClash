@@ -3,31 +3,31 @@ import 'dart:io';
 
 import 'package:drift/native.dart';
 
-import 'package:reclash/common/common.dart';
-import 'package:reclash/common/web_dashboard/dashboard.dart';
-import 'package:reclash/common/web_dashboard/installation.dart';
-import 'package:reclash/core/controller.dart';
-import 'package:reclash/core/desktop/model.dart';
-import 'package:reclash/core/desktop/privilege.dart';
-import 'package:reclash/core/interface.dart';
-import 'package:reclash/core/method.dart';
-import 'package:reclash/core/spill.dart';
-import 'package:reclash/database/database.dart';
-import 'package:reclash/features/proxy_chains/reports.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/action.dart';
-import 'package:reclash/providers/app.dart';
-import 'package:reclash/providers/config.dart';
-import 'package:reclash/providers/core.dart';
-import 'package:reclash/providers/kill_switch.dart';
-import 'package:reclash/providers/database.dart';
-import 'package:reclash/providers/state.dart';
-import 'package:reclash/providers/web_dashboard.dart';
-import 'package:reclash/providers/provider_settings.dart';
-import 'package:reclash/subscriptions/metadata/hints.dart';
-import 'package:reclash/state.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/common/web_dashboard/dashboard.dart';
+import 'package:rainclash/common/web_dashboard/installation.dart';
+import 'package:rainclash/core/controller.dart';
+import 'package:rainclash/core/desktop/model.dart';
+import 'package:rainclash/core/desktop/privilege.dart';
+import 'package:rainclash/core/interface.dart';
+import 'package:rainclash/core/method.dart';
+import 'package:rainclash/core/spill.dart';
+import 'package:rainclash/database/database.dart';
+import 'package:rainclash/features/proxy_chains/reports.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/action.dart';
+import 'package:rainclash/providers/app.dart';
+import 'package:rainclash/providers/config.dart';
+import 'package:rainclash/providers/core.dart';
+import 'package:rainclash/providers/kill_switch.dart';
+import 'package:rainclash/providers/database.dart';
+import 'package:rainclash/providers/state.dart';
+import 'package:rainclash/providers/web_dashboard.dart';
+import 'package:rainclash/providers/provider_settings.dart';
+import 'package:rainclash/subscriptions/metadata/hints.dart';
+import 'package:rainclash/state.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/widgets.dart';
@@ -1540,8 +1540,8 @@ void main() {
       await AppLocalizations.load(const Locale('en'));
       originalLastConfigMd5 = globalState.lastConfigMd5;
       globalState.packageInfo = PackageInfo(
-        appName: 'ReClash',
-        packageName: 'com.reclash',
+        appName: 'RainClash',
+        packageName: 'com.rainclash',
         version: '0.0.0',
         buildNumber: '0',
       );

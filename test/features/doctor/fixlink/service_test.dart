@@ -1,14 +1,14 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/features/doctor/fixlink/apply.dart';
-import 'package:reclash/features/doctor/fixlink/link.dart';
-import 'package:reclash/features/doctor/fixlink/nonces.dart';
-import 'package:reclash/features/doctor/fixlink/overrides.dart';
-import 'package:reclash/features/doctor/journal.dart';
-import 'package:reclash/features/doctor/remedies/environment.dart';
-import 'package:reclash/features/doctor/remedies/remedy.dart';
-import 'package:reclash/features/doctor/snapshot.dart';
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/features/doctor/fixlink/apply.dart';
+import 'package:rainclash/features/doctor/fixlink/link.dart';
+import 'package:rainclash/features/doctor/fixlink/nonces.dart';
+import 'package:rainclash/features/doctor/fixlink/overrides.dart';
+import 'package:rainclash/features/doctor/journal.dart';
+import 'package:rainclash/features/doctor/remedies/environment.dart';
+import 'package:rainclash/features/doctor/remedies/remedy.dart';
+import 'package:rainclash/features/doctor/snapshot.dart';
+import 'package:rainclash/models/models.dart';
 
 import '../../../views/doctor/doctor_fakes.dart';
 import 'fixture.dart';

@@ -1,8 +1,8 @@
 import 'dart:collection';
 
-import 'package:reclash/common/constant.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/widgets/widgets.dart';
+import 'package:rainclash/common/constant.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/widgets/widgets.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/scheduler.dart';
 

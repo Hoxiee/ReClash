@@ -314,7 +314,7 @@ func validateSubscriptionHeaders(headers map[string]string) error {
 		}
 		seen[lowerName] = struct{}{}
 		total += len(name) + len(value) + 4
-		if name == "" || len(name) > subscriptionFetchFieldLimit || len(value) > subscriptionFetchFieldLimit || total > subscriptionFetchHeaderLimit || !validSubscriptionHeaderName(name) || hasHeaderControl(name) || hasHeaderControl(value) || strings.HasPrefix(lowerName, "reclash-") {
+		if name == "" || len(name) > subscriptionFetchFieldLimit || len(value) > subscriptionFetchFieldLimit || total > subscriptionFetchHeaderLimit || !validSubscriptionHeaderName(name) || hasHeaderControl(name) || hasHeaderControl(value) || strings.HasPrefix(lowerName, "rainclash-") {
 			return errors.New("invalid request headers")
 		}
 		switch lowerName {

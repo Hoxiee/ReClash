@@ -1,17 +1,17 @@
-import 'package:reclash/models/tool_route.dart';
-import 'package:reclash/widgets/settings/setting_spec.dart';
-import 'package:reclash/widgets/settings/setting_target.dart';
+import 'package:rainclash/models/tool_route.dart';
+import 'package:rainclash/widgets/settings/setting_spec.dart';
+import 'package:rainclash/widgets/settings/setting_target.dart';
 import 'dart:async';
 
-import 'package:reclash/common/common.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/common.dart';
-import 'package:reclash/providers/action.dart';
-import 'package:reclash/providers/app.dart';
-import 'package:reclash/providers/config.dart';
-import 'package:reclash/providers/setup.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/widgets/widgets.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/common.dart';
+import 'package:rainclash/providers/action.dart';
+import 'package:rainclash/providers/app.dart';
+import 'package:rainclash/providers/config.dart';
+import 'package:rainclash/providers/setup.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

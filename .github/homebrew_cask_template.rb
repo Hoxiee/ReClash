@@ -1,4 +1,4 @@
-cask "reclash" do
+cask "rainclash" do
   version "VERSION"
 
   on_macos do
@@ -7,12 +7,12 @@ cask "reclash" do
     sha256 arm:   "ARM_SHA256",
            intel: "AMD_SHA256"
 
-    url "https://github.com/Hoxiee/ReClash/releases/download/v#{version}/ReClash-#{version}-macos-#{arch}.dmg"
+    url "https://github.com/Hoxiee/RainClash/releases/download/v#{version}/RainClash-#{version}-macos-#{arch}.dmg"
   end
 
-  name "ReClash"
+  name "RainClash"
   desc "Multi-platform proxy client based on ClashMeta"
-  homepage "https://github.com/Hoxiee/ReClash"
+  homepage "https://github.com/Hoxiee/RainClash"
 
   livecheck do
     url :url
@@ -21,21 +21,21 @@ cask "reclash" do
 
   depends_on :macos
 
-  app "ReClash.app"
+  app "RainClash.app"
 
   postflight_steps do
     run "/usr/bin/xattr",
-        args:           ["-rd", "com.apple.quarantine", "{{appdir}}/ReClash.app"],
-        writable_paths: ["ReClash.app"],
+        args:           ["-rd", "com.apple.quarantine", "{{appdir}}/RainClash.app"],
+        writable_paths: ["RainClash.app"],
         writable_base:  :appdir
   end
 
-  uninstall quit: "com.reclash"
+  uninstall quit: "com.rainclash"
 
   zap trash: [
-    "~/Library/Application Support/com.reclash",
-    "~/Library/Caches/com.reclash",
-    "~/Library/Preferences/com.reclash.plist",
-    "~/Library/Saved Application State/com.reclash.savedState",
+    "~/Library/Application Support/com.rainclash",
+    "~/Library/Caches/com.rainclash",
+    "~/Library/Preferences/com.rainclash.plist",
+    "~/Library/Saved Application State/com.rainclash.savedState",
   ]
 end

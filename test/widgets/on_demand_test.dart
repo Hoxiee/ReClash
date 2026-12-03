@@ -1,16 +1,16 @@
 import 'dart:async';
 
 import 'package:prism_ui/metrics.dart';
-import 'package:reclash/providers/app.dart';
-import 'package:reclash/providers/config.dart';
-import 'package:reclash/providers/on_demand.dart';
-import 'package:reclash/providers/state.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/views/config/on_demand.dart';
-import 'package:reclash/widgets/settings/setting_target.dart';
-import 'package:reclash/widgets/widgets.dart';
+import 'package:rainclash/providers/app.dart';
+import 'package:rainclash/providers/config.dart';
+import 'package:rainclash/providers/on_demand.dart';
+import 'package:rainclash/providers/state.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/views/config/on_demand.dart';
+import 'package:rainclash/widgets/settings/setting_target.dart';
+import 'package:rainclash/widgets/widgets.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

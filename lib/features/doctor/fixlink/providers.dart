@@ -1,6 +1,6 @@
-import 'package:reclash/common/common.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/providers.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/providers.dart';
 import 'package:riverpod/riverpod.dart';
 
 import '../providers.dart';

@@ -1,4 +1,4 @@
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/models/models.dart';
 
 import '../cause.dart';
 import '../snapshot.dart';

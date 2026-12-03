@@ -1,16 +1,16 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:reclash/common/common.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/features/proxy_chains/proxy_chains.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/views/chains/band.dart';
-import 'package:reclash/views/chains/marks.dart';
-import 'package:reclash/views/chains/state.dart';
-import 'package:reclash/widgets/widgets.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/features/proxy_chains/proxy_chains.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/views/chains/band.dart';
+import 'package:rainclash/views/chains/marks.dart';
+import 'package:rainclash/views/chains/state.dart';
+import 'package:rainclash/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:prism_ui/common_button.dart' as prism;
 import 'package:collection/collection.dart';

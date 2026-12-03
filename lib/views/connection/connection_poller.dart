@@ -1,9 +1,9 @@
-import 'package:reclash/common/common.dart';
-import 'package:reclash/core/method.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/features/connection/tracker_speed_ranker.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/providers.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/core/method.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/features/connection/tracker_speed_ranker.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Reads the open connections into the log, ranked by their speed.

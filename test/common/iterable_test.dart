@@ -1,4 +1,4 @@
-import 'package:reclash/common/iterable.dart';
+import 'package:rainclash/common/iterable.dart';
 import 'package:test/test.dart';
 
 void main() {

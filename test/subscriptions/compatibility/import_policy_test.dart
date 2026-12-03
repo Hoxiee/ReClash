@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/subscriptions/compatibility/clients.dart';
-import 'package:reclash/subscriptions/compatibility/import_policy.dart';
-import 'package:reclash/subscriptions/imports/import.dart';
+import 'package:rainclash/subscriptions/compatibility/clients.dart';
+import 'package:rainclash/subscriptions/compatibility/import_policy.dart';
+import 'package:rainclash/subscriptions/imports/import.dart';
 
 void main() {
   const summary = SubscriptionImportSummary(

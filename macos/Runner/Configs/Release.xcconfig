@@ -2,9 +2,9 @@
 #include "Warnings.xcconfig"
 
 // flutter_tools builds release and profile for a generic destination, which
-// defaults to a universal binary; every ReClash artifact ships one slice.
+// defaults to a universal binary; every RainClash artifact ships one slice.
 // :default= keeps an unlisted host from resolving ARCHS to the empty string.
-RECLASH_HOST_ARCH_arm64e = arm64
-RECLASH_HOST_ARCH_arm64 = arm64
-RECLASH_HOST_ARCH_x86_64 = x86_64
-ARCHS = $(RECLASH_HOST_ARCH_$(NATIVE_ARCH_ACTUAL):default=$(NATIVE_ARCH))
+RAINCLASH_HOST_ARCH_arm64e = arm64
+RAINCLASH_HOST_ARCH_arm64 = arm64
+RAINCLASH_HOST_ARCH_x86_64 = x86_64
+ARCHS = $(RAINCLASH_HOST_ARCH_$(NATIVE_ARCH_ACTUAL):default=$(NATIVE_ARCH))

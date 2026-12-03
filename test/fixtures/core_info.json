@@ -7,8 +7,8 @@
   "architecture": "amd64",
   "buildTime": "2026-10-02T08:05:06.123Z",
   "tags": ["with_gvisor"],
-  "workingDirectory": "/home/reclash/.config",
-  "executablePath": "/usr/bin/ReClashCore",
+  "workingDirectory": "/home/rainclash/.config",
+  "executablePath": "/usr/bin/RainClashCore",
   "tunActive": false,
   "extensionProtocol": [1]
 }

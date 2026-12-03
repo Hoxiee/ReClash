@@ -1,4 +1,4 @@
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/models/models.dart';
 import 'package:flutter/widgets.dart';
 
 import 'connection_rows.dart';

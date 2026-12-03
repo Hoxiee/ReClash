@@ -1,7 +1,7 @@
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/sidebar.dart';
-import 'package:reclash/ui/surface.dart';
-import 'package:reclash/ui/tooltip.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/sidebar.dart';
+import 'package:rainclash/ui/surface.dart';
+import 'package:rainclash/ui/tooltip.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';

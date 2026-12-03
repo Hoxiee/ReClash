@@ -3,11 +3,11 @@ import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/common/constant.dart' as common;
-import 'package:reclash/models/clash_config.dart';
-import 'package:reclash/subscriptions/imports/import.dart';
-import 'package:reclash/subscriptions/imports/routing/skipped_node.dart';
-import 'package:reclash/subscriptions/imports/subscription/subscription_links.dart';
+import 'package:rainclash/common/constant.dart' as common;
+import 'package:rainclash/models/clash_config.dart';
+import 'package:rainclash/subscriptions/imports/import.dart';
+import 'package:rainclash/subscriptions/imports/routing/skipped_node.dart';
+import 'package:rainclash/subscriptions/imports/subscription/subscription_links.dart';
 import 'package:yaml/yaml.dart';
 
 const _uuid = '11111111-1111-4111-8111-111111111111';

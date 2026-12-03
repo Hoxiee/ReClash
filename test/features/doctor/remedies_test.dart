@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/features/doctor/remedies/catalog.dart';
-import 'package:reclash/features/doctor/remedies/remedy.dart';
-import 'package:reclash/features/doctor/snapshot.dart';
+import 'package:rainclash/features/doctor/remedies/catalog.dart';
+import 'package:rainclash/features/doctor/remedies/remedy.dart';
+import 'package:rainclash/features/doctor/snapshot.dart';
 
 final _request = RemedyRequest(
   snapshot: DiagnosticSnapshot(takenAt: DateTime(2026, 10, 29, 12)),

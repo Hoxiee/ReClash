@@ -16,12 +16,12 @@ use std::time::{SystemTime, UNIX_EPOCH};
 mod diagnostics;
 mod selinux;
 
-pub(super) const HELPER_NAME: &str = "ReClashHelperService";
-pub(super) const CORE_NAME: &str = "ReClashCore";
+pub(super) const HELPER_NAME: &str = "RainClashHelperService";
+pub(super) const CORE_NAME: &str = "RainClashCore";
 const MANIFEST_NAME: &str = "manifest.json";
-const STATE_ROOT: &str = "/var/lib/reclash-helper";
+const STATE_ROOT: &str = "/var/lib/rainclash-helper";
 const UNIT_ROOT: &str = "/etc/systemd/system";
-const PROTOCOL: &str = "10";
+const PROTOCOL: &str = "11";
 // An upgrade replaces and prunes bundles of these; nothing runs from them.
 const PREVIOUS_PROTOCOLS: [&str; 1] = ["9"];
 
@@ -72,8 +72,8 @@ impl LinuxPackage {
 
     fn directory(self) -> &'static Path {
         Path::new(match self {
-            Self::Deb => "/opt/ReClash",
-            Self::Rpm => "/usr/share/ReClash",
+            Self::Deb => "/opt/RainClash",
+            Self::Rpm => "/usr/share/RainClash",
         })
     }
 }
@@ -143,7 +143,7 @@ impl Layout {
             ]
             .map(PathBuf::from)
             .to_vec(),
-            obsolete_root: "/opt/reclash-helper".into(),
+            obsolete_root: "/opt/rainclash-helper".into(),
             site_lock_cleanup: true,
         }
     }
@@ -205,22 +205,22 @@ impl Layout {
 }
 
 pub(super) fn service_name(owner: Owner) -> String {
-    format!("reclash-helper-{}.service", owner.uid)
+    format!("rainclash-helper-{}.service", owner.uid)
 }
 
 pub(super) fn runtime_path(owner: Owner) -> PathBuf {
-    PathBuf::from(format!("/run/reclash-helper-{}", owner.uid))
+    PathBuf::from(format!("/run/rainclash-helper-{}", owner.uid))
 }
 
 pub(super) fn state_path(owner: Owner) -> PathBuf {
-    PathBuf::from(format!("/var/lib/reclash-helper-{}", owner.uid))
+    PathBuf::from(format!("/var/lib/rainclash-helper-{}", owner.uid))
 }
 
 pub(super) fn unit_contents(executable: &Path, owner: Owner) -> String {
     format!(
-        "# ReClash Helper owner={} protocol=10\n\
+        "# RainClash Helper owner={} protocol={}\n\
          [Unit]\n\
-         Description=ReClash network Helper for UID {}\n\
+         Description=RainClash network Helper for UID {}\n\
          Wants=network-pre.target\n\
          Before=network-pre.target\n\
          After=nftables.service iptables.service\n\
@@ -232,8 +232,8 @@ pub(super) fn unit_contents(executable: &Path, owner: Owner) -> String {
          User={}\n\
          Group={}\n\
          ExecStart={}\n\
-         Environment=RECLASH_HELPER_OWNER_UID={}\n\
-         Environment=RECLASH_HELPER_OWNER_GID={}\n\
+         Environment=RAINCLASH_HELPER_OWNER_UID={}\n\
+         Environment=RAINCLASH_HELPER_OWNER_GID={}\n\
          AmbientCapabilities=CAP_NET_ADMIN CAP_NET_RAW\n\
          CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW\n\
          NoNewPrivileges=yes\n\
@@ -244,9 +244,9 @@ pub(super) fn unit_contents(executable: &Path, owner: Owner) -> String {
          ProtectKernelTunables=yes\n\
          ProtectControlGroups=yes\n\
          RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK AF_PACKET\n\
-         RuntimeDirectory=reclash-helper-{}\n\
+         RuntimeDirectory=rainclash-helper-{}\n\
          RuntimeDirectoryMode=0700\n\
-         StateDirectory=reclash-helper-{}\n\
+         StateDirectory=rainclash-helper-{}\n\
          StateDirectoryMode=0700\n\
          UMask=0077\n\
          KillMode=control-group\n\
@@ -257,6 +257,7 @@ pub(super) fn unit_contents(executable: &Path, owner: Owner) -> String {
          [Install]\n\
          WantedBy=multi-user.target\n",
         owner.uid,
+        PROTOCOL,
         owner.uid,
         owner.uid,
         owner.gid,
@@ -271,9 +272,9 @@ pub(super) fn unit_contents(executable: &Path, owner: Owner) -> String {
 // Frozen as v0.1.0-pre.10 installed it, so that upgrades still recognize the unit.
 fn protocol_9_unit_contents(executable: &Path, owner: Owner) -> String {
     format!(
-        "# ReClash Helper owner={} protocol=9\n\
+        "# RainClash Helper owner={} protocol=9\n\
          [Unit]\n\
-         Description=ReClash network Helper for UID {}\n\
+         Description=RainClash network Helper for UID {}\n\
          After=network-online.target nftables.service iptables.service\n\
          StartLimitIntervalSec=60\n\
          StartLimitBurst=5\n\n\
@@ -283,8 +284,8 @@ fn protocol_9_unit_contents(executable: &Path, owner: Owner) -> String {
          User={}\n\
          Group={}\n\
          ExecStart={}\n\
-         Environment=RECLASH_HELPER_OWNER_UID={}\n\
-         Environment=RECLASH_HELPER_OWNER_GID={}\n\
+         Environment=RAINCLASH_HELPER_OWNER_UID={}\n\
+         Environment=RAINCLASH_HELPER_OWNER_GID={}\n\
          AmbientCapabilities=CAP_NET_ADMIN CAP_NET_RAW\n\
          CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW\n\
          NoNewPrivileges=yes\n\
@@ -295,7 +296,7 @@ fn protocol_9_unit_contents(executable: &Path, owner: Owner) -> String {
          ProtectKernelTunables=yes\n\
          ProtectControlGroups=yes\n\
          RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK AF_PACKET\n\
-         RuntimeDirectory=reclash-helper-{}\n\
+         RuntimeDirectory=rainclash-helper-{}\n\
          RuntimeDirectoryMode=0700\n\
          UMask=0077\n\
          KillMode=control-group\n\
@@ -570,7 +571,7 @@ fn temporary_path(parent: &Path, name: &str) -> PathBuf {
 fn atomic_write(path: &Path, value: &[u8], mode: u32, uid: u32) -> Result<()> {
     let parent = path.parent().context("file has no parent")?;
     let directory = secure_directory(parent, uid)?;
-    let temporary = temporary_path(parent, "reclash-install");
+    let temporary = temporary_path(parent, "rainclash-install");
     let result = (|| {
         let mut file = OpenOptions::new()
             .write(true)
@@ -794,10 +795,10 @@ fn verify_unit_namespace(layout: &Layout, owner: Owner) -> Result<()> {
 
 fn obsolete_unit_contents(executable: &Path, owner: Owner) -> String {
     format!(
-        "# ReClash managed Linux Helper v1\n# OwnerUID={}\n\
-         [Unit]\nDescription=ReClash Linux network helper\nAfter=network.target\n\n\
+        "# RainClash managed Linux Helper v1\n# OwnerUID={}\n\
+         [Unit]\nDescription=RainClash Linux network helper\nAfter=network.target\n\n\
          [Service]\nType=notify\nNotifyAccess=main\nTimeoutStartSec=15\n\
-         User={}\nGroup={}\nExecStart={}\nRuntimeDirectory=reclash-helper-{}\n\
+         User={}\nGroup={}\nExecStart={}\nRuntimeDirectory=rainclash-helper-{}\n\
          RuntimeDirectoryMode=0700\nUMask=0077\n\
          AmbientCapabilities=CAP_NET_ADMIN CAP_NET_RAW\n\
          CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW\nNoNewPrivileges=yes\n\
@@ -1252,7 +1253,7 @@ fn packaged_manifest(path: &Path, uid: u32) -> Result<Manifest> {
 
 fn verify_package_marker(package: LinuxPackage) -> Result<()> {
     let directory = secure_directory(package.directory(), 0)?;
-    let mut marker = open_member(&directory, "reclash-package")?;
+    let mut marker = open_member(&directory, "rainclash-package")?;
     secure_file(&marker, 0, false)?;
     if marker.metadata()?.len() != 4 {
         bail!("invalid native package identity");
@@ -1362,7 +1363,7 @@ mod tests {
 
     impl Fixture {
         fn new() -> Self {
-            let root = temporary_path(&std::env::temp_dir(), "reclash-linux-test");
+            let root = temporary_path(&std::env::temp_dir(), "rainclash-linux-test");
             fs::create_dir(&root).unwrap();
             fs::set_permissions(&root, fs::Permissions::from_mode(0o700)).unwrap();
             let units = root.join("units");
@@ -1645,12 +1646,12 @@ mod tests {
     }
 
     #[test]
-    fn manifest_protocol_is_exact_string_ten() {
+    fn manifest_protocol_is_exact_string_eleven() {
         let fixture = Fixture::new();
         let source = fixture.source("protocol");
         let manifest = source.manifest.clone();
         let mut value = serde_json::to_value(&manifest).unwrap();
-        assert_eq!(value["helperProtocolVersion"], "10");
+        assert_eq!(value["helperProtocolVersion"], "11");
         let parsed: Manifest = serde_json::from_value(value.clone()).unwrap();
         parsed.validate().unwrap();
         for invalid in [
@@ -1686,7 +1687,7 @@ mod tests {
             .unwrap(),
         )
         .unwrap();
-        assert_eq!(installed["helperProtocolVersion"], "10");
+        assert_eq!(installed["helperProtocolVersion"], "11");
     }
 
     #[test]
@@ -1696,7 +1697,7 @@ mod tests {
             gid: 1001,
         };
         let unit = unit_contents(
-            Path::new("/var/lib/reclash-helper/1000/bundles/pair/ReClashHelperService"),
+            Path::new("/var/lib/rainclash-helper/1000/bundles/pair/RainClashHelperService"),
             owner,
         );
         for line in [
@@ -1707,17 +1708,20 @@ mod tests {
             "AmbientCapabilities=CAP_NET_ADMIN CAP_NET_RAW\n",
             "CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW\n",
             "RuntimeDirectoryMode=0700\n",
-            "StateDirectory=reclash-helper-1000\n",
+            "StateDirectory=rainclash-helper-1000\n",
             "StateDirectoryMode=0700\n",
-            "protocol=10\n",
+            "protocol=11\n",
             "KillMode=control-group\n",
             "Before=network-pre.target\n",
         ] {
             assert!(unit.contains(line), "missing {line}");
         }
-        assert_eq!(service_name(owner), "reclash-helper-1000.service");
-        assert_eq!(runtime_path(owner), Path::new("/run/reclash-helper-1000"));
-        assert_eq!(state_path(owner), Path::new("/var/lib/reclash-helper-1000"));
+        assert_eq!(service_name(owner), "rainclash-helper-1000.service");
+        assert_eq!(runtime_path(owner), Path::new("/run/rainclash-helper-1000"));
+        assert_eq!(
+            state_path(owner),
+            Path::new("/var/lib/rainclash-helper-1000")
+        );
         assert_eq!(
             quoted_unit_argument(Path::new("/a b/100%/a\"b\\c")),
             "\"/a b/100%%/a\\\"b\\\\c\""
@@ -1776,7 +1780,7 @@ mod tests {
         .unwrap();
         let unit =
             String::from_utf8(fs::read(fixture.layout.unit(fixture.owner)).unwrap()).unwrap();
-        assert!(unit.contains(" protocol=10\n") && unit.contains("StateDirectory="));
+        assert!(unit.contains(" protocol=11\n") && unit.contains("StateDirectory="));
     }
 
     #[test]
@@ -1931,7 +1935,7 @@ mod tests {
         let registration: Registration =
             serde_json::from_slice(&fs::read(fixture.layout.registration(fixture.owner)).unwrap())
                 .unwrap();
-        assert_eq!(registration.bundle.helper_protocol_version, "10");
+        assert_eq!(registration.bundle.helper_protocol_version, "11");
         assert!(systemd.active && systemd.enabled);
         assert!(
             systemd

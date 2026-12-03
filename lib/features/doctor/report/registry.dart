@@ -2,8 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:path/path.dart' as p;
-import 'package:reclash/common/file.dart';
-import 'package:reclash/common/path.dart';
+import 'package:rainclash/common/file.dart';
+import 'package:rainclash/common/path.dart';
 import 'package:riverpod/riverpod.dart';
 
 import 'sources.dart';

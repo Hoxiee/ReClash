@@ -3,13 +3,13 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/subscriptions/compatibility/policy.dart';
-import 'package:reclash/subscriptions/metadata/metadata.dart';
-import 'package:reclash/subscriptions/metadata/preferences.dart';
-import 'package:reclash/subscriptions/metadata/provider_policy.dart';
-import 'package:reclash/subscriptions/transport/transport.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/subscriptions/compatibility/policy.dart';
+import 'package:rainclash/subscriptions/metadata/metadata.dart';
+import 'package:rainclash/subscriptions/metadata/preferences.dart';
+import 'package:rainclash/subscriptions/metadata/provider_policy.dart';
+import 'package:rainclash/subscriptions/transport/transport.dart';
 
 import '../helpers/app_paths.dart';
 
@@ -20,7 +20,7 @@ class _SubscriptionTransport extends SubscriptionTransport {
     this.manifest,
   }) : responseHeaders = {
          ...headers,
-         if (manifest != null) 'reclash-config': [_manifestUrl],
+         if (manifest != null) 'rainclash-config': [_manifestUrl],
        };
 
   final String body;
@@ -126,11 +126,11 @@ class _HostTransport extends SubscriptionTransport {
   }
 }
 
-const _manifestUrl = 'https://cdn.example.test/reclash.yaml';
+const _manifestUrl = 'https://cdn.example.test/rainclash.yaml';
 const _newDomainManifest =
     'version: 1\ntransport:\n  new-domain: new.example.test\n';
 const _configHeader = {
-  'reclash-config': [_manifestUrl],
+  'rainclash-config': [_manifestUrl],
 };
 const _nodeBody =
     'proxies:\n  - name: node\n    type: ss\n    server: example.test\n    port: 443\n    cipher: aes-128-gcm\n    password: token\n';
@@ -165,7 +165,7 @@ void main() {
       }, manifest: 'version: 1\nprovider:\n  name: Provider\n');
 
       final prepared = await profile.prepareUpdate(
-        defaultUserAgent: 'ReClash/test',
+        defaultUserAgent: 'RainClash/test',
         transport: transport,
       );
 
@@ -189,7 +189,7 @@ void main() {
   test('allowInvalid prepares a body the Core rejects', () async {
     final profile = Profile.normal(url: 'https://subs.example.test/broken');
     final prepared = await profile.prepareUpdate(
-      defaultUserAgent: 'ReClash/test',
+      defaultUserAgent: 'RainClash/test',
       transport: _SubscriptionTransport(_nodeBody, const {}),
       validate: (_, _) async => 'proxy 0: missing type',
       allowInvalid: true,
@@ -198,7 +198,7 @@ void main() {
 
     await expectLater(
       profile.prepareUpdate(
-        defaultUserAgent: 'ReClash/test',
+        defaultUserAgent: 'RainClash/test',
         transport: _SubscriptionTransport(_nodeBody, const {}),
         validate: (_, _) async => 'proxy 0: missing type',
       ),
@@ -217,7 +217,7 @@ void main() {
     const body = 'tun:\n  exclude-package: [com.bank.app]\n$_nodeBody';
     final profile = Profile.normal(url: 'https://subs.example.test/policy');
     final prepared = await profile.prepareUpdate(
-      defaultUserAgent: 'ReClash/test',
+      defaultUserAgent: 'RainClash/test',
       transport: _SubscriptionTransport(body, const {}, manifest: manifest),
     );
     final saved = await profile.commitPreparedUpdate(
@@ -228,14 +228,14 @@ void main() {
       'com.bank.app',
     });
     final failed = await saved.prepareUpdate(
-      defaultUserAgent: 'ReClash/test',
+      defaultUserAgent: 'RainClash/test',
       transport: _FailingManifestTransport(body),
     );
     expect(failed.snapshot.providerPolicy?.requiredExcludedApps, {
       'com.bank.app',
     });
     final withdrawn = await saved.prepareUpdate(
-      defaultUserAgent: 'ReClash/test',
+      defaultUserAgent: 'RainClash/test',
       transport: _SubscriptionTransport(body, const {}),
     );
     expect(withdrawn.snapshot.providerPolicy, isNull);
@@ -249,7 +249,7 @@ void main() {
       String manifest = manifest,
       String body = _nodeBody,
     }) => Profile.normal(url: 'https://subs.example.test/global').prepareUpdate(
-      defaultUserAgent: 'ReClash/test',
+      defaultUserAgent: 'RainClash/test',
       transport: _SubscriptionTransport(body, const {}, manifest: manifest),
       globalNodes: resolve,
     );
@@ -316,7 +316,7 @@ void main() {
     );
     final prepared = await Profile.normal(
       url: 'https://subs.example.test/policy-error',
-    ).prepareUpdate(defaultUserAgent: 'ReClash/test', transport: transport);
+    ).prepareUpdate(defaultUserAgent: 'RainClash/test', transport: transport);
     expect(prepared.snapshot.providerPolicy, isNull);
     expect(transport.requests, 1);
   });
@@ -324,7 +324,7 @@ void main() {
   test('a provider refresh never renames an existing profile', () async {
     final profile = Profile.normal(url: 'https://subs.example.test/profile');
     final prepared = await profile.prepareUpdate(
-      defaultUserAgent: 'ReClash/test',
+      defaultUserAgent: 'RainClash/test',
       transport: _SubscriptionTransport(
         'proxies:\n  - name: node\n    type: ss\n    server: example.test\n    port: 443\n    cipher: aes-128-gcm\n    password: token\n',
         {
@@ -354,7 +354,7 @@ void main() {
                 : SubscriptionPreferences(intervalOverride: intervalOverride),
           );
       final updated = await profile.update(
-        defaultUserAgent: 'ReClash/test',
+        defaultUserAgent: 'RainClash/test',
         transport: _SubscriptionTransport(body, {
           'profile-update-interval': ['31'],
         }),
@@ -379,7 +379,7 @@ void main() {
 
     await expectLater(
       profile.update(
-        defaultUserAgent: 'ReClash/test',
+        defaultUserAgent: 'RainClash/test',
         transport: transport,
         validate: (_, _) async => '',
       ),
@@ -398,7 +398,7 @@ void main() {
           '{"inbounds":[{"port":1080}],"dns":{"servers":["1.1.1.1"]},"routing":{"rules":[]},"outbounds":[{"tag":"edge","protocol":"vless","settings":{"vnext":[{"address":"edge.example","port":443,"users":[{"id":"11111111-1111-4111-8111-111111111111","encryption":"none"}]}]},"streamSettings":{"network":"tcp"}}]}';
       final profile = Profile.normal(url: 'https://subs.example.test/profile');
       final updated = await profile.update(
-        defaultUserAgent: 'ReClash/test',
+        defaultUserAgent: 'RainClash/test',
         transport: _SubscriptionTransport(source, const {}),
         approveLosses: (prepared) async => prepared.summary.hasLosses,
         validate: (path, _) async {
@@ -424,7 +424,7 @@ void main() {
         File(await appPath.getProfileRoutingPath(profile.id.toString()));
 
     Future<Profile> update(Profile profile, String manifest) => profile.update(
-      defaultUserAgent: 'ReClash/test',
+      defaultUserAgent: 'RainClash/test',
       transport: _SubscriptionTransport(
         _nodeBody,
         const {},
@@ -481,7 +481,7 @@ void main() {
 
       final prepared = await profile(
         'backup.example.test',
-      ).prepareUpdate(defaultUserAgent: 'ReClash/test', transport: transport);
+      ).prepareUpdate(defaultUserAgent: 'RainClash/test', transport: transport);
 
       expect(prepared.migratedUrl, isNull);
       expect(
@@ -495,7 +495,7 @@ void main() {
 
       await expectLater(
         profile().prepareUpdate(
-          defaultUserAgent: 'ReClash/test',
+          defaultUserAgent: 'RainClash/test',
           transport: transport,
         ),
         throwsA(isA<SubscriptionUpdateRejected>()),
@@ -509,7 +509,7 @@ void main() {
       }, manifest: _newDomainManifest);
 
       final prepared = await profile().prepareUpdate(
-        defaultUserAgent: 'ReClash/test',
+        defaultUserAgent: 'RainClash/test',
         transport: transport,
       );
 
@@ -522,7 +522,7 @@ void main() {
       }, manifest: _newDomainManifest);
 
       final prepared = await profile().prepareUpdate(
-        defaultUserAgent: 'ReClash/test',
+        defaultUserAgent: 'RainClash/test',
         transport: transport,
       );
 
@@ -537,7 +537,7 @@ void main() {
 
       final prepared = await Profile.normal(
         url: 'http://main.example.test/sub',
-      ).prepareUpdate(defaultUserAgent: 'ReClash/test', transport: transport);
+      ).prepareUpdate(defaultUserAgent: 'RainClash/test', transport: transport);
 
       expect(prepared.migratedUrl, isNull);
       expect(transport.fetched, hasLength(1));

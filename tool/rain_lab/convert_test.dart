@@ -3,7 +3,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/subscriptions/imports/import.dart';
+import 'package:rainclash/subscriptions/imports/import.dart';
 
 void main() {
   final root = Platform.environment['RAIN_LAB_DIR'];

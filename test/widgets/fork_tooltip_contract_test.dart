@@ -1,7 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/ui/tooltip.dart';
+import 'package:rainclash/ui/tooltip.dart';
 
 void main() {
   testWidgets('hover reveals the hint only after the shared delay', (

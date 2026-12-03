@@ -36,27 +36,27 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: ReClash
+        working-directory: RainClash
     steps:
       - uses: actions/checkout@v4
         with:
-          path: ReClash
+          path: RainClash
       - uses: actions/checkout@v4
         with:
-          repository: Hoxiee/reclash-site
-          path: reclash-site
+          repository: Hoxiee/rainclash-site
+          path: rainclash-site
       - uses: actions/setup-node@v4
         with:
-          node-version-file: reclash-site/.node-version
+          node-version-file: rainclash-site/.node-version
           cache: npm
-          cache-dependency-path: reclash-site/package-lock.json
+          cache-dependency-path: rainclash-site/package-lock.json
       - run: node --test test/tool/site_docs_test.mjs
       - run: node tool/site_docs.mjs --check
       - run: npm ci
-        working-directory: reclash-site
+        working-directory: rainclash-site
       - run: npm run check
-        working-directory: reclash-site
+        working-directory: rainclash-site
       - run: npx playwright install --with-deps chromium
-        working-directory: reclash-site
+        working-directory: rainclash-site
       - run: npm run test:e2e
-        working-directory: reclash-site
+        working-directory: rainclash-site

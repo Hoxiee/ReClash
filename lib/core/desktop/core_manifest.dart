@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:path/path.dart' as p;
-import 'package:reclash/common/constant.dart';
+import 'package:rainclash/common/constant.dart';
 
 abstract final class CoreManifest {
   static Future<String?> readCoreSha256({String? path}) =>

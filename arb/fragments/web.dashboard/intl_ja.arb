@@ -11,7 +11,7 @@
   "webDashboardAccessTip": "アクセスはローカルで、シークレットによって保護されます。パネルを開いても、保存された外部コントローラー設定は変更されません。",
   "webDashboardNoAccess": "パネルのセッションなし",
   "webDashboardEmbeddedAccess": "パネルを閉じるとアクセスが終了します",
-  "webDashboardBrowserAccess": "ブラウザーのアクセスは終了操作またはReClashの終了まで続きます",
+  "webDashboardBrowserAccess": "ブラウザーのアクセスは終了操作またはRainClashの終了まで続きます",
   "webDashboardEndAccess": "パネルへのアクセスを終了",
   "webDashboardAccessEnded": "パネルへのアクセスが終了しました",
   "webDashboardDownloading": "パネルをダウンロード中",

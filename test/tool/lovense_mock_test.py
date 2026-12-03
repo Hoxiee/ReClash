@@ -8,7 +8,7 @@ import unittest
 from urllib.request import ProxyHandler, Request, build_opener
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-spec = importlib.util.spec_from_file_location("reclash_lovense_mock", ROOT / "tool/lovense_mock.py")
+spec = importlib.util.spec_from_file_location("rainclash_lovense_mock", ROOT / "tool/lovense_mock.py")
 mock = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = mock
 spec.loader.exec_module(mock)
@@ -76,7 +76,7 @@ class MockStateTest(unittest.TestCase):
         connection = http.client.HTTPConnection("127.0.0.1", server.server_port, timeout=2)
         try:
             connection.request("POST", "/command", body=[b'{"command":', b'"GetToys"}'],
-                               headers={"Content-Type": "application/json", "X-platform": "ReClash"},
+                               headers={"Content-Type": "application/json", "X-platform": "RainClash"},
                                encode_chunked=True)
             response = connection.getresponse()
             self.assertEqual(response.status, 200)
@@ -98,7 +98,7 @@ class MockStateTest(unittest.TestCase):
             for command in [{"command": "GetToys"}, {"command": "Function", "action": "Rotate:2",
                                                     "toy": "mock-nora", "timeSec": 10, "apiVer": 1}]:
                 request = Request(address + "/command", data=json.dumps(command).encode(),
-                                  headers={"Content-Type": "application/json", "X-platform": "ReClash"})
+                                  headers={"Content-Type": "application/json", "X-platform": "RainClash"})
                 with opener.open(request, timeout=2) as response:
                     self.assertEqual(json.load(response)["code"], 200)
             with opener.open(address + "/state", timeout=2) as response:

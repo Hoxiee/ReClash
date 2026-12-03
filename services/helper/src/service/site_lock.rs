@@ -30,7 +30,7 @@ const MAX_BODY_BYTES: u64 = 16 * 1024 * 1024;
 const HEAL_INTERVAL: Duration = Duration::from_secs(10);
 const MAX_LISTED_ELEMENTS: usize = 50;
 const MAX_LISTING_BYTES: usize = 64 * 1024;
-// ARPHRD_NONE: the device type of TUN devices, ReClash's and any other VPN's.
+// ARPHRD_NONE: the device type of TUN devices, RainClash's and any other VPN's.
 const TUNNEL_IFTYPE: u16 = 65534;
 #[cfg(target_os = "linux")]
 const NFT_PATHS: [&str; 3] = ["/usr/sbin/nft", "/usr/bin/nft", "/sbin/nft"];
@@ -213,7 +213,7 @@ pub(super) struct Scope {
 impl Scope {
     pub(super) fn of(uid: u32) -> Self {
         Self {
-            table: format!("reclash_sitelock_{uid}"),
+            table: format!("rainclash_sitelock_{uid}"),
             queue: 0x8000 | (uid & 0x7fff) as u16,
         }
     }
@@ -1141,7 +1141,7 @@ mod tests {
     use serde_json::{json, Value};
     use std::sync::atomic::{AtomicBool, Ordering};
 
-    const CGROUP: &str = "system.slice/reclash-helper-1000.service";
+    const CGROUP: &str = "system.slice/rainclash-helper-1000.service";
     const UID: u32 = 1000;
 
     #[derive(Default)]
@@ -1256,7 +1256,7 @@ mod tests {
             let queue = Arc::new(FakeQueue::default());
             *queue.nft.lock().unwrap() = Some(fake.clone());
             let directory = std::env::temp_dir()
-                .join(format!("reclash-sitelock-{name}-{}", std::process::id()));
+                .join(format!("rainclash-sitelock-{name}-{}", std::process::id()));
             let _ = fs::remove_dir_all(&directory);
             fs::create_dir_all(&directory).unwrap();
             let service = Arc::new(SiteLockService::with_dns(
@@ -1339,7 +1339,7 @@ mod tests {
     fn ruleset_holds_both_families_to_the_tun_in_output_and_forward() {
         let text = rules("tun0", &["203.0.113.0/24", "2001:db8::/32", "198.51.100.7"]);
         assert!(text.starts_with(
-            "add table inet reclash_sitelock_1000\ndelete table inet reclash_sitelock_1000\ntable inet reclash_sitelock_1000 {\n"
+            "add table inet rainclash_sitelock_1000\ndelete table inet rainclash_sitelock_1000\ntable inet rainclash_sitelock_1000 {\n"
         ));
         assert!(text.contains(
             "set v4 { type ipv4_addr; flags interval; auto-merge; elements = { 198.51.100.7, 203.0.113.0/24 }; }"
@@ -1514,7 +1514,7 @@ mod tests {
                 "fake": 0,
                 "layer": "nftables",
                 "problem": null,
-                "table": "inet reclash_sitelock_1000",
+                "table": "inet rainclash_sitelock_1000",
                 "dnsQueue": 33768,
                 "dnsFilter": false,
                 "ruleset": listing,
@@ -1583,7 +1583,7 @@ mod tests {
                 "fake": 0,
                 "layer": "nftables",
                 "problem": null,
-                "table": "inet reclash_sitelock_1000",
+                "table": "inet rainclash_sitelock_1000",
                 "dnsQueue": 33768,
                 "dnsFilter": false,
                 "ruleset": null,
@@ -1800,7 +1800,7 @@ mod tests {
 
     #[test]
     fn cgroup_path_comes_from_the_unified_hierarchy_line() {
-        let contents = "1:name=x:/legacy\n0::/system.slice/reclash-helper-1000.service\n";
+        let contents = "1:name=x:/legacy\n0::/system.slice/rainclash-helper-1000.service\n";
         assert_eq!(cgroup_path(contents).as_deref(), Some(CGROUP));
         assert_eq!(cgroup_path("0::/\n"), None);
         assert_eq!(cgroup_path("1:cpu:/a\n"), None);
@@ -2025,7 +2025,7 @@ mod tests {
                 "fake": 2,
                 "layer": "nftables",
                 "problem": null,
-                "table": "inet reclash_sitelock_1000",
+                "table": "inet rainclash_sitelock_1000",
                 "dnsQueue": 33768,
                 "dnsFilter": false,
                 "ruleset": listing,

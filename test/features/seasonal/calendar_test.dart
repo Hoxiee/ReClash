@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/features/seasonal/calendar.dart';
+import 'package:rainclash/features/seasonal/calendar.dart';
 
 void main() {
   group('built-in calendar', () {

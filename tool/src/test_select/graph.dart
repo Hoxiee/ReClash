@@ -42,7 +42,7 @@ class SourceGraph {
   final exporters = <String, List<(String, ExportDirective)>>{};
   final _packages = <String, String>{};
 
-  static const rootPackage = 'reclash';
+  static const rootPackage = 'rainclash';
 
   /// Reads `lib`, `test`, `tool`, `plugins/*/lib` and the top-level Dart
   /// files, leaving out any path under one of [excluded].

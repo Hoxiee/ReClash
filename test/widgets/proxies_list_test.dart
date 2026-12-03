@@ -1,16 +1,16 @@
 import 'dart:ui' as ui;
 
 import 'package:drift/native.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/database/database.dart' as db;
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/views/chains/band.dart';
-import 'package:reclash/views/proxies/card.dart';
-import 'package:reclash/views/proxies/list.dart';
-import 'package:reclash/widgets/widgets.dart' hide ListHeader;
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/database/database.dart' as db;
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/views/chains/band.dart';
+import 'package:rainclash/views/proxies/card.dart';
+import 'package:rainclash/views/proxies/list.dart';
+import 'package:rainclash/widgets/widgets.dart' hide ListHeader;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

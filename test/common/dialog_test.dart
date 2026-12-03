@@ -1,20 +1,20 @@
 import 'dart:async';
 
-import 'package:reclash/common/common.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/manager/status_manager.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/app.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/ui.dart';
-import 'package:reclash/subscriptions/compatibility/clients.dart';
-import 'package:reclash/subscriptions/external_link.dart';
-import 'package:reclash/subscriptions/metadata/metadata.dart';
-import 'package:reclash/subscriptions/page_preview.dart';
-import 'package:reclash/subscriptions/transport/transport.dart';
-import 'package:reclash/views/disclaimer.dart';
-import 'package:reclash/widgets/profile_import_dialog.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/manager/status_manager.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/app.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/ui.dart';
+import 'package:rainclash/subscriptions/compatibility/clients.dart';
+import 'package:rainclash/subscriptions/external_link.dart';
+import 'package:rainclash/subscriptions/metadata/metadata.dart';
+import 'package:rainclash/subscriptions/page_preview.dart';
+import 'package:rainclash/subscriptions/transport/transport.dart';
+import 'package:rainclash/views/disclaimer.dart';
+import 'package:rainclash/widgets/profile_import_dialog.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -129,40 +129,41 @@ Future<void> _pumpStatusManagerHost(WidgetTester tester) async {
 
 void main() {
   for (final scheme in ['happ', 'incy']) {
-    testWidgets('$scheme import offers its own format beside the ReClash one', (
-      tester,
-    ) async {
-      await _pumpHost(tester);
-      final l10n = currentAppLocalizations;
-      const url = 'https://sub.example/private?token=secret';
-      final source = await tester.runAsync(
-        () => resolveProfileLink(
-          '$scheme://add/${Uri.encodeComponent(url)}?name=Home',
-        ),
-      );
-      final result = showProfileImportDialog(source!);
-      await tester.pumpAndSettle();
+    testWidgets(
+      '$scheme import offers its own format beside the RainClash one',
+      (tester) async {
+        await _pumpHost(tester);
+        final l10n = currentAppLocalizations;
+        const url = 'https://sub.example/private?token=secret';
+        final source = await tester.runAsync(
+          () => resolveProfileLink(
+            '$scheme://add/${Uri.encodeComponent(url)}?name=Home',
+          ),
+        );
+        final result = showProfileImportDialog(source!);
+        await tester.pumpAndSettle();
 
-      expect(find.text('Home'), findsWidgets);
-      expect(find.text('sub.example'), findsWidgets);
-      expect(find.textContaining('secret'), findsNothing);
-      final native = scheme == 'happ'
-          ? l10n.subscriptionClientHapp
-          : l10n.subscriptionClientIncy;
-      expect(find.text(native), findsOneWidget);
-      expect(find.text(l10n.profileImportFormatClient(native)), findsOne);
-      await tester.ensureVisible(find.text(l10n.subscriptionClientReclash));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text(l10n.subscriptionClientReclash));
-      await tester.pump();
-      await tester.tap(find.text(l10n.add));
-      await tester.pumpAndSettle();
+        expect(find.text('Home'), findsWidgets);
+        expect(find.text('sub.example'), findsWidgets);
+        expect(find.textContaining('secret'), findsNothing);
+        final native = scheme == 'happ'
+            ? l10n.subscriptionClientHapp
+            : l10n.subscriptionClientIncy;
+        expect(find.text(native), findsOneWidget);
+        expect(find.text(l10n.profileImportFormatClient(native)), findsOne);
+        await tester.ensureVisible(find.text(l10n.subscriptionClientRainClash));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(l10n.subscriptionClientRainClash));
+        await tester.pump();
+        await tester.tap(find.text(l10n.add));
+        await tester.pumpAndSettle();
 
-      final choice = await result;
-      expect(choice?.clientSettings.preset, SubscriptionClientPreset.auto);
-      expect(choice?.label, 'Home');
-      expect(tester.takeException(), isNull);
-    });
+        final choice = await result;
+        expect(choice?.clientSettings.preset, SubscriptionClientPreset.auto);
+        expect(choice?.label, 'Home');
+        expect(tester.takeException(), isNull);
+      },
+    );
   }
 
   testWidgets(
@@ -198,9 +199,9 @@ void main() {
       expect(find.text('Welcome aboard'), findsOneWidget);
       expect(find.text(l10n.subscriptionKindTest), findsOneWidget);
       expect(find.text(l10n.profileImportServers), findsNothing);
-      await tester.ensureVisible(find.text(l10n.subscriptionClientReclash));
+      await tester.ensureVisible(find.text(l10n.subscriptionClientRainClash));
       await tester.pumpAndSettle();
-      await tester.tap(find.text(l10n.subscriptionClientReclash));
+      await tester.tap(find.text(l10n.subscriptionClientRainClash));
       await tester.pumpAndSettle();
       expect(requests, 1);
       expect(
@@ -393,9 +394,9 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text(l10n.profileImportTryOtherFormat), findsOneWidget);
-    await tester.ensureVisible(find.text(l10n.subscriptionClientReclash));
+    await tester.ensureVisible(find.text(l10n.subscriptionClientRainClash));
     await tester.pumpAndSettle();
-    await tester.tap(find.text(l10n.subscriptionClientReclash));
+    await tester.tap(find.text(l10n.subscriptionClientRainClash));
     await tester.pumpAndSettle();
     await tester.tap(find.text(l10n.add));
     await tester.pumpAndSettle();
@@ -478,11 +479,11 @@ void main() {
   testWidgets('Telegram links use a destination-aware dialog', (tester) async {
     await _pumpHost(tester);
     final l10n = currentAppLocalizations;
-    final result = dialogs.openUrl('tg://resolve?domain=ReClash');
+    final result = dialogs.openUrl('tg://resolve?domain=RainClash');
     await tester.pumpAndSettle();
 
     expect(find.text(l10n.telegramLinkTitle), findsOneWidget);
-    expect(find.text('ReClash'), findsOneWidget);
+    expect(find.text('RainClash'), findsOneWidget);
     expect(find.text(l10n.telegramOpen), findsOneWidget);
     await tester.tap(find.text(l10n.cancel));
     await tester.pumpAndSettle();

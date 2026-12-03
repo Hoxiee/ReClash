@@ -1,7 +1,6 @@
 {
   "subscriptionClientRequestAs": "요청 클라이언트",
   "subscriptionClientAuto": "자동",
-  "subscriptionClientReclash": "ReClash",
   "subscriptionClientClashMeta": "Clash Meta",
   "subscriptionClientClash": "Clash",
   "subscriptionClientHapp": "Happ",
@@ -82,7 +81,7 @@
   "subscriptionImportShowAll": "모두 보기 ({count})",
   "subscriptionImportLeftOutTitle": "제외되는 항목",
   "subscriptionImportOtherLosses": "일부 서버 옵션은 지원되지 않아 제외됩니다",
-  "subscriptionImportLeftOutHint": "이 부분 대신 ReClash 자체 설정이 적용됩니다.",
+  "subscriptionImportLeftOutHint": "이 부분 대신 RainClash 자체 설정이 적용됩니다.",
   "subscriptionImportAdd": "서버 {count}개 추가",
   "walletActive": "사용 중",
   "walletLeft": "남음",
@@ -117,5 +116,6 @@
   "walletCurrent": "사용 중",
   "profileInvalid": "잘못된 설정",
   "profileInvalidTip": "초안으로 저장되었습니다. 코어가 아직 적용할 수 없습니다. 다음 업데이트에서 다시 시도합니다.",
-  "profileDraft": "초안"
+  "profileDraft": "초안",
+  "subscriptionClientRainClash": "RainClash"
 }

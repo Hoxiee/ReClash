@@ -14,7 +14,7 @@ import (
 	"syscall"
 )
 
-const linuxCoreSocketPrefix = "/tmp/ReClashSocket_"
+const linuxCoreSocketPrefix = "/tmp/RainClashSocket_"
 const linuxCoreSocketSuffix = ".sock"
 const prCapAmbient = 47
 const prCapAmbientClearAll = 4
@@ -24,7 +24,7 @@ func prepareDesktopStartup(args []string) (string, func(), error) {
 		return "", nil, err
 	}
 	if len(args) != 1 || !validLinuxCoreAddress(args[0]) {
-		return "", nil, errors.New("expected one current ReClash Core socket address")
+		return "", nil, errors.New("expected one current RainClash Core socket address")
 	}
 	uid := os.Getuid()
 	if err := validateLinuxCoreSocket(args[0], uid); err != nil {

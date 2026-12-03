@@ -1,5 +1,5 @@
 import 'package:code_forge/code_forge.dart' show CodeForgeCompletionSource;
-import 'package:reclash/enum/enum.dart';
+import 'package:rainclash/enum/enum.dart';
 
 import 'clash_completion.dart';
 import 'clash_schema.dart';

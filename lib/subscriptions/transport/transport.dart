@@ -4,7 +4,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show compute;
-import 'package:reclash/common/remote_url.dart';
+import 'package:rainclash/common/remote_url.dart';
 
 import '../metadata/metadata.dart';
 import '../protocol/codec.dart';

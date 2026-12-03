@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/features/doctor/report/report.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/ui/ui.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/features/doctor/report/report.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/ui/ui.dart';
 
 /// What the start page leaves to its options: who reads the report, whether
 /// the problem is recorded first, and which sections go in.

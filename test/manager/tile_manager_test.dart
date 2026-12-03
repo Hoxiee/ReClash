@@ -1,9 +1,9 @@
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/manager/tile_manager.dart';
-import 'package:reclash/plugins/tile.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/state.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/manager/tile_manager.dart';
+import 'package:rainclash/plugins/tile.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/state.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

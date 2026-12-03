@@ -2,13 +2,13 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/subscriptions/metadata/hints.dart';
-import 'package:reclash/subscriptions/metadata/metadata.dart';
-import 'package:reclash/subscriptions/metadata/provider_cards.dart';
-import 'package:reclash/subscriptions/metadata/provider_config.dart';
-import 'package:reclash/subscriptions/provider_settings.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/subscriptions/metadata/hints.dart';
+import 'package:rainclash/subscriptions/metadata/metadata.dart';
+import 'package:rainclash/subscriptions/metadata/provider_cards.dart';
+import 'package:rainclash/subscriptions/metadata/provider_config.dart';
+import 'package:rainclash/subscriptions/provider_settings.dart';
 import 'package:yaml/yaml.dart';
 
 void main() {

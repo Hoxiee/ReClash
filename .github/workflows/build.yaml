@@ -245,9 +245,9 @@ jobs:
         if: matrix.platform == 'macos'
         shell: bash
         run: |
-          app="$(find build/macos/Build/Products -maxdepth 2 -path '*/Debug/ReClash.app' -type d | head -1)"
+          app="$(find build/macos/Build/Products -maxdepth 2 -path '*/Debug/RainClash.app' -type d | head -1)"
           if [[ -z "$app" ]]; then
-            echo '::error::ReClash.app was not produced'
+            echo '::error::RainClash.app was not produced'
             exit 1
           fi
           bash macos/packaging/helper/verify_bundle.sh "$app"
@@ -523,7 +523,7 @@ jobs:
         working-directory: core
         env:
           CGO_ENABLED: 0
-          RECLASH_REQUIRE_WINDOWS_BOOTSTRAP: '1'
+          RAINCLASH_REQUIRE_WINDOWS_BOOTSTRAP: '1'
         run: go test -v -count=1 -timeout=5m ./cmd/core
 
       - name: Stop the release run
@@ -536,7 +536,7 @@ jobs:
   build:
     # Releases publish where the release links point: the public repository.
     if: >-
-      (github.repository == 'Hoxiee/ReClash' && github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) ||
+      (github.repository == 'Hoxiee/RainClash' && github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) ||
       (github.event_name == 'workflow_dispatch' && inputs.build_packages)
     # Packaging runs beside the checks; upload waits for both.
     runs-on: ${{ matrix.os }}
@@ -604,7 +604,7 @@ jobs:
               echo '::error::Release tags require all Android signing secrets.'
               exit 1
             fi
-            echo '::notice::No signing secrets: building a debug-signed com.reclash.dev package.'
+            echo '::notice::No signing secrets: building a debug-signed com.rainclash.dev package.'
             exit 0
           fi
           printf '%s' "$KEYSTORE" | base64 --decode > android/app/keystore.jks
@@ -656,7 +656,7 @@ jobs:
             echo '::warning::MACOS_CERTIFICATE, MACOS_CERTIFICATE_PASSWORD, MACOS_TEAM_ID and MACOS_SIGNING_IDENTITY are not set; packaging an ad-hoc DMG that installs the launchd Helper after one administrator prompt.'
             exit 0
           fi
-          keychain="$RUNNER_TEMP/reclash-signing.keychain-db"
+          keychain="$RUNNER_TEMP/rainclash-signing.keychain-db"
           security create-keychain -p actions "$keychain"
           security set-keychain-settings -lut 21600 "$keychain"
           security unlock-keychain -p actions "$keychain"
@@ -677,7 +677,7 @@ jobs:
           add-to-path: true
           link-to-sdk: true
 
-      # The core embeds this bundle and ReClashHttpOverrides.trustCoreRoots loads it for Dart.
+      # The core embeds this bundle and RainClashHttpOverrides.trustCoreRoots loads it for Dart.
       # Pinned by hash, so a new bundle from https://curl.se/docs/caextract.html is a reviewed bump.
       - name: Fetch CA certificates
         shell: bash
@@ -719,8 +719,8 @@ jobs:
       - name: Setup
         env:
           ANDROID_NDK_HOME: ${{ steps.build-ndk.outputs.ndk-path }}
-          RECLASH_MACOS_TEAM_ID: ${{ startsWith(github.ref, 'refs/tags/v') && secrets.MACOS_TEAM_ID || '' }}
-          RECLASH_MACOS_SIGNING_IDENTITY: ${{ startsWith(github.ref, 'refs/tags/v') && secrets.MACOS_SIGNING_IDENTITY || '' }}
+          RAINCLASH_MACOS_TEAM_ID: ${{ startsWith(github.ref, 'refs/tags/v') && secrets.MACOS_TEAM_ID || '' }}
+          RAINCLASH_MACOS_SIGNING_IDENTITY: ${{ startsWith(github.ref, 'refs/tags/v') && secrets.MACOS_SIGNING_IDENTITY || '' }}
           UPDATE_MIRROR_URLS: ${{ vars.UPDATE_MIRROR_URLS }}
         run: dart setup.dart ${{ matrix.platform }} --no-prepare ${{ matrix.platform == 'macos' && format('--arch {0}', matrix.arch) || '' }} ${{ env.IS_STABLE == 'true' && '--env stable' || '' }} -v
 
@@ -728,9 +728,9 @@ jobs:
         if: matrix.platform == 'macos'
         shell: bash
         run: |
-          app="$(find build/macos/Build/Products -maxdepth 2 -path '*/Release/ReClash.app' -type d | head -1)"
+          app="$(find build/macos/Build/Products -maxdepth 2 -path '*/Release/RainClash.app' -type d | head -1)"
           if [[ -z "$app" ]]; then
-            echo '::error::ReClash.app was not produced'
+            echo '::error::RainClash.app was not produced'
             exit 1
           fi
           bash macos/packaging/helper/verify_bundle.sh "$app"
@@ -799,7 +799,7 @@ jobs:
         run: |
           set -euo pipefail
           shopt -s nullglob
-          pkgs=(dist/ReClash-*-linux-*.pkg.tar.xz)
+          pkgs=(dist/RainClash-*-linux-*.pkg.tar.xz)
           if (( ${#pkgs[@]} < 2 )); then
             echo "::error::Expected >=2 pacman packages, found ${#pkgs[@]}."
             exit 1
@@ -807,18 +807,18 @@ jobs:
           docker run --rm -v "$PWD/dist:/dist" archlinux:latest \
             bash -euo pipefail -c '
               shopt -s nullglob
-              for f in /dist/ReClash-*-linux-*.pkg.tar.xz; do
+              for f in /dist/RainClash-*-linux-*.pkg.tar.xz; do
                 echo "::group::$f"
                 out="$(pacman -Qp "$f")"
                 echo "$out"
-                grep -Eq "^reclash 1:[0-9].*-[0-9]+$" <<<"$out" \
+                grep -Eq "^rainclash 1:[0-9].*-[0-9]+$" <<<"$out" \
                   || { echo "::error::$f has a non-installable version: $out"; exit 1; }
                 echo "::endgroup::"
               done
-              amd=(/dist/ReClash-*-linux-amd64.pkg.tar.xz)
+              amd=(/dist/RainClash-*-linux-amd64.pkg.tar.xz)
               # Keep the install offline; inspect declared dependencies afterwards.
               pacman -U --noconfirm --nodeps --nodeps "${amd[0]}"
-              info="$(pacman -Qi reclash)"
+              info="$(pacman -Qi rainclash)"
               echo "$info"
               grep -q gtk3 <<<"$info" \
                 || { echo "::error::Dependencies missing after install."; exit 1; }
@@ -891,7 +891,7 @@ jobs:
           retention-days: 7
 
   upload:
-    if: github.repository == 'Hoxiee/ReClash' && github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    if: github.repository == 'Hoxiee/RainClash' && github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     permissions:
       contents: write
     needs: [ build, validate-linux-packages, validate-windows-packages, dart, plugins, go, android, rust, windows-helper-test ]
@@ -1018,15 +1018,15 @@ jobs:
         if: ${{ env.IS_STABLE == 'true' }}
         run: |
           version=$(echo "${{ github.ref_name }}" | sed 's/^v//')
-          arm_sha=$(sha256sum "./dist/ReClash-${version}-macos-arm64.dmg" | awk '{print $1}')
-          amd_sha=$(sha256sum "./dist/ReClash-${version}-macos-amd64.dmg" | awk '{print $1}')
+          arm_sha=$(sha256sum "./dist/RainClash-${version}-macos-arm64.dmg" | awk '{print $1}')
+          amd_sha=$(sha256sum "./dist/RainClash-${version}-macos-amd64.dmg" | awk '{print $1}')
 
           mkdir -p ./brew/Casks
           sed \
             -e "s|VERSION|$version|g" \
             -e "s|ARM_SHA256|$arm_sha|g" \
             -e "s|AMD_SHA256|$amd_sha|g" \
-            ./.github/homebrew_cask_template.rb > ./brew/Casks/reclash.rb
+            ./.github/homebrew_cask_template.rb > ./brew/Casks/rainclash.rb
 
       - name: Push to Homebrew tap
         if: env.IS_STABLE == 'true' && steps.publishing.outputs.homebrew == 'true'
@@ -1058,7 +1058,7 @@ jobs:
         with:
           source-directory: ./tmp/
           destination-github-username: Hoxiee
-          destination-repository-name: ReClash-fdroid-repo
+          destination-repository-name: RainClash-fdroid-repo
           user-name: 'Hoxiee'
           user-email: 'hoxiee.dev@gmail.com'
           target-branch: main
@@ -1070,7 +1070,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TAG: ${{ github.ref_name }}
-          TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID || '@ReClashApp' }}
+          TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID || '@RainClashApp' }}
         run: python3 -I release_telegram.py
 
       - name: Publish signed update catalog and installers to R2
@@ -1092,7 +1092,7 @@ jobs:
 
   nix-pin:
     name: Pin the Nix release
-    if: github.repository == 'Hoxiee/ReClash' && github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    if: github.repository == 'Hoxiee/RainClash' && github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     needs: upload
     permissions:
       contents: write
@@ -1144,8 +1144,8 @@ jobs:
             echo "nix/release.nix already pins $TAG"
             exit 0
           fi
-          git config user.name 'ReClash release'
-          git config user.email 'release@reclash.invalid'
+          git config user.name 'RainClash release'
+          git config user.email 'release@rainclash.invalid'
           git add nix/release.nix
           git commit -m "build(nix): pin the ${TAG#v} release"
           git push origin "HEAD:${DEFAULT_BRANCH}" && exit 0

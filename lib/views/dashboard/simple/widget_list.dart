@@ -1,12 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/views/dashboard/edit.dart';
-import 'package:reclash/views/dashboard/style.dart';
-import 'package:reclash/widgets/announcement_card.dart';
-import 'package:reclash/widgets/provider_cards.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/views/dashboard/edit.dart';
+import 'package:rainclash/views/dashboard/style.dart';
+import 'package:rainclash/widgets/announcement_card.dart';
+import 'package:rainclash/widgets/provider_cards.dart';
 
 import 'registry.dart';
 

@@ -1,5 +1,5 @@
-import 'package:reclash/common/boot_guard.dart';
-import 'package:reclash/common/boot_record.dart';
+import 'package:rainclash/common/boot_guard.dart';
+import 'package:rainclash/common/boot_record.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class _RecordStore {

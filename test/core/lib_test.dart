@@ -1,13 +1,13 @@
 import 'dart:async';
 
-import 'package:reclash/core/desktop/model.dart';
-import 'package:reclash/core/lib.dart';
-import 'package:reclash/core/method.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/plugins/service.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/state.dart';
+import 'package:rainclash/core/desktop/model.dart';
+import 'package:rainclash/core/lib.dart';
+import 'package:rainclash/core/method.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/plugins/service.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/state.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

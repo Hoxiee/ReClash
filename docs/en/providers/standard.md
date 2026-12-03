@@ -47,7 +47,7 @@ Machine-readable copy: [`provider_standard.g.json`](../../../provider_standard.g
 
 | Header | Direction | Encoding | Sensitive |
 | --- | --- | --- | --- |
-| `reclash-aliases` | response | boolean | no |
+| `rainclash-aliases` | response | boolean | no |
 | `x-hwid` | request | lowercase-hex-32 | yes |
 | `x-device-os` | request | ascii | yes |
 | `x-ver-os` | request | ascii | yes |
@@ -78,7 +78,7 @@ Machine-readable copy: [`provider_standard.g.json`](../../../provider_standard.g
 | `subscription-name` | response | text-or-base64-prefixed | no |
 | `profile-update-interval` | response | decimal | no |
 | `hide-url` | response | boolean | no |
-| `reclash-config` | response | url | no |
-| `reclash-update` | response | url | no |
+| `rainclash-config` | response | url | no |
+| `rainclash-update` | response | url | no |
 | `flclashx-newdomain` | response | host-list | no |
 | `new-domain` | response | host-list | no |

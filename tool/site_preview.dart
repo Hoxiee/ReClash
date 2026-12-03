@@ -6,13 +6,13 @@ import 'package:path/path.dart' as p;
 import 'prepare.dart';
 
 const _usage = '''
-Builds the website builder runtime from ReClash sources:
+Builds the website builder runtime from RainClash sources:
   build/site_preview/kernel.js   manifest parser for the form (dart2js)
   build/site_preview/preview/    live preview iframe (Flutter web)
 
 Usage: dart run tool/site_preview.dart [--out <dir>]
   --out <dir>  also copy kernel.js and preview/ into <dir>,
-               e.g. ../reclash-site/public/runtime''';
+               e.g. ../rainclash-site/public/runtime''';
 
 const _baseHref = '/runtime/preview/';
 const _robotoWeights = {'Medium': 500, 'Bold': 700};
@@ -71,7 +71,7 @@ Future<void> main(List<String> args) async {
     '--no-source-maps',
     '--base-href',
     _baseHref,
-    '--dart-define=RECLASH_VERSION=${_appVersion(root)}',
+    '--dart-define=RAINCLASH_VERSION=${_appVersion(root)}',
   ], package);
   final preview = p.join(build.path, 'preview');
   _copyTree(web, preview);
@@ -104,7 +104,7 @@ String _appVersion(String root) {
 void _prune(String preview) {
   bool unused(String path) {
     final relative = p.posix.joinAll(p.split(p.relative(path, from: preview)));
-    if (relative.startsWith('assets/packages/reclash/')) return true;
+    if (relative.startsWith('assets/packages/rainclash/')) return true;
     if (relative.startsWith('canvaskit/')) {
       return !const {
         'canvaskit/canvaskit.js',
@@ -158,7 +158,8 @@ void _bundleFonts(String preview) {
   }
   final updated = [
     for (final family in manifest)
-      if (!(family['family'] as String).startsWith('packages/reclash/')) family,
+      if (!(family['family'] as String).startsWith('packages/rainclash/'))
+        family,
   ];
   manifestFile.writeAsStringSync(jsonEncode(updated));
 }

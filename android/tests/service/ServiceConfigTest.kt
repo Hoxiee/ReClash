@@ -1,9 +1,9 @@
-package com.reclash.service
+package com.rainclash.service
 
-import com.reclash.common.AccessControlMode
-import com.reclash.service.models.AccessControlProps
-import com.reclash.service.models.NotificationParams
-import com.reclash.service.models.VpnOptions
+import com.rainclash.common.AccessControlMode
+import com.rainclash.service.models.AccessControlProps
+import com.rainclash.service.models.NotificationParams
+import com.rainclash.service.models.VpnOptions
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotSame
@@ -33,7 +33,7 @@ class ServiceConfigTest {
     fun `notification params default to the app name and stop label`() {
         val defaults = NotificationParams()
 
-        assertEquals("ReClash", defaults.title)
+        assertEquals("RainClash", defaults.title)
         assertEquals("STOP", defaults.stopText)
         assertEquals(false, defaults.onlyStatisticsProxy)
         assertEquals(true, defaults.showStopAction)

@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/models/models.dart';
 
 enum SetupStep { language, agreement, profile, coverage, region, summary }
 

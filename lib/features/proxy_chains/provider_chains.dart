@@ -1,5 +1,5 @@
-import 'package:reclash/models/proxy_chain.dart';
-import 'package:reclash/subscriptions/metadata/provider_chains.dart';
+import 'package:rainclash/models/proxy_chain.dart';
+import 'package:rainclash/subscriptions/metadata/provider_chains.dart';
 
 extension ProviderChainSpec on ProviderChain {
   List<HopFingerprint?> get hopFingerprints => [

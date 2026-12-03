@@ -3,11 +3,11 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/providers/app.dart';
-import 'package:reclash/widgets/settings/setting_target.dart';
-import 'package:reclash/widgets/widgets.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/providers/app.dart';
+import 'package:rainclash/widgets/settings/setting_target.dart';
+import 'package:rainclash/widgets/widgets.dart';
 
 class HotkeyDesktopView extends ConsumerWidget {
   const HotkeyDesktopView({super.key});

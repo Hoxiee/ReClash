@@ -1,5 +1,5 @@
-#ifndef RECLASH_HOTKEY_CHANNEL_H
-#define RECLASH_HOTKEY_CHANNEL_H
+#ifndef RAINCLASH_HOTKEY_CHANNEL_H
+#define RAINCLASH_HOTKEY_CHANNEL_H
 
 #include <flutter_linux/flutter_linux.h>
 #include <gtk/gtk.h>

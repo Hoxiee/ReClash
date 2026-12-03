@@ -1,5 +1,5 @@
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/ui/color.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/ui/color.dart';
 
 import 'metadata.dart';
 import 'provider_cards.dart';
@@ -78,7 +78,7 @@ const defaultProviderPowerButtonHint = (
   type: ProviderPowerType.solid,
 );
 
-/// The config's `view` keys ReClash has a setting for, and what each holds.
+/// The config's `view` keys RainClash has a setting for, and what each holds.
 class ProviderView {
   const ProviderView({
     this.proxiesType,

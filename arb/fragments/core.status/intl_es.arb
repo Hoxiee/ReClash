@@ -21,5 +21,5 @@
   "coreRuntimeConfigReadFailed": "No se pudo leer la configuración en tiempo de ejecución",
   "unexpectedErrorTip": "No se pudo completar la acción: {detail}",
   "coreCrashStoppedTitle": "Conexión detenida",
-  "coreCrashStoppedBody": "El Core se detuvo inesperadamente y no volvió a funcionar tras reiniciarlo. ReClash desactivó la conexión y liberó el proxy del sistema. Vuelve a iniciarla cuando quieras."
+  "coreCrashStoppedBody": "El Core se detuvo inesperadamente y no volvió a funcionar tras reiniciarlo. RainClash desactivó la conexión y liberó el proxy del sistema. Vuelve a iniciarla cuando quieras."
 }

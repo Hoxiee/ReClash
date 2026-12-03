@@ -1,13 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/ui.dart';
-import 'package:reclash/views/config/on_demand_network_picker.dart';
-import 'package:reclash/views/dashboard/style.dart';
-import 'package:reclash/views/dashboard/widgets/card.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/ui.dart';
+import 'package:rainclash/views/config/on_demand_network_picker.dart';
+import 'package:rainclash/views/dashboard/style.dart';
+import 'package:rainclash/views/dashboard/widgets/card.dart';
 
 /// On-demand in a person's terms: the networks where the tunnel steps aside
 /// by itself and comes back once they leave.

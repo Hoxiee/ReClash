@@ -42,7 +42,7 @@
 
 ## 预设
 
-页面标题栏有 **从预设添加**，包含 Claude、ChatGPT、Gemini、Grok、Perplexity、DeepSeek 和 Cursor。选择其一会创建一个跟随该预设的锁定，并打开编辑器供你选择出口服务器。编辑器会在 **站点** 上方显示该预设：其 geosite 列表、域名后缀和地址范围会随 ReClash 更新，你在 **站点** 中添加的条目则叠加其上。长按或右键点击该预设可解除关联，并把它的条目复制到 **站点** 中供你编辑；此后该锁定不再接收更新。这些服务会标记 IP 地址发生变化的账号；锁定可让它们保持在你选择的服务器上。
+页面标题栏有 **从预设添加**，包含 Claude、ChatGPT、Gemini、Grok、Perplexity、DeepSeek 和 Cursor。选择其一会创建一个跟随该预设的锁定，并打开编辑器供你选择出口服务器。编辑器会在 **站点** 上方显示该预设：其 geosite 列表、域名后缀和地址范围会随 RainClash 更新，你在 **站点** 中添加的条目则叠加其上。长按或右键点击该预设可解除关联，并把它的条目复制到 **站点** 中供你编辑；此后该锁定不再接收更新。这些服务会标记 IP 地址发生变化的账号；锁定可让它们保持在你选择的服务器上。
 
 ## 状态
 
@@ -56,18 +56,18 @@
 
 ## Linux 上的隧道外防护
 
-在 Linux 上启用 TUN 并安装 Helper 后，Helper 还会在系统防火墙中保持该锁定。它需要 `nft` 命令（`nftables` 软件包）；缺少时页面会提示该软件包未安装。ufw、firewalld 和 iptables 仍可并行工作：ReClash 添加自己的表 `inet reclash_sitelock_<uid>`，不会修改它们的配置。被锁定的地址会在除 ReClash TUN 之外的所有接口上被拒绝，包括其他 VPN 的接口。fake-ip 范围仅在物理接口（如以太网和 Wi-Fi）上被拒绝，不包括其他隧道接口（tun、WireGuard），因此使用相同 fake-ip 范围的另一个 VPN（例如其他基于 mihomo 的客户端使用 `198.18.0.0/16`）可以并行运行。在 ReClash TUN 之外对被锁定名称发起的 DNS 查询仍会进入 TUN 或被丢弃，所以并行的 VPN 无法打开被锁定的站点。对被锁定名称的 DNS 查询不会被丢弃：Helper 会把它送入隧道，核心返回一个 fake 地址，名称因此得以解析，连接从被锁定的出口离开。其他所有 DNS 查询原样通过，因此只有家用路由器或另一个 VPN 才知道的名称仍可正常解析。核心停止或崩溃期间不存在隧道，所以对被锁定名称的查询会被丢弃，封锁依然生效；Helper 还会在开机时、ReClash 启动之前恢复该封锁。按名称设置的例外在此同样适用；按地址设置的例外则不适用，因此这样的地址在隧道外仍被封锁。如果有东西清空了防火墙，例如防火墙服务重启，Helper 会在约 10 秒内恢复锁定。若要直接访问被锁定的站点，请关闭其锁定。如果关闭最后一个锁定时 Helper 没有运行，防火墙会一直封锁，直到 Helper 恢复；页面会提示这一点，而 ReClash 会在 Helper 响应后立即解除封锁。
+在 Linux 上启用 TUN 并安装 Helper 后，Helper 还会在系统防火墙中保持该锁定。它需要 `nft` 命令（`nftables` 软件包）；缺少时页面会提示该软件包未安装。ufw、firewalld 和 iptables 仍可并行工作：RainClash 添加自己的表 `inet rainclash_sitelock_<uid>`，不会修改它们的配置。被锁定的地址会在除 RainClash TUN 之外的所有接口上被拒绝，包括其他 VPN 的接口。fake-ip 范围仅在物理接口（如以太网和 Wi-Fi）上被拒绝，不包括其他隧道接口（tun、WireGuard），因此使用相同 fake-ip 范围的另一个 VPN（例如其他基于 mihomo 的客户端使用 `198.18.0.0/16`）可以并行运行。在 RainClash TUN 之外对被锁定名称发起的 DNS 查询仍会进入 TUN 或被丢弃，所以并行的 VPN 无法打开被锁定的站点。对被锁定名称的 DNS 查询不会被丢弃：Helper 会把它送入隧道，核心返回一个 fake 地址，名称因此得以解析，连接从被锁定的出口离开。其他所有 DNS 查询原样通过，因此只有家用路由器或另一个 VPN 才知道的名称仍可正常解析。核心停止或崩溃期间不存在隧道，所以对被锁定名称的查询会被丢弃，封锁依然生效；Helper 还会在开机时、RainClash 启动之前恢复该封锁。按名称设置的例外在此同样适用；按地址设置的例外则不适用，因此这样的地址在隧道外仍被封锁。如果有东西清空了防火墙，例如防火墙服务重启，Helper 会在约 10 秒内恢复锁定。若要直接访问被锁定的站点，请关闭其锁定。如果关闭最后一个锁定时 Helper 没有运行，防火墙会一直封锁，直到 Helper 恢复；页面会提示这一点，而 RainClash 会在 Helper 响应后立即解除封锁。
 
 > [!IMPORTANT]
 > 锁定启用期间，隧道外的每个 DNS 查询都会经过 Helper。如果 Helper 停止，这些查询也会随之中断，而不是发生泄漏。
 
-若要自行检查规则，请运行 `sudo nft list table inet reclash_sitelock_<uid>`，其中 `<uid>` 是 `id -u` 的输出。
+若要自行检查规则，请运行 `sudo nft list table inet rainclash_sitelock_<uid>`，其中 `<uid>` 是 `id -u` 的输出。
 
 只有经 IPv4 和 UDP 发出的、针对被锁定名称的查询会进入隧道。Helper 无法解析的查询（例如分片的查询），以及经 IPv6 或 TCP 发出的、针对被锁定名称的查询，会被直接丢弃而不予应答，因此应用程序会等到自己的超时。
 
 ## Windows 上的隧道外防护
 
-在 Windows 上启用 TUN 并安装 Helper 后，Helper 会在 Windows 筛选平台（Windows Filtering Platform）以及 DNS 客户端的名称解析策略中保持该锁定。在 TUN 接口之外，Windows 会在除 TUN 之外的所有接口上拒绝到被锁定地址以及隧道 DNS 地址的连接。fake-ip 范围仅在以太网、Wi-Fi 和 PPP 接口上被封锁，因此并行的 VPN 与在 Linux 上一样可以工作。被锁定的名称（完整名称和后缀）只由隧道的 DNS 解析，所以核心返回 fake 地址，连接从被锁定的出口离开；其他所有名称的解析方式不变。核心停止或崩溃期间不存在隧道，因此被锁定的名称无法解析，封锁依然生效。这些筛选器和规则在没有 Helper 的情况下也会在重启后保留。如果有东西移除了它们，Helper 会在约 10 秒内恢复，卸载 Helper 则会解除它们。如果 Helper 已损坏，或在未卸载的情况下被删除，请在管理员终端中从 ReClash 文件夹运行 `ReClashService.exe lift-site-lock`：它会停止 Helper 并移除这些筛选器和规则，同时也会解除[断网保护](kill-switch.md)。关闭最后一个锁定的行为与 Linux 相同。
+在 Windows 上启用 TUN 并安装 Helper 后，Helper 会在 Windows 筛选平台（Windows Filtering Platform）以及 DNS 客户端的名称解析策略中保持该锁定。在 TUN 接口之外，Windows 会在除 TUN 之外的所有接口上拒绝到被锁定地址以及隧道 DNS 地址的连接。fake-ip 范围仅在以太网、Wi-Fi 和 PPP 接口上被封锁，因此并行的 VPN 与在 Linux 上一样可以工作。被锁定的名称（完整名称和后缀）只由隧道的 DNS 解析，所以核心返回 fake 地址，连接从被锁定的出口离开；其他所有名称的解析方式不变。核心停止或崩溃期间不存在隧道，因此被锁定的名称无法解析，封锁依然生效。这些筛选器和规则在没有 Helper 的情况下也会在重启后保留。如果有东西移除了它们，Helper 会在约 10 秒内恢复，卸载 Helper 则会解除它们。如果 Helper 已损坏，或在未卸载的情况下被删除，请在管理员终端中从 RainClash 文件夹运行 `RainClashService.exe lift-site-lock`：它会停止 Helper 并移除这些筛选器和规则，同时也会解除[断网保护](kill-switch.md)。关闭最后一个锁定的行为与 Linux 相同。
 
 Windows 与 Linux 有三点不同：
 
@@ -81,19 +81,19 @@ Windows 与 Linux 有三点不同：
 
 在 Linux 和 Windows 上，锁定页面会显示 **系统防火墙** 分组，包含 **机制**（nftables 或 Windows 筛选平台）、**状态**（正常或存在的问题）、**已拦截的地址**、**由 DNS 过滤的名称** 以及 **不允许进入物理网络的 fake-ip 范围**。**显示规则** 会打开实时规则；在 Linux 上它还会显示用于检查规则的 `nft` 命令。
 
-## 移除 ReClash
+## 移除 RainClash
 
 > [!IMPORTANT]
-> 在 Linux 和 Windows 上，系统防火墙通过 Helper 强制执行锁定。ReClash 关闭或崩溃时它仍然有效，并且从开机起就生效，只有关闭所有锁定才会解除。DEB 和 RPM 软件包以及 Windows 卸载程序会移除 Helper 及其规则。对于 Linux 上的 AppImage 或手动安装，请先使用 **工具 → 核心 → 移除 Helper**，或在删除应用之前关闭这些锁定。
+> 在 Linux 和 Windows 上，系统防火墙通过 Helper 强制执行锁定。RainClash 关闭或崩溃时它仍然有效，并且从开机起就生效，只有关闭所有锁定才会解除。DEB 和 RPM 软件包以及 Windows 卸载程序会移除 Helper 及其规则。对于 Linux 上的 AppImage 或手动安装，请先使用 **工具 → 核心 → 移除 Helper**，或在删除应用之前关闭这些锁定。
 
 ## 在 Android 上
 
-Android 没有可用于锁定的防火墙层，但锁定开启期间，ReClash 会堵上其自身 VPN 会留下的缺口：
+Android 没有可用于锁定的防火墙层，但锁定开启期间，RainClash 会堵上其自身 VPN 会留下的缺口：
 
 - **禁止绕过**：无论 **工具 → 网络 → 允许应用绕过 VPN** 如何设置，应用都无法绕过 VPN。该设置保留其值，并在所有锁定关闭后重新生效。
 - **路由**：被锁定的地址和配置文件的 fake-ip 范围始终进入隧道，即使 **路由地址** 只列出部分网络或绕过了私有网络。使用默认路由列表时，所有流量本来就会进入隧道。
 - **被排除的应用**：被 **访问控制** 排除在 VPN 之外的应用，或在“仅所选应用”模式下列表之外的所有应用，会在没有锁定的情况下访问被锁定的站点。页面会对它们发出警告。
-- **断网保护**：仅限 Android。页面会显示 ReClash 是否已开启 Android 的 **始终开启的 VPN** 与 **屏蔽没有 VPN 的连接**，并可打开系统 VPN 设置。开启后，Android 会在 VPN 关闭期间阻止流量，因此 ReClash 停止时被锁定的站点保持不可访问，但其他所有流量同样如此，并且被排除在 VPN 之外的应用可能会失去网络访问。
+- **断网保护**：仅限 Android。页面会显示 RainClash 是否已开启 Android 的 **始终开启的 VPN** 与 **屏蔽没有 VPN 的连接**，并可打开系统 VPN 设置。开启后，Android 会在 VPN 关闭期间阻止流量，因此 RainClash 停止时被锁定的站点保持不可访问，但其他所有流量同样如此，并且被排除在 VPN 之外的应用可能会失去网络访问。
 
 这些选项在 VPN 启动时生效。VPN 运行期间开启或关闭锁定，或更改其地址，会像其他 VPN 设置一样提示重启 VPN。
 

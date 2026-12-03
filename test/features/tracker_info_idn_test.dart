@@ -1,6 +1,6 @@
-import 'package:reclash/features/features.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/widgets/widgets.dart';
+import 'package:rainclash/features/features.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/widgets/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 

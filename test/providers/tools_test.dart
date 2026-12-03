@@ -1,10 +1,10 @@
 import 'dart:async';
 
-import 'package:reclash/common/common.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/tools.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/providers/tool_commands.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/tools.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/providers/tool_commands.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';

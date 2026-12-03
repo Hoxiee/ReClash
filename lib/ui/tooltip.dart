@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:reclash/ui/context.dart';
-import 'package:reclash/ui/shape.dart';
-import 'package:reclash/ui/typography.dart';
+import 'package:rainclash/ui/context.dart';
+import 'package:rainclash/ui/shape.dart';
+import 'package:rainclash/ui/typography.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';

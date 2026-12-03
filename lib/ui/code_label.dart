@@ -1,8 +1,8 @@
-import 'package:reclash/ui/context.dart';
-import 'package:reclash/ui/shape.dart';
-import 'package:reclash/ui/surface.dart';
-import 'package:reclash/ui/text_style.dart';
-import 'package:reclash/ui/typography.dart';
+import 'package:rainclash/ui/context.dart';
+import 'package:rainclash/ui/shape.dart';
+import 'package:rainclash/ui/surface.dart';
+import 'package:rainclash/ui/text_style.dart';
+import 'package:rainclash/ui/typography.dart';
 import 'package:material_ui/material_ui.dart';
 
 class CodeLabel extends StatelessWidget {

@@ -8,30 +8,31 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/common/setup_check.dart';
-import 'package:reclash/common/regional/region_detection.dart';
-import 'package:reclash/features/form/form.dart';
-import 'package:reclash/ui/input.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/action.dart';
-import 'package:reclash/providers/app.dart';
-import 'package:reclash/providers/config.dart';
-import 'package:reclash/providers/database.dart';
-import 'package:reclash/providers/setup.dart';
-import 'package:reclash/subscriptions/compatibility/clients.dart';
-import 'package:reclash/subscriptions/external_link.dart';
-import 'package:reclash/subscriptions/page_preview.dart';
-import 'package:reclash/subscriptions/transport/transport.dart';
-import 'package:reclash/providers/state.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/ui/card.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/list.dart';
-import 'package:reclash/ui/selection_mark.dart';
-import 'package:reclash/ui/stage_sheet.dart';
-import 'package:reclash/ui/switch.dart';
-import 'package:reclash/views/setup.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/common/setup_check.dart';
+import 'package:rainclash/common/regional/region_detection.dart';
+import 'package:rainclash/features/form/form.dart';
+import 'package:rainclash/ui/input.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/action.dart';
+import 'package:rainclash/providers/app.dart';
+import 'package:rainclash/providers/config.dart';
+import 'package:rainclash/providers/database.dart';
+import 'package:rainclash/providers/setup.dart';
+import 'package:rainclash/subscriptions/compatibility/clients.dart';
+import 'package:rainclash/subscriptions/external_link.dart';
+import 'package:rainclash/subscriptions/page_preview.dart';
+import 'package:rainclash/subscriptions/transport/transport.dart';
+import 'package:rainclash/providers/state.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/ui/card.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/list.dart';
+import 'package:rainclash/ui/selection_mark.dart';
+import 'package:rainclash/ui/stage_sheet.dart';
+import 'package:rainclash/ui/switch.dart';
+import 'package:rainclash/views/setup.dart';
+import 'package:rainclash/views/setup_apps_sheet.dart';
 
 import '../helpers/test_app.dart';
 import '../helpers/test_profiles.dart';
@@ -877,7 +878,7 @@ void main() {
         final automatic = imports.requests.single;
         expect(
           automatic.clientSettings?.preset,
-          SubscriptionClientPreset.reclash,
+          SubscriptionClientPreset.rainclash,
         );
         expect(automatic.select, isFalse);
         expect(automatic.reviewContext?.mounted, isTrue);
@@ -1303,7 +1304,7 @@ void main() {
       addTearDown(harness.container.dispose);
       await _pumpWizard(tester, harness.container);
 
-      await _tap(tester, find.byType(Switch));
+      await _tap(tester, find.byType(CommonSwitch));
 
       final draft = harness.container.read(setupSessionProvider).draft;
       expect(draft.directRoutes, isFalse);
@@ -1371,19 +1372,23 @@ void main() {
       addTearDown(harness.container.dispose);
       await _pumpWizard(tester, harness.container, android: true);
       await _tap(tester, find.text(l.setupDirectAppsFind));
-      expect(find.byType(CommonSwitch), findsNothing);
+      final sheetSwitch = find.descendant(
+        of: find.byType(DirectAppsSheet),
+        matching: find.byType(CommonSwitch),
+      );
+      expect(sheetSwitch, findsNothing);
 
       await _tap(tester, find.text(l.setupDirectAppsTitle));
-      expect(find.byType(CommonSwitch), findsOneWidget);
+      expect(sheetSwitch, findsOneWidget);
       expect(find.text('ru.bank'), findsWidgets);
 
-      await _tap(tester, find.byType(CommonSwitch));
+      await _tap(tester, sheetSwitch);
       expect(
         harness.container.read(setupSessionProvider).draft.directApps,
         isEmpty,
       );
 
-      await _tap(tester, find.byType(CommonSwitch));
+      await _tap(tester, sheetSwitch);
       expect(harness.container.read(setupSessionProvider).draft.directApps, [
         'ru.bank',
       ]);

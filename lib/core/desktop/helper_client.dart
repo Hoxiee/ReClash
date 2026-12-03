@@ -4,10 +4,10 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:dio/io.dart';
-import 'package:reclash/common/constant.dart';
-import 'package:reclash/common/print.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/site_lock.dart';
+import 'package:rainclash/common/constant.dart';
+import 'package:rainclash/common/print.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/site_lock.dart';
 import 'package:path/path.dart' as p;
 import 'package:win32_registry/win32_registry.dart';
 
@@ -968,7 +968,7 @@ Future<String> windowsInstalledServicePath() async {
   }
   return p.windows.join(
     Platform.environment['ProgramFiles'] ?? r'C:\Program Files',
-    'ReClash Service',
+    'RainClash Service',
     '$core-$helper',
     windowsServiceExecutable,
   );

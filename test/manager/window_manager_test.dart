@@ -1,14 +1,14 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:reclash/common/app_localizations.dart';
-import 'package:reclash/common/app_ports.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/manager/window_manager.dart';
-import 'package:reclash/models/config.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/ui/icons/icons.dart';
+import 'package:rainclash/common/app_localizations.dart';
+import 'package:rainclash/common/app_ports.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/manager/window_manager.dart';
+import 'package:rainclash/models/config.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/ui/icons/icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

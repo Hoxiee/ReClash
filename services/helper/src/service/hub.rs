@@ -46,18 +46,18 @@ use windows_sys::Win32::System::JobObjects::{
     all(feature = "windows-service", target_os = "windows"),
     target_os = "linux"
 )))]
-const LISTEN_PORT: u16 = 47890;
+const LISTEN_PORT: u16 = 47891;
 #[cfg(not(target_os = "linux"))]
-const CORE_PIPE_PREFIX: &str = r"\\.\pipe\ReClashCore_";
+const CORE_PIPE_PREFIX: &str = r"\\.\pipe\RainClashCore_";
 #[cfg(target_os = "linux")]
-const CORE_SOCKET_PREFIX: &str = "/tmp/ReClashSocket_";
+const CORE_SOCKET_PREFIX: &str = "/tmp/RainClashSocket_";
 #[cfg(target_os = "linux")]
 const CORE_SOCKET_SUFFIX: &str = ".sock";
-const PROTOCOL_VERSION_HEADER: &str = "x-reclash-helper-protocol";
+const PROTOCOL_VERSION_HEADER: &str = "x-rainclash-helper-protocol";
 #[cfg(windows)]
-const PROTOCOL_VERSION: &str = "10";
+const PROTOCOL_VERSION: &str = "11";
 #[cfg(target_os = "linux")]
-const PROTOCOL_VERSION: &str = "10";
+const PROTOCOL_VERSION: &str = "11";
 #[cfg(not(any(windows, target_os = "linux")))]
 const PROTOCOL_VERSION: &str = "6";
 const EXPECTED_CORE_SHA256: &str = env!("CORE_SHA256");
@@ -1006,7 +1006,7 @@ pub(super) fn host_routes(
             let local_host = host.is_none_or(|host| {
                 host.parse::<warp::http::uri::Authority>()
                     .is_ok_and(|authority| {
-                        ["127.0.0.1", "localhost", "ReClashHelperService"]
+                        ["127.0.0.1", "localhost", "RainClashHelperService"]
                             .iter()
                             .any(|host| authority.host().eq_ignore_ascii_case(host))
                     })
@@ -1130,11 +1130,11 @@ mod tests {
     }
 
     #[cfg(not(target_os = "linux"))]
-    const ALLOWED_CORE_ADDRESS: &str = r"\\.\pipe\ReClashCore_0123456789abcdef0123456789abcdef";
+    const ALLOWED_CORE_ADDRESS: &str = r"\\.\pipe\RainClashCore_0123456789abcdef0123456789abcdef";
     #[cfg(target_os = "linux")]
-    const ALLOWED_CORE_ADDRESS: &str = "/tmp/ReClashSocket_4821.sock";
+    const ALLOWED_CORE_ADDRESS: &str = "/tmp/RainClashSocket_4821.sock";
     #[cfg(windows)]
-    const ALLOWED_HOME: &str = r"C:\Users\alice\AppData\Roaming\reclash";
+    const ALLOWED_HOME: &str = r"C:\Users\alice\AppData\Roaming\rainclash";
 
     fn spawn_placeholder_core() -> Child {
         #[cfg(windows)]
@@ -1182,7 +1182,7 @@ mod tests {
         assert_eq!(
             PROTOCOL_VERSION,
             if cfg!(any(windows, target_os = "linux")) {
-                "10"
+                "11"
             } else {
                 "6"
             }
@@ -1210,7 +1210,7 @@ mod tests {
 
     #[tokio::test]
     async fn ping_returns_running_helper_path_for_verified_core() {
-        let response = ping_response(Ok(PathBuf::from("ReClashService.exe")));
+        let response = ping_response(Ok(PathBuf::from("RainClashService.exe")));
 
         assert_eq!(response.status(), StatusCode::OK);
         assert_eq!(
@@ -1221,7 +1221,7 @@ mod tests {
             warp::hyper::body::to_bytes(response.into_body())
                 .await
                 .unwrap(),
-            "ReClashService.exe"
+            "RainClashService.exe"
         );
     }
 
@@ -1818,8 +1818,10 @@ mod tests {
 
     #[test]
     fn verifies_core_sha256_in_all_build_modes() {
-        let path =
-            std::env::temp_dir().join(format!("reclash-helper-core-sha256-{}", std::process::id()));
+        let path = std::env::temp_dir().join(format!(
+            "rainclash-helper-core-sha256-{}",
+            std::process::id()
+        ));
         let mut file = File::create(&path).unwrap();
         file.write_all(b"test").unwrap();
         drop(file);
@@ -1921,7 +1923,11 @@ mod tests {
                     .is_none());
             }
         }
-        for host in ["127.0.0.1:47890", "localhost:47890", "ReClashHelperService"] {
+        for host in [
+            "127.0.0.1:47890",
+            "localhost:47890",
+            "RainClashHelperService",
+        ] {
             let response = warp::test::request()
                 .path("/logs")
                 .header("host", host)
@@ -1957,33 +1963,33 @@ mod tests {
     #[test]
     fn only_accepts_random_core_pipe_namespace() {
         assert!(is_allowed_core_address(
-            r"\\.\pipe\ReClashCore_0123456789abcdef0123456789abcdef"
+            r"\\.\pipe\RainClashCore_0123456789abcdef0123456789abcdef"
         ));
-        assert!(!is_allowed_core_address(r"\\.\pipe\ReClashCore"));
+        assert!(!is_allowed_core_address(r"\\.\pipe\RainClashCore"));
         assert!(!is_allowed_core_address(
             r"\\.\pipe\Other_0123456789abcdef0123456789abcdef"
         ));
         assert!(!is_allowed_core_address(
-            r"\\.\pipe\ReClashCore_0123456789abcdef"
+            r"\\.\pipe\RainClashCore_0123456789abcdef"
         ));
         assert!(!is_allowed_core_address(
-            r"\\.\pipe\ReClashCore_0123456789abcdef0123456789abcdeg"
+            r"\\.\pipe\RainClashCore_0123456789abcdef0123456789abcdeg"
         ));
         assert!(!is_allowed_core_address(
-            r"\\.\pipe\ReClashCore_ABCDEF0123456789abcdef0123456789"
+            r"\\.\pipe\RainClashCore_ABCDEF0123456789abcdef0123456789"
         ));
     }
 
     #[cfg(target_os = "linux")]
     #[test]
     fn only_accepts_random_core_socket_namespace() {
-        assert!(is_allowed_core_address("/tmp/ReClashSocket_4821.sock"));
-        assert!(!is_allowed_core_address("/tmp/ReClashSocket_.sock"));
-        assert!(!is_allowed_core_address("/tmp/ReClashSocket_4821"));
+        assert!(is_allowed_core_address("/tmp/RainClashSocket_4821.sock"));
+        assert!(!is_allowed_core_address("/tmp/RainClashSocket_.sock"));
+        assert!(!is_allowed_core_address("/tmp/RainClashSocket_4821"));
         assert!(!is_allowed_core_address("/tmp/Other_4821.sock"));
-        assert!(!is_allowed_core_address("/tmp/ReClashSocket_../x.sock"));
+        assert!(!is_allowed_core_address("/tmp/RainClashSocket_../x.sock"));
         assert!(!is_allowed_core_address(
-            "/tmp/ReClashSocket_12345678901.sock"
+            "/tmp/RainClashSocket_12345678901.sock"
         ));
     }
 

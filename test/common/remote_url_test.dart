@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/common/remote_url.dart';
+import 'package:rainclash/common/remote_url.dart';
 
 void main() {
   test('blocks loopback, link-local, CGNAT and metadata targets', () {

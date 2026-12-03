@@ -1,11 +1,11 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/ui/ui.dart';
-import 'package:reclash/views/donate.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/ui/ui.dart';
+import 'package:rainclash/views/donate.dart';
 
 import '../helpers/test_app.dart';
 

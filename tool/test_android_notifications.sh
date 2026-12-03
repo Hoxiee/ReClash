@@ -2,7 +2,7 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/../android"
-gradle_runner="${RECLASH_GRADLE:-gradle}"
+gradle_runner="${RAINCLASH_GRADLE:-gradle}"
 if [ -x ./gradlew ]; then
   gradle_runner=./gradlew
 fi

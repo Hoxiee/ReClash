@@ -2,12 +2,12 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/common/regional/country_profile.dart';
-import 'package:reclash/common/setup_check.dart';
-import 'package:reclash/database/database.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/common/regional/country_profile.dart';
+import 'package:rainclash/common/setup_check.dart';
+import 'package:rainclash/database/database.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
 
 import 'providers.dart';
 

@@ -62,7 +62,7 @@ final class HelperCoreOwner: NSObject, RCHelperListenerDelegate {
             guard peer.uid != 0, peer.pid > 1, ownerMatches,
                   let value = try JSONSerialization.jsonObject(with: request) as? [String: Any],
                   let command = value["method"] as? String else {
-                throw HelperFailure(code: "clientRejected", detail: "Only the owning ReClash GUI may use the Helper.")
+                throw HelperFailure(code: "clientRejected", detail: "Only the owning RainClash GUI may use the Helper.")
             }
             let result: [String: Any]
             switch command {
@@ -281,7 +281,7 @@ final class HelperCoreOwner: NSObject, RCHelperListenerDelegate {
 
 enum ManagedCoreStore {
     static func root(identity: HelperIdentity, hash: String) -> URL {
-        URL(fileURLWithPath: "/Library/Application Support/ReClash/ManagedCore/\(identity.appIdentifier)/\(hash)")
+        URL(fileURLWithPath: "/Library/Application Support/RainClash/ManagedCore/\(identity.appIdentifier)/\(hash)")
     }
 
     static func stage(
@@ -292,9 +292,9 @@ enum ManagedCoreStore {
         let directory = root(identity: identity, hash: bundle.coreHash)
         let directoryFD = try openRootDirectory(directory.path)
         defer { close(directoryFD) }
-        let target = directory.appendingPathComponent("ReClashCore")
+        let target = directory.appendingPathComponent("RainClashCore")
         var existing = stat()
-        if fstatat(directoryFD, "ReClashCore", &existing, AT_SYMLINK_NOFOLLOW) == 0 {
+        if fstatat(directoryFD, "RainClashCore", &existing, AT_SYMLINK_NOFOLLOW) == 0 {
             try verify(target, identity: identity, manifest: manifest, hash: bundle.coreHash)
             return target
         }
@@ -333,7 +333,7 @@ enum ManagedCoreStore {
             throw HelperFailure(code: "processLaunchFailed", detail: "Managed Core permissions could not be secured.")
         }
         try verify(directory.appendingPathComponent(name), identity: identity, manifest: manifest, hash: bundle.coreHash)
-        guard renameat(directoryFD, name, directoryFD, "ReClashCore") == 0, fsync(directoryFD) == 0 else {
+        guard renameat(directoryFD, name, directoryFD, "RainClashCore") == 0, fsync(directoryFD) == 0 else {
             throw HelperFailure(code: "processLaunchFailed", detail: "The verified Core could not be published atomically.")
         }
         return target
@@ -363,7 +363,7 @@ enum ManagedCoreStore {
             let info = try CodeTrust.signingInformation(at: core)
             guard CodeTrust.isAdHoc(info),
                   info[kSecCodeInfoIdentifier as String] as? String == "\(identity.appIdentifier).core" else {
-                throw HelperFailure(code: "bundleInvalid", detail: "The managed Core is not ad-hoc signed as ReClash.")
+                throw HelperFailure(code: "bundleInvalid", detail: "The managed Core is not ad-hoc signed as RainClash.")
             }
             try CodeTrust.validateIntegrity(at: core)
         }

@@ -7,17 +7,17 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:reclash/common/app_update_state.dart';
-import 'package:reclash/common/app_update.dart';
-import 'package:reclash/common/update.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/plugins/app.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/subscriptions/metadata/hints.dart';
-import 'package:reclash/subscriptions/metadata/metadata.dart';
-import 'package:reclash/subscriptions/metadata/provider_config.dart';
+import 'package:rainclash/common/app_update_state.dart';
+import 'package:rainclash/common/app_update.dart';
+import 'package:rainclash/common/update.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/plugins/app.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/subscriptions/metadata/hints.dart';
+import 'package:rainclash/subscriptions/metadata/metadata.dart';
+import 'package:rainclash/subscriptions/metadata/provider_config.dart';
 import 'package:riverpod/misc.dart' show Override;
 import 'package:riverpod/riverpod.dart';
 
@@ -111,12 +111,14 @@ void main() {
     previousEnv = globalState.appEnv;
     globalState.appEnv = 'stable';
     globalState.packageInfo = PackageInfo(
-      appName: 'ReClash',
-      packageName: 'com.reclash',
+      appName: 'RainClash',
+      packageName: 'com.rainclash',
       version: '0.8.95',
       buildNumber: '1',
     );
-    directory = await Directory.systemTemp.createTemp('reclash-update-action-');
+    directory = await Directory.systemTemp.createTemp(
+      'rainclash-update-action-',
+    );
     runtime = TestUpdateRuntime(directory);
     recreate();
   });

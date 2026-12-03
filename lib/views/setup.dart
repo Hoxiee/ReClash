@@ -4,29 +4,29 @@ import 'package:animations/animations.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/common/regional/country_profile.dart';
-import 'package:reclash/common/regional/region_labels.dart';
-import 'package:reclash/common/setup_check.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/features/form/form.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/plugins/app.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/providers/setup.dart';
-import 'package:reclash/subscriptions/compatibility/clients.dart';
-import 'package:reclash/subscriptions/compatibility/policy.dart';
-import 'package:reclash/subscriptions/compatibility/settings_form.dart';
-import 'package:reclash/subscriptions/external_link.dart';
-import 'package:reclash/subscriptions/transport/transport.dart';
-import 'package:reclash/ui/code_label.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/ui.dart';
-import 'package:reclash/views/disclaimer.dart';
-import 'package:reclash/views/region.dart';
-import 'package:reclash/views/setup_apps_sheet.dart';
-import 'package:reclash/widgets/profile_import_dialog.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/common/regional/country_profile.dart';
+import 'package:rainclash/common/regional/region_labels.dart';
+import 'package:rainclash/common/setup_check.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/features/form/form.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/plugins/app.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/providers/setup.dart';
+import 'package:rainclash/subscriptions/compatibility/clients.dart';
+import 'package:rainclash/subscriptions/compatibility/policy.dart';
+import 'package:rainclash/subscriptions/compatibility/settings_form.dart';
+import 'package:rainclash/subscriptions/external_link.dart';
+import 'package:rainclash/subscriptions/transport/transport.dart';
+import 'package:rainclash/ui/code_label.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/ui.dart';
+import 'package:rainclash/views/disclaimer.dart';
+import 'package:rainclash/views/region.dart';
+import 'package:rainclash/views/setup_apps_sheet.dart';
+import 'package:rainclash/widgets/profile_import_dialog.dart';
 
 const _regionOptions = ['RU', 'IR', 'CN', 'EG', otherRegionCode];
 
@@ -1468,7 +1468,7 @@ class _SetupWizardState extends ConsumerState<SetupWizard>
         key: const ValueKey('direct-routes'),
         leading: const GlyphIcon(AppGlyphs.split),
         title: Text(l.setupDirectTitle),
-        trailing: Switch(
+        trailing: CommonSwitch(
           value: draft.directRoutes,
           onChanged: locked ? null : _session.selectDirectRoutes,
         ),
@@ -1745,7 +1745,7 @@ class _SetupWizardState extends ConsumerState<SetupWizard>
                     leading: const GlyphIcon(AppGlyphs.power),
                     title: Text(l.setupConnectNow),
                     subtitle: Text(l.setupConnectNowDescription),
-                    trailing: Switch(
+                    trailing: CommonSwitch(
                       value: _connectNow,
                       onChanged: locked
                           ? null
@@ -1760,7 +1760,7 @@ class _SetupWizardState extends ConsumerState<SetupWizard>
                   leading: const GlyphIcon(AppGlyphs.sparkle),
                   title: Text(l.setupAutoConnect),
                   subtitle: Text(l.setupAutoConnectDescription),
-                  trailing: Switch(
+                  trailing: CommonSwitch(
                     value: _autoRun,
                     onChanged: locked
                         ? null

@@ -4,7 +4,7 @@ import 'dart:typed_data';
 
 import 'package:collection/collection.dart';
 import 'package:html/parser.dart' as html;
-import 'package:reclash/common/telegram_link.dart';
+import 'package:rainclash/common/telegram_link.dart';
 
 import '../metadata/metadata.dart';
 import '../page_preview.dart';

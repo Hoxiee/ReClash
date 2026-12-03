@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:path/path.dart' show join;
-import 'package:reclash/common/update_summary.dart';
+import 'package:rainclash/common/update_summary.dart';
 
 import 'git.dart';
 

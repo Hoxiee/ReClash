@@ -4,8 +4,8 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/subscriptions/protocol/registry.dart';
-import 'package:reclash/subscriptions/transport/transport.dart';
+import 'package:rainclash/subscriptions/protocol/registry.dart';
+import 'package:rainclash/subscriptions/transport/transport.dart';
 
 class _FailedClient extends Fake implements HttpClient {
   _FailedClient(this.error);
@@ -188,7 +188,7 @@ void main() {
         'authorization': 'fake',
         'x-hwid': 'a' * 32,
         'x-custom-token': 'fake',
-        'user-agent': 'ReClash/test',
+        'user-agent': 'RainClash/test',
       },
     );
     expect(sameHeaders, {
@@ -200,7 +200,7 @@ void main() {
       'authorization': '',
       'x-hwid': '',
       'x-custom-token': '',
-      'user-agent': 'ReClash/test',
+      'user-agent': 'RainClash/test',
     });
   });
 

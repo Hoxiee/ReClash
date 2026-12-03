@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:code_forge/code_forge.dart' show CodeForgeSuggestionDetails;
-import 'package:reclash/ui/ui.dart';
+import 'package:rainclash/ui/ui.dart';
 import 'package:material_ui/material_ui.dart';
 
 const _suggestionInset = 8.0;

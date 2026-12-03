@@ -1,17 +1,17 @@
 name: Feature request / Предложение функции
-description: Describe a concrete need ReClash could address / Опишите конкретную задачу, которую может решить ReClash
+description: Describe a concrete need RainClash could address / Опишите конкретную задачу, которую может решить RainClash
 title: '[Feature] '
 body:
   - type: markdown
     attributes:
       value: |
-        Start with the problem rather than a particular implementation. [Search existing issues](https://github.com/Hoxiee/ReClash/issues) first; if the same need is already discussed, add your use case there.
+        Start with the problem rather than a particular implementation. [Search existing issues](https://github.com/Hoxiee/RainClash/issues) first; if the same need is already discussed, add your use case there.
 
         Начните с проблемы, а не с конкретной реализации. Сначала поищите похожие issues; если задача уже обсуждается, дополните существующее обращение своим сценарием.
 
-        ReClash does not provide proxy subscriptions and cannot add provider-specific account features.
+        RainClash does not provide proxy subscriptions and cannot add provider-specific account features.
 
-        ReClash не предоставляет прокси-подписки и не может добавлять функции управления аккаунтом конкретного провайдера.
+        RainClash не предоставляет прокси-подписки и не может добавлять функции управления аккаунтом конкретного провайдера.
 
   - type: textarea
     id: problem
@@ -25,7 +25,7 @@ body:
     id: behavior
     attributes:
       label: Proposed behavior / Ожидаемое поведение
-      description: Describe the result you would expect in ReClash. / Опишите результат, который вы ожидаете от ReClash.
+      description: Describe the result you would expect in RainClash. / Опишите результат, который вы ожидаете от RainClash.
     validations:
       required: true
 

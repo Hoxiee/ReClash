@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:crypto/crypto.dart';
 import 'package:path/path.dart';
-import 'package:reclash/common/path.dart';
+import 'package:rainclash/common/path.dart';
 
 import 'clients.dart';
 

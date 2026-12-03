@@ -1,5 +1,5 @@
-import 'package:reclash/common/tray.dart';
-import 'package:reclash/enum/enum.dart';
+import 'package:rainclash/common/tray.dart';
+import 'package:rainclash/enum/enum.dart';
 import 'package:test/test.dart';
 
 void main() {

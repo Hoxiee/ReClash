@@ -1,5 +1,5 @@
 name: setup
-description: ReClash Go core and Rust helper build harness (Dart build hook).
+description: RainClash Go core and Rust helper build harness (Dart build hook).
 version: 0.0.1
 publish_to: none
 

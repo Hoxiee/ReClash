@@ -51,7 +51,7 @@ Map<String, String> validateSubscriptionHeaders(
         bytes > subscriptionHeaderLimit ||
         size > subscriptionHeadersLimit ||
         _controlledHeaders.contains(name) ||
-        name.startsWith('reclash-') ||
+        name.startsWith('rainclash-') ||
         !allowManaged && _identityHeaders.contains(name)) {
       throw const SubscriptionHeaderException();
     }

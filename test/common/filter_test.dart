@@ -1,8 +1,8 @@
 import 'dart:ui';
 
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/models/models.dart';
 import 'package:test/test.dart';
 
 void main() {

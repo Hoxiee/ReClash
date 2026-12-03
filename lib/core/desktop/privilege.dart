@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:reclash/common/constant.dart';
+import 'package:rainclash/common/constant.dart';
 
 import 'helper_client.dart';
 import 'launcher.dart';

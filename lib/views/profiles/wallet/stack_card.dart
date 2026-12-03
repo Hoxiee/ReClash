@@ -2,13 +2,13 @@ import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/views/profiles/profiles.dart';
-import 'package:reclash/widgets/widgets.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/views/profiles/profiles.dart';
+import 'package:rainclash/widgets/widgets.dart';
 
 import 'provider_logo.dart';
 import 'status.dart';

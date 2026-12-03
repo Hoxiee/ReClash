@@ -1,34 +1,34 @@
-import 'package:reclash/common/protocol.dart';
+import 'package:rainclash/common/protocol.dart';
 import 'package:test/test.dart';
 
 void main() {
   group('ProtocolRegistrationPlan', () {
     test('separates the app ProgID from the shared scheme key', () {
       const plan = ProtocolRegistrationPlan(
-        scheme: 'reclash',
-        executable: r'C:\Program Files\ReClash\ReClash.exe',
+        scheme: 'rainclash',
+        executable: r'C:\Program Files\RainClash\RainClash.exe',
       );
-      expect(plan.protocolKey, r'Software\Classes\reclash');
-      expect(plan.progIdKey, r'Software\Classes\ReClash.Url.reclash');
-      expect(plan.applicationKey, r'Software\ReClash\UrlHandler');
+      expect(plan.protocolKey, r'Software\Classes\rainclash');
+      expect(plan.progIdKey, r'Software\Classes\RainClash.Url.rainclash');
+      expect(plan.applicationKey, r'Software\RainClash\UrlHandler');
       expect(plan.commandKey, r'shell\open\command');
       expect(plan.protocolValueName, 'URL Protocol');
       expect(plan.protocolValue, '');
-      expect(plan.command, r'"C:\Program Files\ReClash\ReClash.exe" "%1"');
+      expect(plan.command, r'"C:\Program Files\RainClash\RainClash.exe" "%1"');
     });
 
     test('claims defaults only for Clash configuration schemes', () {
       for (final scheme in protocolSchemes) {
         final plan = ProtocolRegistrationPlan(
           scheme: scheme,
-          executable: 'ReClash.exe',
+          executable: 'RainClash.exe',
         );
         expect(
           plan.claimsDefault,
           configProtocolSchemes.contains(scheme),
           reason: scheme,
         );
-        expect(plan.progId, 'ReClash.Url.$scheme');
+        expect(plan.progId, 'RainClash.Url.$scheme');
       }
     });
   });
@@ -36,19 +36,19 @@ void main() {
   group('LinuxProtocolRegistrationPlan', () {
     const plan = LinuxProtocolRegistrationPlan(
       schemes: protocolSchemes,
-      executable: '/home/me/Apps/ReClash.AppImage',
+      executable: '/home/me/Apps/RainClash.AppImage',
       applicationsDir: '/home/me/.local/share/applications',
     );
 
     test('advertises every supported scheme without becoming a visible app', () {
       expect(
         plan.desktopPath,
-        '/home/me/.local/share/applications/reclash-url-handler.desktop',
+        '/home/me/.local/share/applications/rainclash-url-handler.desktop',
       );
       expect(
         plan.desktopEntry,
-        '[Desktop Entry]\nType=Application\nName=ReClash\n'
-        'NoDisplay=true\nExec="/home/me/Apps/ReClash.AppImage" %u\n'
+        '[Desktop Entry]\nType=Application\nName=RainClash\n'
+        'NoDisplay=true\nExec="/home/me/Apps/RainClash.AppImage" %u\n'
         'MimeType=${protocolSchemes.map((s) => 'x-scheme-handler/$s').join(';')};\n',
       );
     });
@@ -56,7 +56,7 @@ void main() {
     test('sets defaults for config schemes but not third-party links', () {
       expect(plan.xdgMimeArguments, [
         'default',
-        'reclash-url-handler.desktop',
+        'rainclash-url-handler.desktop',
         for (final scheme in configProtocolSchemes) 'x-scheme-handler/$scheme',
       ]);
       for (final scheme in [
@@ -73,7 +73,7 @@ void main() {
 
     test('escapes reserved characters in the executable path', () {
       const plan = LinuxProtocolRegistrationPlan(
-        schemes: ['reclash'],
+        schemes: ['rainclash'],
         executable: r'/opt/my "apps"/$HOME/100%/Re`Clash\bin',
         applicationsDir: '/tmp',
       );
@@ -86,7 +86,7 @@ void main() {
     expect(
       protocolSchemes,
       containsAll([
-        'reclash',
+        'rainclash',
         'clash',
         'clashmeta',
         'incy',

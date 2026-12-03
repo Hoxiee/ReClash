@@ -2,8 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/features/power/face.dart';
-import 'package:reclash/views/dashboard/simple/slot_machine.dart';
+import 'package:rainclash/features/power/face.dart';
+import 'package:rainclash/views/dashboard/simple/slot_machine.dart';
 
 import '../../../helpers/test_app.dart';
 

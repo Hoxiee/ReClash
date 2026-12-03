@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/provider_settings.dart';
-import 'package:reclash/subscriptions/metadata/hints.dart';
-import 'package:reclash/subscriptions/metadata/provider_policy.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/provider_settings.dart';
+import 'package:rainclash/subscriptions/metadata/hints.dart';
+import 'package:rainclash/subscriptions/metadata/provider_policy.dart';
 
 import '../helpers/provider_presentation.dart';
 

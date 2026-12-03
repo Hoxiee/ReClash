@@ -4,20 +4,20 @@ import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/subscriptions/metadata/hints.dart';
-import 'package:reclash/subscriptions/metadata/metadata.dart';
-import 'package:reclash/subscriptions/metadata/provider_config.dart';
-import 'package:reclash/subscriptions/metadata/provider_config_store.dart';
-import 'package:reclash/subscriptions/protocol/codec.dart';
-import 'package:reclash/subscriptions/transport/transport.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/subscriptions/metadata/hints.dart';
+import 'package:rainclash/subscriptions/metadata/metadata.dart';
+import 'package:rainclash/subscriptions/metadata/provider_config.dart';
+import 'package:rainclash/subscriptions/metadata/provider_config_store.dart';
+import 'package:rainclash/subscriptions/protocol/codec.dart';
+import 'package:rainclash/subscriptions/transport/transport.dart';
 
 import '../helpers/app_paths.dart';
 import '../helpers/provider_presentation.dart';
 
-const _configUrl = 'https://cdn.example.test/reclash.yaml';
+const _configUrl = 'https://cdn.example.test/rainclash.yaml';
 const _nodeBody =
     'proxies:\n  - name: node\n    type: ss\n    server: example.test\n    port: 443\n    cipher: aes-128-gcm\n    password: token\n';
 
@@ -51,7 +51,7 @@ class _Transport extends SubscriptionTransport {
   }) async => SubscriptionResponse(
     bytes: Uint8List.fromList(utf8.encode(_nodeBody)),
     headers: {
-      if (header != null) 'reclash-config': [header!],
+      if (header != null) 'rainclash-config': [header!],
     },
     status: 200,
     uri: source,
@@ -105,7 +105,7 @@ void main() {
   Future<Profile> update(Profile profile, _Transport transport) =>
       profile.update(
         validate: (_, _) async => '',
-        defaultUserAgent: 'ReClash/test',
+        defaultUserAgent: 'RainClash/test',
         transport: transport,
       );
 
@@ -130,7 +130,7 @@ void main() {
     final stored = await readStoredProviderConfig(profile.id);
     expect(stored?.source, _config('First'));
     expect(stored?.etag, '"v1"');
-    expect(transport.configHeaders, {'user-agent': 'ReClash/test'});
+    expect(transport.configHeaders, {'user-agent': 'RainClash/test'});
     expect(saved.subscriptionSnapshot?.warnings, isEmpty);
   });
 
@@ -145,7 +145,7 @@ void main() {
     final saved = await update(profile, transport);
 
     expect(transport.configHeaders, {
-      'user-agent': 'ReClash/test',
+      'user-agent': 'RainClash/test',
       'if-none-match': '"v1"',
     });
     expect(saved.subscriptionSnapshot?.warnings, isEmpty);
@@ -160,7 +160,7 @@ void main() {
       config: _serves(_config('Other')),
     );
     await update(profile, transport);
-    expect(transport.configHeaders, {'user-agent': 'ReClash/test'});
+    expect(transport.configHeaders, {'user-agent': 'RainClash/test'});
   });
 
   test('a network failure keeps the copy and the update succeeds', () async {
@@ -273,7 +273,7 @@ routing:
   group('a superseded update', () {
     Future<PreparedSubscriptionUpdate> prepare(Profile profile) =>
         profile.prepareUpdate(
-          defaultUserAgent: 'ReClash/test',
+          defaultUserAgent: 'RainClash/test',
           transport: _Transport(config: _serves(_config('Second'))),
         );
 
@@ -405,7 +405,7 @@ routing:
   group('consumption', () {
     final headers =
         readSubscriptionMetadata({
-          'reclash-config': [_configUrl],
+          'rainclash-config': [_configUrl],
         }, secure: true).metadata.merge(
           manifestMetadata({
             'policy': {'global': 'off'},

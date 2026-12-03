@@ -111,7 +111,7 @@ SubscriptionMetadata _decodeFields(
   final aliases = _aliasesEnabled(
     headers,
     warnings,
-    manifest: secure && headers.containsKey('reclash-config'),
+    manifest: secure && headers.containsKey('rainclash-config'),
   );
   for (final field in subscriptionFields) {
     final sources = [
@@ -149,8 +149,8 @@ SubscriptionMetadata _decodeFields(
     }
   }
   for (final key in headers.keys) {
-    if (key.startsWith('reclash-') &&
-        key != 'reclash-config' &&
+    if (key.startsWith('rainclash-') &&
+        key != 'rainclash-config' &&
         key != subscriptionAliasSwitchHeader) {
       _warning(warnings, 'Unsupported provider field: $key');
     }

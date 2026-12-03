@@ -1,14 +1,14 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/core/desktop/helper_client.dart';
-import 'package:reclash/core/desktop/launcher.dart';
-import 'package:reclash/core/desktop/linux_helper.dart';
-import 'package:reclash/core/desktop/macos_helper.dart';
-import 'package:reclash/core/desktop/model.dart';
-import 'package:reclash/core/desktop/privilege.dart';
-import 'package:reclash/core/desktop/windows_launcher.dart';
-import 'package:reclash/core/desktop/windows_service.dart';
+import 'package:rainclash/core/desktop/helper_client.dart';
+import 'package:rainclash/core/desktop/launcher.dart';
+import 'package:rainclash/core/desktop/linux_helper.dart';
+import 'package:rainclash/core/desktop/macos_helper.dart';
+import 'package:rainclash/core/desktop/model.dart';
+import 'package:rainclash/core/desktop/privilege.dart';
+import 'package:rainclash/core/desktop/windows_launcher.dart';
+import 'package:rainclash/core/desktop/windows_service.dart';
 
 import 'fakes.dart';
 
@@ -114,7 +114,7 @@ void main() {
       windowsServiceReady: probe,
       windowsInstaller: WindowsServiceInstaller(
         readiness: probe,
-        servicePath: () => r'C:\ReClash\ReClashService.exe',
+        servicePath: () => r'C:\RainClash\RainClashService.exe',
         ownerPid: () => 4242,
         readyTimeout: Duration.zero,
         runElevated: (executable, arguments) async {
@@ -127,7 +127,7 @@ void main() {
         port: macos,
         readCoreSha256: macosCoreSha256,
         homeDirectory: () async =>
-            '/Users/test/Library/Application Support/com.reclash',
+            '/Users/test/Library/Application Support/com.rainclash',
       ),
       linuxInstaller: LinuxHelperInstaller(
         isLinux: true,
@@ -302,7 +302,7 @@ void main() {
     final lease = await attempt(await privileges.resolve());
     expect(lease.owner, CoreProcessOwner.helper);
     expect(elevatedRuns, [
-      r'C:\ReClash\ReClashService.exe install --owner-pid 4242',
+      r'C:\RainClash\RainClashService.exe install --owner-pid 4242',
     ]);
   });
 

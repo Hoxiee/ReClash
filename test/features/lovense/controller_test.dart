@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:reclash/common/preferences.dart';
-import 'package:reclash/features/lovense/controller.dart';
-import 'package:reclash/features/lovense/models.dart';
+import 'package:rainclash/common/preferences.dart';
+import 'package:rainclash/features/lovense/controller.dart';
+import 'package:rainclash/features/lovense/models.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

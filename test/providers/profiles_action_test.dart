@@ -5,25 +5,25 @@ import 'dart:io';
 
 import 'package:cross_file/cross_file.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/core/controller.dart';
-import 'package:reclash/core/interface.dart';
-import 'package:reclash/subscriptions/compatibility/clients.dart';
-import 'package:reclash/subscriptions/compatibility/import_review.dart';
-import 'package:reclash/subscriptions/transport/transport.dart';
-import 'package:reclash/subscriptions/external_link.dart';
-import 'package:reclash/database/database.dart' as db;
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/core/controller.dart';
+import 'package:rainclash/core/interface.dart';
+import 'package:rainclash/subscriptions/compatibility/clients.dart';
+import 'package:rainclash/subscriptions/compatibility/import_review.dart';
+import 'package:rainclash/subscriptions/transport/transport.dart';
+import 'package:rainclash/subscriptions/external_link.dart';
+import 'package:rainclash/database/database.dart' as db;
 import 'package:drift/native.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/action.dart';
-import 'package:reclash/providers/app.dart';
-import 'package:reclash/providers/core.dart';
-import 'package:reclash/providers/config.dart';
-import 'package:reclash/providers/database.dart';
-import 'package:reclash/providers/profile_brand.dart';
-import 'package:reclash/state.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/action.dart';
+import 'package:rainclash/providers/app.dart';
+import 'package:rainclash/providers/core.dart';
+import 'package:rainclash/providers/config.dart';
+import 'package:rainclash/providers/database.dart';
+import 'package:rainclash/providers/profile_brand.dart';
+import 'package:rainclash/state.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
@@ -112,12 +112,12 @@ void main() {
   setUpAll(() async {
     await AppLocalizations.load(const Locale('en'));
     globalState.packageInfo = PackageInfo(
-      appName: 'ReClash',
-      packageName: 'com.reclash',
+      appName: 'RainClash',
+      packageName: 'com.rainclash',
       version: '1.0.0',
       buildNumber: '1',
     );
-    home = Directory.systemTemp.createTempSync('reclash-profiles-action-');
+    home = Directory.systemTemp.createTempSync('rainclash-profiles-action-');
     await useAppPaths(home);
   });
 
@@ -681,7 +681,7 @@ void main() {
         () async {
           const content = 'proxies: []\nrules: [MATCH,DIRECT]';
           final link = await buildUrlSchemeLink(
-            ReClashCommand.importProfile,
+            RainClashCommand.importProfile,
             payload: content,
             name: 'Дом 🦊',
           );

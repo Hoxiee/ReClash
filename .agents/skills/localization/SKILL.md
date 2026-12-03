@@ -1,6 +1,6 @@
 ---
 name: localization
-description: Use when changing ReClash UI text, scanning for hardcoded Chinese strings, updating ARB localization, or fixing generated locale output in this repository.
+description: Use when changing RainClash UI text, scanning for hardcoded Chinese strings, updating ARB localization, or fixing generated locale output in this repository.
 ---
 
 # Localization
@@ -20,7 +20,7 @@ Do not use this for README translation sync or manual edits to generated localiz
    ```
 
 2. Inspect the smallest relevant call sites and existing feature fragment.
-3. Author upstream bases only under `arb_upstream/`. `arb/locales/` is a stable baseline for a downstream-only locale; do not add feature strings there. Put all new or changed ReClash messages in the owning `arb/fragments/<feature>/intl_<locale>.arb`. Never hand-edit assembled `arb/intl_<locale>.arb` files.
+3. Author upstream bases only under `arb_upstream/`. `arb/locales/` is a stable baseline for a downstream-only locale; do not add feature strings there. Put all new or changed RainClash messages in the owning `arb/fragments/<feature>/intl_<locale>.arb`. Never hand-edit assembled `arb/intl_<locale>.arb` files.
 4. Keep one owner per message key. A fragment value may override an upstream base message; another feature fragment cannot claim the same key. Use a `null` fragment value only to deliberately remove an upstream message.
 5. Replace inline strings with existing project accessors:
    - Widgets with `BuildContext`: `context.appLocalizations.key` from `lib/common/context.dart`.

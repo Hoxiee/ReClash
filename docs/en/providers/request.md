@@ -1,6 +1,6 @@
 # Request headers
 
-What ReClash sends when it fetches a subscription, how it picks a client identity, and how it handles redirects, statuses and fallback hosts.
+What RainClash sends when it fetches a subscription, how it picks a client identity, and how it handles redirects, statuses and fallback hosts.
 
 ## Client headers
 
@@ -14,11 +14,11 @@ What ReClash sends when it fetches a subscription, how it picks a client identit
 
 ## Client presets
 
-The profile's "Request as" setting picks the preset. New profiles use Automatically; profiles created before the setting existed use ReClash.
+The profile's "Request as" setting picks the preset. New profiles use Automatically; profiles created before the setting existed use RainClash.
 
 | Preset | `User-Agent` | Extra headers |
 | --- | --- | --- |
-| ReClash | `ReClash/v<version> clash-verge Platform/<os>` | — |
+| RainClash | `RainClash/v<version> clash-verge Platform/<os>` | — |
 | FlClashX | `FlClash X/v0.4.2 core/v1.19.28 Platform/<os>` | — |
 | Clash Meta | `ClashMetaForAndroid/2.11.36.Meta` | — |
 | Clash | `ClashForAndroid/2.5.12` | — |
@@ -28,11 +28,11 @@ The profile's "Request as" setting picks the preset. New profiles use Automatica
 | v2rayNG | `v2rayNG/2.3.11` | — |
 | Custom User-Agent | User text, at most 512 characters, no control characters | — |
 
-`<os>` is `android`, `windows`, `macos` or `linux`. The app-wide User-Agent setting can replace the ReClash value.
+`<os>` is `android`, `windows`, `macos` or `linux`. The app-wide User-Agent setting can replace the RainClash value.
 
 ### Automatic negotiation
 
-Automatically tries the last successful preset first, then the table order from ReClash to v2rayNG. Presets that would send identical headers are skipped. At most 8 attempts run within 20 seconds.
+Automatically tries the last successful preset first, then the table order from RainClash to v2rayNG. Presets that would send identical headers are skipped. At most 8 attempts run within 20 seconds.
 
 The next preset is tried only on `406`, `415` or an unknown body format. Any other failure stops negotiation.
 
@@ -48,7 +48,7 @@ A preset changes only request headers, never the device ID.
 
 ## Response formats
 
-ReClash detects the body format locally. Native Clash YAML is kept as-is; share-link lists, Xray JSON (one configuration or an array), sing-box JSON, WireGuard and supported Amnezia containers are converted to Clash YAML before Core validation.
+RainClash detects the body format locally. Native Clash YAML is kept as-is; share-link lists, Xray JSON (one configuration or an array), sing-box JSON, WireGuard and supported Amnezia containers are converted to Clash YAML before Core validation.
 
 Share-link lists accept plain text, Base64 and Base64url. Supported schemes include `mierus`, `tt` (TrustTunnel), `socks5h`, `hysteria2+realm` and `hy2+realm`; Mieru links can define several port/protocol pairs. A TrustTunnel link that sets anti-DPI, a client random prefix or several addresses imports with a loss warning, because the Core cannot express those fields. Unrecognized or malformed node links in a recognized list are reported as skipped.
 
@@ -97,7 +97,7 @@ transport:
 
 | Header | Value |
 | --- | --- |
-| `x-hwid` | First 32 lowercase hex characters of SHA-256 over `ReClash/HWID/v1\0` and a platform ID. |
+| `x-hwid` | First 32 lowercase hex characters of SHA-256 over `RainClash/HWID/v1\0` and a platform ID. |
 | `x-device-os`, `x-ver-os`, `x-device-model` | OS name, OS version and device model. All three headers are sent with `x-hwid`; values the platform does not report are empty. |
 
 The platform ID is `ANDROID_ID` on Android, `MachineGuid` on Windows, the system GUID on macOS and `/etc/machine-id` on Linux. A random value is used when none exists. The ID is stored per device, is the same for every profile, and is excluded from backups. It is a pseudonymous identifier, not hardware attestation.

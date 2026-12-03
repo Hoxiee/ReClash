@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:reclash/common/lock.dart';
-import 'package:reclash/common/path.dart';
+import 'package:rainclash/common/lock.dart';
+import 'package:rainclash/common/path.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart';
 
@@ -9,9 +9,9 @@ void main() {
   late Directory home;
 
   setUp(() {
-    home = Directory.systemTemp.createTempSync('reclash-lock-');
+    home = Directory.systemTemp.createTempSync('rainclash-lock-');
     SingleInstanceLock.resolvePath = () async =>
-        join(home.path, 'ReClash.lock');
+        join(home.path, 'RainClash.lock');
   });
 
   tearDown(() async {
@@ -27,7 +27,7 @@ void main() {
   test(
     'acquiring holds the lock file the second instance would test',
     () async {
-      final path = join(home.path, 'ReClash.lock');
+      final path = join(home.path, 'RainClash.lock');
       expect(File(path).existsSync(), isFalse);
 
       expect(await SingleInstanceLock().acquire(), isTrue);
@@ -44,7 +44,7 @@ void main() {
 
   test('an unusable lock path is reported, not thrown', () async {
     SingleInstanceLock.resolvePath = () async =>
-        join(home.path, 'missing-dir', 'ReClash.lock');
+        join(home.path, 'missing-dir', 'RainClash.lock');
 
     expect(
       await SingleInstanceLock().acquire(),
@@ -56,7 +56,7 @@ void main() {
   });
 
   test('a path that is a directory is reported, not thrown', () async {
-    final directory = Directory(join(home.path, 'ReClash.lock'))
+    final directory = Directory(join(home.path, 'RainClash.lock'))
       ..createSync(recursive: true);
     SingleInstanceLock.resolvePath = () async => directory.path;
 

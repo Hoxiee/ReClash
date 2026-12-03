@@ -7,4 +7,4 @@
 
 ## 0.0.1
 
-- Initial ReClash system proxy integration.
+- Initial RainClash system proxy integration.

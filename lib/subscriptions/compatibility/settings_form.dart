@@ -1,13 +1,13 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/subscriptions/compatibility/client_picker.dart';
-import 'package:reclash/subscriptions/compatibility/clients.dart';
-import 'package:reclash/subscriptions/identity/device_identity.dart';
-import 'package:reclash/features/form/form.dart';
-import 'package:reclash/widgets/widgets.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/subscriptions/compatibility/client_picker.dart';
+import 'package:rainclash/subscriptions/compatibility/clients.dart';
+import 'package:rainclash/subscriptions/identity/device_identity.dart';
+import 'package:rainclash/features/form/form.dart';
+import 'package:rainclash/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SubscriptionClientSettingsSection extends StatefulWidget {
@@ -155,7 +155,7 @@ class _SubscriptionSendHwidRowState
     return FormRow(
       title: context.appLocalizations.subscriptionIdentityTitle,
       onPressed: () => unawaited(_toggle(!_enabled)),
-      trailing: Switch(
+      trailing: CommonSwitch(
         value: _enabled,
         onChanged: (value) => unawaited(_toggle(value)),
       ),

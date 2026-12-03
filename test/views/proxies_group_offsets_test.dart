@@ -1,6 +1,6 @@
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/views/proxies/common.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/views/proxies/common.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Group _group(String name) => Group(type: GroupType.Selector, name: name);

@@ -1,9 +1,9 @@
 import 'package:collection/collection.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/core.dart';
-import 'package:reclash/models/rcx.dart';
-import 'package:reclash/subscriptions/imports/subscription/extension_catalog.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/core.dart';
+import 'package:rainclash/models/rcx.dart';
+import 'package:rainclash/subscriptions/imports/subscription/extension_catalog.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:yaml/yaml.dart';
 
@@ -135,7 +135,7 @@ abstract class ProxyGroup with _$ProxyGroup {
 
 extension ProxyGroupExt on ProxyGroup {
   /// Only what `GroupCommonOption` and the per-type option structs read, so the
-  /// generated config carries no ReClash bookkeeping and no null placeholders.
+  /// generated config carries no RainClash bookkeeping and no null placeholders.
   Map<String, dynamic> get definition {
     return {
       'name': name,

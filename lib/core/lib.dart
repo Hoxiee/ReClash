@@ -1,11 +1,11 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:reclash/common/common.dart';
-import 'package:reclash/models/config.dart';
-import 'package:reclash/plugins/service.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/state.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/models/config.dart';
+import 'package:rainclash/plugins/service.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/state.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 
 import 'desktop/model.dart';

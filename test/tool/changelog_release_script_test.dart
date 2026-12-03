@@ -20,7 +20,7 @@ void main() {
   }
 
   setUp(() {
-    root = Directory.systemTemp.createTempSync('reclash-release-script-');
+    root = Directory.systemTemp.createTempSync('rainclash-release-script-');
     Directory('${root.path}/tool').createSync();
     for (final name in ['release.sh', 'bump_version.sh']) {
       File('tool/$name').copySync('${root.path}/tool/$name');

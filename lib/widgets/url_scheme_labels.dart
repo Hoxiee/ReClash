@@ -1,49 +1,49 @@
-import 'package:reclash/common/url_scheme.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/ui/icons/icons.dart';
+import 'package:rainclash/common/url_scheme.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/ui/icons/icons.dart';
 
-String urlSchemeCommandLabel(ReClashCommand command, AppLocalizations l) =>
+String urlSchemeCommandLabel(RainClashCommand command, AppLocalizations l) =>
     switch (command) {
-      ReClashCommand.connect => l.urlSchemeConnect,
-      ReClashCommand.disconnect => l.urlSchemeDisconnect,
-      ReClashCommand.toggle => l.urlSchemeToggle,
-      ReClashCommand.open => l.urlSchemeOpen,
-      ReClashCommand.close => l.urlSchemeClose,
-      ReClashCommand.add => l.urlSchemeAdd,
-      ReClashCommand.importProfile => l.urlSchemeImport,
-      ReClashCommand.installConfig => l.urlSchemeInstallConfig,
-      ReClashCommand.routing => l.rcxImportTitle,
-      ReClashCommand.doctor => l.toolsObservation,
-      ReClashCommand.fix => l.fixLinkTitle,
+      RainClashCommand.connect => l.urlSchemeConnect,
+      RainClashCommand.disconnect => l.urlSchemeDisconnect,
+      RainClashCommand.toggle => l.urlSchemeToggle,
+      RainClashCommand.open => l.urlSchemeOpen,
+      RainClashCommand.close => l.urlSchemeClose,
+      RainClashCommand.add => l.urlSchemeAdd,
+      RainClashCommand.importProfile => l.urlSchemeImport,
+      RainClashCommand.installConfig => l.urlSchemeInstallConfig,
+      RainClashCommand.routing => l.rcxImportTitle,
+      RainClashCommand.doctor => l.toolsObservation,
+      RainClashCommand.fix => l.fixLinkTitle,
     };
 
 String urlSchemeCommandDescription(
-  ReClashCommand command,
+  RainClashCommand command,
   AppLocalizations l,
 ) => switch (command) {
-  ReClashCommand.connect => l.urlSchemeConnectDesc,
-  ReClashCommand.disconnect => l.urlSchemeDisconnectDesc,
-  ReClashCommand.toggle => l.urlSchemeToggleDesc,
-  ReClashCommand.open => l.urlSchemeOpenDesc,
-  ReClashCommand.close => l.urlSchemeCloseDesc,
-  ReClashCommand.add => l.urlSchemeAddDesc,
-  ReClashCommand.importProfile => l.urlSchemeImportDesc,
-  ReClashCommand.installConfig => l.urlSchemeInstallConfigDesc,
-  ReClashCommand.routing => l.rcxImportTitle,
-  ReClashCommand.doctor => l.urlSchemeDoctorDesc,
-  ReClashCommand.fix => l.urlSchemeFixDesc,
+  RainClashCommand.connect => l.urlSchemeConnectDesc,
+  RainClashCommand.disconnect => l.urlSchemeDisconnectDesc,
+  RainClashCommand.toggle => l.urlSchemeToggleDesc,
+  RainClashCommand.open => l.urlSchemeOpenDesc,
+  RainClashCommand.close => l.urlSchemeCloseDesc,
+  RainClashCommand.add => l.urlSchemeAddDesc,
+  RainClashCommand.importProfile => l.urlSchemeImportDesc,
+  RainClashCommand.installConfig => l.urlSchemeInstallConfigDesc,
+  RainClashCommand.routing => l.rcxImportTitle,
+  RainClashCommand.doctor => l.urlSchemeDoctorDesc,
+  RainClashCommand.fix => l.urlSchemeFixDesc,
 };
 
-Glyph urlSchemeCommandGlyph(ReClashCommand command) => switch (command) {
-  ReClashCommand.connect => AppGlyphs.vpn,
-  ReClashCommand.disconnect => AppGlyphs.close,
-  ReClashCommand.toggle => AppGlyphs.toggle,
-  ReClashCommand.open => AppGlyphs.eye,
-  ReClashCommand.close => AppGlyphs.eyeOff,
-  ReClashCommand.add => AppGlyphs.cloudDownload,
-  ReClashCommand.importProfile => AppGlyphs.importFile,
-  ReClashCommand.installConfig => AppGlyphs.link,
-  ReClashCommand.routing => AppGlyphs.shuffle,
-  ReClashCommand.doctor => AppGlyphs.verified,
-  ReClashCommand.fix => AppGlyphs.wrench,
+Glyph urlSchemeCommandGlyph(RainClashCommand command) => switch (command) {
+  RainClashCommand.connect => AppGlyphs.vpn,
+  RainClashCommand.disconnect => AppGlyphs.close,
+  RainClashCommand.toggle => AppGlyphs.toggle,
+  RainClashCommand.open => AppGlyphs.eye,
+  RainClashCommand.close => AppGlyphs.eyeOff,
+  RainClashCommand.add => AppGlyphs.cloudDownload,
+  RainClashCommand.importProfile => AppGlyphs.importFile,
+  RainClashCommand.installConfig => AppGlyphs.link,
+  RainClashCommand.routing => AppGlyphs.shuffle,
+  RainClashCommand.doctor => AppGlyphs.verified,
+  RainClashCommand.fix => AppGlyphs.wrench,
 };

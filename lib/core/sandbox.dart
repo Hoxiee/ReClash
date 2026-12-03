@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:reclash/common/service_probe.dart';
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/common/service_probe.dart';
+import 'package:rainclash/models/models.dart';
 
 /// Fictional network results for a test subscription, which has no working
 /// servers. Hosts use reserved names and addresses come from documentation

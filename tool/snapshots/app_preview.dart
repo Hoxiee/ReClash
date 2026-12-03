@@ -3,12 +3,12 @@ import 'dart:io';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/manager/window_manager.dart';
-import 'package:reclash/pages/home.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/widgets/wallpaper.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/manager/window_manager.dart';
+import 'package:rainclash/pages/home.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/widgets/wallpaper.dart';
 
 import 'mock.dart' as mock;
 

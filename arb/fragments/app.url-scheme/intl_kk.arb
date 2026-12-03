@@ -12,7 +12,7 @@
   "urlSchemeToggle": "Қосылымды ауыстыру",
   "urlSchemeToggleDesc": "Тоқтап тұрса қосылу, жұмыс істесе ажырату.",
   "urlSchemeOpen": "Қолданбаны көрсету",
-  "urlSchemeOpenDesc": "ReClash қолданбасын алдыңғы қатарға шығару.",
+  "urlSchemeOpenDesc": "RainClash қолданбасын алдыңғы қатарға шығару.",
   "urlSchemeClose": "Қолданбаны жабу",
   "urlSchemeCloseDesc": "Бапталған жабу әрекетін қолдану.",
   "urlSchemeAdd": "Жазылым қосу",
@@ -58,7 +58,7 @@
   },
   "urlSchemeConversionWarning": "Түрлендіру кезінде кейбір мазмұн өткізіледі. Импорт кезінде өзгерістерді қарап, растаңыз.",
   "urlSchemeConfirmTitle": "Қолданбаның сыртқы пәрмені",
-  "urlSchemeConfirmMessage": "Сілтеме «{action}» әрекетін сұрайды. ReClash қолданбасына орындауға рұқсат бересіз бе?",
+  "urlSchemeConfirmMessage": "Сілтеме «{action}» әрекетін сұрайды. RainClash қолданбасына орындауға рұқсат бересіз бе?",
   "@urlSchemeConfirmMessage": {
     "placeholders": {
       "action": {
@@ -102,7 +102,6 @@
   "profileImportEncrypted": "Жазылым шифрланған — кілт қосу кезінде сұралады.",
   "profileImportFormat": "Жазылым форматы",
   "profileImportFormatClient": "{client} қолданбасы алатындай",
-  "profileImportFormatReclash": "ReClash үшін ең жақсы формат, автоматты түрде таңдалады",
   "profileImportServerCount": "{count, plural, other{{count} сервер}}",
   "profileImportAlreadyAdded": "«{name}» ретінде қосылған",
   "profileImportLosses": "Кейбір бөліктерге қолдау жоқ — қосар алдында оларды көрсетеміз.",
@@ -116,5 +115,6 @@
   "profileImportTryOtherFormat": "Ештеңе қосылмады. Басқа пішімді таңдап, қайталап көріңіз.",
   "profilePasteFromClipboard": "Алмасу буферінен қою",
   "urlSchemeDoctorDesc": "Диагностиканы ашады; ?check= қосылса, бір мәселені ашады.",
-  "urlSchemeFixDesc": "Провайдер қолдауы қол қойған түзетуді қолдануды ұсынады; растамайынша ештеңе өзгермейді."
+  "urlSchemeFixDesc": "Провайдер қолдауы қол қойған түзетуді қолдануды ұсынады; растамайынша ештеңе өзгермейді.",
+  "profileImportFormatRainClash": "RainClash үшін ең жақсы формат, автоматты түрде таңдалады"
 }

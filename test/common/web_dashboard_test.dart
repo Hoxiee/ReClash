@@ -8,14 +8,14 @@ import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
-import 'package:reclash/common/task.dart';
-import 'package:reclash/common/web_dashboard/access.dart';
-import 'package:reclash/common/web_dashboard/archive.dart';
-import 'package:reclash/common/web_dashboard/dashboard.dart';
-import 'package:reclash/common/web_dashboard/hosting.dart';
-import 'package:reclash/common/web_dashboard/installation.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/common/task.dart';
+import 'package:rainclash/common/web_dashboard/access.dart';
+import 'package:rainclash/common/web_dashboard/archive.dart';
+import 'package:rainclash/common/web_dashboard/dashboard.dart';
+import 'package:rainclash/common/web_dashboard/hosting.dart';
+import 'package:rainclash/common/web_dashboard/installation.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
 import 'package:yaml/yaml.dart';
 
 Matcher _failure(WebDashboardFailure failure) =>
@@ -65,7 +65,9 @@ void _seed(Directory home, WebDashboardFlavor flavor) {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late Directory home;
-  setUp(() => home = Directory.systemTemp.createTempSync('reclash-dashboard-'));
+  setUp(
+    () => home = Directory.systemTemp.createTempSync('rainclash-dashboard-'),
+  );
   tearDown(() => home.deleteSync(recursive: true));
 
   group('dashboard startup', () {
@@ -80,7 +82,7 @@ void main() {
         final prepared = prepareZashboardHtml(html);
         expect(prepared, startsWith(prefix));
         expect(
-          prepared.indexOf('id="reclash-zashboard-setup"'),
+          prepared.indexOf('id="rainclash-zashboard-setup"'),
           lessThan(prepared.indexOf('type="module"')),
         );
         expect(
@@ -864,7 +866,7 @@ void main() {
     });
     test('managed symlinks never redirect writes or deletion', () async {
       final outside = Directory.systemTemp.createTempSync(
-        'reclash-dashboard-outside-',
+        'rainclash-dashboard-outside-',
       );
       addTearDown(() => outside.deleteSync(recursive: true));
       final keep = File(p.join(outside.path, 'keep'))
@@ -903,7 +905,7 @@ void main() {
             proxyGroups: const [],
             rules: const [],
             addedRules: const [],
-            defaultUA: 'ReClash-Test',
+            defaultUA: 'RainClash-Test',
             webDashboardDirectory: directory,
           ),
         );

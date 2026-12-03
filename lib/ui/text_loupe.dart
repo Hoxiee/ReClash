@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:reclash/ui/shape.dart';
+import 'package:rainclash/ui/shape.dart';
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:material_ui/material_ui.dart';
 

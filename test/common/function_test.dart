@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:reclash/common/function.dart';
+import 'package:rainclash/common/function.dart';
 import 'package:test/test.dart';
 
 void main() {

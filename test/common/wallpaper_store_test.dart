@@ -5,7 +5,7 @@ import 'dart:typed_data';
 import 'package:cross_file/cross_file.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:path/path.dart';
-import 'package:reclash/common/wallpaper_store.dart';
+import 'package:rainclash/common/wallpaper_store.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 final _png = base64Decode(
@@ -48,7 +48,7 @@ void main() {
   late WallpaperStore store;
 
   setUp(() async {
-    root = await Directory.systemTemp.createTemp('reclash-wallpaper-');
+    root = await Directory.systemTemp.createTemp('rainclash-wallpaper-');
     store = WallpaperStore(directory: () async => root);
   });
 

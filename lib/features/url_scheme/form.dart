@@ -2,20 +2,20 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/features/form/form.dart';
-import 'package:reclash/subscriptions/external_link.dart';
-import 'package:reclash/subscriptions/imports/import.dart';
-import 'package:reclash/widgets/url_scheme_labels.dart';
-import 'package:reclash/widgets/url_scheme_preview.dart';
-import 'package:reclash/widgets/widgets.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/features/form/form.dart';
+import 'package:rainclash/subscriptions/external_link.dart';
+import 'package:rainclash/subscriptions/imports/import.dart';
+import 'package:rainclash/widgets/url_scheme_labels.dart';
+import 'package:rainclash/widgets/url_scheme_preview.dart';
+import 'package:rainclash/widgets/widgets.dart';
 
 class UrlSchemeForm extends StatefulWidget {
-  const UrlSchemeForm({super.key, this.command = ReClashCommand.add});
+  const UrlSchemeForm({super.key, this.command = RainClashCommand.add});
 
-  final ReClashCommand command;
+  final RainClashCommand command;
 
   @override
   State<UrlSchemeForm> createState() => _UrlSchemeFormState();
@@ -24,7 +24,7 @@ class UrlSchemeForm extends StatefulWidget {
 class _UrlSchemeFormState extends State<UrlSchemeForm> {
   final _payloadController = TextEditingController();
   final _nameController = TextEditingController();
-  late ReClashCommand _command;
+  late RainClashCommand _command;
   Timer? _previewTimer;
   int _revision = 0;
   String? _link;
@@ -38,7 +38,7 @@ class _UrlSchemeFormState extends State<UrlSchemeForm> {
   void initState() {
     super.initState();
     _command = widget.command;
-    if (!_command.isProfile) _link = 'reclash://${_command.host}';
+    if (!_command.isProfile) _link = 'rainclash://${_command.host}';
   }
 
   @override
@@ -54,7 +54,7 @@ class _UrlSchemeFormState extends State<UrlSchemeForm> {
     _previewTimer?.cancel();
     final revision = ++_revision;
     if (!_command.isProfile) {
-      _link = 'reclash://${_command.host}';
+      _link = 'rainclash://${_command.host}';
       return;
     }
     if (_payloadController.text.trim().isEmpty) {
@@ -90,7 +90,7 @@ class _UrlSchemeFormState extends State<UrlSchemeForm> {
         payload: payload,
         name: name,
       );
-      if (command == ReClashCommand.importProfile) {
+      if (command == RainClashCommand.importProfile) {
         final parsed = await prepareSubscriptionImport(
           (await resolveProfileLink(link)).bytes!,
         );
@@ -144,7 +144,7 @@ class _UrlSchemeFormState extends State<UrlSchemeForm> {
   }
 
   void _example() {
-    _payloadController.text = _command == ReClashCommand.importProfile
+    _payloadController.text = _command == RainClashCommand.importProfile
         ? 'proxies: []\nproxy-groups: []\nrules:\n  - MATCH,DIRECT\n'
         : 'https://example.com/subscription?token=example';
     _nameController.text = context.appLocalizations.urlSchemeExampleProfile;
@@ -180,15 +180,15 @@ class _UrlSchemeFormState extends State<UrlSchemeForm> {
           items: [
             IgnorePointer(
               ignoring: _copying,
-              child: ListItem<ReClashCommand>.options(
+              child: ListItem<RainClashCommand>.options(
                 title: Text(l.urlSchemeAction),
                 leading: GlyphIcon(urlSchemeCommandGlyph(_command)),
                 // A routing link carries a profile, which its export builds;
                 // a fix link only its provider can sign.
                 options: [
-                  for (final command in ReClashCommand.values)
-                    if (command != ReClashCommand.routing &&
-                        command != ReClashCommand.fix)
+                  for (final command in RainClashCommand.values)
+                    if (command != RainClashCommand.routing &&
+                        command != RainClashCommand.fix)
                       command,
                 ],
                 value: _command,
@@ -196,8 +196,8 @@ class _UrlSchemeFormState extends State<UrlSchemeForm> {
                 onChanged: (value) {
                   if (_copying) return;
                   setState(() {
-                    if ((_command == ReClashCommand.importProfile) !=
-                        (value == ReClashCommand.importProfile)) {
+                    if ((_command == RainClashCommand.importProfile) !=
+                        (value == RainClashCommand.importProfile)) {
                       _payloadController.clear();
                     }
                     _command = value;
@@ -223,7 +223,7 @@ class _UrlSchemeFormState extends State<UrlSchemeForm> {
                   onChanged: _changed,
                 ),
               ),
-              if (_command != ReClashCommand.importProfile)
+              if (_command != RainClashCommand.importProfile)
                 FormRow(
                   title: l.url,
                   invalid:
@@ -237,7 +237,7 @@ class _UrlSchemeFormState extends State<UrlSchemeForm> {
                     onChanged: _changed,
                   ),
                 ),
-              if (_command == ReClashCommand.importProfile)
+              if (_command == RainClashCommand.importProfile)
                 DecorationListItem(
                   invalid:
                       error != null && _issue != UrlSchemeIssue.invalidName,

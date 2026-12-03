@@ -1,10 +1,10 @@
 import 'dart:math' as math;
 
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/subscriptions/metadata/metadata.dart';
-import 'package:reclash/subscriptions/notification/record.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/subscriptions/metadata/metadata.dart';
+import 'package:rainclash/subscriptions/notification/record.dart';
 
 /// A promo is a deadline, so it counts down instead of naming a date.
 String promoCountdown(AppLocalizations l, DateTime expire, DateTime now) {

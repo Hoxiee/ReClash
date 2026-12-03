@@ -2,12 +2,12 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/subscriptions/metadata/metadata.dart';
-import 'package:reclash/subscriptions/metadata/provider_cards.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/ui.dart';
-import 'package:reclash/widgets/provider_image.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/subscriptions/metadata/metadata.dart';
+import 'package:rainclash/subscriptions/metadata/provider_cards.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/ui.dart';
+import 'package:rainclash/widgets/provider_image.dart';
 
 const _bannerRatio = 16 / 9;
 const _splitImageExtent = 120.0;

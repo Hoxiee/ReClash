@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:reclash/ui/color.dart';
+import 'package:rainclash/ui/color.dart';
 import 'package:material_color_utilities/hct/hct.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';

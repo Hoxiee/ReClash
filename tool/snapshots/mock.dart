@@ -7,32 +7,32 @@ import 'package:crypto/crypto.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:reclash/common/app_update_state.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/common/network_cost.dart';
-import 'package:reclash/common/service_probe.dart';
-import 'package:reclash/core/controller.dart';
-import 'package:reclash/core/interface.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/features/doctor/providers.dart';
-import 'package:reclash/features/doctor/sensors/device.dart';
-import 'package:reclash/features/doctor/supervisor/network.dart';
-import 'package:reclash/features/proxy_chains/proxy_chains.dart';
-import 'package:reclash/features/traffic_forecast/forecast.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/providers/ip_quality.dart';
-import 'package:reclash/providers/outbound_ip.dart';
-import 'package:reclash/providers/routed_probe.dart';
-import 'package:reclash/providers/service_status.dart';
-import 'package:reclash/providers/wallpaper.dart';
-import 'package:reclash/subscriptions/branding/brand.dart';
-import 'package:reclash/subscriptions/metadata/hints.dart';
-import 'package:reclash/subscriptions/metadata/metadata.dart';
-import 'package:reclash/subscriptions/metadata/provider_config.dart';
-import 'package:reclash/subscriptions/provider_settings.dart';
-import 'package:reclash/ui/wallpaper_image.dart';
-import 'package:reclash/views/navigation.dart';
+import 'package:rainclash/common/app_update_state.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/common/network_cost.dart';
+import 'package:rainclash/common/service_probe.dart';
+import 'package:rainclash/core/controller.dart';
+import 'package:rainclash/core/interface.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/features/doctor/providers.dart';
+import 'package:rainclash/features/doctor/sensors/device.dart';
+import 'package:rainclash/features/doctor/supervisor/network.dart';
+import 'package:rainclash/features/proxy_chains/proxy_chains.dart';
+import 'package:rainclash/features/traffic_forecast/forecast.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/providers/ip_quality.dart';
+import 'package:rainclash/providers/outbound_ip.dart';
+import 'package:rainclash/providers/routed_probe.dart';
+import 'package:rainclash/providers/service_status.dart';
+import 'package:rainclash/providers/wallpaper.dart';
+import 'package:rainclash/subscriptions/branding/brand.dart';
+import 'package:rainclash/subscriptions/metadata/hints.dart';
+import 'package:rainclash/subscriptions/metadata/metadata.dart';
+import 'package:rainclash/subscriptions/metadata/provider_config.dart';
+import 'package:rainclash/subscriptions/provider_settings.dart';
+import 'package:rainclash/ui/wallpaper_image.dart';
+import 'package:rainclash/views/navigation.dart';
 
 import '../../test/helpers/test_profiles.dart';
 
@@ -65,7 +65,7 @@ final _currentId = switch (_brand) {
 /// The demo brand of the website mock; `SNAPSHOT_BRAND_ASSETS` points at its
 /// `public/assets/mock` directory.
 final _assets = Directory(
-  _env['SNAPSHOT_BRAND_ASSETS'] ?? '../reclash-site/public/assets/mock',
+  _env['SNAPSHOT_BRAND_ASSETS'] ?? '../rainclash-site/public/assets/mock',
 );
 
 Uint8List _asset(String name) {

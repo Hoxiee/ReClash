@@ -1,4 +1,4 @@
-import 'package:reclash/ui/font.dart';
+import 'package:rainclash/ui/font.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 

@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:reclash/common/common.dart';
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/models/models.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart';
 import 'package:yaml/yaml.dart';
@@ -53,7 +53,7 @@ void main() {
         proxyGroups: const [],
         rules: const [],
         addedRules: const [],
-        defaultUA: 'ReClash',
+        defaultUA: 'RainClash',
       ),
     );
     final config = loadYaml(result.yaml) as YamlMap;
@@ -100,7 +100,7 @@ void main() {
         proxyGroups: const [],
         rules: const [],
         addedRules: const [],
-        defaultUA: 'ReClash',
+        defaultUA: 'RainClash',
       ),
     );
     final config = loadYaml(result.yaml) as YamlMap;
@@ -136,7 +136,7 @@ void main() {
         proxyGroups: const [],
         rules: const [],
         addedRules: const [],
-        defaultUA: 'ReClash',
+        defaultUA: 'RainClash',
       ),
     );
 

@@ -47,7 +47,7 @@
 
 | Заголовок | Направление | Кодирование | Конфиденциальный |
 | --- | --- | --- | --- |
-| `reclash-aliases` | ответ | boolean | нет |
+| `rainclash-aliases` | ответ | boolean | нет |
 | `x-hwid` | запрос | lowercase-hex-32 | да |
 | `x-device-os` | запрос | ascii | да |
 | `x-ver-os` | запрос | ascii | да |
@@ -78,6 +78,6 @@
 | `subscription-name` | ответ | text-or-base64-prefixed | нет |
 | `profile-update-interval` | ответ | decimal | нет |
 | `hide-url` | ответ | boolean | нет |
-| `reclash-config` | ответ | url | нет |
+| `rainclash-config` | ответ | url | нет |
 | `flclashx-newdomain` | ответ | host-list | нет |
 | `new-domain` | ответ | host-list | нет |

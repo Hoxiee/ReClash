@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/subscriptions/metadata/metadata.dart';
-import 'package:reclash/ui/ui.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/subscriptions/metadata/metadata.dart';
+import 'package:rainclash/ui/ui.dart';
 
 extension SubscriptionKindTone on SubscriptionKind {
   Color foregroundOf(ColorScheme colorScheme) => switch (this) {

@@ -8,8 +8,8 @@ void main() {
     'Android namespace and application ID retain installed product identity',
     () {
       final gradle = File('android/app/build.gradle.kts').readAsStringSync();
-      expect(gradle, contains('namespace = "com.reclash"'));
-      expect(gradle, contains('applicationId = "com.reclash"'));
+      expect(gradle, contains('namespace = "com.rainclash"'));
+      expect(gradle, contains('applicationId = "com.rainclash"'));
     },
   );
   test('Windows installer shares Alpha identity independently of FlClash', () {
@@ -18,15 +18,23 @@ void main() {
               File('windows/packaging/exe/make_config.yaml').readAsStringSync(),
             )
             as Map;
-    expect(installer['app_id'], 'E642C6C1-B712-41C2-969E-3C2049CA883F');
-    expect(installer['executable_name'], 'ReClash.exe');
+    expect(installer['app_id'], '5E7A1C93-2B4D-4F68-9A31-7C0D5B8E4A26');
+    expect(installer['executable_name'], 'RainClash.exe');
+    expect(
+      File('macos/Runner/Configs/AppInfo.xcconfig').readAsStringSync(),
+      contains('PRODUCT_BUNDLE_IDENTIFIER = com.rainclash'),
+    );
+    expect(
+      File('linux/CMakeLists.txt').readAsStringSync(),
+      contains('set(APPLICATION_ID "com.rainclash")'),
+    );
   });
   test(
-    'public issue and release destinations retain the ReClash repository',
+    'public issue and release destinations retain the RainClash repository',
     () {
       expect(
         File('lib/common/constant.dart').readAsStringSync(),
-        contains("const repository = 'Hoxiee/ReClash'"),
+        contains("const repository = 'Hoxiee/RainClash'"),
       );
       for (final path in [
         '.github/ISSUE_TEMPLATE/bug_report.yml',
@@ -34,7 +42,7 @@ void main() {
       ]) {
         expect(
           File(path).readAsStringSync(),
-          contains('github.com/Hoxiee/ReClash/issues'),
+          contains('github.com/Hoxiee/RainClash/issues'),
           reason: path,
         );
       }
@@ -43,7 +51,10 @@ void main() {
               as Map;
       final jobs = workflow['jobs'] as Map;
       final release = jobs['build'] as Map;
-      expect(release['if'], contains("github.repository == 'Hoxiee/ReClash'"));
+      expect(
+        release['if'],
+        contains("github.repository == 'Hoxiee/RainClash'"),
+      );
       expect(
         (jobs['upload'] as Map)['needs'],
         containsAll([
@@ -61,7 +72,7 @@ void main() {
     final about = File('lib/views/about.dart').readAsStringSync();
     expect(about, contains('https://github.com/chen08209/FlClash'));
     for (final name in [
-      'ReClash-GPL3.txt',
+      'RainClash-GPL3.txt',
       'mihomo-GPL3.txt',
       'JetBrainsMono-OFL.txt',
       'Twemoji.Mozilla-LICENSE.txt',
@@ -143,7 +154,7 @@ void main() {
     }
     expect(
       File(
-        'android/service/src/main/java/com/reclash/service/modules/'
+        'android/service/src/main/java/com/rainclash/service/modules/'
         'NotificationModule.kt',
       ).readAsStringSync(),
       contains('setSmallIcon(R.drawable.ic)'),
@@ -160,13 +171,13 @@ void main() {
               FileSystemEntityType.link
           ? Link('site').targetSync()
           : File('site').readAsStringSync().trim();
-      expect(target, '../reclash-site');
+      expect(target, '../rainclash-site');
       final builder = File('tool/build_site.sh').readAsStringSync();
-      expect(builder, contains(r'site="$root/../reclash-site"'));
+      expect(builder, contains(r'site="$root/../rainclash-site"'));
       expect(builder, contains(r'npm --prefix "$site" run build'));
       expect(
         File('.github/workflows/site-docs.yaml').readAsStringSync(),
-        contains('repository: Hoxiee/reclash-site'),
+        contains('repository: Hoxiee/rainclash-site'),
       );
       expect(builder, isNot(contains('render_site.mjs')));
       final generator = File(
@@ -183,7 +194,7 @@ void main() {
         'assets_source/images/icon/tv_banner.svg',
       ).readAsStringSync();
       expect(banner, contains('width="320" height="180"'));
-      expect(banner, contains('<title>ReClash TV Banner</title>'));
+      expect(banner, contains('<title>RainClash TV Banner</title>'));
       expect(
         RegExp(r'<path\b[^>]*\bid="wordmark"[^>]*\bd="[^"]+"').hasMatch(banner),
         isTrue,

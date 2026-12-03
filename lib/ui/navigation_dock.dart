@@ -1,11 +1,11 @@
 import 'dart:math' as math;
 
-import 'package:reclash/ui/context.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/shape.dart';
-import 'package:reclash/ui/surface.dart';
-import 'package:reclash/ui/tooltip.dart';
-import 'package:reclash/ui/typography.dart';
+import 'package:rainclash/ui/context.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/shape.dart';
+import 'package:rainclash/ui/surface.dart';
+import 'package:rainclash/ui/tooltip.dart';
+import 'package:rainclash/ui/typography.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/physics.dart';

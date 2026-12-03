@@ -1,10 +1,10 @@
 import 'dart:typed_data';
 
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/liquid_glass.dart';
-import 'package:reclash/ui/navigation_dock.dart';
-import 'package:reclash/ui/popup.dart';
-import 'package:reclash/ui/surface.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/liquid_glass.dart';
+import 'package:rainclash/ui/navigation_dock.dart';
+import 'package:rainclash/ui/popup.dart';
+import 'package:rainclash/ui/surface.dart';
 import 'package:flutter/gestures.dart' show PointerDeviceKind, kPressTimeout;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';

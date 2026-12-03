@@ -279,7 +279,7 @@ def menu_bar(screen, height, theme):
     draw = ImageDraw.Draw(screen)
     mid = height / 2
     x = 34
-    for i, label in enumerate(('ReClash', 'File', 'Edit', 'View', 'Window', 'Help')):
+    for i, label in enumerate(('RainClash', 'File', 'Edit', 'View', 'Window', 'Help')):
         f = font(21, 'bold' if i == 0 else 'regular')
         draw.text((x, mid), label, font=f, fill=ink, anchor='lm')
         x += draw.textlength(label, font=f) + 30

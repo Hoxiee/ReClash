@@ -3,18 +3,18 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/common/service_probe.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/providers/routed_probe.dart';
-import 'package:reclash/providers/service_status.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/ui.dart';
-import 'package:reclash/views/dashboard/probe_start_hold.dart';
-import 'package:reclash/views/dashboard/style.dart';
-import 'package:reclash/views/dashboard/widgets/card.dart';
-import 'package:reclash/views/dashboard/widgets/service_status.dart';
-import 'package:reclash/widgets/service_icon.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/common/service_probe.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/providers/routed_probe.dart';
+import 'package:rainclash/providers/service_status.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/ui.dart';
+import 'package:rainclash/views/dashboard/probe_start_hold.dart';
+import 'package:rainclash/views/dashboard/style.dart';
+import 'package:rainclash/views/dashboard/widgets/card.dart';
+import 'package:rainclash/views/dashboard/widgets/service_status.dart';
+import 'package:rainclash/widgets/service_icon.dart';
 
 /// Services a split profile keeps off the tunnel, so they read as direct
 /// until a check says where they really went.

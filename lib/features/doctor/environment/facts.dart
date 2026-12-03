@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-/// Why a `hosts` entry matters: it names a domain ReClash itself depends on,
+/// Why a `hosts` entry matters: it names a domain RainClash itself depends on,
 /// or a service users commonly reach through it.
 enum DomainRole { subscription, test, service }
 

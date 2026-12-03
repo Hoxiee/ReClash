@@ -4,13 +4,13 @@ import 'dart:io';
 
 import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
-import 'package:reclash/common/app_update.dart';
-import 'package:reclash/common/app_update_runtime.dart';
-import 'package:reclash/common/update.dart';
-import 'package:reclash/common/update_summary.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/plugins/app.dart';
+import 'package:rainclash/common/app_update.dart';
+import 'package:rainclash/common/app_update_runtime.dart';
+import 'package:rainclash/common/update.dart';
+import 'package:rainclash/common/update_summary.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/plugins/app.dart';
 
 class TestUpdateSource implements AppUpdateSource {
   const TestUpdateSource();
@@ -66,9 +66,9 @@ AppUpdateRelease testUpdateRelease({
     },
   );
   final notes =
-      '<!-- reclash:changelog:begin -->\n'
+      '<!-- rainclash:changelog:begin -->\n'
       '${breaking ? '### Breaking changes\n\n- Review this change.\n' : '### New\n\n- Improved updates.\n'}'
-      '<!-- reclash:changelog:end -->\n';
+      '<!-- rainclash:changelog:end -->\n';
   return AppUpdateRelease(
     source: const TestUpdateSource(),
     data: {
@@ -78,7 +78,7 @@ AppUpdateRelease testUpdateRelease({
       'body': '$notes${authored ? renderReleaseSummary(summary) : ''}',
       'assets': [
         {
-          'name': 'ReClash-android-arm64-v8a.apk',
+          'name': 'RainClash-android-arm64-v8a.apk',
           'browser_download_url': 'https://updates.example/update.apk',
           'size': updateTestBytes.length,
           if (digest) 'digest': 'sha256:${sha256.convert(updateTestBytes)}',

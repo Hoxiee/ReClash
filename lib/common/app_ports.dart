@@ -1,7 +1,7 @@
 import 'dart:ui' show Brightness, Color;
 
-import 'package:reclash/common/provider_reader.dart';
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/common/provider_reader.dart';
+import 'package:rainclash/models/models.dart';
 
 abstract interface class WindowPort {
   Future<WindowProps?> captureNormalGeometry(WindowProps current);

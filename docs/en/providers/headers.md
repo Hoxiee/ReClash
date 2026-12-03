@@ -1,8 +1,8 @@
 # Response headers
 
-The standard HTTP headers a subscription response can carry, their value formats, and the one `reclash-config` header that points to the provider manifest.
+The standard HTTP headers a subscription response can carry, their value formats, and the one `rainclash-config` header that points to the provider manifest.
 
-Every header, alias and limit is in the [Standard registry](standard.md). Everything else a provider tells ReClash is in the [Provider manifest](manifest.md); device headers are in [Request headers](request.md#device-status).
+Every header, alias and limit is in the [Standard registry](standard.md). Everything else a provider tells RainClash is in the [Provider manifest](manifest.md); device headers are in [Request headers](request.md#device-status).
 
 ## Parsing
 
@@ -13,7 +13,7 @@ Every header, alias and limit is in the [Standard registry](standard.md). Everyt
 - A header value over 8 KiB, or over 64 KiB of headers in total, fails the fetch.
 - A field missing from the response is withdrawn, except usage fields, which go stale ([Metadata lifetime](README.md#metadata-lifetime)).
 - An empty `text` value is valid and replaces the stored value. `url`, `integer` and `boolean` fields cannot be cleared.
-- Metadata is read from headers only. A body carries no metadata. A `reclash-*` header other than `reclash-config`, `reclash-aliases` and `reclash-update` is ignored with an `Unsupported provider field` warning in the Subscription inspector.
+- Metadata is read from headers only. A body carries no metadata. A `rainclash-*` header other than `rainclash-config`, `rainclash-aliases` and `rainclash-update` is ignored with an `Unsupported provider field` warning in the Subscription inspector.
 
 ## Value formats
 
@@ -66,18 +66,18 @@ Four standard headers fill a [manifest `provider`](manifest.md#provider) field w
 
 ## Headers from other clients
 
-Headers that other VPN clients already send are read as aliases of existing fields, so a provider need not add ReClash-specific headers.
+Headers that other VPN clients already send are read as aliases of existing fields, so a provider need not add RainClash-specific headers.
 
 - A field is read from its standard header first, then from its aliases in the order listed below. The first valid value wins; an invalid one is dropped with a warning and the next is tried.
-- A hosted manifest ([`reclash-config`](manifest.md)) overrides both.
-- A response with a manifest pointer is the manifest's alone: aliases are off unless it also sends `reclash-aliases: 1`. A pointer the client cannot use (a non-`https` response) does not count.
-- Without a manifest pointer aliases are on; `reclash-aliases: 0` turns them off. A value other than `1`, `true`, `yes`, `0`, `false` or `no` turns them off in either case, with an `Invalid provider field` warning.
+- A hosted manifest ([`rainclash-config`](manifest.md)) overrides both.
+- A response with a manifest pointer is the manifest's alone: aliases are off unless it also sends `rainclash-aliases: 1`. A pointer the client cannot use (a non-`https` response) does not count.
+- Without a manifest pointer aliases are on; `rainclash-aliases: 0` turns them off. A value other than `1`, `true`, `yes`, `0`, `false` or `no` turns them off in either case, with an `Invalid provider field` warning.
 - Host aliases (`transport.*`) are read only from an `https` response.
 - Aliases carry display and transport hints only. Settings, apps, routing and policy are never read from them; headers such as `flclashx-view`, `flclashx-widgets`, `flclashx-settings`, `flclashx-special`, Happ routing and per-app headers are ignored.
-- `profile-update-interval` needs no conversion: it is in hours in every client checked, as in ReClash.
+- `profile-update-interval` needs no conversion: it is in hours in every client checked, as in RainClash.
 - A provider that moves to the manifest can keep sending these headers for other clients.
 
-| Alias header | Client | ReClash field | Notes |
+| Alias header | Client | RainClash field | Notes |
 | --- | --- | --- | --- |
 | `flclashx-servicename` | FlClashX | `provider.name` | Text; `base64:` prefix allowed. |
 | `isp-name` | Karing | `provider.name` | Percent-encoded text. |
@@ -98,27 +98,27 @@ Formats: `plain` values follow the [value formats](#value-formats) of the standa
 ## Manifest pointer
 
 ```http
-reclash-config: https://example.net/reclash.yaml
+rainclash-config: https://example.net/rainclash.yaml
 ```
 
-It is the `reclash-*` header that carries the manifest. It is a `url` and counts only in an `https` response. Delivery rules are in [Manifest delivery](manifest.md#delivery). Other clients ignore it.
+It is the `rainclash-*` header that carries the manifest. It is a `url` and counts only in an `https` response. Delivery rules are in [Manifest delivery](manifest.md#delivery). Other clients ignore it.
 
 ## Update mirror
 
 ```http
-reclash-update: https://updates.example.net/update-manifest.json
+rainclash-update: https://updates.example.net/update-manifest.json
 ```
 
-A `url` that counts only as `https`. It names a provider-hosted copy of ReClash's signed update manifest and is read from the active profile's subscription response.
+A `url` that counts only as `https`. It names a provider-hosted copy of RainClash's signed update manifest and is read from the active profile's subscription response.
 
-- By default ReClash checks the signed official catalog, then GitHub if the catalog fails. The provider's mirror is a fallback when the official sources fail.
+- By default RainClash checks the signed official catalog, then GitHub if the catalog fails. The provider's mirror is a fallback when the official sources fail.
 - Set [`updates.prefer-mirror: true`](manifest.md#updates) in the hosted provider config to check the provider's mirror first. In that order, a valid mirror response with no newer release means "no update". The official sources are used if the mirror fails.
 - The app picks its channel (stable or pre-release) and its platform asset from the entries itself. Asset URLs must be `https`.
-- A mirror is polled cheaply: ReClash sends `If-None-Match` and `If-Modified-Since`, so a static host that answers `304` costs nothing. Serve the file with `ETag` or `Last-Modified`.
+- A mirror is polled cheaply: RainClash sends `If-None-Match` and `If-Modified-Since`, so a static host that answers `304` costs nothing. Serve the file with `ETag` or `Last-Modified`.
 
 ### Manifest format
 
-Every ReClash release publishes `update-manifest.json` as a release asset:
+Every RainClash release publishes `update-manifest.json` as a release asset:
 
 ```json
 {
@@ -134,11 +134,11 @@ Every ReClash release publishes `update-manifest.json` as a release asset:
 }
 ```
 
-An Ed25519 signature, made with a key ReClash holds and checked against public keys built into the app, covers the tag, the channel, the notes and each asset's `name`, `size` and `sha256`. A mirror may rewrite `url` fields and combine entries of several manifests, such as the latest stable and the latest pre-release, into one `releases` array. The optional `published_at` field supplies the display date. The app ignores entries whose signed fields have changed.
+An Ed25519 signature, made with a key RainClash holds and checked against public keys built into the app, covers the tag, the channel, the notes and each asset's `name`, `size` and `sha256`. A mirror may rewrite `url` fields and combine entries of several manifests, such as the latest stable and the latest pre-release, into one `releases` array. The optional `published_at` field supplies the display date. The app ignores entries whose signed fields have changed.
 
 ```sh
 # Point every asset at the mirror
-jq --arg base https://cdn.example/reclash '.releases[].assets[] |= (.url = ($base + "/" + .name))' update-manifest.json
+jq --arg base https://cdn.example/rainclash '.releases[].assets[] |= (.url = ($base + "/" + .name))' update-manifest.json
 
 # Merge two manifests
 jq -s '{releases: map(.releases[]) }' stable.json pre.json
@@ -148,9 +148,9 @@ Maintainers with the repository can verify a file: `dart run tool/update_manifes
 
 ### Check timing
 
-ReClash checks at launch and on return to the foreground. The minimum gap after a successful check is 15 minutes with a built-in release catalog and one hour without it. After a failure, the next foreground visit can retry after a gap of 2, 5, 15 or 30 minutes, and connecting the VPN can retry right away. With a built-in catalog, fallback checks contact GitHub at most once per hour per channel.
+RainClash checks at launch and on return to the foreground. The minimum gap after a successful check is 15 minutes with a built-in release catalog and one hour without it. After a failure, the next foreground visit can retry after a gap of 2, 5, 15 or 30 minutes, and connecting the VPN can retry right away. With a built-in catalog, fallback checks contact GitHub at most once per hour per channel.
 
-When the same installer is available from GitHub and a built-in mirror, ReClash times a small download from each source. It starts with the fastest source, can switch on failure, and verifies the SHA-256 before installation.
+When the same installer is available from GitHub and a built-in mirror, RainClash times a small download from each source. It starts with the fastest source, can switch on failure, and verifies the SHA-256 before installation.
 
 ## Device status
 

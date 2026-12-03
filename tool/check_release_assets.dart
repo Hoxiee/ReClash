@@ -4,15 +4,15 @@ import 'check_release_version.dart';
 
 List<String> releaseAssetNames(String version) => [
   for (final abi in ['arm64-v8a', 'armeabi-v7a', 'x86_64'])
-    'ReClash-$version-android-$abi.apk',
+    'RainClash-$version-android-$abi.apk',
   for (final arch in ['amd64', 'arm64']) ...[
-    'ReClash-$version-windows-$arch-setup.exe',
-    'ReClash-$version-windows-$arch.zip',
-    'ReClash-$version-macos-$arch.dmg',
+    'RainClash-$version-windows-$arch-setup.exe',
+    'RainClash-$version-windows-$arch.zip',
+    'RainClash-$version-macos-$arch.dmg',
     for (final format in ['deb', 'rpm', 'pkg.tar.xz'])
-      'ReClash-$version-linux-$arch.$format',
+      'RainClash-$version-linux-$arch.$format',
   ],
-  'ReClash-$version-linux-amd64.AppImage',
+  'RainClash-$version-linux-amd64.AppImage',
 ]..sort();
 
 void checkReleaseAssets(Directory directory, String version) {

@@ -40,6 +40,6 @@
   "fixLinkActionFreePort": "改用空闲端口",
   "fixLinkActionFreeDeviceName": "为 TUN 设备使用空闲名称",
   "fixLinkActionTunnelRestart": "重启隧道",
-  "fixLinkActionClearOwnProxy": "清除 ReClash 遗留的系统代理",
+  "fixLinkActionClearOwnProxy": "清除 RainClash 遗留的系统代理",
   "fixLinkActionOther": "执行修复“{id}”"
 }

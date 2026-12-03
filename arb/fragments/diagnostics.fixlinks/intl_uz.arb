@@ -40,6 +40,6 @@
   "fixLinkActionFreePort": "Bo‘sh portga o‘tish",
   "fixLinkActionFreeDeviceName": "TUN qurilmasiga bo‘sh nom berish",
   "fixLinkActionTunnelRestart": "Tunnelni qayta ishga tushirish",
-  "fixLinkActionClearOwnProxy": "ReClash qoldirgan tizim proksisini olib tashlash",
+  "fixLinkActionClearOwnProxy": "RainClash qoldirgan tizim proksisini olib tashlash",
   "fixLinkActionOther": "«{id}» tuzatishini bajarish"
 }

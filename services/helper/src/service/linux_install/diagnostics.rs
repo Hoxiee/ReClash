@@ -130,7 +130,7 @@ mod tests {
     #[test]
     fn unavailable_diagnostic_command_is_reported() {
         assert!(capture(
-            &mut Command::new("/nonexistent/reclash-diagnostic-command"),
+            &mut Command::new("/nonexistent/rainclash-diagnostic-command"),
             64,
             Duration::from_millis(50),
         )

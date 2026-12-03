@@ -1,6 +1,6 @@
-package com.reclash.models
+package com.rainclash.models
 
-import com.reclash.common.AccessControlMode
+import com.rainclash.common.AccessControlMode
 import com.google.gson.Gson
 import com.google.gson.JsonParser
 import org.junit.Assert.assertEquals
@@ -79,7 +79,7 @@ class SharedStateTest {
     fun `the constructed default keeps every fallback Flutter relies on`() {
         val defaults = SharedState()
 
-        assertEquals("ReClash", defaults.currentProfileName)
+        assertEquals("RainClash", defaults.currentProfileName)
         assertEquals("Stop", defaults.stopText)
         assertEquals(false, defaults.onlyStatisticsProxy)
         assertEquals(true, defaults.showStopAction)
@@ -96,7 +96,7 @@ class SharedStateTest {
 
         assertNotNull(state)
         assertEquals("Starting VPN...", state.startTip)
-        assertEquals("ReClash", state.currentProfileName)
+        assertEquals("RainClash", state.currentProfileName)
         assertNull(state.vpnOptions)
         assertNull(state.setupParams)
     }

@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/widgets/pre_release_notice_dialog.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/widgets/pre_release_notice_dialog.dart';
 
 Widget preview() => const _PreviewHost();
 

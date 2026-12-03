@@ -2,16 +2,16 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:drift/native.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/common/migration.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/common/migration.dart';
 import 'package:archive/archive.dart';
-import 'package:reclash/database/database.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/action.dart';
-import 'package:reclash/providers/app.dart';
-import 'package:reclash/providers/config.dart';
-import 'package:reclash/l10n/l10n.dart';
+import 'package:rainclash/database/database.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/action.dart';
+import 'package:rainclash/providers/app.dart';
+import 'package:rainclash/providers/config.dart';
+import 'package:rainclash/l10n/l10n.dart';
 import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart';
@@ -55,7 +55,7 @@ void main() {
   setUpAll(() async {
     await mockPreferences({'version': 1});
     await AppLocalizations.load(const Locale('en'));
-    home = Directory.systemTemp.createTempSync('reclash-backup-action-');
+    home = Directory.systemTemp.createTempSync('rainclash-backup-action-');
     await useAppPaths(home);
   });
 
@@ -89,7 +89,7 @@ void main() {
     late Directory kept;
 
     setUp(() {
-      kept = Directory.systemTemp.createTempSync('reclash-backup-kept-');
+      kept = Directory.systemTemp.createTempSync('rainclash-backup-kept-');
       addTearDown(() => kept.deleteSync(recursive: true));
     });
 
@@ -465,7 +465,7 @@ void main() {
         ..createSync(recursive: true)
         ..writeAsStringSync('current');
       final added = File(await appPath.getProfilePath('42'));
-      final staging = Directory.systemTemp.createTempSync('reclash-staging-');
+      final staging = Directory.systemTemp.createTempSync('rainclash-staging-');
       addTearDown(() => staging.deleteSync(recursive: true));
       for (final id in [41, 42]) {
         File(BackupEntries.resolve(staging.path, BackupEntries.profile(id)))
@@ -564,7 +564,7 @@ void main() {
       });
       final container = buildContainer();
       late Map<String, Object?> configMap;
-      final home = Directory.systemTemp.createTempSync('reclash-marker-');
+      final home = Directory.systemTemp.createTempSync('rainclash-marker-');
       addTearDown(() => home.deleteSync(recursive: true));
       await actionOf(container).backup((path) async {
         final archive = readBackupArchive(

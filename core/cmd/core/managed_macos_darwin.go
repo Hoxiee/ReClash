@@ -27,7 +27,7 @@ func prepareDesktopStartup(args []string) (string, func(), error) {
 		}
 		return args[0], func() {}, nil
 	}
-	if len(args) != 3 || args[0] != "--reclash-macos-managed" || args[1] != "--bootstrap-fd" || args[2] != "3" {
+	if len(args) != 3 || args[0] != "--rainclash-macos-managed" || args[1] != "--bootstrap-fd" || args[2] != "3" {
 		return "", nil, errors.New("invalid managed macOS Core arguments")
 	}
 	if os.Geteuid() != 0 || os.Getuid() == 0 {
@@ -36,7 +36,7 @@ func prepareDesktopStartup(args []string) (string, func(), error) {
 	if err := verifyMacOSParent(3); err != nil {
 		return "", nil, err
 	}
-	file := os.NewFile(3, "ReClash managed lifetime")
+	file := os.NewFile(3, "RainClash managed lifetime")
 	if file == nil {
 		return "", nil, errors.New("managed macOS lifetime descriptor is missing")
 	}

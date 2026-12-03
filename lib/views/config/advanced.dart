@@ -1,14 +1,14 @@
-import 'package:reclash/models/tool_route.dart';
-import 'package:reclash/widgets/settings/setting_spec.dart';
-import 'package:reclash/widgets/settings/setting_target.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/ui.dart';
-import 'package:reclash/views/config/dns.dart';
-import 'package:reclash/views/config/network.dart';
-import 'package:reclash/views/config/routing.dart';
-import 'package:reclash/views/config/scripts.dart';
-import 'package:reclash/views/telegram_proxy.dart';
+import 'package:rainclash/models/tool_route.dart';
+import 'package:rainclash/widgets/settings/setting_spec.dart';
+import 'package:rainclash/widgets/settings/setting_target.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/ui.dart';
+import 'package:rainclash/views/config/dns.dart';
+import 'package:rainclash/views/config/network.dart';
+import 'package:rainclash/views/config/routing.dart';
+import 'package:rainclash/views/config/scripts.dart';
+import 'package:rainclash/views/telegram_proxy.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'rules.dart';

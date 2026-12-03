@@ -65,7 +65,7 @@ fn cancel_before_start_rejects_a_late_worker_without_losing_a_new_session() {
     assert!(cancel(SESSION).unwrap());
     assert!(start(
         SESSION.into(),
-        format!(r"\\.\pipe\ReClashCore_{SESSION}"),
+        format!(r"\\.\pipe\RainClashCore_{SESSION}"),
         r"C:\Users\test".into(),
         "a".repeat(64),
         Arc::new(|_| true)
@@ -150,7 +150,7 @@ fn handoff_restores_process_and_token_on_success_and_drop() {
 
 #[test]
 fn bootstrap_pipe_rejects_duplicate_server_revocation_and_stale_deadline() {
-    let name = format!(r"\\.\pipe\ReClash.test.{}", std::process::id());
+    let name = format!(r"\\.\pipe\RainClash.test.{}", std::process::id());
     let pipe = BootstrapPipe::create(&name, &own_sid().unwrap()).unwrap();
     assert!(BootstrapPipe::create(&name, &own_sid().unwrap()).is_err());
     assert!(pipe
@@ -166,7 +166,7 @@ fn bootstrap_pipe_rejects_duplicate_server_revocation_and_stale_deadline() {
 
 #[test]
 fn bootstrap_verifies_launched_token_not_original_app_sid() {
-    let name = format!(r"\\.\pipe\ReClash.peer-test.{}", std::process::id());
+    let name = format!(r"\\.\pipe\RainClash.peer-test.{}", std::process::id());
     for qos in [
         SECURITY_IDENTIFICATION,
         SECURITY_ANONYMOUS,
@@ -203,7 +203,7 @@ fn bootstrap_verifies_launched_token_not_original_app_sid() {
 
 #[test]
 fn job_child() {
-    if std::env::var_os("RECLASH_JOB_TEST_CHILD").is_none() {
+    if std::env::var_os("RAINCLASH_JOB_TEST_CHILD").is_none() {
         return;
     }
     println!("ready");
@@ -218,7 +218,7 @@ fn last_job_handle_kills_only_the_spawned_child() {
             "windows::launch::tests::job_child",
             "--nocapture",
         ])
-        .env("RECLASH_JOB_TEST_CHILD", "1")
+        .env("RAINCLASH_JOB_TEST_CHILD", "1")
         .stdout(Stdio::piped())
         .spawn()
         .unwrap();

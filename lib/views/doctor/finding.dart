@@ -2,15 +2,15 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/features/doctor/finding.dart';
-import 'package:reclash/features/doctor/providers.dart';
-import 'package:reclash/features/doctor/remedies/remedy.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/ui.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/features/doctor/finding.dart';
+import 'package:rainclash/features/doctor/providers.dart';
+import 'package:rainclash/features/doctor/remedies/remedy.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/ui.dart';
 
 String findingTitle(AppLocalizations l, Finding finding) =>
     switch (finding.titleKey) {

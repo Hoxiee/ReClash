@@ -4,8 +4,8 @@ import 'dart:math';
 
 import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/features/doctor/report/archive.dart';
-import 'package:reclash/features/doctor/report/report.dart';
+import 'package:rainclash/features/doctor/report/archive.dart';
+import 'package:rainclash/features/doctor/report/report.dart';
 
 Map<String, Object?> _fixture() =>
     jsonDecode(
@@ -63,7 +63,7 @@ void main() {
     final created = DateTime(2026, 11, 3, 8, 5);
     expect(
       reportArchiveName(created, 'RC-7Q2M-K4XD'),
-      'reclash-report-2026-11-03-0805-RC-7Q2M-K4XD.zip',
+      'rainclash-report-2026-11-03-0805-RC-7Q2M-K4XD.zip',
     );
   });
 
@@ -103,7 +103,7 @@ void main() {
 
       final readme = _text(archive.findFile('README.md')!);
       expect(readme.trim().split('\n').length, lessThanOrEqualTo(25));
-      expect(readme, contains('reclash://fix'));
+      expect(readme, contains('rainclash://fix'));
       expect(readme, contains('support.keys'));
       expect(readme, contains('RC-7Q2M-K4XD'));
     },

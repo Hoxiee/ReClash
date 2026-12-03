@@ -7,7 +7,7 @@ The Go proxy core in `core/` operates in two modes.
 Android lib mode:
 
 - `gomobile bind` builds `core/mobile` into an AAR: a native library per ABI, shipped as `libclash.so`, and the Java
-  classes gobind generates in `com.reclash.core.mobile`. The `:core` Gradle module builds it and takes in its
+  classes gobind generates in `com.rainclash.core.mobile`. The `:core` Gradle module builds it and takes in its
   classes and libraries (see Android Core Build).
 - The Android `:core` module owns the binding: `Core.kt` is the only caller of the generated `Mobile` class. Flutter
   crosses MethodChannels through `lib/plugins/service.dart` and Android's `ServicePlugin` rather than calling the Core
@@ -97,7 +97,7 @@ it on Android, where the seccomp policy kills the process for `settimeofday`.
 
 TUN is the exception to covering the raw struct. The network settings own only `Tun.coreJson` (`enable`, `device`,
 `stack`, and `auto-route` always on), spread last over the profile's section and patched again on every
-`updateConfig`, so `TunOverrideKey` offers only keys outside it that work in ReClash's TUN. Its keys exist app-wide
+`updateConfig`, so `TunOverrideKey` offers only keys outside it that work in RainClash's TUN. Its keys exist app-wide
 (`PatchClashConfig.tunOverride` with `tunOverrideKeys`, listed in the network page's TUN section as `OverrideEntry`
 rows and added from its last row, as a custom group's options are) for every profile, and per custom profile, whose own keys `ProfileOverrides.overAppTun` lays over the app-wide ones. MTU,
 congestion control, strict route and the route lists are such keys on desktop, so a profile's own values apply unless
@@ -141,7 +141,7 @@ Safe mode clears these extra inbounds and iptables, closes DNS listening and dis
 local overrides. The editor omits disabled alternate controllers and keeps listener completion.
 
 An open external controller always has a secret, because mihomo serves a controller with an empty one to every local
-user and, through CORS, to any page the user visits. `PatchClashConfig.secret` is that secret and it belongs to ReClash,
+user and, through CORS, to any page the user visits. `PatchClashConfig.secret` is that secret and it belongs to RainClash,
 as the address does: the task writes it over whatever the profile carries, and `UpdateParams.secret` hands the same value
 to a running Core, which restarts the controller when it changes. `ensureControllerSecret` keeps the pair consistent
 (an open controller gets a generated secret, a closed one drops it, so every opening rotates it) and runs where a
@@ -156,7 +156,7 @@ it does not isolate programs already running there, so on Android any app holdin
 the outbound IP (#1934). The opt-in answer is the local authentication setting (`NetworkProps.authentication`), which spans
 four paths that must stay in sync: `_makeRealProfileTask` writes the credentials into `authentication` and force-clears
 `skip-auth-prefixes` so a profile cannot silently exempt loopback; `UpdateParams.authentication` applies the same list
-to a running core; `ReClashHttpOverrides` sends the credentials with the app's own proxied requests; and `sharedState`
+to a running core; `RainClashHttpOverrides` sends the credentials with the app's own proxied requests; and `sharedState`
 withholds the Android VPN system proxy declaration because `ProxyInfo` cannot carry credentials (TUN still captures that
 traffic). Desktop system proxy is deliberately not gated — dropping it would leak traffic direct, so the setting's
 description tells users to supply credentials manually instead.
@@ -164,7 +164,7 @@ description tells users to supply credentials manually instead.
 ### Web Dashboard Access
 
 `lib/common/web_dashboard/` owns pinned zashboard and MetaCubeXD releases, SHA-256 verification, archive validation and
-managed storage. Valid installations live in `web-dashboard/<flavor>/`, with a bounded `.reclash-panel.json` manifest
+managed storage. Valid installations live in `web-dashboard/<flavor>/`, with a bounded `.rainclash-panel.json` manifest
 and a nonempty `index.html`. The profile task serves only this managed root through `external-ui` and clears
 `external-ui-name` and `external-ui-url`; a profile cannot redirect dashboard storage or initiate an automatic download.
 Both dashboards use `/ui/<flavor>/`, so changing flavor neither downloads the other panel nor reapplies the profile.
@@ -224,8 +224,8 @@ A process running as the same account is not stopped. It can ask the Helper to s
 against a socket or pipe it owns, or on Linux run a setuid Core against a port it listens on, and so become the host that
 drives a privileged Core: `initClash` chooses the home directory every path check anchors on, and `getConfig`,
 `getProfileBase`, `getProfileOutbounds` and a `setupConfig` or `buildProfile` base read any path.
-The Core connects to whatever address it is given and cannot tell that host from ReClash. An account check cannot
-distinguish it from a same-account process that can already read ReClash's memory and files. This remains a user-to-root
+The Core connects to whatever address it is given and cannot tell that host from RainClash. An account check cannot
+distinguish it from a same-account process that can already read RainClash's memory and files. This remains a user-to-root
 or user-to-SYSTEM privilege escalation, not a complete security fix. An open external
 controller is inside the same boundary: its secret is stored under the account, and `/upgrade` stays mounted (it fetches
 fixed MetaCubeX release URLs, not caller-chosen code). mihomo's `IsSafePath` compares paths lexically, so a symlink inside
@@ -300,7 +300,7 @@ Autostart removal is wired through `disableAutoLaunchPort` at bootstrap so share
 `lib/common/launch.dart` registers Windows and macOS through `launch_at_startup`, and Linux through the XDG entry managed
 by `lib/common/launch_linux.dart`; each backend is followed by a read-back, so a rejected write flips the setting back
 instead of leaving a checkbox that lies. Boot reconciliation leaves an entry disabled by the desktop's own startup
-editor off, while an explicit toggle in ReClash overwrites it. `Application.dispose()` and
+editor off, while an explicit toggle in RainClash overwrites it. `Application.dispose()` and
 `CoreManager.onCrash()` do not independently destroy Core; this avoids competing shutdown owners.
 
 ### Applying Setting Changes
@@ -351,7 +351,7 @@ which keeps the release-page link.
   automatically, so a broken package cannot loop; only a newer release replaces it.
 - Windows installs per user. `inno_setup.iss` waits on `/WAITPID` because the app closes its window before its Core, runs
   the old machine-wide uninstaller once through UAC, and with `/RELAUNCH` restarts whichever version is on disk. The
-  ReClash Service is not upgraded without elevation; the app sees the stale bundle and requests system authorization
+  RainClash Service is not upgraded without elevation; the app sees the stale bundle and requests system authorization
   directly when TUN next starts.
 - Linux and macOS replace the AppImage or bundle from a detached script that waits for the app's pid. Windows and macOS
   report system idle; Linux reports null, so with the proxy on it applies only at launch or quit.
@@ -466,7 +466,7 @@ Dialer-loop events come from the patch series' `component/proxydialer/patch.go`.
 back to its own proxy until the stack overflows, so a dial that asks the same `dialer-proxy` for an address it is
 already dialing through it fails with `ErrDialerLoop`. `core/hooks.go` reports each looping name at most once every
 three seconds as a priority event, which the app shows as an error notice whether or not logs are captured. The custom
-profile pages flag only the loops ReClash can follow on its own, through a group's own list or an `include-all-proxies`
+profile pages flag only the loops RainClash can follow on its own, through a group's own list or an `include-all-proxies`
 that no filter, exclude filter or exclude type narrows; what filters and providers pick, including provider proxies
 that carry their own `dialer-proxy`, is left to this guard.
 
@@ -484,7 +484,7 @@ listener exceptions so one faulty observer does not prevent the remaining events
 Protocols mihomo lacks run as separate executables (`type: extension` nodes carrying the original share link):
 `core/extensions/` owns the outbound, supervisor, egress and local install; the Dart side is only the import catalog
 `lib/subscriptions/imports/subscription/extension_catalog.dart`, whose `name` is also the type label nodes show.
-Wrappers live in the sibling `../reclash-extensions` repository; adding a protocol follows its
+Wrappers live in the sibling `../rainclash-extensions` repository; adding a protocol follows its
 `docs/adding-a-protocol.md`, the contract is `project/_new/design/extensions/SPEC.md`.
 
 ## User-Facing Core And Delay Feedback
@@ -1434,7 +1434,7 @@ errors, compiles it beside the live library and decides the group under it from 
 parses conditions for the builder and merges a fork with its changed source, all without changing what any group runs
 (`core/rcx/studio.go`). The user's own profiles live in `Config.rcxProfiles`, shared by every subscription, and reach
 the Core inside the user layer that `currentRoutingLayerProvider` builds, with the subscription's hosts, which a
-provider profile may contact without asking. A provider's manifest (header `reclash-config`) is saved beside the
+provider profile may contact without asking. A provider's manifest (header `rainclash-config`) is saved beside the
 profile as `<id>.routing.yaml` when it has a `routing` section, and the Core reads that section (`profiles`, `scenarios`,
 `scenario`, `bindings`) with the subscription; the subscription body carries no routing.
 
@@ -1448,8 +1448,8 @@ in `updateConfig` and after setup, so `General.Mode` stays the user's. The host 
 
 The app uses Drift/SQLite in `lib/database/`. `schemaVersion` in `lib/database/database.dart` is the migration
 counter; a schema change bumps it and goes into the one step the coming release takes, as the Migrations section of
-`.agents/rules.md` describes. ReClash schema 22 converges the two schema-21 shapes: FlClash v0.9.2
-adds `ip_qualities`, while ReClash adds subscription state and provider request headers. The migration checks
+`.agents/rules.md` describes. RainClash schema 22 converges the two schema-21 shapes: FlClash v0.9.2
+adds `ip_qualities`, while RainClash adds subscription state and provider request headers. The migration checks
 actual tables and columns before adding them. Backup import migrates only its staged database copy; the archive
 and active database remain untouched until validation completes. Unknown newer schema versions are rejected,
 not relabeled as an older compatible schema.
@@ -1589,7 +1589,7 @@ timeout back into `UpdatingKeys`, and do not widen the disconnect reset to every
 
 ## Safe Mode
 
-`--dart-define=SAFE_MODE=true` builds a ReClash that never changes the host network, so a development build can run
+`--dart-define=SAFE_MODE=true` builds a RainClash that never changes the host network, so a development build can run
 next to an installed one. It is a compile-time constant with two faces: `safeModeBuild` in `lib/common/constant.dart`
 for the process-wide handles that exist before the provider container, and `safeModeProvider` in
 `lib/providers/app.dart` for everything reached through Riverpod, which is also what tests override. Settings are never
@@ -1611,7 +1611,7 @@ rewritten; each owner reads the flag where it would otherwise act:
   installed app (only a macOS or Android debug build has its own bundle id) and would restore from its record.
 - Login item: the `autoLaunch` handle in `lib/common/launch.dart` is `null`, so neither the boot sync nor the setting
   listener registers the build's executable or removes the installed app's entry, which on Windows is the same
-  `ReClash` value in the user's Run key.
+  `RainClash` value in the user's Run key.
 - Privileged Core: `CoreService` resolves the launcher with `hasHelper: false`, which is the direct child-process path
   on every desktop platform; the Helper keeps managing the installed app's Core.
 - Core listeners: `SetupAction` never calls `startListener` or `stopListener`, for a run or for an on-demand
@@ -1668,21 +1668,21 @@ Platform projects copy the artifacts out of `libclash/`; application code must n
 
 - Android: nothing. The hook returns without building, because it runs once per architecture while gomobile packs
   every ABI and one set of Java classes into a single AAR.
-- macOS: a standalone `ReClashCore`. `Release.xcconfig` pins release and profile `ARCHS` to the host because
+- macOS: a standalone `RainClashCore`. `Release.xcconfig` pins release and profile `ARCHS` to the host because
   flutter_tools otherwise builds a universal binary and every artifact ships one slice; the hook skips a non-host slice
   for the same reason. The `Stage Core` phase copies the Core after the hook may have rewritten it and fails when it is
   missing or lacks a slice for `ARCHS`, so a skipped hook cannot stage a stale Core silently.
-- Linux: `ReClashCore`, the Rust `ReClashHelperService`, and a `manifest.json` holding the pair's hashes and Helper
+- Linux: `RainClashCore`, the Rust `RainClashHelperService`, and a `manifest.json` holding the pair's hashes and Helper
   protocol; the Core builds first because the Helper embeds its hash. CMake copies the verified pair.
-- Windows: `ReClashCore.exe`, `ReClashService.exe` and `manifest.json` beside the GUI. The service links the CRT
-  statically and both run from `%ProgramFiles%\ReClash Service\`, so they may import only system DLLs; the legacy
-  `ReClashHelperService.exe` is still rejected anywhere in the payload. CMake requires app-local MSVC runtime DLLs for the GUI. `setup.dart` validates the staged native dependencies before either package format and validates
+- Windows: `RainClashCore.exe`, `RainClashService.exe` and `manifest.json` beside the GUI. The service links the CRT
+  statically and both run from `%ProgramFiles%\RainClash Service\`, so they may import only system DLLs; the legacy
+  `RainClashHelperService.exe` is still rejected anywhere in the payload. CMake requires app-local MSVC runtime DLLs for the GUI. `setup.dart` validates the staged native dependencies before either package format and validates
   the final ZIP. Release CI installs, launches, upgrades and uninstalls both native architectures, checks Core init
   RPC and verifies owned shutdown before publication. `WINDOWS_SIGNING_REQUIRED=true` also requires valid Authenticode
   signatures; this check does not supply a signing certificate.
 
-Windows installer identity is `E642C6C1-B712-41C2-969E-3C2049CA883F`, shared with ReClash-Alpha and distinct from FlClash.
-The former inherited GUID is not treated as an upgrade identity: it cannot distinguish FlClash from older ReClash.
+Windows installer identity is `E642C6C1-B712-41C2-969E-3C2049CA883F`, shared with RainClash-Alpha and distinct from FlClash.
+The former inherited GUID is not treated as an upgrade identity: it cannot distinguish FlClash from older RainClash.
 Installation asks the exact installed runner to exit through `SystemExitCoordinator`, waits for it, and unregisters
 only a legacy service whose image points into that installation. It never terminates processes by name. Setup offers
 English, Russian, Simplified Chinese and Korean; x64 runs on x64-compatible hosts and the native ARM64 package requires ARM64.
@@ -1705,11 +1705,11 @@ a Rust helper:
 Desktop artifact integrity:
 
 - `setup_hooks` builds Core before the Helper and records both final hashes: protocol `9` for the Linux Helper,
-  `10` for the Windows `ReClashService`. The service embeds the Core hash, so a Core signed after the hook needs the
+  `10` for the Windows `RainClashService`. The service embeds the Core hash, so a Core signed after the hook needs the
   service rebuilt, not only `--finalize-manifest`.
 - `tool/windows_package.dart` resolves imports, delay imports and forwarded exports from the app-local bundle, checks
   reachable PE architecture, the Core and service SHA256 and protocol, system-only imports of both, and rejects the
-  legacy `ReClashHelperService` anywhere in the payload. `--compare-installed`
+  legacy `RainClashHelperService` anywhere in the payload. `--compare-installed`
   checks every installed file against the ZIP, allowing only Inno's own uninstaller files as additions.
 - `--require-signed` checks for embedded certificates in the primary app images; `check_windows_package.ps1` performs
   Windows Authenticode trust verification of those images and the installer. `--finalize-manifest` is available when
@@ -1720,7 +1720,7 @@ Build configuration defaults live in `plugins/setup/setup_hooks/lib/src/options.
 
 `upstream/mihomo` is the pristine upstream submodule at the commit named by `rain-core/base.env`; the Go core
 builds against the generated, ignored `core/mihomo` tree. `tool/mihomo.dart apply` clones the pinned commit locally
-and applies the `reclash` profile from `rain-core`; `dart tool/prepare.dart`, `GoBuilder` and the Android
+and applies the `rainclash` profile from `rain-core`; `dart tool/prepare.dart`, `GoBuilder` and the Android
 `prepareMihomo` task run it before compilation. A patch edit changes the generated tree without touching the upstream
 submodule, and the build fingerprint includes both the tree and the patch files.
 
@@ -1730,7 +1730,7 @@ its version only from its own CI, so the base alone reports the placeholder `1.1
 user agents; `GoBuilder` passes the value as `-X github.com/metacubex/mihomo/constant.Version=...` for every build,
 local and CI alike. Bump it whenever the submodule moves onto a new upstream release.
 
-Architecture detection is automatic. The `--description` flag passed to `flutter_distributor` adds arch suffixes to artifact names, such as `ReClash-0.8.93-macos-arm64.dmg`.
+Architecture detection is automatic. The `--description` flag passed to `flutter_distributor` adds arch suffixes to artifact names, such as `RainClash-0.8.93-macos-arm64.dmg`.
 
 #### Android Core Build
 
@@ -1772,15 +1772,15 @@ NDK version stands in for the hook's cache.
   finds what it rewrites, the constant exactly once. Go writes no `DT_SONAME` into a c-shared library, so the ELF
   needs no change.
 - The AAR's own `proguard.txt` goes with the rest of it. `android/core/consumer-rules.pro` keeps `go.**` and
-  `com.reclash.core.mobile.**`, the classes gobind's C glue looks up by name.
+  `com.rainclash.core.mobile.**`, the classes gobind's C glue looks up by name.
 - The CI `android` job compiles `:core` without Flutter, so it passes `-Ptarget-platform=android-arm64` to build one ABI.
 
 ## Local Plugins
 
 - `setup`: build-time harness for Go core artifacts and the Rust helper, driven by a Dart build hook; no runtime Dart API.
 - `proxy`: system proxy configuration. On Windows the package installer and uninstaller request owned app shutdown, then run
-  `ReClash.exe --clear-stale-proxy`, the installer once the new files are in place; the runner hands it to the plugin
-  before any engine starts, and it turns off only a proxy still set to ReClash's `127.0.0.1:<port>` with nothing
+  `RainClash.exe --clear-stale-proxy`, the installer once the new files are in place; the runner hands it to the plugin
+  before any engine starts, and it turns off only a proxy still set to RainClash's `127.0.0.1:<port>` with nothing
   listening on that port. In the app `SystemProxyQueue` sets the system proxy when the Core starts with it on, and
   stops it on a stop or exit only when this run set it, since a stop also clears a proxy, PAC or auto-detect setting
   someone else made. The port it set is recorded; at launch, unless auto-run is about to set the proxy, a live proxy
@@ -1850,7 +1850,7 @@ folding, caret, gutter and pointer code sit in `lib/code_forge/code_area/` part 
   the fold, and a caret put there any other way opens it.
 - The controller reaches the mounted editor only through the `CodeForgeView` it attaches, which the editor's state
   implements by forwarding to its renderer.
-- ReClash supplies the suggestion popup, context menu and scrollbar; the package has no built-in versions of them.
+- RainClash supplies the suggestion popup, context menu and scrollbar; the package has no built-in versions of them.
   It also passes the vertical scroll controller, `sheetScrollController`, so the editor in a sheet grows and closes
   the sheet as a list does.
 - `Rope` keeps its length and line count between its own `insert` and `delete`, which every edit goes through, so
@@ -1989,7 +1989,7 @@ All subscription entrypoints, route selection, cancellation, failure handling an
 ## Site Lock
 
 A site lock (`SiteLock` in `lib/models/site_lock.dart`, stored per profile ID in `Config.profileSiteLocks`, inheriting legacy `Config.siteLocks` until first edited) holds mihomo rule
-entries without a target to exits named by their definition without the name (the ReClash patch's `RouteFingerprint`), with
+entries without a target to exits named by their definition without the name (the RainClash patch's `RouteFingerprint`), with
 the proxy name as the fallback once a refresh changes it: one address can serve many exits that differ only in
 credentials. `CoreManager` pushes the whole list through
 `setSiteLocks` on every change and to each newly connected Core; a rejected list keeps the previous one in force and the
@@ -2004,7 +2004,7 @@ lookahead regex, come back as the `core-only` warning). Locks with name exceptio
 so an exception frees a name only from its own lock; an exception the host cannot mirror leaves the name blocked, and
 address exceptions are not subtracted from the prefixes. A GeoSite update recompiles the locks, which refreshes both. `SiteLockHostPolicy` polls it every 15 s with the last
 revision, so an unchanged policy costs one hash, and sends it to the Helper's `PUT /site-lock`; `DELETE` lifts it when no
-lock is enabled. The Helper keeps the `reclash_sitelock_<uid>` nft table: locked addresses are rejected on every interface
+lock is enabled. The Helper keeps the `rainclash_sitelock_<uid>` nft table: locked addresses are rejected on every interface
 but `lo` and the TUN, the fake-ip ranges (`fake` in the request, sets `fake4`/`fake6`) only on interfaces that are not
 an L3 tunnel (`meta oiftype` other than `ARPHRD_NONE`), so another VPN handing out the same fake range keeps working
 while a locked name still reaches it only through the DNS queue. Off-TUN DNS goes to NFQUEUE `0x8000 | uid` without `bypass` from a chain at the `mangle`
@@ -2026,7 +2026,7 @@ listener for good. `GET /site-lock` also reports the host layer for the page: th
 a `problem` (`nftMissing` as a 200 answer, `nftFailed`, `queueStopped`) and the live `nft list table` text with long
 element lists elided and capped at 64 KiB.
 
-The desktop kill switch is a second, independent table, `reclash_killswitch_<uid>`, kept by `kill_switch.rs`. `PUT
+The desktop kill switch is a second, independent table, `rainclash_killswitch_<uid>`, kept by `kill_switch.rs`. `PUT
 /kill-switch` persists `kill-switch.json` (mode, TUN, `allowLan`) next to the site lock state. `always` is armed
 whenever configured; `standard` is armed when the TUN comes up during a run (the app asks, a Core `/start` alone does not) and records the boot in
 `kill-switch-armed.json`, so it survives Core exits and Helper restarts but not a reboot. On Windows the boot identity is
@@ -2067,9 +2067,9 @@ Cancellation revokes pending grants; a late launch is stopped, and an unconfirme
 Linux builds `services/helper/` beside Core with the final Core SHA256 embedded. Protocol `10` uses a per-owner systemd
 `Type=notify` unit with `User`, `Group`, `NoNewPrivileges` and only `CAP_NET_ADMIN`/`CAP_NET_RAW`. Helper and Core never
 run as root. Core clears ambient capabilities on every Go thread before processing requests. The private runtime is
-`/run/reclash-helper-<uid>` (0700), the socket is `helper.sock` (0600), and each peer must have the owner UID.
+`/run/rainclash-helper-<uid>` (0700), the socket is `helper.sock` (0600), and each peer must have the owner UID.
 `pkexec --disable-internal-agent` installs the verified pair into
-`/var/lib/reclash-helper/<uid>/bundles/<coreSha256>-<helperSha256>` under an installer lock, with rollback and scoped
+`/var/lib/rainclash-helper/<uid>/bundles/<coreSha256>-<helperSha256>` under an installer lock, with rollback and scoped
 inactive-bundle pruning. AppImage uses the same stable bundle. Cancellation is final; there is no sudo/password or
 setuid fallback, and a host without systemd reports the Helper unavailable.
 
@@ -2080,7 +2080,7 @@ before stopping an existing service; a labeling failure leaves that service and 
 survive reboot, but a host-wide SELinux relabel may reset them; an explicit Helper reinstall reapplies the executable type.
 
 An explicit authorization installs with `--replace-owned`: an unregistered unit is replaced only when its entire
-shipped ReClash unit, owner, protected executable path and Helper hash match. External units and drop-ins block
+shipped RainClash unit, owner, protected executable path and Helper hash match. External units and drop-ins block
 replacement. A confirmed stop precedes the swap; failure restores the original unit and registration, including an
 originally absent registration. No old Helper protocol is accepted. Installer exit codes and bounded stderr reach
 application diagnostics, with separate registration, systemd, integrity and authorization errors. Before rollback,
@@ -2097,9 +2097,9 @@ Linux Helper accepts bounded, same-owner `/ping`, `/start`, `/stop` and `/logs` 
 non-local hosts, and checks the current hash/protocol. Start and stop use a 32-character lowercase-hex session ID.
 A successful stop confirms the child exited; failure retains the child and prevents replacement or direct fallback.
 
-Windows runs TUN through the `ReClashService` SCM service (protocol `10`). `ReClashService.exe install --owner-pid`,
+Windows runs TUN through the `RainClashService` SCM service (protocol `10`). `RainClashService.exe install --owner-pid`,
 run once through UAC by the GUI (or `upgrade` by the elevated installer, reading the owner SID from the existing
-registration), copies the hash-verified pair into `%ProgramFiles%\ReClash Service\<core>-<helper>\` under an
+registration), copies the hash-verified pair into `%ProgramFiles%\RainClash Service\<core>-<helper>\` under an
 Administrators-owned protected DACL and registers LocalSystem auto-start there; `uninstall` removes both. The service
 answers only loopback connections from the owner SID and starts the installed Core as
 `--managed-service <address> <session> <home> <hostPid> <hostCreated> <ownerSid>`. That Core refuses anything but

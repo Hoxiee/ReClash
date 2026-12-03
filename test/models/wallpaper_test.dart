@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/models/models.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

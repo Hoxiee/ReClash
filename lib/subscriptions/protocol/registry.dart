@@ -2,7 +2,7 @@ const subscriptionStandardVersion = 1;
 
 /// A response header that, unless true, stops [SubscriptionField.aliases] from
 /// being read.
-const subscriptionAliasSwitchHeader = 'reclash-aliases';
+const subscriptionAliasSwitchHeader = 'rainclash-aliases';
 const subscriptionHeaderLimit = 8 * 1024;
 const subscriptionHeadersLimit = 64 * 1024;
 const subscriptionWireLimit = 16 * 1024 * 1024;
@@ -305,7 +305,7 @@ const subscriptionFields = <SubscriptionField>[
   SubscriptionField(
     'presentation.config',
     SubscriptionFieldType.url,
-    header: 'reclash-config',
+    header: 'rainclash-config',
     trust: SubscriptionTrust.hint,
     secure: true,
     consumer: 'manifest',
@@ -313,7 +313,7 @@ const subscriptionFields = <SubscriptionField>[
   SubscriptionField(
     'updates.mirror',
     SubscriptionFieldType.url,
-    header: 'reclash-update',
+    header: 'rainclash-update',
     trust: SubscriptionTrust.hint,
     secure: true,
     consumer: 'updates',

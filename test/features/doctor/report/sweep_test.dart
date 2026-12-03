@@ -1,11 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/core/controller.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/features/doctor/report/sources.dart';
-import 'package:reclash/features/doctor/report/sweep.dart';
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/core/controller.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/features/doctor/report/sources.dart';
+import 'package:rainclash/features/doctor/report/sweep.dart';
+import 'package:rainclash/models/models.dart';
 
 const _testUrl = 'https://check.example/204';
 

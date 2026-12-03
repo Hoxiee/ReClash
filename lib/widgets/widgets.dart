@@ -17,4 +17,4 @@ export 'staggered_notifier.dart';
 export 'subscription_info_view.dart';
 export 'subscription_kind_chip.dart';
 export 'subscription_promo.dart';
-export 'package:reclash/ui/ui.dart';
+export 'package:rainclash/ui/ui.dart';

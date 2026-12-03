@@ -2,8 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/features/doctor/report/html.dart';
-import 'package:reclash/features/doctor/report/report.dart';
+import 'package:rainclash/features/doctor/report/html.dart';
+import 'package:rainclash/features/doctor/report/report.dart';
 
 ReportData _data() => ReportData.fromJson(
   jsonDecode(

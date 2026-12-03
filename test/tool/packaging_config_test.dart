@@ -23,11 +23,11 @@ void main() {
           expect(
             script,
             contains(
-              'ReClashHelperService package-uninstall --package $format',
+              'RainClashHelperService package-uninstall --package $format',
             ),
           );
           expect(script, isNot(contains('rm -')));
-          expect(script, isNot(contains('reclash-helper.service')));
+          expect(script, isNot(contains('rainclash-helper.service')));
           expect(script, isNot(contains('*.service')));
           for (final argument
               in format == 'deb'
@@ -46,30 +46,36 @@ void main() {
       );
     }
 
-    test(
-      'RPM pre-removal hook precedes post-removal and keeps upgrade guard',
-      () {
-        const spec =
-            'Name: ReClash\n%install\ncp app %{buildroot}/usr/share/ReClash\n%post\nupdate-mime-database\n%postun\nupdate-mime-database\n%files\n/bin/ReClash\n';
-        final source = withRpmHelperPackageHooks(spec);
-        expect(
-          source.indexOf('%preun\n'),
-          lessThan(source.indexOf('%postun\n')),
-        );
-        expect(source, contains('[ "\$1" = 0 ] || exit 0'));
-        expect(
-          source,
-          contains(
-            "printf 'rpm\\n' > %{buildroot}%{_datadir}/%{name}/reclash-package",
-          ),
-        );
-        expect(() => withRpmHelperPackageHooks(source), throwsFormatException);
-        expect(
-          () => withRpmHelperPackageHooks('Name: ReClash\n'),
-          throwsFormatException,
-        );
-      },
-    );
+    test('RPM payload copies and icon modes are normalized', () {
+      const spec =
+          'Name: RainClash\n%install\ncp -r RainClash/* %{buildroot}/usr/share/%{name}\n';
+      final source = normalizeRpmSpec(spec);
+      expect(
+        source,
+        contains(
+          'cp -r %{_topdir}/BUILD/RainClash/* %{buildroot}/usr/share/%{name}',
+        ),
+      );
+    });
+
+    test('RPM pre-removal hook precedes post-removal and keeps upgrade guard', () {
+      const spec =
+          'Name: RainClash\n%install\ncp app %{buildroot}/usr/share/RainClash\n%post\nupdate-mime-database\n%postun\nupdate-mime-database\n%files\n/bin/RainClash\n';
+      final source = withRpmHelperPackageHooks(spec);
+      expect(source.indexOf('%preun\n'), lessThan(source.indexOf('%postun\n')));
+      expect(source, contains('[ "\$1" = 0 ] || exit 0'));
+      expect(
+        source,
+        contains(
+          "printf 'rpm\\n' > %{buildroot}%{_datadir}/%{name}/rainclash-package",
+        ),
+      );
+      expect(() => withRpmHelperPackageHooks(source), throwsFormatException);
+      expect(
+        () => withRpmHelperPackageHooks('Name: RainClash\n'),
+        throwsFormatException,
+      );
+    });
   });
 
   test('every Linux package names the GTK application id as its window '
@@ -96,7 +102,7 @@ void main() {
               File('linux/packaging/deb/make_config.yaml').readAsStringSync(),
             )
             as YamlMap;
-    expect(config['package_name'], 'reclash');
+    expect(config['package_name'], 'rainclash');
   });
 
   test('rpm keeps the Core bytes the Helper was built against', () {

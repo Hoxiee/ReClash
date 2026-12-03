@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/navigation_bar.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/navigation_bar.dart';
 
 import '../helpers/test_app.dart';
 

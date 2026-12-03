@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/common/app_localizations.dart';
-import 'package:reclash/subscriptions/compatibility/client_picker.dart';
-import 'package:reclash/subscriptions/compatibility/clients.dart';
+import 'package:rainclash/common/app_localizations.dart';
+import 'package:rainclash/subscriptions/compatibility/client_picker.dart';
+import 'package:rainclash/subscriptions/compatibility/clients.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/test_app.dart';

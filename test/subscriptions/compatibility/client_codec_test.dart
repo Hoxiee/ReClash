@@ -1,16 +1,16 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/subscriptions/compatibility/clients.dart';
+import 'package:rainclash/subscriptions/compatibility/clients.dart';
 
 void main() {
   group('SubscriptionClientSettings', () {
-    test('defaults migrated profiles to the original ReClash request', () {
+    test('defaults migrated profiles to the original RainClash request', () {
       expect(
         const SubscriptionClientSettings().preset,
-        SubscriptionClientPreset.reclash,
+        SubscriptionClientPreset.rainclash,
       );
       expect(
         const SubscriptionClientSettings.forNewProfile().preset,
-        SubscriptionClientPreset.reclash,
+        SubscriptionClientPreset.rainclash,
       );
     });
 
@@ -38,7 +38,7 @@ void main() {
     test('copyWith changes one client setting at a time', () {
       const settings = SubscriptionClientSettings.forNewProfile();
       final updated = settings.copyWith(customUserAgent: 'ExampleClient/2.4');
-      expect(updated.preset, SubscriptionClientPreset.reclash);
+      expect(updated.preset, SubscriptionClientPreset.rainclash);
       expect(updated.customUserAgent, 'ExampleClient/2.4');
     });
 
@@ -54,7 +54,7 @@ void main() {
         ]) {
           expect(
             SubscriptionClientSettings.safeFromJson(value).preset,
-            SubscriptionClientPreset.reclash,
+            SubscriptionClientPreset.rainclash,
           );
         }
       },

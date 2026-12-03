@@ -2,10 +2,10 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:math';
 
-import 'package:reclash/common/common.dart';
-import 'package:reclash/core/controller.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/providers.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/core/controller.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/providers.dart';
 import 'package:riverpod/riverpod.dart';
 
 import '../cause.dart';

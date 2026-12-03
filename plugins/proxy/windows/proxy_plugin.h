@@ -11,7 +11,7 @@
 
 namespace proxy {
 
-// Turns off a system proxy that still points at ReClash's address while
+// Turns off a system proxy that still points at RainClash's address while
 // nothing listens on its port any more, the state a killed app leaves behind.
 bool ClearStaleProxy();
 

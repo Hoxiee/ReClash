@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:reclash/models/models.dart';
-import 'package:reclash/widgets/widgets.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/widgets/widgets.dart';
 import 'package:flutter/widgets.dart';
 
 import 'tracker_texts.dart';

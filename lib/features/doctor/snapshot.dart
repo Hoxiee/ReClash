@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/plugins/doctor.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/plugins/doctor.dart';
 
 import 'environment/facts.dart';
 
@@ -145,7 +145,7 @@ abstract final class Facts {
   static const systemProxyWanted = FactKey<bool>('config.systemProxy');
   static const mixedPort = FactKey<int>('config.mixedPort');
 
-  /// The port of a system proxy ReClash applied and has not removed yet,
+  /// The port of a system proxy RainClash applied and has not removed yet,
   /// persisted, so it survives a crash; absent when none is ours.
   static const ownProxyPort = FactKey<int>('network.ownProxyPort');
 }

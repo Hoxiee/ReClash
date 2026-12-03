@@ -1,6 +1,6 @@
-import 'package:reclash/common/common.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yaml/yaml.dart';
 
@@ -36,7 +36,7 @@ Future<YamlMap> _tunOf({
       proxyGroups: const [],
       rules: const [],
       addedRules: const [],
-      defaultUA: 'ReClash-Test',
+      defaultUA: 'RainClash-Test',
     ),
   );
   final config = loadYaml(result.yaml) as YamlMap;

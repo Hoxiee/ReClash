@@ -40,11 +40,11 @@ class BuildConfig {
     goLdflags: '-w -s',
     coreVersion: '',
     coreDir: 'core',
-    coreName: 'ReClashCore',
+    coreName: 'RainClashCore',
     outputDir: 'libclash',
     helperDir: 'services/helper',
-    helperName: 'ReClashHelperService',
-    windowsHelperName: 'ReClashService',
+    helperName: 'RainClashHelperService',
+    windowsHelperName: 'RainClashService',
   );
 
   static BuildConfig load({required String rootDir}) {

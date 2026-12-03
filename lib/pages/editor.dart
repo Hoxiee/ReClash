@@ -2,13 +2,13 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io' show PathNotFoundException;
 
-import 'package:reclash/common/common.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/features/editor/editor.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/providers/config.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/widgets/widgets.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/features/editor/editor.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/providers/config.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:prism_ui/navigation_dock.dart' as prism_ui;
 import 'package:flutter/foundation.dart';
@@ -34,7 +34,7 @@ import 'package:re_highlight/styles/atom-one-light.dart';
 import 'package:rust_api/rust_api.dart' show isRustLibInitialized;
 
 export 'package:code_forge/code_forge.dart' show CodeForgeDocument;
-export 'package:reclash/features/editor/editor.dart'
+export 'package:rainclash/features/editor/editor.dart'
     show EditorSchema, readRelaxed;
 
 /// Whether `main` initialised `RustLib`, which a test that needs it missing

@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:reclash/l10n/l10n.dart';
+import 'package:rainclash/l10n/l10n.dart';
 
 extension DateTimeExtension on DateTime {
   bool get isBeforeNow {

@@ -2,12 +2,12 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:reclash/common/common.dart';
-import 'package:reclash/common/remote_url.dart';
-import 'package:reclash/common/web_dashboard/dashboard.dart';
-import 'package:reclash/common/web_dashboard/installation.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/common/remote_url.dart';
+import 'package:rainclash/common/web_dashboard/dashboard.dart';
+import 'package:rainclash/common/web_dashboard/installation.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:path/path.dart';

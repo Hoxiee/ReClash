@@ -9,12 +9,12 @@ It is separate from the subscription download and from the [provider manifest](m
 The browser subscription page carries exactly one link element:
 
 ```text
-<link rel="reclash-preview" href="/reclash/preview/account-scoped-token">
+<link rel="rainclash-preview" href="/rainclash/preview/account-scoped-token">
 ```
 
 - A relative URL resolves against the final page URL.
 - The endpoint must share the page's origin (scheme, host and port), must not be the page itself, and must not contain a fragment.
-- ReClash does not probe conventional paths or run JavaScript to find it.
+- RainClash does not probe conventional paths or run JavaScript to find it.
 - Personalize with an opaque account-scoped token in the URL. Do not require a device ID or browser login.
 
 ## Request
@@ -72,11 +72,11 @@ Valid API fields override recognized panel branding, which overrides generic HTM
 - Do not put configuration or connection keys in the response.
 - Send `Cache-Control: private, no-store` on account-specific responses. Keep private tokens out of logs and public caches.
 
-ReClash cannot enforce server-side read-only behavior. Only the user's Add action starts the subscription download and any device identification. Preview data is display-only: it does not change settings, routing, transport identity, the client preset or the stored URL, and it is not kept as subscription metadata. The same `subscription.type` sent as [`provider.type`](manifest.md#provider) marks the saved profile.
+RainClash cannot enforce server-side read-only behavior. Only the user's Add action starts the subscription download and any device identification. Preview data is display-only: it does not change settings, routing, transport identity, the client preset or the stored URL, and it is not kept as subscription metadata. The same `subscription.type` sent as [`provider.type`](manifest.md#provider) marks the saved profile.
 
 ## Existing panels
 
-Without this API, ReClash still reads:
+Without this API, RainClash still reads:
 
 | Source | Data |
 | --- | --- |

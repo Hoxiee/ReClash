@@ -1,4 +1,4 @@
-import 'package:reclash/common/input_entries.dart';
+import 'package:rainclash/common/input_entries.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

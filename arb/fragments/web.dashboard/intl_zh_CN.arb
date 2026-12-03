@@ -11,7 +11,7 @@
   "webDashboardAccessTip": "访问仅限本机，并受密钥保护。打开面板不会更改已保存的外部控制器设置。",
   "webDashboardNoAccess": "无面板会话",
   "webDashboardEmbeddedAccess": "关闭面板后终止访问",
-  "webDashboardBrowserAccess": "浏览器访问持续到手动终止或退出 ReClash",
+  "webDashboardBrowserAccess": "浏览器访问持续到手动终止或退出 RainClash",
   "webDashboardEndAccess": "终止面板访问",
   "webDashboardAccessEnded": "面板访问已终止",
   "webDashboardDownloading": "正在下载面板",

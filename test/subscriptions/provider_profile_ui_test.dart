@@ -7,29 +7,29 @@ import 'package:drift/native.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:reclash/core/controller.dart';
-import 'package:reclash/core/interface.dart';
-import 'package:reclash/database/database.dart' as db;
-import 'package:reclash/common/common.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/subscriptions/identity/device_identity.dart';
-import 'package:reclash/subscriptions/compatibility/client_picker.dart';
-import 'package:reclash/subscriptions/compatibility/clients.dart';
-import 'package:reclash/subscriptions/compatibility/editor_section.dart';
-import 'package:reclash/subscriptions/compatibility/import_policy.dart';
-import 'package:reclash/subscriptions/compatibility/import_review.dart';
-import 'package:reclash/subscriptions/imports/import.dart';
-import 'package:reclash/subscriptions/protocol/codec.dart';
-import 'package:reclash/subscriptions/transport/transport.dart';
-import 'package:reclash/ui/ui.dart';
-import 'package:reclash/subscriptions/metadata/metadata.dart';
-import 'package:reclash/views/dashboard/widgets/profile_detail.dart';
-import 'package:reclash/views/config/general.dart';
-import 'package:reclash/views/profiles/edit.dart';
-import 'package:reclash/widgets/provider_setting.dart';
+import 'package:rainclash/core/controller.dart';
+import 'package:rainclash/core/interface.dart';
+import 'package:rainclash/database/database.dart' as db;
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/subscriptions/identity/device_identity.dart';
+import 'package:rainclash/subscriptions/compatibility/client_picker.dart';
+import 'package:rainclash/subscriptions/compatibility/clients.dart';
+import 'package:rainclash/subscriptions/compatibility/editor_section.dart';
+import 'package:rainclash/subscriptions/compatibility/import_policy.dart';
+import 'package:rainclash/subscriptions/compatibility/import_review.dart';
+import 'package:rainclash/subscriptions/imports/import.dart';
+import 'package:rainclash/subscriptions/protocol/codec.dart';
+import 'package:rainclash/subscriptions/transport/transport.dart';
+import 'package:rainclash/ui/ui.dart';
+import 'package:rainclash/subscriptions/metadata/metadata.dart';
+import 'package:rainclash/views/dashboard/widgets/profile_detail.dart';
+import 'package:rainclash/views/config/general.dart';
+import 'package:rainclash/views/profiles/edit.dart';
+import 'package:rainclash/widgets/provider_setting.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -216,8 +216,8 @@ void main() {
     tempDir = await Directory.systemTemp.createTemp('provider_profile_ui');
     await useAppPaths(tempDir);
     globalState.packageInfo = PackageInfo(
-      appName: 'ReClash',
-      packageName: 'com.reclash',
+      appName: 'RainClash',
+      packageName: 'com.rainclash',
       version: '1.0.0',
       buildNumber: '1',
     );

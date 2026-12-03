@@ -77,7 +77,7 @@ String reportSummaryText(ReportData data) {
   final profile = summary['profile'] as String?;
   final created = _utc(manifest['createdAt'] as String?);
   final lines = [
-    '# ReClash report ${data.id}',
+    '# RainClash report ${data.id}',
     '',
     '- Verdict: ${_verdict(summary)}',
     '- Findings: ${_findings(summary)}',
@@ -102,7 +102,7 @@ String reportReadme(ReportData data, List<String> files) {
   final made = _utc(data.manifest['createdAt'] as String?);
   final redaction = data.manifest['redaction'];
   final lines = [
-    '# ReClash support report $id',
+    '# RainClash support report $id',
     '',
     'Diagnostics from one device, made $made. Redaction: $redaction.',
     'Open report.html in a browser, or start with 01-summary.md.',
@@ -112,9 +112,9 @@ String reportReadme(ReportData data, List<String> files) {
       if (present.contains(file)) '- `$file` $note',
     '',
     '## Answer with a fix',
-    'Reply with a signed link `reclash://fix?p=…&s=…` whose `rid` is $id.',
+    'Reply with a signed link `rainclash://fix?p=…&s=…` whose `rid` is $id.',
     'Sign it with the key your manifest lists in `support.keys`:',
-    '`reclash-fix sign -key key.txt -report $id <actions>`.',
+    '`rainclash-fix sign -key key.txt -report $id <actions>`.',
     'It works once, on this device, within 30 days.',
   ];
   return '${lines.join('\n')}\n';

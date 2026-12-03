@@ -1,4 +1,4 @@
-package com.reclash.common
+package com.rainclash.common
 
 import com.google.gson.Gson
 import org.junit.Assert.assertEquals

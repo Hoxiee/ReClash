@@ -1,7 +1,6 @@
 {
   "subscriptionClientRequestAs": "Request as",
   "subscriptionClientAuto": "Automatically",
-  "subscriptionClientReclash": "ReClash",
   "subscriptionClientClashMeta": "Clash Meta",
   "subscriptionClientClash": "Clash",
   "subscriptionClientHapp": "Happ",
@@ -126,7 +125,7 @@
   },
   "subscriptionImportLeftOutTitle": "Left out",
   "subscriptionImportOtherLosses": "Some server options aren’t supported and are dropped",
-  "subscriptionImportLeftOutHint": "ReClash applies its own settings in place of these parts of the source.",
+  "subscriptionImportLeftOutHint": "RainClash applies its own settings in place of these parts of the source.",
   "subscriptionImportAdd": "{count, plural, one{Add 1 server} other{Add {count} servers}}",
   "@subscriptionImportAdd": {
     "placeholders": {
@@ -249,5 +248,6 @@
   "@profileInvalidTip": {
     "description": "Explains that an invalid profile is kept and retried by auto update."
   },
-  "profileDraft": "Draft"
+  "profileDraft": "Draft",
+  "subscriptionClientRainClash": "RainClash"
 }

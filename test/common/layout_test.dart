@@ -1,6 +1,6 @@
-import 'package:reclash/common/constant.dart';
-import 'package:reclash/common/layout.dart';
-import 'package:reclash/enum/enum.dart';
+import 'package:rainclash/common/constant.dart';
+import 'package:rainclash/common/layout.dart';
+import 'package:rainclash/enum/enum.dart';
 import 'package:flutter/widgets.dart' show Size;
 import 'package:flutter_test/flutter_test.dart';
 

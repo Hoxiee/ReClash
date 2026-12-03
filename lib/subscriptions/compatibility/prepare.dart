@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:reclash/common/common.dart';
+import 'package:rainclash/common/common.dart';
 
 import '../imports/import.dart';
 import '../metadata/provider_policy.dart';

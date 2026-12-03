@@ -1,6 +1,6 @@
 # Auto routing
 
-RCX is the ReClash server-selection engine: scripted groups pick their own server by profile, and a scenario steers the whole connection.
+RCX is the RainClash server-selection engine: scripted groups pick their own server by profile, and a scenario steers the whole connection.
 
 ## In the app
 

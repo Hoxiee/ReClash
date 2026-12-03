@@ -4,10 +4,10 @@ import 'dart:io';
 import 'package:archive/archive_io.dart';
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/common/migration.dart';
-import 'package:reclash/database/database.dart';
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/common/migration.dart';
+import 'package:rainclash/database/database.dart';
+import 'package:rainclash/models/models.dart';
 import 'package:flutter/foundation.dart';
 import 'package:path/path.dart';
 

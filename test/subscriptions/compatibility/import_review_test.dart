@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/common/app_localizations.dart';
-import 'package:reclash/subscriptions/compatibility/import_policy.dart';
-import 'package:reclash/subscriptions/compatibility/import_review.dart';
-import 'package:reclash/subscriptions/imports/import.dart';
-import 'package:reclash/subscriptions/imports/routing/skipped_node.dart';
+import 'package:rainclash/common/app_localizations.dart';
+import 'package:rainclash/subscriptions/compatibility/import_policy.dart';
+import 'package:rainclash/subscriptions/compatibility/import_review.dart';
+import 'package:rainclash/subscriptions/imports/import.dart';
+import 'package:rainclash/subscriptions/imports/routing/skipped_node.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../helpers/test_app.dart';
 

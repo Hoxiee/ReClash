@@ -9,7 +9,7 @@
 Идентификатор отчёта (`RC-XXXX-XXXX`) есть в имени файла, в сводке и в каждом файле. Спрашивайте его первым.
 
 ```text
-reclash-report-2026-11-04-1530-RC-7K3F-92QD.zip
+rainclash-report-2026-11-04-1530-RC-7K3F-92QD.zip
 ├── README.md            что это и как читать
 ├── report.html          открыть в браузере: всё ниже на одной странице
 ├── 01-summary.md        вердикт, упавший шаг, находки, заметка пользователя
@@ -25,7 +25,7 @@ reclash-report-2026-11-04-1530-RC-7K3F-92QD.zip
 └── report.json          приложение, ОС, устройство, язык, список файлов
 ```
 
-В каждом JSON есть поле `schema` (`reclash.report.*@1`), так что панель может разбирать отчёты.
+В каждом JSON есть поле `schema` (`rainclash.report.*@1`), так что панель может разбирать отчёты.
 
 - **Что читать первым:** `report.html` или `01-summary.md`. `04-servers.csv` отличает «сервер лежит» от «сервер заблокирован в этой сети».
 - **Маскировка:** пароли, UUID, ключи и токены в URL скрыты. При «публичной» маскировке хешируются ещё и хосты с IP. Отчёт, в котором остался бы секрет, не создаётся.
@@ -39,13 +39,13 @@ reclash-report-2026-11-04-1530-RC-7K3F-92QD.zip
 
 ```yaml
 support:
-  upload-url: https://support.example.com/reclash/reports
+  upload-url: https://support.example.com/rainclash/reports
 ```
 
 Приложение один раз спрашивает пользователя, называя ваш домен, и отправляет:
 
 ```http
-POST /reclash/reports HTTP/1.1
+POST /rainclash/reports HTTP/1.1
 Content-Type: multipart/form-data; boundary=…
 
 id=RC-7K3F-92QD
@@ -60,7 +60,7 @@ report=<zip, application/zip>
 Вы отвечаете ссылкой; пользователь нажимает её, видит, что она сделает, и подтверждает.
 
 ```text
-reclash://fix?p=<payload>&s=<signature>
+rainclash://fix?p=<payload>&s=<signature>
 ```
 
 Посторонний такую ссылку не сделает: она подписана вашим ключом, и приложение сверяет её с ключом из вашего манифеста.
@@ -70,8 +70,8 @@ reclash://fix?p=<payload>&s=<signature>
 Создайте ключ один раз и храните закрытую часть на своём сервере:
 
 ```sh
-go run ./core/cmd/reclash-fix keygen -out key.txt
-go run ./core/cmd/reclash-fix header -key key.txt
+go run ./core/cmd/rainclash-fix keygen -out key.txt
+go run ./core/cmd/rainclash-fix header -key key.txt
 ```
 
 `keygen` записывает закрытый ключ в `key.txt` (существующий файл он не перезаписывает) и печатает две строки:
@@ -94,7 +94,7 @@ support:
 ### Подпись ссылки
 
 ```sh
-go run ./core/cmd/reclash-fix sign -key key.txt -report RC-7K3F-92QD -ttl 48h \
+go run ./core/cmd/rainclash-fix sign -key key.txt -report RC-7K3F-92QD -ttl 48h \
   profile.update proxy.select:group=Auto,node=NL-1
 ```
 

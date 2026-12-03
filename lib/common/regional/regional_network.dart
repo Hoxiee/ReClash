@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart' show listEquals;
-import 'package:reclash/common/regional/country_profile.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/clash_config.dart';
-import 'package:reclash/models/config.dart' show defaultBypassDomain;
+import 'package:rainclash/common/regional/country_profile.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/clash_config.dart';
+import 'package:rainclash/models/config.dart' show defaultBypassDomain;
 
 typedef RegionalNetwork = ({
   PatchClashConfig patchConfig,

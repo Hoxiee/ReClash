@@ -1,6 +1,6 @@
-import 'package:reclash/ui/builder.dart';
-import 'package:reclash/ui/inherited.dart';
-import 'package:reclash/widgets/active_polling.dart';
+import 'package:rainclash/ui/builder.dart';
+import 'package:rainclash/ui/inherited.dart';
+import 'package:rainclash/widgets/active_polling.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 

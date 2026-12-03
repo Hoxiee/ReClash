@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:reclash/common/preferences.dart';
+import 'package:rainclash/common/preferences.dart';
 
 import 'types.dart';
 

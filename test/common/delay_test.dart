@@ -1,4 +1,4 @@
-import 'package:reclash/models/common.dart';
+import 'package:rainclash/models/common.dart';
 import 'package:test/test.dart';
 
 void main() {

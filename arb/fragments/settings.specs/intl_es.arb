@@ -25,7 +25,7 @@
   "notificationSubscriptionRemindersDesc": "Reciba avisos antes de que caduque su suscripción o se agote el tráfico.",
   "notificationDelivery": "Entrega en Android",
   "notificationDeliveryChecking": "Comprobando el acceso a notificaciones",
-  "notificationDeliveryPermissionDisabled": "Las notificaciones de ReClash están bloqueadas",
+  "notificationDeliveryPermissionDisabled": "Las notificaciones de RainClash están bloqueadas",
   "notificationDeliveryServiceDisabled": "El canal del servicio está desactivado",
   "notificationDeliverySubscriptionDisabled": "El canal de recordatorios está desactivado",
   "notificationDeliveryReady": "Se pueden entregar notificaciones",

@@ -1,9 +1,9 @@
 import 'dart:async';
 
-import 'package:reclash/ui/context.dart';
-import 'package:reclash/ui/item_position.dart';
-import 'package:reclash/ui/metrics.dart';
-import 'package:reclash/ui/models.dart';
+import 'package:rainclash/ui/context.dart';
+import 'package:rainclash/ui/item_position.dart';
+import 'package:rainclash/ui/metrics.dart';
+import 'package:rainclash/ui/models.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'inherited.dart';

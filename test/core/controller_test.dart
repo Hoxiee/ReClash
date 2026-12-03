@@ -1,12 +1,12 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:reclash/common/exception.dart';
-import 'package:reclash/core/controller.dart';
-import 'package:reclash/core/desktop/model.dart';
-import 'package:reclash/core/interface.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/common/exception.dart';
+import 'package:rainclash/core/controller.dart';
+import 'package:rainclash/core/desktop/model.dart';
+import 'package:rainclash/core/interface.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:test/test.dart';
 

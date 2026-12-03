@@ -1,4 +1,4 @@
-import 'package:reclash/common/update_summary.dart';
+import 'package:rainclash/common/update_summary.dart';
 import 'package:test/test.dart';
 
 import '../../tool/src/changelog/git.dart';
@@ -100,7 +100,7 @@ void main() {
       final parsed = parseReleaseSummary(body, tag: 'v0.8.96');
       expect(parsed?.locales['en']?.headline, 'An authored release');
       expect(parsed?.locales['en']?.highlights.single.title, 'Faster');
-      expect(body, isNot(contains('reclash:changelog:json')));
+      expect(body, isNot(contains('rainclash:changelog:json')));
     });
 
     test('refuses a summary authored for another tag', () {

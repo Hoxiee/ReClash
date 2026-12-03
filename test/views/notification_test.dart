@@ -2,13 +2,13 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/plugins/notification.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/providers/notification.dart';
-import 'package:reclash/views/application_notification.dart';
-import 'package:reclash/views/notification_components.dart';
-import 'package:reclash/features/form/list_editor_page.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/plugins/notification.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/providers/notification.dart';
+import 'package:rainclash/views/application_notification.dart';
+import 'package:rainclash/views/notification_components.dart';
+import 'package:rainclash/features/form/list_editor_page.dart';
 import '../helpers/test_app.dart';
 import '../helpers/test_profiles.dart';
 
@@ -64,9 +64,12 @@ void main() {
         requestPermission: () async => false,
       ),
     );
-    expect(find.text('Notifications are blocked for ReClash'), findsOneWidget);
     expect(
-      find.text('The ReClash service channel is disabled'),
+      find.text('Notifications are blocked for RainClash'),
+      findsOneWidget,
+    );
+    expect(
+      find.text('The RainClash service channel is disabled'),
       findsOneWidget,
     );
     await tester.tap(find.text('Service channel'));
@@ -75,7 +78,7 @@ void main() {
     await tester.tap(find.text('Subscription reminders channel'));
     await tester.pumpAndSettle();
     expect(opened.last, subscriptionNotificationChannel);
-    await tester.tap(find.text('Notifications are blocked for ReClash'));
+    await tester.tap(find.text('Notifications are blocked for RainClash'));
     await tester.pumpAndSettle();
     expect(opened.last, isNull);
   });
@@ -123,7 +126,10 @@ void main() {
     await tester.pumpAndSettle();
     initial.complete(ready);
     await tester.pumpAndSettle();
-    expect(find.text('Notifications are blocked for ReClash'), findsOneWidget);
+    expect(
+      find.text('Notifications are blocked for RainClash'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('failed settings actions release the busy guard', (tester) async {

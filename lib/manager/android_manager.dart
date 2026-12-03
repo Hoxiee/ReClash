@@ -1,13 +1,13 @@
 import 'dart:async';
 
-import 'package:reclash/common/common.dart';
-import 'package:reclash/core/core.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/plugins/app.dart';
-import 'package:reclash/plugins/service.dart';
-import 'package:reclash/subscriptions/notification/reminder.dart';
-import 'package:reclash/providers/providers.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/core/core.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/plugins/app.dart';
+import 'package:rainclash/plugins/service.dart';
+import 'package:rainclash/subscriptions/notification/reminder.dart';
+import 'package:rainclash/providers/providers.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

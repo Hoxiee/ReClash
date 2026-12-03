@@ -1,9 +1,9 @@
 import 'dart:async';
 
-import 'package:reclash/providers/app.dart';
-import 'package:reclash/ui/sheet.dart';
-import 'package:reclash/ui/sheet_navigator.dart';
-import 'package:reclash/ui/side_sheet.dart';
+import 'package:rainclash/providers/app.dart';
+import 'package:rainclash/ui/sheet.dart';
+import 'package:rainclash/ui/sheet_navigator.dart';
+import 'package:rainclash/ui/side_sheet.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';

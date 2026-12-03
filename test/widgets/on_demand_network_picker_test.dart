@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/views/config/on_demand_network_picker.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/views/config/on_demand_network_picker.dart';
 import 'package:wifi_ssid/wifi_ssid.dart';
 
 import '../helpers/test_app.dart';

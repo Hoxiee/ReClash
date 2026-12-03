@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/features/doctor/fixlink/link.dart';
-import 'package:reclash/features/doctor/fixlink/verifier.dart';
+import 'package:rainclash/features/doctor/fixlink/link.dart';
+import 'package:rainclash/features/doctor/fixlink/verifier.dart';
 
 import 'fixture.dart';
 
@@ -41,7 +41,7 @@ void main() {
   group('parsing', () {
     test('rejects a link over 2 KB before reading it', () {
       expect(
-        () => parseFixLink('reclash://fix?p=${'A' * 2100}&s=A'),
+        () => parseFixLink('rainclash://fix?p=${'A' * 2100}&s=A'),
         _rejected(FixLinkRejection.oversized),
       );
     });
@@ -74,7 +74,7 @@ void main() {
 
     test('rejects a link of another shape', () {
       for (final link in [
-        'reclash://doctor?p=e30&s=AA',
+        'rainclash://doctor?p=e30&s=AA',
         '$vectorLink&x=1',
         '$vectorLink#f',
         vectorLink.replaceFirst('&s=', '&p='),
@@ -110,7 +110,7 @@ void main() {
       final signature = vectorLink.split('&s=').last;
       expect(
         () => verifier.verify(
-          'reclash://fix?p=${encodeBase64Url(tampered)}&s=$signature',
+          'rainclash://fix?p=${encodeBase64Url(tampered)}&s=$signature',
         ),
         _rejected(FixLinkRejection.badSignature),
       );

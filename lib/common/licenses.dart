@@ -2,8 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 const _appLicenses = {
-  'ReClash': 'assets/data/licenses/ReClash-GPL3.txt',
-  'mihomo (ReClash core)': 'assets/data/licenses/mihomo-GPL3.txt',
+  'RainClash': 'assets/data/licenses/RainClash-GPL3.txt',
+  'mihomo (RainClash core)': 'assets/data/licenses/mihomo-GPL3.txt',
   'JetBrains Mono': 'assets/data/licenses/JetBrainsMono-OFL.txt',
   'Twemoji Mozilla': 'assets/data/licenses/Twemoji.Mozilla-LICENSE.txt',
   'circle-flags': 'assets/images/flags/LICENSE.md',

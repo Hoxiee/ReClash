@@ -176,8 +176,8 @@ leaving a repo-wide policy as a comment reaches only the reader of that one file
 - `upstream/mihomo` is pristine upstream and `core/mihomo` is generated; never edit either by hand. The carried engine
   changes live in `rain-core` and are budgeted for features, not repairs. Fixing a bug there is low priority
   even when the bug is real and the fix is small: every patch is one more thing to carry across an upstream bump.
-  Solve it on the ReClash side of the boundary and note the mihomo behaviour you are working around. Add a patch only
-  for a feature that has nowhere else to live, or when the problem is one the FlClash or ReClash patches themselves
+  Solve it on the RainClash side of the boundary and note the mihomo behaviour you are working around. Add a patch only
+  for a feature that has nowhere else to live, or when the problem is one the FlClash or RainClash patches themselves
   introduced — and say which of the two it is in the commit message.
 - Do not expose direct filesystem deletion APIs through Core or helper IPC; use
   a scope-specific cleanup API instead.
@@ -241,7 +241,7 @@ leaving a repo-wide policy as a comment reaches only the reader of that one file
   `invalidateAllProxies` on `tunnel.UpdateProxies` and validated against each provider's `Version()`, so a rebuild
   costs one read per provider rather than one per proxy. Anything else added to `tunnel/patch.go` that derives from the
   proxy set needs both signals: the external controller can reload the config through `hub/route/configs.go` without
-  going through FlClash's `applyConfig`, so a hook on the ReClash side alone would miss a profile switch.
+  going through FlClash's `applyConfig`, so a hook on the RainClash side alone would miss a profile switch.
 - Core state that mirrors mihomo state goes stale at the next `applyConfig`, which replaces every proxy, provider and
   rule. Read the tunnel instead of caching a snapshot of it: `lookupExternalProvider` kept one that was rebuilt only
   when the host asked for the provider list, and the host asks after a successful setup and not after a failed one, so
@@ -267,7 +267,7 @@ leaving a repo-wide policy as a comment reaches only the reader of that one file
   `downloadTimeoutDuration` matches mihomo's `resource.DefaultHttpTimeout`, which bounds the Core's provider downloads
   end to end. `shareLinkSchemes` are the schemes mihomo's `ConvertsV2Ray` reads, less http(s), which is a subscription.
 - Anything on the mihomo side that is reached from both a user-triggered core method and mihomo's own background
-  scheduler needs its in-flight guard on the ReClash side. `updater.UpdateMMDB` and its siblings have none — only the
+  scheduler needs its in-flight guard on the RainClash side. `updater.UpdateMMDB` and its siblings have none — only the
   batch `UpdateGeoDatabases` does — and two concurrent runs close the mmap'd database twice, so `handleUpdateGeoData`
   claims per resource and `updater.GeoUpdateHook` releases.
 - A failed `applyConfig` rolls the tunnel back to the default config, and that rollback is the whole recovery:
@@ -299,7 +299,7 @@ leaving a repo-wide policy as a comment reaches only the reader of that one file
   unconditional.
 - Recovery is graded: the first failed launch only skips `initStatus`, and `currentProfileId` is cleared only from
   `crashRecoveryClearThreshold` consecutive failures on. Do not let a single interrupted launch write to the config.
-- Desktop process ownership belongs to `DesktopCoreLifecycle`; do not start/kill `ReClashCore` from providers, widgets,
+- Desktop process ownership belongs to `DesktopCoreLifecycle`; do not start/kill `RainClashCore` from providers, widgets,
   managers, or ad hoc exit callbacks. Acquire and release it through a `CoreProcessLease`.
 - `CoreController.close()` and platform `close()` implementations are terminal and idempotent. Application shutdown must
   stay centralized in `SystemAction`/`SystemExitCoordinator`.
@@ -566,9 +566,9 @@ failure, disposal, and any timer boundary that changes visible state.
 
 ## Running the App Locally
 
-- An agent starts ReClash on the host only as a safe mode build (`--dart-define=SAFE_MODE=true`, see
+- An agent starts RainClash on the host only as a safe mode build (`--dart-define=SAFE_MODE=true`, see
   `.agents/commands.md`). A normal build takes over the host network, so the user runs it, never the agent.
-- Never end a ReClash process the agent did not start, and never kill by name (`pkill`, `killall`, a pattern on the
+- Never end a RainClash process the agent did not start, and never kill by name (`pkill`, `killall`, a pattern on the
   executable path): the user's own instance matches too. Record the pid of every process you launch, check with
   `ps -o pid,command -p <pid>` that its executable is your own build output, and end only that pid.
 - Only a macOS or Android debug build has its own data directory; every other build shares the installed app's data
@@ -591,7 +591,7 @@ Integrate a private one-commit feature with `git merge --ff-only` into `dev`. If
 work commits, squash-merge it into `dev`. Do not rewrite an existing commit unless the user explicitly asks. Keep upstream vendor sync
 separate from product feature branches.
 
-Publish explicitly to ReClash's `origin` only after the user authorizes publication. Never use bare `git push` or push to
+Publish explicitly to RainClash's `origin` only after the user authorizes publication. Never use bare `git push` or push to
 `flclash`; this checkout's `dev` may track `flclash/dev`.
 
 ## Commit Messages
@@ -702,7 +702,7 @@ Localization source has three layers:
 
 - `arb_upstream/intl_<locale>.arb` and `upstream_l10n/` retain vendor-owned ARB and generated Dart bases after normalization; `upstream_l10n/` is provenance only, never imported by the app.
 - `arb/locales/intl_<locale>.arb` contains the stable baseline translation for a locale not supplied by upstream; do not add feature-specific strings there.
-- `arb/fragments/<feature>/intl_<locale>.arb` is the only place to add or change ReClash-owned messages.
+- `arb/fragments/<feature>/intl_<locale>.arb` is the only place to add or change RainClash-owned messages.
 
 Run `dart run tool/assemble_l10n.dart` to produce the flat `arb/intl_<locale>.arb` files consumed by `intl_utils`, then
 run `dart run intl_utils:generate` to update `lib/l10n/`, then `dart run tool/l10n_imports.dart`, which points the

@@ -1,26 +1,26 @@
-import 'package:reclash/ui/switch.dart';
-import 'package:reclash/ui/list.dart';
+import 'package:rainclash/ui/switch.dart';
+import 'package:rainclash/ui/list.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/widgets/update_preferences.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/app.dart';
-import 'package:reclash/providers/config.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/providers/database.dart';
-import 'package:reclash/providers/state.dart';
-import 'package:reclash/providers/setup.dart';
-import 'package:reclash/providers/provider_settings.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/widgets/update_preferences.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/app.dart';
+import 'package:rainclash/providers/config.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/providers/database.dart';
+import 'package:rainclash/providers/state.dart';
+import 'package:rainclash/providers/setup.dart';
+import 'package:rainclash/providers/provider_settings.dart';
 import '../helpers/provider_presentation.dart';
-import 'package:reclash/subscriptions/provider_settings.dart';
-import 'package:reclash/widgets/provider_setting.dart';
+import 'package:rainclash/subscriptions/provider_settings.dart';
+import 'package:rainclash/widgets/provider_setting.dart';
 
 import '../helpers/test_profiles.dart';
-import 'package:reclash/views/application_setting.dart';
-import 'package:reclash/views/config/general.dart';
-import 'package:reclash/views/developer.dart';
+import 'package:rainclash/views/application_setting.dart';
+import 'package:rainclash/views/config/general.dart';
+import 'package:rainclash/views/developer.dart';
 
 import '../helpers/test_app.dart';
 

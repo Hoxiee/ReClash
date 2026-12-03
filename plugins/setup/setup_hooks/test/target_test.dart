@@ -49,10 +49,10 @@ void main() {
     addTearDown(() => root.deleteSync(recursive: true));
     final config = BuildConfig.load(rootDir: root.path);
 
-    expect(config.helperFileName(Target.linuxAmd64), 'ReClashHelperService');
-    expect(config.helperFileName(Target.windowsArm64), 'ReClashService.exe');
-    expect(Target.linuxArm64.helperProtocolVersion, '10');
-    expect(Target.windowsAmd64.helperProtocolVersion, '10');
+    expect(config.helperFileName(Target.linuxAmd64), 'RainClashHelperService');
+    expect(config.helperFileName(Target.windowsArm64), 'RainClashService.exe');
+    expect(Target.linuxArm64.helperProtocolVersion, '11');
+    expect(Target.windowsAmd64.helperProtocolVersion, '11');
     expect(
       () => Target.macosArm64.helperProtocolVersion,
       throwsA(isA<BuildException>()),

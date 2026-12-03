@@ -4,30 +4,30 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:collection/collection.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
 import 'package:material_ui/material_ui.dart';
 
-const appName = 'ReClash';
-const appHelperService = 'ReClashHelperService';
-const windowsServiceName = 'ReClashService';
+const appName = 'RainClash';
+const appHelperService = 'RainClashHelperService';
+const windowsServiceName = 'RainClashService';
 const windowsServiceExecutable = '$windowsServiceName.exe';
 const coreManifestName = 'manifest.json';
 const browserUa =
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
-const packageName = 'com.reclash';
+const packageName = 'com.rainclash';
 final unixSocketPath = Platform.isMacOS
-    ? '/tmp/ReClashSocket_${_randomPipeId()}.sock'
-    : '/tmp/ReClashSocket_${Random().nextInt(10000)}.sock';
-final windowsPipeName = '\\\\.\\pipe\\ReClashCore_${_randomPipeId()}';
-const helperPort = 47890;
+    ? '/tmp/RainClashSocket_${_randomPipeId()}.sock'
+    : '/tmp/RainClashSocket_${Random().nextInt(10000)}.sock';
+final windowsPipeName = '\\\\.\\pipe\\RainClashCore_${_randomPipeId()}';
+const helperPort = 47891;
 const helperPortKey =
     'SYSTEM\\CurrentControlSet\\Services\\$windowsServiceName\\Runtime';
 const helperPortValue = 'Port';
-const helperSocketPath = '/run/reclash/helper.sock';
-const helperProtocolVersionHeader = 'x-reclash-helper-protocol';
-const helperProtocolVersion = '10';
+const helperSocketPath = '/run/rainclash/helper.sock';
+const helperProtocolVersionHeader = 'x-rainclash-helper-protocol';
+const helperProtocolVersion = '11';
 const maxTextScale = 1.4;
 const minTextScale = 0.8;
 
@@ -130,7 +130,7 @@ const systemDnsRecordKey = 'system_dns_record';
 const bootRecordKey = 'boot_record';
 const appliedConfigMd5Key = 'applied_config_md5';
 const defaultSystemDnsFallback = '223.5.5.5';
-const repository = 'Hoxiee/ReClash';
+const repository = 'Hoxiee/RainClash';
 const repositoryIssuesUrl = 'https://github.com/$repository/issues';
 const telegramChatUrl = 'https://t.me/+YcBp-q29GIU5ODcy';
 const maxMobileWidth = 600;

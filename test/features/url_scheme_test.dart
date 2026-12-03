@@ -4,14 +4,14 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/features/form/form.dart';
-import 'package:reclash/features/url_scheme/form.dart';
-import 'package:reclash/features/url_scheme/inspect.dart';
-import 'package:reclash/providers/app.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/ui/ui.dart';
-import 'package:reclash/widgets/url_scheme_preview.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/features/form/form.dart';
+import 'package:rainclash/features/url_scheme/form.dart';
+import 'package:rainclash/features/url_scheme/inspect.dart';
+import 'package:rainclash/providers/app.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/ui/ui.dart';
+import 'package:rainclash/widgets/url_scheme_preview.dart';
 
 import '../helpers/test_app.dart';
 
@@ -223,7 +223,7 @@ void main() {
   ) async {
     await _pump(
       tester,
-      const UrlSchemeForm(command: ReClashCommand.connect),
+      const UrlSchemeForm(command: RainClashCommand.connect),
       sheet: true,
     );
     final l = currentAppLocalizations;
@@ -235,7 +235,7 @@ void main() {
     clipboardFails = false;
     await tester.tap(find.widgetWithText(TextButton, l.urlSchemeCopyLink));
     await tester.pumpAndSettle();
-    expect(copied, ['reclash://connect']);
+    expect(copied, ['rainclash://connect']);
     expect(find.byType(UrlSchemeForm), findsNothing);
   });
 
@@ -268,7 +268,7 @@ void main() {
       final link = tester
           .widget<UrlSchemePreview>(find.byType(UrlSchemePreview))
           .link!;
-      expect(parseUrlSchemeLink(link)!.command, ReClashCommand.importProfile);
+      expect(parseUrlSchemeLink(link)!.command, RainClashCommand.importProfile);
       expect(parseUrlSchemeLink(link)!.name, l.urlSchemeExampleProfile);
       expect(find.text(l.importConfigInvalid), findsNothing);
     },
@@ -279,7 +279,7 @@ void main() {
   ) async {
     await _pump(tester, const UrlSchemeInspector());
     final l = currentAppLocalizations;
-    await tester.enterText(find.byType(TextField), 'reclash://close');
+    await tester.enterText(find.byType(TextField), 'rainclash://close');
     await tester.tap(find.byTooltip(l.urlSchemeInspect));
     await _settleWork(tester);
     expect(find.text(l.urlSchemeRecognized), findsOneWidget);
@@ -296,7 +296,7 @@ void main() {
       final l = currentAppLocalizations;
       await tester.enterText(
         find.byType(TextField),
-        'reclash://add?url=https%3A%2F%2Fexample.com%2Fprivate%3Ftoken%3Dsecret'
+        'rainclash://add?url=https%3A%2F%2Fexample.com%2Fprivate%3Ftoken%3Dsecret'
         '&name=Home',
       );
       await tester.tap(find.byTooltip(l.urlSchemeInspect));
@@ -304,7 +304,7 @@ void main() {
       expect(find.text('https://example.com'), findsOneWidget);
       expect(find.text('Home'), findsOneWidget);
       expect(find.text(l.urlSchemeInspectionLimit), findsOneWidget);
-      await tester.enterText(find.byType(TextField), 'reclash://unknown');
+      await tester.enterText(find.byType(TextField), 'rainclash://unknown');
       await tester.pump();
       expect(find.text(l.urlSchemeRecognized), findsNothing);
       await tester.tap(find.byTooltip(l.urlSchemeInspect));
@@ -355,7 +355,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(l.urlSchemePasteFailed), findsOneWidget);
     clipboardFails = false;
-    clipboardText = 'reclash://open';
+    clipboardText = 'rainclash://open';
     await tester.tap(find.byTooltip(l.paste));
     await tester.pumpAndSettle();
     expect(find.text(l.urlSchemePasteFailed), findsNothing);
@@ -378,12 +378,12 @@ void main() {
           });
       await tester.tap(find.byTooltip(l.paste));
       await tester.pump();
-      await tester.enterText(find.byType(TextField), 'reclash://disconnect');
-      gate.complete({'text': 'reclash://close'});
+      await tester.enterText(find.byType(TextField), 'rainclash://disconnect');
+      gate.complete({'text': 'rainclash://close'});
       await tester.pumpAndSettle();
       expect(
         tester.widget<TextField>(find.byType(TextField)).controller!.text,
-        'reclash://disconnect',
+        'rainclash://disconnect',
       );
       await tester.tap(find.byTooltip(l.urlSchemeInspect));
       await _settleWork(tester);

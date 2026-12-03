@@ -1,6 +1,6 @@
 import 'package:emoji_regex/emoji_regex.dart';
-import 'package:reclash/ui/measure.dart';
-import 'package:reclash/ui/text_style.dart';
+import 'package:rainclash/ui/measure.dart';
+import 'package:rainclash/ui/text_style.dart';
 import 'package:material_ui/material_ui.dart';
 
 class TooltipText extends StatelessWidget {

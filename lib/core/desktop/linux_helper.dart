@@ -6,9 +6,9 @@ import 'dart:isolate';
 
 import 'package:crypto/crypto.dart';
 import 'package:path/path.dart' as p;
-import 'package:reclash/common/constant.dart';
-import 'package:reclash/common/print.dart';
-import 'package:reclash/enum/enum.dart';
+import 'package:rainclash/common/constant.dart';
+import 'package:rainclash/common/print.dart';
+import 'package:rainclash/enum/enum.dart';
 
 import 'core_manifest.dart';
 import 'helper_client.dart';
@@ -54,12 +54,12 @@ final class LinuxHelperEnvironment {
   String get bundleDirectory =>
       _bundleDirectory ?? p.dirname(Platform.resolvedExecutable);
 
-  String get socketPath => '/run/reclash-helper-$uid/helper.sock';
+  String get socketPath => '/run/rainclash-helper-$uid/helper.sock';
 
   String get manifestPath => p.join(bundleDirectory, coreManifestName);
 
   String? get nativePackage {
-    final marker = File(p.join(bundleDirectory, 'reclash-package'));
+    final marker = File(p.join(bundleDirectory, 'rainclash-package'));
     try {
       if (FileSystemEntity.typeSync(marker.path, followLinks: false) !=
               FileSystemEntityType.file ||
@@ -74,8 +74,8 @@ final class LinuxHelperEnvironment {
 
   static String? nativePackageFor(String directory, String marker) =>
       switch ((p.normalize(p.absolute(directory)), marker)) {
-        ('/opt/ReClash', 'deb\n') => 'deb',
-        ('/usr/share/ReClash', 'rpm\n') => 'rpm',
+        ('/opt/RainClash', 'deb\n') => 'deb',
+        ('/usr/share/RainClash', 'rpm\n') => 'rpm',
         _ => null,
       };
 
@@ -85,7 +85,7 @@ final class LinuxHelperEnvironment {
     if (core == null || helper == null) {
       throw const FormatException('Linux Helper bundle manifest is invalid');
     }
-    return '/var/lib/reclash-helper/$uid/bundles/$core-$helper/$appHelperService';
+    return '/var/lib/rainclash-helper/$uid/bundles/$core-$helper/$appHelperService';
   }
 
   Future<Directory> stageBundle() async {
@@ -108,7 +108,7 @@ final class LinuxHelperEnvironment {
     );
     final real = getuid();
     if (real != geteuid()) {
-      throw StateError('The ReClash GUI must not run setuid');
+      throw StateError('The RainClash GUI must not run setuid');
     }
     return real;
   }
@@ -137,15 +137,17 @@ Future<String> _stageBundle(String directory, int uid) async {
       helper is! String ||
       !RegExp(r'^[0-9a-f]{64}$').hasMatch(core) ||
       !RegExp(r'^[0-9a-f]{64}$').hasMatch(helper) ||
-      protocol != '10') {
+      protocol != helperProtocolVersion) {
     throw const FormatException('Bundle hashes or protocol are invalid');
   }
-  final staged = await Directory.systemTemp.createTemp('reclash-helper-$uid-');
+  final staged = await Directory.systemTemp.createTemp(
+    'rainclash-helper-$uid-',
+  );
   try {
     await _setMode(staged.path, '0700');
     for (final entry in {
       appHelperService: helper,
-      'ReClashCore': core,
+      'RainClashCore': core,
     }.entries) {
       final input = p.join(resolved, entry.key);
       await _requireRegularFile(input);
@@ -177,7 +179,7 @@ Future<String> _stageBundle(String directory, int uid) async {
       jsonEncode({
         'coreSha256': core,
         'helperSha256': helper,
-        'helperProtocolVersion': '10',
+        'helperProtocolVersion': helperProtocolVersion,
       }),
       flush: true,
     );
@@ -376,7 +378,7 @@ final class LinuxHelperInstaller {
       }
       if (result.exitCode != 0) {
         final code = RegExp(
-          r'^reclash-helper-error: ([a-z_]+)$',
+          r'^rainclash-helper-error: ([a-z_]+)$',
           multiLine: true,
         ).firstMatch('${result.stderr}')?.group(1);
         return switch (code) {
@@ -432,7 +434,11 @@ final class LinuxHelperInstaller {
 
   Future<void> _removeStaging(Directory directory) async {
     try {
-      for (final name in [appHelperService, 'ReClashCore', coreManifestName]) {
+      for (final name in [
+        appHelperService,
+        'RainClashCore',
+        coreManifestName,
+      ]) {
         final path = p.join(directory.path, name);
         final type = await FileSystemEntity.type(path, followLinks: false);
         if (type == FileSystemEntityType.file) await File(path).delete();

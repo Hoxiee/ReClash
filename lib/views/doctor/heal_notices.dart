@@ -1,12 +1,12 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/features/doctor/environment/healer.dart';
-import 'package:reclash/features/doctor/finding.dart';
-import 'package:reclash/features/doctor/providers.dart';
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/features/doctor/environment/healer.dart';
+import 'package:rainclash/features/doctor/finding.dart';
+import 'package:rainclash/features/doctor/providers.dart';
+import 'package:rainclash/models/models.dart';
 
 import 'finding.dart';
 

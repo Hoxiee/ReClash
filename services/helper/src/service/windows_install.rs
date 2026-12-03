@@ -80,16 +80,16 @@ pub(super) fn upgrade() -> Result<()> {
             Err(error) if has_error_code(&error, ERROR_SERVICE_DOES_NOT_EXIST) => return Ok(()),
             Err(error) => {
                 return Err(error)
-                    .context("open the registered ReClash Service")
+                    .context("open the registered RainClash Service")
                     .context(InstallFailure::ServiceFailed)
             }
         };
         let config = service
             .query_config()
-            .context("read the ReClash Service configuration")
+            .context("read the RainClash Service configuration")
             .context(InstallFailure::ServiceFailed)?;
         configured_owner_sid(&config.executable_path.to_string_lossy())
-            .context("the registered ReClash Service names no valid owner")
+            .context("the registered RainClash Service names no valid owner")
             .context(InstallFailure::OwnerInvalid)?
     };
     install_for(&owner_sid)
@@ -103,10 +103,10 @@ pub(super) fn uninstall() -> Result<()> {
     }
     // Persistent filters and NRPT rules outlive the service and would keep blocking.
     if let Err(error) = SiteLockService::system().clear() {
-        eprintln!("ReClash Service stopped; site lock cleanup failed: {error}");
+        eprintln!("RainClash Service stopped; site lock cleanup failed: {error}");
     }
     if let Err(error) = KillSwitchService::system().clear() {
-        eprintln!("ReClash Service stopped; kill switch cleanup failed: {error}");
+        eprintln!("RainClash Service stopped; kill switch cleanup failed: {error}");
     }
     let root = install_root_path().context(InstallFailure::BundleInvalid)?;
     match fs::symlink_metadata(&root) {
@@ -115,7 +115,7 @@ pub(super) fn uninstall() -> Result<()> {
         Ok(_) => {}
     }
     drop(open_protected_directory(&root).context(InstallFailure::BundleInvalid)?);
-    fs::remove_dir_all(&root).context("remove the installed ReClash Service")
+    fs::remove_dir_all(&root).context("remove the installed RainClash Service")
 }
 
 /// The way out when the Helper is gone or broken and its persistent site lock or
@@ -146,7 +146,7 @@ fn install_for(owner_sid: &str) -> Result<()> {
         .context(InstallFailure::BundleInvalid)?;
     register(&bundle.join(SERVICE_EXE), owner_sid).context(InstallFailure::ServiceFailed)?;
     if let Err(error) = root.prune(&source.manifest.id()) {
-        eprintln!("ReClash Service installed; inactive bundle pruning skipped: {error:#}");
+        eprintln!("RainClash Service installed; inactive bundle pruning skipped: {error:#}");
     }
     Ok(())
 }
@@ -166,7 +166,7 @@ impl InstallLock {
             WAIT_OBJECT_0 | WAIT_ABANDONED => Ok(Self(handle)),
             _ => {
                 unsafe { CloseHandle(handle) };
-                Err(anyhow!("another ReClash Service installation is running"))
+                Err(anyhow!("another RainClash Service installation is running"))
                     .context(InstallFailure::InstallBusy)
             }
         }
@@ -557,27 +557,27 @@ fn register(executable: &Path, owner_sid: &str) -> Result<()> {
                 if previous.was_running {
                     let _ = start_and_wait(&service);
                 }
-                return Err(error).context("reconfigure ReClash Service");
+                return Err(error).context("reconfigure RainClash Service");
             }
             (service, Some(previous))
         }
         None => (
             manager
                 .create_service(&info, access)
-                .context("create ReClash Service")?,
+                .context("create RainClash Service")?,
             None,
         ),
     };
     let result = service
         .update_failure_actions(crash_recovery())
-        .context("configure ReClash Service recovery")
+        .context("configure RainClash Service recovery")
         .and_then(|()| start_and_wait(&service));
     if let Err(error) = result {
         if let Err(rollback) = roll_back(&manager, service, previous.as_ref()) {
             return Err(rollback)
                 .context(format!("installation failed: {error:#}; rollback failed"));
         }
-        return Err(error).context("ReClash Service installation rolled back");
+        return Err(error).context("RainClash Service installation rolled back");
     }
     Ok(())
 }
@@ -627,7 +627,7 @@ fn open_existing(manager: &ServiceManager, access: ServiceAccess) -> Result<Opti
             wait_for_deletion(manager)?;
             Ok(None)
         }
-        Err(error) => Err(error).context("open existing ReClash Service"),
+        Err(error) => Err(error).context("open existing RainClash Service"),
     }
 }
 
@@ -655,7 +655,7 @@ fn remove_service(manager: &ServiceManager) -> Result<()> {
         if !has_error_code(&error, ERROR_SERVICE_MARKED_FOR_DELETE)
             && !has_error_code(&error, ERROR_SERVICE_DOES_NOT_EXIST)
         {
-            return Err(error).context("delete ReClash Service");
+            return Err(error).context("delete RainClash Service");
         }
     }
     drop(service);
@@ -665,7 +665,7 @@ fn remove_service(manager: &ServiceManager) -> Result<()> {
 fn start_and_wait(service: &Service) -> Result<()> {
     if let Err(error) = service.start::<&OsStr>(&[]) {
         if !has_error_code(&error, ERROR_SERVICE_ALREADY_RUNNING) {
-            return Err(error).context("start ReClash Service");
+            return Err(error).context("start RainClash Service");
         }
     }
     wait_for_running(service)
@@ -676,7 +676,7 @@ fn stop_service(service: &Service) -> Result<()> {
     loop {
         let state = service
             .query_status()
-            .context("query ReClash Service before stopping")?
+            .context("query RainClash Service before stopping")?
             .current_state;
         if state == ServiceState::Stopped {
             return Ok(());
@@ -687,12 +687,12 @@ fn stop_service(service: &Service) -> Result<()> {
                     return Ok(());
                 }
                 if !has_error_code(&error, ERROR_SERVICE_CANNOT_ACCEPT_CTRL) {
-                    return Err(error).context("stop ReClash Service");
+                    return Err(error).context("stop RainClash Service");
                 }
             }
         }
         if started_at.elapsed() >= SERVICE_OPERATION_TIMEOUT {
-            bail!("timed out waiting for ReClash Service to stop from {state:?}");
+            bail!("timed out waiting for RainClash Service to stop from {state:?}");
         }
         sleep(SERVICE_POLL_INTERVAL);
     }
@@ -704,13 +704,13 @@ fn wait_for_deletion(manager: &ServiceManager) -> Result<()> {
         match manager.open_service(SERVICE_NAME, ServiceAccess::QUERY_STATUS) {
             Err(error) if has_error_code(&error, ERROR_SERVICE_DOES_NOT_EXIST) => return Ok(()),
             Err(error) if !has_error_code(&error, ERROR_SERVICE_MARKED_FOR_DELETE) => {
-                return Err(error).context("check ReClash Service deletion")
+                return Err(error).context("check RainClash Service deletion")
             }
             Ok(service) => drop(service),
             Err(_) => {}
         }
         if started_at.elapsed() >= SERVICE_OPERATION_TIMEOUT {
-            bail!("timed out waiting for ReClash Service deletion");
+            bail!("timed out waiting for RainClash Service deletion");
         }
         sleep(SERVICE_POLL_INTERVAL);
     }
@@ -721,15 +721,15 @@ fn wait_for_running(service: &Service) -> Result<()> {
     loop {
         let state = service
             .query_status()
-            .context("query ReClash Service after starting")?
+            .context("query RainClash Service after starting")?
             .current_state;
         match state {
             ServiceState::Running => return Ok(()),
-            ServiceState::Stopped => bail!("ReClash Service stopped during startup"),
+            ServiceState::Stopped => bail!("RainClash Service stopped during startup"),
             _ => {}
         }
         if started_at.elapsed() >= SERVICE_OPERATION_TIMEOUT {
-            bail!("timed out waiting for ReClash Service to run from {state:?}");
+            bail!("timed out waiting for RainClash Service to run from {state:?}");
         }
         sleep(SERVICE_POLL_INTERVAL);
     }
@@ -749,7 +749,7 @@ mod tests {
 
     fn temporary_directory(label: &str) -> PathBuf {
         let path = std::env::temp_dir().join(format!(
-            "reclash-service-{label}-{}-{}",
+            "rainclash-service-{label}-{}-{}",
             std::process::id(),
             SystemTime::now()
                 .duration_since(UNIX_EPOCH)
@@ -771,7 +771,7 @@ mod tests {
 
     #[test]
     fn a_second_installer_is_busy_while_the_first_holds_the_lock() {
-        let name = format!(r"Local\ReClashServiceInstallTest-{}", std::process::id());
+        let name = format!(r"Local\RainClashServiceInstallTest-{}", std::process::id());
         let first = InstallLock::acquire(&name).unwrap();
 
         let busy = std::thread::scope(|scope| {

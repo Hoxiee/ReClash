@@ -1,4 +1,4 @@
-import 'package:reclash/common/common.dart';
+import 'package:rainclash/common/common.dart';
 import 'package:flutter/services.dart';
 
 class BatteryOptimization {

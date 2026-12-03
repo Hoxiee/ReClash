@@ -1,4 +1,4 @@
-package com.reclash.common
+package com.rainclash.common
 
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit

@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:reclash/common/network_cost.dart';
-import 'package:reclash/providers/providers.dart';
+import 'package:rainclash/common/network_cost.dart';
+import 'package:rainclash/providers/providers.dart';
 import 'package:riverpod/riverpod.dart';
 
 /// Reads the network when the platform says it changed; the cost monitor's

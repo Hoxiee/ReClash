@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/images/icon.png" alt="ReClash" width="88">
+<img src="assets/images/icon.png" alt="RainClash" width="88">
 
-# ReClash
+# RainClash
 
 **与互联网保持联系——也与提供它的人保持联系。**
 
@@ -11,13 +11,13 @@
 
 [English](README.md) · [Русский](README_ru.md) · **简体中文**
 
-[![Release](https://img.shields.io/github/v/release/Hoxiee/ReClash?include_prereleases&style=flat-square&label=release)](https://github.com/Hoxiee/ReClash/releases)
-[![Downloads](https://img.shields.io/github/downloads/Hoxiee/ReClash/total?style=flat-square&logo=github)](https://github.com/Hoxiee/ReClash/releases)
-[![License](https://img.shields.io/github/license/Hoxiee/ReClash?style=flat-square)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/Hoxiee/RainClash?include_prereleases&style=flat-square&label=release)](https://github.com/Hoxiee/RainClash/releases)
+[![Downloads](https://img.shields.io/github/downloads/Hoxiee/RainClash/total?style=flat-square&logo=github)](https://github.com/Hoxiee/RainClash/releases)
+[![License](https://img.shields.io/github/license/Hoxiee/RainClash?style=flat-square)](LICENSE)
 
-[网站](https://reclash.pages.dev) · [下载](#下载) · [文档](#文档) · [更新日志](CHANGELOG.md) · [从源码构建](#从源码构建)
+[网站](https://rainclash.pages.dev) · [下载](#下载) · [文档](#文档) · [更新日志](CHANGELOG.md) · [从源码构建](#从源码构建)
 
-<a href="https://t.me/ReClashApp"><img alt="Telegram 频道" src="https://img.shields.io/badge/%E9%A2%91%E9%81%93-%E7%89%88%E6%9C%AC%E4%B8%8E%E6%96%B0%E9%97%BB-26A5E4?style=for-the-badge&logo=telegram&logoColor=white"></a>
+<a href="https://t.me/RainClashApp"><img alt="Telegram 频道" src="https://img.shields.io/badge/%E9%A2%91%E9%81%93-%E7%89%88%E6%9C%AC%E4%B8%8E%E6%96%B0%E9%97%BB-26A5E4?style=for-the-badge&logo=telegram&logoColor=white"></a>
 <a href="https://t.me/+YcBp-q29GIU5ODcy"><img alt="Telegram 群组" src="https://img.shields.io/badge/%E7%BE%A4%E7%BB%84-%E6%8F%90%E9%97%AE%E4%B8%8E%E4%BA%A4%E6%B5%81-26A5E4?style=for-the-badge&logo=telegram&logoColor=white"></a>
 
 新版本会第一时间发布在频道；提问、配置和建议请到群组。
@@ -27,14 +27,14 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="snapshots/preview-dark.png">
-    <img alt="ReClash 仪表盘在桌面窗口与手机上的界面" src="snapshots/preview.png" width="92%">
+    <img alt="RainClash 仪表盘在桌面窗口与手机上的界面" src="snapshots/preview.png" width="92%">
   </picture>
 </p>
 
 > [!NOTE]
-> ReClash 目前处于预览阶段。在 0.1 版本线稳定之前，版本以 `0.1.0-pre.N` 预发布的形式发布。
+> RainClash 0.1.0 是新应用身份下的首个版本。ReClash 不会自动更新；请手动安装 RainClash 并恢复备份。
 
-## ReClash 替你做什么
+## RainClash 替你做什么
 
 - **ChatGPT、Claude 和 Gemini 不会看到错误的国家。** [站点锁定](docs/en/site-lock/README.md)只让指定网站经由你选的出口服务器发出，
   否则不发出，无论模式和规则如何。其余流量照常。
@@ -48,9 +48,9 @@
 
 ## 致服务商
 
-你的标志、你的公告、你的用户——保持联系，而不是堆在工单里。订阅响应中的一个 `reclash-config` 头指向一份清单，
+你的标志、你的公告、你的用户——保持联系，而不是堆在工单里。订阅响应中的一个 `rainclash-config` 头指向一份清单，
 客户端就会显示你的标志、主题色、壁纸和连接按钮，你的公告与维护通知、客服与续费链接，以及经用户同意的设置。
-不需要 SDK，也不需要自己开发应用。清单可以在[网站](https://reclash.pages.dev)上生成，详见
+不需要 SDK，也不需要自己开发应用。清单可以在[网站](https://rainclash.pages.dev)上生成，详见
 [服务商接入指南](docs/en/providers/README.md)（英文）。
 
 ## 更多
@@ -71,12 +71,12 @@
 ## 快速导览
 
 <p align="center">
-  <img alt="ReClash 桌面端导览" src="snapshots/tour-desktop.gif" width="100%">
+  <img alt="RainClash 桌面端导览" src="snapshots/tour-desktop.gif" width="100%">
   <br><sub>桌面端：先是普通订阅，再是 Ember Line 和 Halo 各自的服务商外观</sub>
 </p>
 
 <p align="center">
-  <img alt="ReClash 手机端导览" src="snapshots/tour-mobile.gif" width="300">
+  <img alt="RainClash 手机端导览" src="snapshots/tour-mobile.gif" width="300">
   <br><sub>手机端同样如此</sub>
 </p>
 
@@ -107,21 +107,21 @@
 
 ## 下载
 
-在 [GitHub Releases](https://github.com/Hoxiee/ReClash/releases) 或[网站](https://reclash.pages.dev)获取最新版本。
+在 [GitHub Releases](https://github.com/Hoxiee/RainClash/releases) 或[网站](https://rainclash.pages.dev)获取最新版本。
 每个版本都附带 `SHA256SUMS` 文件，可用来校验下载的文件。
 
 | 平台 | 安装包 | 说明 |
 | --- | --- | --- |
 | Android 7 及以上 | `arm64-v8a`、`armeabi-v7a`、`x86_64` 的 APK | 大多数手机选 `arm64-v8a`。 |
 | Windows 10 及以上 | 安装程序（`-setup.exe`）或便携版 `.zip`，x64 与 ARM64 | 骁龙等 ARM 笔记本请选 ARM64。安装包未经代码签名，SmartScreen 或智能应用控制可能会警告或拦截：在 SmartScreen 中选择“更多信息”→“仍要运行”。 |
-| macOS 12 及以上 | Apple 芯片（`arm64`）与 Intel（`amd64`）的 DMG | 非 App Store 版本。开启 TUN 前请将 ReClash 移到 `/Applications`；安装器会拒绝 App Translocation。DMG 可使用 Developer ID 签名；没有该证书时使用自签名或 ad-hoc 签名。首次开启 TUN，以及更新更改内置 Helper/Core（或 ad-hoc 应用可执行文件）时，macOS 会要求输入一次管理员密码以安装或更新本地 launchd Helper，因此 TUN 无需公证。下载的版本仍会被 Gatekeeper 拦截，需在系统设置中“仍要打开”。macOS 15 及以上版本中，右键菜单“打开”不再能绕过 Gatekeeper：先尝试打开一次，然后前往系统设置 → 隐私与安全性 → “仍要打开”。 |
+| macOS 12 及以上 | Apple 芯片（`arm64`）与 Intel（`amd64`）的 DMG | 非 App Store 版本。开启 TUN 前请将 RainClash 移到 `/Applications`；安装器会拒绝 App Translocation。DMG 可使用 Developer ID 签名；没有该证书时使用自签名或 ad-hoc 签名。首次开启 TUN，以及更新更改内置 Helper/Core（或 ad-hoc 应用可执行文件）时，macOS 会要求输入一次管理员密码以安装或更新本地 launchd Helper，因此 TUN 无需公证。下载的版本仍会被 Gatekeeper 拦截，需在系统设置中“仍要打开”。macOS 15 及以上版本中，右键菜单“打开”不再能绕过 Gatekeeper：先尝试打开一次，然后前往系统设置 → 隐私与安全性 → “仍要打开”。 |
 | Linux | x64 与 ARM64 的 `.deb`、`.rpm`、Arch `.pkg.tar.xz`；x64 的 AppImage | 见下方托盘说明。 |
 
 <p>
-  <a href="https://github.com/Hoxiee/ReClash/releases"><img alt="Get it on GitHub" src="snapshots/get-it-on-github.svg" height="56"></a>
+  <a href="https://github.com/Hoxiee/RainClash/releases"><img alt="Get it on GitHub" src="snapshots/get-it-on-github.svg" height="56"></a>
 </p>
 
-ReClash 使用独立的包名和数据目录，可以与 FlClash 并存安装，互不影响。
+RainClash 使用独立的包名和数据目录，可以与 FlClash 并存安装，互不影响。
 
 **Linux 托盘图标。** `.deb` 安装包会自动安装所需依赖。使用 AppImage 或 `.rpm` 时，需要先安装 AyatanaAppIndicator
 库，托盘图标才能显示：
@@ -131,39 +131,39 @@ sudo apt-get install libayatana-appindicator3-1   # Debian 与 Ubuntu
 sudo dnf install libayatana-appindicator-gtk3     # Fedora
 ```
 
-**无人值守的桌面环境。** ReClash 要在免责声明被接受后才会启动核心。在容器等无人点击的环境里，可在应用的环境变量中设置
+**无人值守的桌面环境。** RainClash 要在免责声明被接受后才会启动核心。在容器等无人点击的环境里，可在应用的环境变量中设置
 `FLCLASH_ACCEPT_DISCLAIMER=1`，首次启动时即视为接受。
 
 ## 使用
 
 **通过链接导入订阅。** 打开下面格式的链接，即可导入订阅。`clash://` 和 `clashmeta://` 开头的链接同样可用，
-INCY、Happ 的导入链接以及 `vless://`、`hysteria2://` 等普通代理 URI 也都支持。[网站](https://reclash.pages.dev)
+INCY、Happ 的导入链接以及 `vless://`、`hysteria2://` 等普通代理 URI 也都支持。[网站](https://rainclash.pages.dev)
 可以根据订阅地址生成这种链接。
 
 ```text
-reclash://install-config?url=<经过 URL 编码的订阅链接>
+rainclash://install-config?url=<经过 URL 编码的订阅链接>
 ```
 
-**用链接控制应用。** `reclash://connect`、`reclash://disconnect` 和 `reclash://toggle` 用于开关代理；
+**用链接控制应用。** `rainclash://connect`、`rainclash://disconnect` 和 `rainclash://toggle` 用于开关代理；
 其余链接（包括分享自动路由配置的链接）可在「工具 › URL 方案」中查看。
 
 **Android 自动化。** Tasker、MacroDroid 等应用可以用下面的 Action 启动 Activity，从而启动、停止或切换代理：
 
 ```text
-com.reclash.action.START
-com.reclash.action.STOP
-com.reclash.action.TOGGLE
+com.rainclash.action.START
+com.rainclash.action.STOP
+com.rainclash.action.TOGGLE
 ```
 
 在电脑上也可以通过 adb 触发：
 
 ```bash
-adb shell am start -a com.reclash.action.TOGGLE
+adb shell am start -a com.rainclash.action.TOGGLE
 ```
 
 ## 文档
 
-[网站](https://reclash.pages.dev)以英文和俄文发布文档；源文件位于 [`docs/`](docs/en/README.md)。
+[网站](https://rainclash.pages.dev)以英文和俄文发布文档；源文件位于 [`docs/`](docs/en/README.md)。
 
 - [自动路由](docs/zh-CN/auto-routing/README.md)：基本概念、配置、场景、条件与实用示例。
 - [站点锁定](docs/en/site-lock/README.md)（英文）：把网站绑定到指定出口服务器，以及各平台能保证到什么程度。
@@ -176,8 +176,8 @@ adb shell am start -a com.reclash.action.TOGGLE
 以及通过 rustup 安装的 [Rust](https://rustup.rs/)。桌面端需要在对应系统上构建，Android 在任意系统上都能构建。
 
 ```bash
-git clone --recursive https://github.com/Hoxiee/ReClash.git
-cd ReClash
+git clone --recursive https://github.com/Hoxiee/RainClash.git
+cd RainClash
 dart setup.dart android   # 或 windows、macos、linux
 ```
 
@@ -195,18 +195,18 @@ dart setup.dart android   # 或 windows、macos、linux
 
 ## 支持
 
-给仓库点一个 Star 是支持项目最简单的方式。更新通知请关注 [Telegram 频道](https://t.me/ReClashApp)，提问与配置帮助请到 [Telegram 群组](https://t.me/+YcBp-q29GIU5ODcy)，
-Bug 与功能建议请提交到 [GitHub Issues](https://github.com/Hoxiee/ReClash/issues)。
+给仓库点一个 Star 是支持项目最简单的方式。更新通知请关注 [Telegram 频道](https://t.me/RainClashApp)，提问与配置帮助请到 [Telegram 群组](https://t.me/+YcBp-q29GIU5ODcy)，
+Bug 与功能建议请提交到 [GitHub Issues](https://github.com/Hoxiee/RainClash/issues)。
 
 ## 致谢
 
-ReClash 的开发离不开以下项目及其维护者。
+RainClash 的开发离不开以下项目及其维护者。
 
 **应用**
 
-- [FlClash](https://github.com/chen08209/FlClash)，由 [chen08209](https://github.com/chen08209) 维护，是 ReClash 的项目基础。
-- [FlClashX](https://github.com/pluralplay/FlClashX)，由 [pluralplay](https://github.com/pluralplay) 维护，是 ReClash 的起点。
-- [mihomo](https://github.com/MetaCubeX/mihomo)，由 [MetaCubeX](https://github.com/MetaCubeX) 维护，是本应用的代理核心。ReClash 随附 [rain-core](https://github.com/Hoxiee/rain-core)，它是 ReClash 的官方 mihomo 内核。
+- [FlClash](https://github.com/chen08209/FlClash)，由 [chen08209](https://github.com/chen08209) 维护，是 RainClash 的项目基础。
+- [FlClashX](https://github.com/pluralplay/FlClashX)，由 [pluralplay](https://github.com/pluralplay) 维护，是 RainClash 的起点。
+- [mihomo](https://github.com/MetaCubeX/mihomo)，由 [MetaCubeX](https://github.com/MetaCubeX) 维护，是本应用的代理核心。RainClash 随附 [rain-core](https://github.com/Hoxiee/rain-core)，它是 RainClash 的官方 mihomo 内核。
 - [Koala Clash](https://github.com/coolcoala/koala-clash)，由 [coolcoala](https://github.com/coolcoala) 维护，是让我认识 mihomo 的客户端。
 
 **内核**
@@ -215,14 +215,14 @@ ReClash 的开发离不开以下项目及其维护者。
 - [Prizrak-Core](https://github.com/legiz-ru/Prizrak-Core)，由 [legiz-ru](https://github.com/legiz-ru) 维护：finalmask、Firefox 指纹、XDRIVE、REALITY 和 Xray 分享链接转换来自这里。
 - [veles](https://github.com/Rerowros/veles)、[Citrus](https://github.com/getmikan/Citrus)、[SlothClash](https://github.com/Nemu-x/SlothClash) 和 [Xray-core](https://github.com/XTLS/Xray-core) 是部分补丁的来源；详见 [CREDITS.md](https://github.com/Hoxiee/rain-core/blob/main/CREDITS.md)。
 
-**Remnawave** 是最好的订阅面板，我们也推荐使用。ReClash 与它紧密集成：能读取它的订阅响应头、`x-hwid` 设备标识和订阅页面，并为它的响应规则提供了[现成规则](docs/zh-CN/providers/rollout.md#remnawave)。ReClash 不含 Remnawave 的代码，订阅正文仍是普通 mihomo，其他面板也同样可用。
+**Remnawave** 是最好的订阅面板，我们也推荐使用。RainClash 与它紧密集成：能读取它的订阅响应头、`x-hwid` 设备标识和订阅页面，并为它的响应规则提供了[现成规则](docs/zh-CN/providers/rollout.md#remnawave)。RainClash 不含 Remnawave 的代码，订阅正文仍是普通 mihomo，其他面板也同样可用。
 
-ReClash 把其他客户端的响应头当作别名读取，而不是移植它们的代码：Happ、INCY、v2RayTun 和 [Karing](https://github.com/KaringX/karing) 的响应头，以及 [3x-ui](https://github.com/MHSanaei/3x-ui) 和 [Marzban](https://github.com/Gozargah/Marzban) 的订阅页面。
+RainClash 把其他客户端的响应头当作别名读取，而不是移植它们的代码：Happ、INCY、v2RayTun 和 [Karing](https://github.com/KaringX/karing) 的响应头，以及 [3x-ui](https://github.com/MHSanaei/3x-ui) 和 [Marzban](https://github.com/Gozargah/Marzban) 的订阅页面。
 
-ReClash 由独立维护者维护。文中提及其他项目仅用于说明技术来源、兼容性和依赖关系，并不表示这些项目或其维护者认可 ReClash。
+RainClash 由独立维护者维护。文中提及其他项目仅用于说明技术来源、兼容性和依赖关系，并不表示这些项目或其维护者认可 RainClash。
 
 完整的依赖列表及其许可证可在应用和仓库中查看。
 
 ## 许可证
 
-ReClash 以 [GPL-3.0 协议](LICENSE)发布。
+RainClash 以 [GPL-3.0 协议](LICENSE)发布。

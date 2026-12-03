@@ -1,6 +1,6 @@
 ---
 name: release
-description: Use when bumping the ReClash version, preparing or tagging a prerelease or stable release, writing release notes or the in-app update summary, regenerating CHANGELOG.md, or fixing the notes of a published GitHub release.
+description: Use when bumping the RainClash version, preparing or tagging a prerelease or stable release, writing release notes or the in-app update summary, regenerating CHANGELOG.md, or fixing the notes of a published GitHub release.
 ---
 
 # Release

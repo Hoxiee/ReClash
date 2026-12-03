@@ -9,7 +9,7 @@ void main() {
   const version = '0.1.0-pre.1';
 
   setUp(() {
-    dist = Directory.systemTemp.createTempSync('reclash-assets-');
+    dist = Directory.systemTemp.createTempSync('rainclash-assets-');
     for (final name in releaseAssetNames(version)) {
       File('${dist.path}/$name').writeAsStringSync('package');
     }
@@ -20,8 +20,8 @@ void main() {
     final names = releaseAssetNames(version);
     expect(names, hasLength(16));
     expect(names.toSet(), hasLength(16));
-    expect(names, contains('ReClash-$version-linux-arm64.pkg.tar.xz'));
-    expect(names, contains('ReClash-$version-windows-arm64-setup.exe'));
+    expect(names, contains('RainClash-$version-linux-arm64.pkg.tar.xz'));
+    expect(names, contains('RainClash-$version-windows-arm64-setup.exe'));
     expect(() => checkReleaseAssets(dist, version), returnsNormally);
   });
 

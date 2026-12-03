@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/common/protocol.dart';
-import 'package:reclash/common/url_scheme.dart';
+import 'package:rainclash/common/protocol.dart';
+import 'package:rainclash/common/url_scheme.dart';
 
 Matcher _issue(UrlSchemeIssue issue) =>
     isA<UrlSchemeException>().having((error) => error.issue, 'issue', issue);
@@ -10,15 +10,15 @@ Matcher _issue(UrlSchemeIssue issue) =>
 void main() {
   group('parseUrlSchemeLink', () {
     test('parses every application command without parameters', () {
-      for (final command in ReClashCommand.values.where(
+      for (final command in RainClashCommand.values.where(
         (c) =>
             !c.isProfile &&
-            c != ReClashCommand.routing &&
-            c != ReClashCommand.fix,
+            c != RainClashCommand.routing &&
+            c != RainClashCommand.fix,
       )) {
         for (final suffix in ['', '/']) {
           final result = parseUrlSchemeLink(
-            'reclash://${command.host}$suffix',
+            'rainclash://${command.host}$suffix',
           )!;
           expect(result.command, command);
           expect(result.payload, isNull);
@@ -32,7 +32,7 @@ void main() {
         final result = parseUrlSchemeLink(
           '$scheme://install-config?url=https%3A%2F%2Fexample.com%2Fsub&name=Home',
         )!;
-        expect(result.command, ReClashCommand.installConfig);
+        expect(result.command, RainClashCommand.installConfig);
         expect(result.payload, 'https://example.com/sub');
         expect(result.name, 'Home');
       }
@@ -59,9 +59,9 @@ void main() {
           'https://user:secret@example.com/a%2Fb?token=a%2Bb&next=%23#part';
       final encoded = Uri.encodeComponent(url);
       for (final input in [
-        'reclash://add?url=$encoded',
-        'reclash://add/$encoded',
-        'reclash://add/$url',
+        'rainclash://add?url=$encoded',
+        'rainclash://add/$encoded',
+        'rainclash://add/$url',
       ]) {
         expect(parseUrlSchemeLink(input)!.payload, url);
       }
@@ -70,7 +70,7 @@ void main() {
     test('profile names support Unicode and reserved URL characters', () {
       const name = 'Дом 🦊 & 工作 # % +';
       final link = Uri(
-        scheme: 'reclash',
+        scheme: 'rainclash',
         host: 'add',
         queryParameters: {'url': 'https://example.com/sub', 'name': name},
       ).toString();
@@ -79,10 +79,13 @@ void main() {
 
     test('rejects unknown commands and authority modifiers', () {
       expect(
-        () => parseUrlSchemeLink('reclash://launch'),
+        () => parseUrlSchemeLink('rainclash://launch'),
         throwsA(_issue(UrlSchemeIssue.unknownCommand)),
       );
-      for (final link in ['reclash://user@connect', 'reclash://connect:443']) {
+      for (final link in [
+        'rainclash://user@connect',
+        'rainclash://connect:443',
+      ]) {
         expect(
           () => parseUrlSchemeLink(link),
           throwsA(_issue(UrlSchemeIssue.invalidLink)),
@@ -92,15 +95,15 @@ void main() {
 
     test('rejects arguments on action commands and ambiguous profile inputs', () {
       for (final link in [
-        'reclash://connect?confirm=false',
-        'reclash://close#trusted',
-        'reclash://open/extra',
-        'reclash://add?url=https%3A%2F%2Fexample.com&url=https%3A%2F%2Fother.com',
-        'reclash://add?url=https%3A%2F%2Fexample.com&name=a&name=b',
-        'reclash://add?url=https%3A%2F%2Fexample.com&trusted=true',
-        'reclash://add/https%3A%2F%2Fexample.com?url=https%3A%2F%2Fother.com',
-        'reclash://install-config/https%3A%2F%2Fexample.com',
-        'reclash://import?data=YQ%3D%3D#part',
+        'rainclash://connect?confirm=false',
+        'rainclash://close#trusted',
+        'rainclash://open/extra',
+        'rainclash://add?url=https%3A%2F%2Fexample.com&url=https%3A%2F%2Fother.com',
+        'rainclash://add?url=https%3A%2F%2Fexample.com&name=a&name=b',
+        'rainclash://add?url=https%3A%2F%2Fexample.com&trusted=true',
+        'rainclash://add/https%3A%2F%2Fexample.com?url=https%3A%2F%2Fother.com',
+        'rainclash://install-config/https%3A%2F%2Fexample.com',
+        'rainclash://import?data=YQ%3D%3D#part',
       ]) {
         expect(
           () => parseUrlSchemeLink(link),
@@ -112,10 +115,10 @@ void main() {
 
     test('reports missing payloads', () {
       for (final link in [
-        'reclash://add',
-        'reclash://add?url=',
-        'reclash://import?data=%20',
-        'reclash://install-config/',
+        'rainclash://add',
+        'rainclash://add?url=',
+        'rainclash://import?data=%20',
+        'rainclash://install-config/',
       ]) {
         expect(
           () => parseUrlSchemeLink(link),
@@ -126,11 +129,11 @@ void main() {
 
     test('rejects malformed percent encoding and invalid UTF-8 parameters', () {
       for (final input in [
-        'reclash://add?url=%',
-        'reclash://add?url=%ZZ',
-        'reclash://add?url=%FF',
-        'reclash://import/%FF',
-        'reclash://add?url=https%3A%2F%2Fexample.com&name=%C0%AF',
+        'rainclash://add?url=%',
+        'rainclash://add?url=%ZZ',
+        'rainclash://add?url=%FF',
+        'rainclash://import/%FF',
+        'rainclash://add?url=https%3A%2F%2Fexample.com&name=%C0%AF',
       ]) {
         expect(
           () => parseUrlSchemeLink(input),
@@ -169,7 +172,7 @@ void main() {
         expect(isSubscriptionUrl(url), isFalse);
         expect(
           () => parseUrlSchemeLink(
-            'reclash://add?url=${Uri.encodeComponent(url)}',
+            'rainclash://add?url=${Uri.encodeComponent(url)}',
           ),
           throwsA(_issue(UrlSchemeIssue.invalidUrl)),
         );
@@ -178,25 +181,25 @@ void main() {
 
     test('enforces the original input bound before trimming', () {
       expect(
-        () => parseUrlSchemeLink(' ' * urlSchemeMaxLength + 'reclash://open'),
+        () => parseUrlSchemeLink(' ' * urlSchemeMaxLength + 'rainclash://open'),
         throwsA(_issue(UrlSchemeIssue.tooLarge)),
       );
       expect(
-        isProfileLinkInput('reclash://import/${'a' * urlSchemeMaxLength}'),
+        isProfileLinkInput('rainclash://import/${'a' * urlSchemeMaxLength}'),
         isFalse,
       );
     });
   });
 
   group('routing links', () {
-    test('carry a payload or an https url only under reclash', () {
-      final inline = parseUrlSchemeLink('reclash://routing?p=abc_-')!;
-      expect(inline.command, ReClashCommand.routing);
+    test('carry a payload or an https url only under rainclash', () {
+      final inline = parseUrlSchemeLink('rainclash://routing?p=abc_-')!;
+      expect(inline.command, RainClashCommand.routing);
       expect(inline.payload, 'abc_-');
       expect(inline.command.isProfile, isFalse);
       expect(inline.command.changesConnection, isFalse);
       final remote = parseUrlSchemeLink(
-        'reclash://routing?url=${Uri.encodeComponent('https://example.com/r.yaml')}',
+        'rainclash://routing?url=${Uri.encodeComponent('https://example.com/r.yaml')}',
       )!;
       expect(remote.payload, 'https://example.com/r.yaml');
       expect(
@@ -207,18 +210,18 @@ void main() {
 
     test('reject malformed shapes', () {
       final cases = {
-        'reclash://routing': UrlSchemeIssue.invalidLink,
-        'reclash://routing?p=a&url=https%3A%2F%2Fa.com':
+        'rainclash://routing': UrlSchemeIssue.invalidLink,
+        'rainclash://routing?p=a&url=https%3A%2F%2Fa.com':
             UrlSchemeIssue.invalidLink,
-        'reclash://routing?p=a&p=b': UrlSchemeIssue.invalidLink,
-        'reclash://routing?x=a': UrlSchemeIssue.invalidLink,
-        'reclash://routing/extra?p=a': UrlSchemeIssue.invalidLink,
-        'reclash://routing?p=a#f': UrlSchemeIssue.invalidLink,
-        'reclash://routing?p=': UrlSchemeIssue.missingPayload,
-        'reclash://routing?url=http%3A%2F%2Fa.com%2Fr':
+        'rainclash://routing?p=a&p=b': UrlSchemeIssue.invalidLink,
+        'rainclash://routing?x=a': UrlSchemeIssue.invalidLink,
+        'rainclash://routing/extra?p=a': UrlSchemeIssue.invalidLink,
+        'rainclash://routing?p=a#f': UrlSchemeIssue.invalidLink,
+        'rainclash://routing?p=': UrlSchemeIssue.missingPayload,
+        'rainclash://routing?url=http%3A%2F%2Fa.com%2Fr':
             UrlSchemeIssue.invalidUrl,
-        'reclash://routing?url=ftp%3A%2F%2Fa.com': UrlSchemeIssue.invalidUrl,
-        'reclash://routing?p=${'a' * urlSchemeMaxRoutingPayloadLength}a':
+        'rainclash://routing?url=ftp%3A%2F%2Fa.com': UrlSchemeIssue.invalidUrl,
+        'rainclash://routing?p=${'a' * urlSchemeMaxRoutingPayloadLength}a':
             UrlSchemeIssue.tooLarge,
       };
       for (final MapEntry(:key, :value) in cases.entries) {
@@ -232,12 +235,12 @@ void main() {
 
     test('are built and parsed back', () async {
       final inline = await buildUrlSchemeLink(
-        ReClashCommand.routing,
+        RainClashCommand.routing,
         payload: 'abc',
       );
-      expect(inline, 'reclash://routing?p=abc');
+      expect(inline, 'rainclash://routing?p=abc');
       final remote = await buildUrlSchemeLink(
-        ReClashCommand.routing,
+        RainClashCommand.routing,
         payload: 'https://example.com/r.yaml',
       );
       expect(
@@ -249,32 +252,32 @@ void main() {
 
   group('doctor links', () {
     test('open the doctor with or without a finding to show', () {
-      final plain = parseUrlSchemeLink('reclash://doctor')!;
-      expect(plain.command, ReClashCommand.doctor);
+      final plain = parseUrlSchemeLink('rainclash://doctor')!;
+      expect(plain.command, RainClashCommand.doctor);
       expect(plain.payload, isNull);
 
       final check = parseUrlSchemeLink(
-        'reclash://doctor?check=tunnel.otherVpn',
+        'rainclash://doctor?check=tunnel.otherVpn',
       )!;
-      expect(check.command, ReClashCommand.doctor);
+      expect(check.command, RainClashCommand.doctor);
       expect(check.payload, 'tunnel.otherVpn');
     });
 
     test('accept a finding id up to the length limit', () {
       final longest = 'a' * 64;
       expect(
-        parseUrlSchemeLink('reclash://doctor?check=$longest')!.payload,
+        parseUrlSchemeLink('rainclash://doctor?check=$longest')!.payload,
         longest,
       );
     });
 
     test('reject a check that is not a finding id', () {
       for (final link in [
-        'reclash://doctor?check=1bad',
-        'reclash://doctor?check=../x',
-        'reclash://doctor?check=${'a' * 65}',
-        'reclash://doctor?check=',
-        'reclash://doctor?check=tunnel.otherVpn&check=device.clockSkew',
+        'rainclash://doctor?check=1bad',
+        'rainclash://doctor?check=../x',
+        'rainclash://doctor?check=${'a' * 65}',
+        'rainclash://doctor?check=',
+        'rainclash://doctor?check=tunnel.otherVpn&check=device.clockSkew',
       ]) {
         expect(
           () => parseUrlSchemeLink(link),
@@ -286,10 +289,10 @@ void main() {
 
     test('reject unknown parameters, path segments and fragments', () {
       for (final link in [
-        'reclash://doctor?check=tunnel.otherVpn&fix=true',
-        'reclash://doctor?fix=true',
-        'reclash://doctor/tunnel',
-        'reclash://doctor#tunnel',
+        'rainclash://doctor?check=tunnel.otherVpn&fix=true',
+        'rainclash://doctor?fix=true',
+        'rainclash://doctor/tunnel',
+        'rainclash://doctor#tunnel',
       ]) {
         expect(
           () => parseUrlSchemeLink(link),
@@ -299,7 +302,7 @@ void main() {
       }
     });
 
-    test('belong to the ReClash scheme alone', () {
+    test('belong to the RainClash scheme alone', () {
       expect(
         () => parseUrlSchemeLink('clash://doctor'),
         throwsA(_issue(UrlSchemeIssue.unknownCommand)),
@@ -309,14 +312,14 @@ void main() {
 
   group('fix links', () {
     test('carry the whole link to the confirmation sheet', () {
-      const link = 'reclash://fix?p=e30&s=AA';
+      const link = 'rainclash://fix?p=e30&s=AA';
       final parsed = parseUrlSchemeLink(link)!;
-      expect(parsed.command, ReClashCommand.fix);
+      expect(parsed.command, RainClashCommand.fix);
       expect(parsed.payload, link);
     });
 
     test('need both the payload and the signature', () {
-      for (final link in ['reclash://fix', 'reclash://fix?p=e30']) {
+      for (final link in ['rainclash://fix', 'rainclash://fix?p=e30']) {
         expect(
           () => parseUrlSchemeLink(link),
           throwsA(_issue(UrlSchemeIssue.missingPayload)),
@@ -331,7 +334,7 @@ void main() {
 
     test('are never built locally', () {
       expect(
-        buildUrlSchemeLink(ReClashCommand.fix, payload: 'x'),
+        buildUrlSchemeLink(RainClashCommand.fix, payload: 'x'),
         throwsA(_issue(UrlSchemeIssue.invalidLink)),
       );
     });
@@ -342,13 +345,13 @@ void main() {
       const url = 'https://example.com/a%2Fb?token=a+b&part=%23#anchor';
       const config = 'proxies: []\nproxy-groups: []\nrules: [MATCH,DIRECT]\n';
       const name = 'Home 🦊 & 工作 # % +';
-      for (final command in ReClashCommand.values.where(
-        (c) => c != ReClashCommand.routing && c != ReClashCommand.fix,
+      for (final command in RainClashCommand.values.where(
+        (c) => c != RainClashCommand.routing && c != RainClashCommand.fix,
       )) {
         final link = await buildUrlSchemeLink(
           command,
           payload: command.isProfile
-              ? command == ReClashCommand.importProfile
+              ? command == RainClashCommand.importProfile
                     ? config
                     : url
               : '',
@@ -357,7 +360,7 @@ void main() {
         final parsed = (await readUrlSchemeLink(link))!;
         expect(parsed.command, command);
         expect(parsed.name, command.isProfile ? name : isNull);
-        if (command == ReClashCommand.importProfile) {
+        if (command == RainClashCommand.importProfile) {
           expect(
             utf8.decode(await decodeUrlSchemeConfig(parsed.payload!)),
             config,
@@ -369,10 +372,10 @@ void main() {
     });
 
     test('omits optional names and all arguments on action commands', () async {
-      final action = await buildUrlSchemeLink(ReClashCommand.toggle);
-      expect(action, 'reclash://toggle');
+      final action = await buildUrlSchemeLink(RainClashCommand.toggle);
+      expect(action, 'rainclash://toggle');
       final link = await buildUrlSchemeLink(
-        ReClashCommand.add,
+        RainClashCommand.add,
         payload: 'https://example.com/sub',
         name: '  ',
       );
@@ -382,22 +385,24 @@ void main() {
     test(
       'validates required payload and refuses irrelevant arguments',
       () async {
-        for (final command in ReClashCommand.values.where((c) => c.isProfile)) {
+        for (final command in RainClashCommand.values.where(
+          (c) => c.isProfile,
+        )) {
           await expectLater(
             buildUrlSchemeLink(command),
             throwsA(_issue(UrlSchemeIssue.missingPayload)),
           );
         }
         await expectLater(
-          buildUrlSchemeLink(ReClashCommand.connect, name: 'Home'),
+          buildUrlSchemeLink(RainClashCommand.connect, name: 'Home'),
           throwsA(_issue(UrlSchemeIssue.invalidLink)),
         );
         await expectLater(
-          buildUrlSchemeLink(ReClashCommand.close, payload: 'true'),
+          buildUrlSchemeLink(RainClashCommand.close, payload: 'true'),
           throwsA(_issue(UrlSchemeIssue.invalidLink)),
         );
         await expectLater(
-          buildUrlSchemeLink(ReClashCommand.add, payload: 'not a URL'),
+          buildUrlSchemeLink(RainClashCommand.add, payload: 'not a URL'),
           throwsA(_issue(UrlSchemeIssue.invalidUrl)),
         );
       },
@@ -408,13 +413,13 @@ void main() {
       () async {
         await expectLater(
           buildUrlSchemeLink(
-            ReClashCommand.importProfile,
+            RainClashCommand.importProfile,
             payload: 'я' * (urlSchemeMaxContentBytes ~/ 2 + 1),
           ),
           throwsA(_issue(UrlSchemeIssue.tooLarge)),
         );
         final link = await buildUrlSchemeLink(
-          ReClashCommand.importProfile,
+          RainClashCommand.importProfile,
           payload: 'a' * urlSchemeMaxContentBytes,
         );
         expect(link.length, lessThanOrEqualTo(urlSchemeMaxLength));
@@ -476,7 +481,7 @@ void main() {
       '%',
       '%2',
       'text%ZZ',
-      'reclash%3A%2F%2Fadd%2Fhttps%3A%2F%2Fexample.com%2Fsub%',
+      'rainclash%3A%2F%2Fadd%2Fhttps%3A%2F%2Fexample.com%2Fsub%',
       '%FF',
     ]) {
       test('rejects malformed percent encoding $input', () {
@@ -487,7 +492,7 @@ void main() {
     test('still accepts a percent-encoded profile link', () {
       expect(
         isProfileLinkInput(
-          Uri.encodeComponent('reclash://add/https://example.com/sub'),
+          Uri.encodeComponent('rainclash://add/https://example.com/sub'),
         ),
         isTrue,
       );

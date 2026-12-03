@@ -1,10 +1,10 @@
 # Provider manifest
 
-The provider manifest is one static YAML file that a provider hosts once for all users and points to with the `reclash-config` response header. It carries everything ReClash shows or applies beyond the standard headers: provider panel, reminders, settings, policy, Android apps, transport, support, appearance, cards and routing. The subscription body stays plain mihomo.
+The provider manifest is one static YAML file that a provider hosts once for all users and points to with the `rainclash-config` response header. It carries everything RainClash shows or applies beyond the standard headers: provider panel, reminders, settings, policy, Android apps, transport, support, appearance, cards and routing. The subscription body stays plain mihomo.
 
 ## Quick start
 
-**1. Write `reclash.yaml`.**
+**1. Write `rainclash.yaml`.**
 
 ```yaml
 version: 1
@@ -20,10 +20,10 @@ reminders:
 **2. Host it and point to it.** Put the file on any static HTTPS host and add one response header to the subscription:
 
 ```http
-reclash-config: https://example.net/reclash.yaml
+rainclash-config: https://example.net/rainclash.yaml
 ```
 
-**3. Check it.** Update the profile in ReClash and open Profiles → profile menu → Subscription inspector ([Subscription inspector](rollout.md#subscription-inspector)). The manifest is applied when the inspector shows no warnings.
+**3. Check it.** Update the profile in RainClash and open Profiles → profile menu → Subscription inspector ([Subscription inspector](rollout.md#subscription-inspector)). The manifest is applied when the inspector shows no warnings.
 
 Every section is optional. Add sections as you need them; the full example below uses all of them.
 
@@ -63,7 +63,7 @@ transport:
   new-domain: new.example.net
 support:
   keys: ["ed25519:O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik"]
-  upload-url: https://support.example.net/reclash/reports
+  upload-url: https://support.example.net/rainclash/reports
 view:
   app:
     color: "#336699"
@@ -125,7 +125,7 @@ cards:
         url: https://t.me/example
       - icon: share
         label: Invite
-        share: "Try ReClash: https://example.net/invite"
+        share: "Try RainClash: https://example.net/invite"
 power-labels:
   "off": Tap to connect
   connecting: Connecting
@@ -163,26 +163,26 @@ chains:
 The schema is published with the documentation. Put this comment on the first line and editors with the YAML language server validate and complete the file:
 
 ```yaml
-# yaml-language-server: $schema=https://reclash.pages.dev/schemas/provider-config.schema.json
+# yaml-language-server: $schema=https://rainclash.pages.dev/schemas/provider-config.schema.json
 version: 1
 ```
 
 In CI:
 
 ```sh
-uvx check-jsonschema --schemafile https://reclash.pages.dev/schemas/provider-config.schema.json reclash.yaml
+uvx check-jsonschema --schemafile https://rainclash.pages.dev/schemas/provider-config.schema.json rainclash.yaml
 ```
 
 The schema is stricter than the app: the app ignores an unknown key with a warning, the schema rejects it. The source is [`provider-config.schema.json`](../../../provider-config.schema.json).
 
 ## Delivery
 
-- `reclash-config: <https url>` counts only in an `https` response. A redirect must end on an `https` URL.
+- `rainclash-config: <https url>` counts only in an `https` response. A redirect must end on an `https` URL.
 - The file is at most 512 KiB. A profile or scenario inside it is at most 64 KiB. `ETag` and `304 Not Modified` are honored.
 - It is fetched with the subscription update, within 8 seconds (less when the update has less time left).
 - A manifest on the subscription's origin gets the subscription request headers. Another origin gets only `User-Agent`, `Accept` and `Accept-Language`; the device ID never leaves the subscription origin.
 - The stored copy is replaced as a whole, after full validation. A failed or invalid fetch keeps the last valid copy and never fails the update.
-- Omitting `reclash-config` deletes the stored copy. A section missing from a new valid copy is withdrawn ([Ownership](#ownership)).
+- Omitting `rainclash-config` deletes the stored copy. A section missing from a new valid copy is withdrawn ([Ownership](#ownership)).
 - The copy is stored beside the profile, and the Core reads `routing` from it. Backups do not include it: after a restore the sections are absent until the next update.
 - Fetch and validation warnings appear in the [Subscription inspector](rollout.md#subscription-inspector).
 
@@ -260,7 +260,7 @@ provider:
 
 ### Reminders
 
-`reminders` sets when ReClash notifies about expiry and traffic.
+`reminders` sets when RainClash notifies about expiry and traffic.
 
 | Key | Value | Effect |
 | --- | --- | --- |
@@ -300,7 +300,7 @@ settings:
 
 ### Updates
 
-The optional `updates.prefer-mirror` boolean puts the provider's [`reclash-update` mirror](headers.md#update-mirror) ahead of the official release sources.
+The optional `updates.prefer-mirror` boolean puts the provider's [`rainclash-update` mirror](headers.md#update-mirror) ahead of the official release sources.
 
 ```yaml
 version: 1
@@ -308,7 +308,7 @@ updates:
   prefer-mirror: true
 ```
 
-The subscription response still supplies the mirror URL. With `false` or the field omitted, ReClash tries the official sources first and uses the provider mirror only if those sources fail.
+The subscription response still supplies the mirror URL. With `false` or the field omitted, RainClash tries the official sources first and uses the provider mirror only if those sources fail.
 
 ### Policy
 
@@ -386,7 +386,7 @@ Both are replaced on every update. They need consent: the app names the upload d
 ```yaml
 support:
   keys: ["ed25519:O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik"]
-  upload-url: https://support.example.net/reclash/reports
+  upload-url: https://support.example.net/rainclash/reports
 ```
 
 ### View
@@ -678,7 +678,7 @@ power-labels:
 | --- | --- |
 | `profiles` | Map of profile name to profile. |
 | `scenarios` | Map of scenario name to scenario. |
-| `scenario` | Provider’s default scenario identifier. ReClash starts a scenario after the user chooses it. |
+| `scenario` | Provider’s default scenario identifier. RainClash starts a scenario after the user chooses it. |
 | `bindings` | Map of proxy-group name to binding, below. |
 
 A profile is addressed as `provider/<name>`. `extends` may name `builtin/<name>` or another provider profile.
@@ -723,14 +723,14 @@ A binding addresses its group by name. A binding to a group the config lacks is 
 #### Validation
 
 ```sh
-dart run tool/rcx.dart lint reclash.yaml
+dart run tool/rcx.dart lint rainclash.yaml
 ```
 
 The linter accepts a profile, a scenario, a document with `profiles` or `scenarios`, or a manifest with `routing`. In the app, the Core reports an invalid or missing provider profile in the group or scenario status.
 
 ### Scripted groups
 
-`routing.strategies` maps existing proxy-group names to selection strategies. Keep a normal group with the same name in the subscription body. ReClash automatically applies a valid provider strategy. The user can choose their own strategy or return to the normal group behaviour. Unsupported clients can still use the group declared in the subscription. Each strategy is at most 64 KiB, and a manifest may contain up to 128 strategies.
+`routing.strategies` maps existing proxy-group names to selection strategies. Keep a normal group with the same name in the subscription body. RainClash automatically applies a valid provider strategy. The user can choose their own strategy or return to the normal group behaviour. Unsupported clients can still use the group declared in the subscription. Each strategy is at most 64 KiB, and a manifest may contain up to 128 strategies.
 
 ```yaml
 version: 1

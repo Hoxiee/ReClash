@@ -1,8 +1,8 @@
-import 'package:reclash/common/common.dart';
-import 'package:reclash/subscriptions/metadata/metadata.dart';
-import 'package:reclash/subscriptions/protocol/registry.dart';
-import 'package:reclash/ui/code_label.dart';
-import 'package:reclash/ui/ui.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/subscriptions/metadata/metadata.dart';
+import 'package:rainclash/subscriptions/protocol/registry.dart';
+import 'package:rainclash/ui/code_label.dart';
+import 'package:rainclash/ui/ui.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What a dev subscription's last response and manifest set, in protocol

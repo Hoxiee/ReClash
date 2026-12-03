@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:reclash/common/l10n_labels.dart';
-import 'package:reclash/l10n/l10n.dart';
+import 'package:rainclash/common/l10n_labels.dart';
+import 'package:rainclash/l10n/l10n.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _arbDir = 'arb';

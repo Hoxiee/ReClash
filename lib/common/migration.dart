@@ -1,8 +1,8 @@
-import 'package:reclash/common/constant.dart';
-import 'package:reclash/database/database.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/ui/color.dart';
+import 'package:rainclash/common/constant.dart';
+import 'package:rainclash/database/database.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/ui/color.dart';
 
 import 'preferences.dart';
 import 'task.dart';

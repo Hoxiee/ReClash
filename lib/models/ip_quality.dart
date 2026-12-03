@@ -1,4 +1,4 @@
-import 'package:reclash/enum/enum.dart';
+import 'package:rainclash/enum/enum.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'generated/ip_quality.freezed.dart';

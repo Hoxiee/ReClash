@@ -1,14 +1,14 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/core/desktop/launcher.dart';
-import 'package:reclash/core/desktop/model.dart';
-import 'package:reclash/core/desktop/windows_launcher.dart';
+import 'package:rainclash/core/desktop/launcher.dart';
+import 'package:rainclash/core/desktop/model.dart';
+import 'package:rainclash/core/desktop/windows_launcher.dart';
 
 import 'windows_fakes.dart';
 
 const _session = '0123456789abcdef0123456789abcdef';
-const _address = r'\\.\pipe\ReClashCore_test';
+const _address = r'\\.\pipe\RainClashCore_test';
 
 void main() {
   late FakeWindowsCorePort port;
@@ -80,7 +80,7 @@ void main() {
       final attempt = begin();
       await port.launched.future;
       expect(port.calls, ['prepare', 'launch']);
-      expect(port.home, r'C:\Users\original\ReClash');
+      expect(port.home, r'C:\Users\original\RainClash');
       expect(port.hash, 'a' * 64);
       port.emit('spawned');
       await attempt.spawned;

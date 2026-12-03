@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/common/setup_check.dart';
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/common/setup_check.dart';
+import 'package:rainclash/models/models.dart';
 
 void main() {
   group('resumableSetupStep', () {

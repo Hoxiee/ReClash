@@ -1,10 +1,10 @@
 import 'dart:async';
 
-import 'package:reclash/common/constant.dart';
-import 'package:reclash/plugins/battery.dart';
-import 'package:reclash/providers/app.dart';
-import 'package:reclash/providers/config.dart';
-import 'package:reclash/providers/on_demand.dart';
+import 'package:rainclash/common/constant.dart';
+import 'package:rainclash/plugins/battery.dart';
+import 'package:rainclash/providers/app.dart';
+import 'package:rainclash/providers/config.dart';
+import 'package:rainclash/providers/on_demand.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:riverpod/riverpod.dart';

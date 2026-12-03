@@ -1,4 +1,4 @@
-import 'package:reclash/common/indexing.dart';
+import 'package:rainclash/common/indexing.dart';
 import 'package:test/test.dart';
 
 void main() {

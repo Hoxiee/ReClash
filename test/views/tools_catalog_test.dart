@@ -1,14 +1,14 @@
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/common/tools_search.dart';
-import 'package:reclash/views/tools/navigation.dart';
-import 'package:reclash/views/url_scheme.dart';
-import 'package:reclash/models/tools.dart';
-import 'package:reclash/views/application_setting.dart';
-import 'package:reclash/views/config/general.dart';
-import 'package:reclash/views/config/web_dashboard.dart';
-import 'package:reclash/views/theme.dart' show slotMachineSettingId;
-import 'package:reclash/views/tools/catalog.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/common/tools_search.dart';
+import 'package:rainclash/views/tools/navigation.dart';
+import 'package:rainclash/views/url_scheme.dart';
+import 'package:rainclash/models/tools.dart';
+import 'package:rainclash/views/application_setting.dart';
+import 'package:rainclash/views/config/general.dart';
+import 'package:rainclash/views/config/web_dashboard.dart';
+import 'package:rainclash/views/theme.dart' show slotMachineSettingId;
+import 'package:rainclash/views/tools/catalog.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 

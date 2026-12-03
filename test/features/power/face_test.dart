@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/features/doctor/account/standing.dart';
-import 'package:reclash/features/doctor/cause.dart';
-import 'package:reclash/features/doctor/finding.dart';
-import 'package:reclash/features/doctor/supervisor/health.dart';
-import 'package:reclash/features/power/face.dart';
+import 'package:rainclash/features/doctor/account/standing.dart';
+import 'package:rainclash/features/doctor/cause.dart';
+import 'package:rainclash/features/doctor/finding.dart';
+import 'package:rainclash/features/doctor/supervisor/health.dart';
+import 'package:rainclash/features/power/face.dart';
 
 const _subscriptionEnded = Finding(
   id: 'profile.subscription',

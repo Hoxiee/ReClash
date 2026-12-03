@@ -73,7 +73,7 @@ pub(super) fn summary(plan: &[Rule], tun: &str) -> Vec<String> {
     plan.iter()
         .map(|rule| match rule {
             Rule::Loopback => "permit loopback".to_string(),
-            Rule::Tun(_) => format!("permit every connection on ReClash ({tun})"),
+            Rule::Tun(_) => format!("permit every connection on RainClash ({tun})"),
             Rule::App(path) => format!("permit {}", path.display()),
             Rule::Dhcp => format!(
                 "permit DHCP (UDP {})",
@@ -114,7 +114,7 @@ mod system {
     const KILL_SWITCH: WfpObjects = WfpObjects {
         provider: GUID::from_u128(0x5c1d7e1a_0b5e_4e1a_9c1d_000000000011),
         sublayer: GUID::from_u128(0x5c1d7e1a_0b5e_4e1a_9c1d_000000000012),
-        name: "ReClash kill switch",
+        name: "RainClash kill switch",
         weight: u16::MAX - 1,
     };
 
@@ -363,8 +363,8 @@ mod tests {
 
     #[test]
     fn the_plan_adds_the_tun_and_apps_before_dhcp_and_lan_before_the_block() {
-        let service = PathBuf::from("C:/x/ReClashService.exe");
-        let core = PathBuf::from("C:/x/ReClash.exe");
+        let service = PathBuf::from("C:/x/RainClashService.exe");
+        let core = PathBuf::from("C:/x/RainClash.exe");
         assert_eq!(
             plan(true, Some(7), &[service.clone(), core.clone()]),
             vec![
@@ -388,7 +388,7 @@ mod tests {
 
     #[test]
     fn only_the_last_rule_blocks_and_it_is_always_last() {
-        let rules = plan(true, Some(7), &[PathBuf::from("C:/x/ReClash.exe")]);
+        let rules = plan(true, Some(7), &[PathBuf::from("C:/x/RainClash.exe")]);
         assert_eq!(rules.last(), Some(&Rule::BlockAll));
         let blocking: Vec<&Rule> = rules.iter().filter(|rule| !rule.permits()).collect();
         assert_eq!(blocking, vec![&Rule::BlockAll]);
@@ -402,13 +402,13 @@ mod tests {
 
     #[test]
     fn the_summary_lists_every_permit_and_the_final_block() {
-        let rules = plan(true, Some(7), &[PathBuf::from("C:/x/ReClashService.exe")]);
+        let rules = plan(true, Some(7), &[PathBuf::from("C:/x/RainClashService.exe")]);
         assert_eq!(
             summary(&rules, "Meta"),
             vec![
                 "permit loopback".to_string(),
-                "permit every connection on ReClash (Meta)".to_string(),
-                "permit C:/x/ReClashService.exe".to_string(),
+                "permit every connection on RainClash (Meta)".to_string(),
+                "permit C:/x/RainClashService.exe".to_string(),
                 "permit DHCP (UDP 67, 547)".to_string(),
                 "permit 169.254.0.0/16, 224.0.0.0/4, 255.255.255.255/32, fe80::/10, ff00::/8"
                     .to_string(),

@@ -2,9 +2,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:prism_ui/measure.dart';
 import 'package:prism_ui/theme_data.dart' as prism;
-import 'package:reclash/ui/app_theme.dart';
-import 'package:reclash/ui/prism_theme.dart';
-import 'package:reclash/ui/surface.dart';
+import 'package:rainclash/ui/app_theme.dart';
+import 'package:rainclash/ui/prism_theme.dart';
+import 'package:rainclash/ui/surface.dart';
 
 void main() {
   testWidgets('a lifted sheet mirrors the elevated theme', (tester) async {

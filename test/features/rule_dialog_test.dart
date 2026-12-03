@@ -1,9 +1,9 @@
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/features/form/form.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/app.dart';
-import 'package:reclash/ui/ui.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/features/form/form.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/app.dart';
+import 'package:rainclash/ui/ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';

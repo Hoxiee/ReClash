@@ -1,13 +1,13 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/subscriptions/metadata/hints.dart';
-import 'package:reclash/subscriptions/metadata/metadata.dart';
-import 'package:reclash/subscriptions/metadata/provider_config.dart';
-import 'package:reclash/subscriptions/protocol/codec.dart';
-import 'package:reclash/subscriptions/provider_settings.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/subscriptions/metadata/hints.dart';
+import 'package:rainclash/subscriptions/metadata/metadata.dart';
+import 'package:rainclash/subscriptions/metadata/provider_config.dart';
+import 'package:rainclash/subscriptions/protocol/codec.dart';
+import 'package:rainclash/subscriptions/provider_settings.dart';
 
 import '../helpers/provider_presentation.dart';
 
@@ -76,29 +76,29 @@ void main() {
       expect(result.warnings, isNotEmpty);
     });
 
-    test('other reclash headers are unsupported and decode nothing', () {
+    test('other rainclash headers are unsupported and decode nothing', () {
       final result = readSubscriptionMetadata({
-        'reclash-notice': ['Maintenance'],
-        'reclash-settings': ['autorun'],
+        'rainclash-notice': ['Maintenance'],
+        'rainclash-settings': ['autorun'],
         'flclashx-hideurl': ['true'],
       });
       expect(result.metadata.fields, isEmpty);
       expect(
         result.warnings,
         containsAll([
-          'Unsupported provider field: reclash-notice',
-          'Unsupported provider field: reclash-settings',
+          'Unsupported provider field: rainclash-notice',
+          'Unsupported provider field: rainclash-settings',
         ]),
       );
     });
 
     test('the manifest config header needs an HTTPS response', () {
       const headers = {
-        'reclash-config': ['https://cdn.example.test/reclash.yaml'],
+        'rainclash-config': ['https://cdn.example.test/rainclash.yaml'],
       };
       expect(
         readSubscriptionMetadata(headers).warnings,
-        contains('Provider field needs an HTTPS response: reclash-config'),
+        contains('Provider field needs an HTTPS response: rainclash-config'),
       );
       expect(readSubscriptionMetadata(headers, secure: true).warnings, isEmpty);
     });

@@ -26,17 +26,17 @@ func TestLinuxStartupRejectsRootAndSetuid(t *testing.T) {
 }
 
 func TestLinuxStartupAcceptsOnlyCurrentCoreSocketNamespace(t *testing.T) {
-	for _, address := range []string{"/tmp/ReClashSocket_0.sock", "/tmp/ReClashSocket_4821.sock"} {
+	for _, address := range []string{"/tmp/RainClashSocket_0.sock", "/tmp/RainClashSocket_4821.sock"} {
 		if !validLinuxCoreAddress(address) {
 			t.Fatalf("rejected current namespace %s", address)
 		}
 	}
-	for _, address := range []string{"", "127.0.0.1:9090", "9090", "/tmp/ReClashSocket_.sock", "/tmp/ReClashSocket_4821", "/tmp/ReClashSocket_../evil.sock", "/tmp/Other_4821.sock", "/tmp/ReClashSocket_4294967296.sock", "/tmp/ReClashSocket_+1.sock", "/tmp/ReClashSocket_abc.sock"} {
+	for _, address := range []string{"", "127.0.0.1:9090", "9090", "/tmp/RainClashSocket_.sock", "/tmp/RainClashSocket_4821", "/tmp/RainClashSocket_../evil.sock", "/tmp/Other_4821.sock", "/tmp/RainClashSocket_4294967296.sock", "/tmp/RainClashSocket_+1.sock", "/tmp/RainClashSocket_abc.sock"} {
 		if validLinuxCoreAddress(address) {
 			t.Fatalf("accepted invalid Core address %s", address)
 		}
 	}
-	for _, arguments := range [][]string{nil, {}, {"/tmp/ReClashSocket_1.sock", "--exec", "/bin/sh"}, {"9090"}} {
+	for _, arguments := range [][]string{nil, {}, {"/tmp/RainClashSocket_1.sock", "--exec", "/bin/sh"}, {"9090"}} {
 		if _, cleanup, err := prepareDesktopStartup(arguments); err == nil || cleanup != nil {
 			t.Fatalf("accepted invalid startup arguments %v", arguments)
 		}
@@ -169,7 +169,7 @@ func TestLinuxStartupUsesValidatedSocket(t *testing.T) {
 	if os.Getuid() == 0 || os.Getuid() != os.Geteuid() {
 		t.Skip("test process does not have ordinary owner credentials")
 	}
-	path := fmt.Sprintf("/tmp/ReClashSocket_%d.sock", uint32(syscall.Gettid()))
+	path := fmt.Sprintf("/tmp/RainClashSocket_%d.sock", uint32(syscall.Gettid()))
 	listener, err := net.ListenUnix("unix", &net.UnixAddr{Name: path, Net: "unix"})
 	if err != nil {
 		t.Fatal(err)

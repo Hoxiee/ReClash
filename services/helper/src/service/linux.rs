@@ -24,8 +24,8 @@ use tokio::signal::unix::{signal, SignalKind};
 use tokio::time::Sleep;
 use tokio_stream::Stream;
 
-const OWNER_UID_ENV: &str = "RECLASH_HELPER_OWNER_UID";
-const OWNER_GID_ENV: &str = "RECLASH_HELPER_OWNER_GID";
+const OWNER_UID_ENV: &str = "RAINCLASH_HELPER_OWNER_UID";
+const OWNER_GID_ENV: &str = "RAINCLASH_HELPER_OWNER_GID";
 const NETWORK_CAPABILITIES: u64 = (1 << 12) | (1 << 13);
 const ACCEPT_RETRY_DELAY: Duration = Duration::from_secs(1);
 
@@ -60,7 +60,7 @@ pub fn main() -> Result<()> {
     };
     if let Err(error) = &result {
         if let Some(failure) = error.downcast_ref::<linux_install::InstallFailure>() {
-            eprintln!("reclash-helper-error: {}", failure.code());
+            eprintln!("rainclash-helper-error: {}", failure.code());
         }
     }
     result
@@ -459,7 +459,7 @@ mod tests {
     #[tokio::test]
     async fn runtime_is_private_checks_peers_and_does_not_replace_live_socket() {
         let path =
-            std::env::temp_dir().join(format!("reclash-runtime-test-{}", std::process::id()));
+            std::env::temp_dir().join(format!("rainclash-runtime-test-{}", std::process::id()));
         fs::create_dir(&path).unwrap();
         fs::set_permissions(&path, fs::Permissions::from_mode(0o700)).unwrap();
         let owner = Owner {
@@ -493,7 +493,8 @@ mod tests {
 
     #[test]
     fn sends_systemd_ready_after_socket_setup() {
-        let path = std::env::temp_dir().join(format!("reclash-notify-test-{}", std::process::id()));
+        let path =
+            std::env::temp_dir().join(format!("rainclash-notify-test-{}", std::process::id()));
         let socket = UnixDatagram::bind(&path).unwrap();
         notify_socket(path.as_os_str(), b"READY=1").unwrap();
         let mut bytes = [0; 32];

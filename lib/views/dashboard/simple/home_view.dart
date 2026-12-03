@@ -2,16 +2,16 @@ import 'dart:math' as math;
 
 import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/features/doctor/cause.dart';
-import 'package:reclash/features/doctor/supervisor/health.dart';
-import 'package:reclash/features/power/face.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/subscriptions/metadata/hints.dart';
-import 'package:reclash/subscriptions/metadata/provider_power_labels.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/ui.dart';
-import 'package:reclash/views/dashboard/style.dart';
-import 'package:reclash/widgets/provider_image.dart';
+import 'package:rainclash/features/doctor/cause.dart';
+import 'package:rainclash/features/doctor/supervisor/health.dart';
+import 'package:rainclash/features/power/face.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/subscriptions/metadata/hints.dart';
+import 'package:rainclash/subscriptions/metadata/provider_power_labels.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/ui.dart';
+import 'package:rainclash/views/dashboard/style.dart';
+import 'package:rainclash/widgets/provider_image.dart';
 
 import 'power_button.dart';
 import 'slot_machine.dart';

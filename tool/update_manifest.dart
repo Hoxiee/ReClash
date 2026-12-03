@@ -3,7 +3,7 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:crypto/crypto.dart' as crypto;
-import 'package:reclash/common/update_manifest.dart';
+import 'package:rainclash/common/update_manifest.dart';
 
 const _usage = '''
 Usage:

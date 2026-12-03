@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:reclash/common/path.dart';
+import 'package:rainclash/common/path.dart';
 
 import 'recorder.dart';
 

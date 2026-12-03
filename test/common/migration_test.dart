@@ -1,10 +1,10 @@
 import 'dart:convert';
 
-import 'package:reclash/common/migration.dart';
-import 'package:reclash/common/constant.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/ui/color.dart';
+import 'package:rainclash/common/migration.dart';
+import 'package:rainclash/common/constant.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/ui/color.dart';
 import 'package:material_ui/material_ui.dart' show ThemeMode;
 import 'package:flutter_test/flutter_test.dart';
 

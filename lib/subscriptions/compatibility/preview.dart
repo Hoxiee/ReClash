@@ -2,8 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 
-import 'package:reclash/common/exception.dart';
-import 'package:reclash/models/profile.dart';
+import 'package:rainclash/common/exception.dart';
+import 'package:rainclash/models/profile.dart';
 
 import '../transport/transport.dart';
 import 'policy.dart';

@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:path/path.dart' show join;
-import 'package:reclash/common/update_summary.dart';
+import 'package:rainclash/common/update_summary.dart';
 
 const _width = 1280;
 const _height = 720;
@@ -77,9 +77,11 @@ String renderReleaseCard(ReleaseSummary summary, {String root = '.'}) {
     ..write('<rect width="$_width" height="$_height" fill="$_bg"/>')
     ..write(_logoAt(1088, 345, 0.46))
     ..write(_logoAt(_margin + 26, 92, 0.11))
-    ..write(layout.text('ReClash', _margin + 66, 106, 36, _ink, _Face.display))
     ..write(
-      '<text x="${_n(_margin + 84 + layout.measure('ReClash', _Face.display, 36))}" '
+      layout.text('RainClash', _margin + 66, 106, 36, _ink, _Face.display),
+    )
+    ..write(
+      '<text x="${_n(_margin + 84 + layout.measure('RainClash', _Face.display, 36))}" '
       'y="105" font-family="JetBrains Mono" font-size="28" fill="$_muted">'
       '${_escape(version)}</text>',
     );

@@ -8,12 +8,12 @@ enum HelperInstaller {
         }
         guard bundle.app.path.hasSuffix(".app"),
               !bundle.app.path.contains("/AppTranslocation/") else {
-            throw HelperFailure(code: "bundleInvalid", detail: "Move ReClash out of the App Translocation path before installing the Helper.")
+            throw HelperFailure(code: "bundleInvalid", detail: "Move RainClash out of the App Translocation path before installing the Helper.")
         }
         guard let appExecutable = Bundle.main.executableURL,
               appExecutable.path.hasPrefix(bundle.app.path + "/Contents/MacOS/"),
               appExecutable.path == appExecutable.standardizedFileURL.path else {
-            throw HelperFailure(code: "bundleInvalid", detail: "The running ReClash executable is outside the application bundle.")
+            throw HelperFailure(code: "bundleInvalid", detail: "The running RainClash executable is outside the application bundle.")
         }
         let appInfo = try CodeTrust.currentSigningInfo()
         let appExecutableSha256 = try CodeTrust.hash(appExecutable)
@@ -34,7 +34,7 @@ enum HelperInstaller {
            FileManager.default.fileExists(atPath: identity.installedHelperPath) {
             throw HelperFailure(
                 code: "helperOwnedByAnotherUser",
-                detail: "This Mac already has a ReClash Helper for another user. Remove it from that account before enabling TUN here."
+                detail: "This Mac already has a RainClash Helper for another user. Remove it from that account before enabling TUN here."
             )
         }
         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"
@@ -104,7 +104,7 @@ enum HelperInstaller {
     private static func uninstallScript(identity: HelperIdentity) -> String {
         let manifestDirectory = URL(fileURLWithPath: identity.manifestPath)
             .deletingLastPathComponent().path
-        let managedCore = "/Library/Application Support/ReClash/ManagedCore/\(identity.appIdentifier)"
+        let managedCore = "/Library/Application Support/RainClash/ManagedCore/\(identity.appIdentifier)"
         return """
         #!/bin/bash
         set -euo pipefail
@@ -118,7 +118,7 @@ enum HelperInstaller {
             /bin/sleep 1
         done
         if /bin/launchctl print "system/$HELPER_ID" >/dev/null 2>&1; then
-            echo "The ReClash Helper is still running; uninstall aborted." >&2
+            echo "The RainClash Helper is still running; uninstall aborted." >&2
             exit 1
         fi
         /bin/rm -f \(shellQuote(identity.installedPlistPath)) \(shellQuote(identity.installedHelperPath))
@@ -197,9 +197,9 @@ enum HelperInstaller {
             fi
             /bin/sleep 1
         done
-        /bin/mkdir -p /Library/PrivilegedHelperTools "/Library/Application Support/ReClash/Helper" "$MANIFEST_DIR"
-        /usr/sbin/chown root:wheel /Library/PrivilegedHelperTools "/Library/Application Support/ReClash" "/Library/Application Support/ReClash/Helper" "$MANIFEST_DIR"
-        /bin/chmod 0755 /Library/PrivilegedHelperTools "/Library/Application Support/ReClash" "/Library/Application Support/ReClash/Helper" "$MANIFEST_DIR"
+        /bin/mkdir -p /Library/PrivilegedHelperTools "/Library/Application Support/RainClash/Helper" "$MANIFEST_DIR"
+        /usr/sbin/chown root:wheel /Library/PrivilegedHelperTools "/Library/Application Support/RainClash" "/Library/Application Support/RainClash/Helper" "$MANIFEST_DIR"
+        /bin/chmod 0755 /Library/PrivilegedHelperTools "/Library/Application Support/RainClash" "/Library/Application Support/RainClash/Helper" "$MANIFEST_DIR"
         /usr/bin/install -o root -g wheel -m 0755 "$HELPER_SRC" "$HELPER_DEST"
         [[ "$(/usr/bin/shasum -a 256 "$HELPER_DEST" | /usr/bin/awk '{print $1}')" == "$EXPECTED_HELPER_SHA" ]] || {
             /bin/rm -f "$HELPER_DEST"

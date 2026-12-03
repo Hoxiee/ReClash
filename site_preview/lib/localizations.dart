@@ -4,10 +4,10 @@ import 'package:intl/intl.dart';
 import 'package:intl/message_lookup_by_library.dart';
 // ignore: implementation_imports
 import 'package:intl/src/intl_helpers.dart';
-import 'package:reclash/l10n/intl/messages_ru.dart' as messages_ru;
-import 'package:reclash/common/ui_localizations.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/ui/l10n.dart';
+import 'package:rainclash/l10n/intl/messages_ru.dart' as messages_ru;
+import 'package:rainclash/common/ui_localizations.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/ui/l10n.dart';
 
 const previewLocales = [Locale('en'), Locale('ru')];
 

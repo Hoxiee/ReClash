@@ -1,4 +1,4 @@
-group 'com.reclash.wifi_ssid'
+group 'com.rainclash.wifi_ssid'
 version '1.0'
 
 buildscript {
@@ -22,7 +22,7 @@ allprojects {
 apply plugin: 'com.android.library'
 
 android {
-    namespace 'com.reclash.wifi_ssid'
+    namespace 'com.rainclash.wifi_ssid'
     compileSdk 37
 
     compileOptions {

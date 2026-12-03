@@ -1,18 +1,18 @@
 import 'dart:io';
 
-import 'package:reclash/common/common.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/config.dart';
-import 'package:reclash/providers/provider_settings.dart';
-import 'package:reclash/providers/state.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/config.dart';
+import 'package:rainclash/providers/provider_settings.dart';
+import 'package:rainclash/providers/state.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class ReClashHttpOverrides extends HttpOverrides {
+class RainClashHttpOverrides extends HttpOverrides {
   final ProviderContainer _container;
 
-  ReClashHttpOverrides(this._container);
+  RainClashHttpOverrides(this._container);
 
   static const _coreRootsAsset = 'assets/ca/ca-certificates.crt';
 

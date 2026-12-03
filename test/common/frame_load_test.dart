@@ -1,4 +1,4 @@
-import 'package:reclash/common/frame_load.dart';
+import 'package:rainclash/common/frame_load.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _late = Duration(milliseconds: 20);

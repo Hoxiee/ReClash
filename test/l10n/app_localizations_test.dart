@@ -1,5 +1,5 @@
-import 'package:reclash/common/common.dart';
-import 'package:reclash/l10n/l10n.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 

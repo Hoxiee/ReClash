@@ -1,5 +1,5 @@
-import 'package:reclash/common/network_error.dart';
-import 'package:reclash/subscriptions/transport/transport.dart';
+import 'package:rainclash/common/network_error.dart';
+import 'package:rainclash/subscriptions/transport/transport.dart';
 import 'package:riverpod/riverpod.dart';
 
 import '../snapshot.dart';

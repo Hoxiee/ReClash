@@ -1,11 +1,11 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/features/doctor/cause.dart';
-import 'package:reclash/features/doctor/path.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/views/dashboard/simple/path_card.dart';
-import 'package:reclash/views/doctor/path.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/features/doctor/cause.dart';
+import 'package:rainclash/features/doctor/path.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/views/dashboard/simple/path_card.dart';
+import 'package:rainclash/views/doctor/path.dart';
 
 import '../../helpers/glyph_finders.dart';
 import '../../helpers/preferences.dart';

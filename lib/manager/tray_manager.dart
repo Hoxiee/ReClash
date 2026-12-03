@@ -1,15 +1,15 @@
 import 'dart:async';
 
 import 'package:collection/collection.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/common/tray.dart';
-import 'package:reclash/common/window.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/providers/action.dart';
-import 'package:reclash/providers/app.dart';
-import 'package:reclash/providers/config.dart';
-import 'package:reclash/providers/setup.dart';
-import 'package:reclash/providers/state.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/common/tray.dart';
+import 'package:rainclash/common/window.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/providers/action.dart';
+import 'package:rainclash/providers/app.dart';
+import 'package:rainclash/providers/config.dart';
+import 'package:rainclash/providers/setup.dart';
+import 'package:rainclash/providers/state.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tray/tray.dart';

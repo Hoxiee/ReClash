@@ -1,5 +1,5 @@
-import 'package:reclash/ui/measure.dart';
-import 'package:reclash/ui/typography.dart';
+import 'package:rainclash/ui/measure.dart';
+import 'package:rainclash/ui/typography.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -21,10 +21,10 @@ Future<Measure> _measureIn(WidgetTester tester, {double scale = 1}) async {
 void main() {
   testWidgets('sizes grow with the text scale factor', (tester) async {
     final single = await _measureIn(tester);
-    final baseline = single.computeTextSize(const Text('ReClash'));
+    final baseline = single.computeTextSize(const Text('RainClash'));
 
     final doubled = await _measureIn(tester, scale: 2);
-    final scaled = doubled.computeTextSize(const Text('ReClash'));
+    final scaled = doubled.computeTextSize(const Text('RainClash'));
 
     expect(scaled.width, greaterThan(baseline.width));
     expect(scaled.height, greaterThan(baseline.height));

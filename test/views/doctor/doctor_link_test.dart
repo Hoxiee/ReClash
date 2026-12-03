@@ -4,16 +4,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:reclash/application.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/common/setup_check.dart';
-import 'package:reclash/features/doctor/explain.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/app.dart';
-import 'package:reclash/providers/config.dart';
-import 'package:reclash/providers/setup.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/views/doctor/doctor.dart';
+import 'package:rainclash/application.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/common/setup_check.dart';
+import 'package:rainclash/features/doctor/explain.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/app.dart';
+import 'package:rainclash/providers/config.dart';
+import 'package:rainclash/providers/setup.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/views/doctor/doctor.dart';
 
 import '../../helpers/preferences.dart';
 import '../../helpers/test_app.dart';
@@ -85,8 +85,8 @@ void main() {
           addTearDown(tester.view.resetDevicePixelRatio);
           final kernel = FakeDoctorKernel();
           final input = initial
-              ? 'reclash://doctor'
-              : 'reclash://doctor?check=$check';
+              ? 'rainclash://doctor'
+              : 'rainclash://doctor?check=$check';
           if (initial) linkManager.seedInitialLink([input]);
           final container = ProviderContainer(
             overrides: [

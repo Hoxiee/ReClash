@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/common/telegram_link.dart';
+import 'package:rainclash/common/telegram_link.dart';
 
 void main() {
   test('keeps Telegram HTTPS destinations and their query parameters', () {

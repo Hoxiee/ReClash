@@ -1,13 +1,13 @@
 name: Bug report / Сообщение об ошибке
-description: Report a reproducible problem in ReClash / Сообщить о воспроизводимой проблеме в ReClash
+description: Report a reproducible problem in RainClash / Сообщить о воспроизводимой проблеме в RainClash
 title: '[Bug] '
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for helping improve ReClash. [Search existing issues](https://github.com/Hoxiee/ReClash/issues) first and keep the report focused on one problem.
+        Thanks for helping improve RainClash. [Search existing issues](https://github.com/Hoxiee/RainClash/issues) first and keep the report focused on one problem.
 
-        Спасибо за помощь в улучшении ReClash. Сначала поищите похожие issues и описывайте одну проблему в одном обращении.
+        Спасибо за помощь в улучшении RainClash. Сначала поищите похожие issues и описывайте одну проблему в одном обращении.
 
         **Privacy:** logs and profiles may contain subscription URLs, tokens, server addresses, local paths, and browsing activity. Remove sensitive data before posting. Do not upload an unreviewed log archive or full profile.
 
@@ -16,7 +16,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: ReClash version / Версия ReClash
+      label: RainClash version / Версия RainClash
       description: Copy the complete version from About, including a pre-release suffix if present. / Скопируйте полную версию из раздела «О приложении», включая суффикс предварительной версии.
       placeholder: 0.1.0-pre.1
     validations:
@@ -78,7 +78,7 @@ body:
     id: regression
     attributes:
       label: Regression / Регрессия
-      description: If this worked before, give the last known working ReClash version. / Если раньше всё работало, укажите последнюю рабочую версию ReClash.
+      description: If this worked before, give the last known working RainClash version. / Если раньше всё работало, укажите последнюю рабочую версию RainClash.
 
   - type: textarea
     id: diagnostics

@@ -1,13 +1,13 @@
-import 'package:reclash/models/tool_route.dart';
-import 'package:reclash/widgets/settings/setting_spec.dart';
-import 'package:reclash/widgets/settings/setting_target.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/ui.dart';
-import 'package:reclash/views/config/filters.dart';
-import 'package:reclash/views/config/icon_sets.dart';
-import 'package:reclash/views/config/providers.dart';
-import 'package:reclash/views/profiles/custom/custom_proxies.dart';
+import 'package:rainclash/models/tool_route.dart';
+import 'package:rainclash/widgets/settings/setting_spec.dart';
+import 'package:rainclash/widgets/settings/setting_target.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/ui.dart';
+import 'package:rainclash/views/config/filters.dart';
+import 'package:rainclash/views/config/icon_sets.dart';
+import 'package:rainclash/views/config/providers.dart';
+import 'package:rainclash/views/profiles/custom/custom_proxies.dart';
 import 'package:material_ui/material_ui.dart';
 
 class CustomResourcesView extends StatelessWidget {

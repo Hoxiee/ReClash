@@ -2,10 +2,10 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
-import 'package:reclash/common/webdav.dart';
-import 'package:reclash/core/method.dart';
-import 'package:reclash/features/doctor/cause.dart';
-import 'package:reclash/l10n/l10n.dart';
+import 'package:rainclash/common/webdav.dart';
+import 'package:rainclash/core/method.dart';
+import 'package:rainclash/features/doctor/cause.dart';
+import 'package:rainclash/l10n/l10n.dart';
 
 enum _Kind {
   timeout,

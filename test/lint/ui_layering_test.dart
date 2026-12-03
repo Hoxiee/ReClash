@@ -16,8 +16,8 @@ final _directive = RegExp(
 );
 
 String _resolve(String uri, String from) {
-  if (uri.startsWith('package:reclash/')) {
-    return 'lib/${uri.substring('package:reclash/'.length)}';
+  if (uri.startsWith('package:rainclash/')) {
+    return 'lib/${uri.substring('package:rainclash/'.length)}';
   }
   if (uri.startsWith('dart:') || uri.startsWith('package:')) return uri;
   return p.normalize(p.join(p.dirname(from), uri));

@@ -1,4 +1,4 @@
-import 'package:reclash/common/snowflake.dart';
+import 'package:rainclash/common/snowflake.dart';
 import 'package:test/test.dart';
 
 void main() {

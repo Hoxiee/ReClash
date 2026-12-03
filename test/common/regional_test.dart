@@ -1,16 +1,16 @@
 import 'dart:ui';
 
-import 'package:reclash/common/task.dart';
-import 'package:reclash/models/state.dart';
+import 'package:rainclash/common/task.dart';
+import 'package:rainclash/models/state.dart';
 import 'package:yaml/yaml.dart';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/common/regional/country_profile.dart';
-import 'package:reclash/common/regional/region_detection.dart';
-import 'package:reclash/common/regional/regional_network.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/clash_config.dart';
-import 'package:reclash/models/config.dart';
+import 'package:rainclash/common/regional/country_profile.dart';
+import 'package:rainclash/common/regional/region_detection.dart';
+import 'package:rainclash/common/regional/regional_network.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/clash_config.dart';
+import 'package:rainclash/models/config.dart';
 
 void main() {
   group('region code normalization', () {

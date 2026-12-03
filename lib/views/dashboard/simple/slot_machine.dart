@@ -5,9 +5,9 @@ import 'dart:ui' as ui;
 import 'package:flutter/physics.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/features/power/face.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/ui/ui.dart';
+import 'package:rainclash/features/power/face.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/ui/ui.dart';
 
 /// Seven, BAR, cherry, lemon, bell and diamond; index 0 is the seven that
 /// pays.

@@ -8,11 +8,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/manager/theme_manager.dart';
-import 'package:reclash/providers/app.dart';
-import 'package:reclash/providers/config.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/ui/ui.dart';
+import 'package:rainclash/manager/theme_manager.dart';
+import 'package:rainclash/providers/app.dart';
+import 'package:rainclash/providers/config.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/ui/ui.dart';
 
 import '../../test/helpers/app_paths.dart';
 import '../../test/helpers/preferences.dart';
@@ -55,7 +55,7 @@ void runPreviews(
   late Directory sandbox;
 
   setUpAll(() async {
-    sandbox = await Directory.systemTemp.createTemp('reclash_preview_');
+    sandbox = await Directory.systemTemp.createTemp('rainclash_preview_');
     await useAppPaths(sandbox);
     await mockPreferences();
     await _loadFonts(fonts);

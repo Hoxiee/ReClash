@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:reclash/common/common.dart';
+import 'package:rainclash/common/common.dart';
 import 'package:flutter/foundation.dart';
 import 'package:path/path.dart';
 import 'package:path_provider/path_provider.dart';
@@ -62,7 +62,7 @@ class AppPath {
   }
 
   String get corePath {
-    return join(executableDirPath, 'ReClashCore$executableExtension');
+    return join(executableDirPath, 'RainClashCore$executableExtension');
   }
 
   String get helperPath {
@@ -98,7 +98,7 @@ class AppPath {
 
   Future<String> get lockFilePath async {
     final homeDirPath = await appPath.homeDirPath;
-    return join(homeDirPath, 'ReClash.lock');
+    return join(homeDirPath, 'RainClash.lock');
   }
 
   Future<String> get configFilePath async {

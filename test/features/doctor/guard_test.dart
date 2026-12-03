@@ -2,17 +2,17 @@ import 'dart:async';
 
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/features/doctor/account/guard.dart';
-import 'package:reclash/features/doctor/account/standing.dart';
-import 'package:reclash/features/doctor/cause.dart';
-import 'package:reclash/features/doctor/journal.dart';
-import 'package:reclash/features/doctor/kernel.dart';
-import 'package:reclash/features/doctor/probes/scheduler.dart';
-import 'package:reclash/features/doctor/remedies/connection.dart';
-import 'package:reclash/features/doctor/rules/rules.dart';
-import 'package:reclash/features/doctor/snapshot.dart';
-import 'package:reclash/features/doctor/supervisor/health.dart';
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/features/doctor/account/guard.dart';
+import 'package:rainclash/features/doctor/account/standing.dart';
+import 'package:rainclash/features/doctor/cause.dart';
+import 'package:rainclash/features/doctor/journal.dart';
+import 'package:rainclash/features/doctor/kernel.dart';
+import 'package:rainclash/features/doctor/probes/scheduler.dart';
+import 'package:rainclash/features/doctor/remedies/connection.dart';
+import 'package:rainclash/features/doctor/rules/rules.dart';
+import 'package:rainclash/features/doctor/snapshot.dart';
+import 'package:rainclash/features/doctor/supervisor/health.dart';
+import 'package:rainclash/models/models.dart';
 
 final _start = DateTime(2026, 11, 9, 12);
 

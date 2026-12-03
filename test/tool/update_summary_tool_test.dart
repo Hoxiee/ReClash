@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:reclash/common/update_summary.dart';
+import 'package:rainclash/common/update_summary.dart';
 import 'package:test/test.dart';
 
 import '../../tool/src/changelog/summary.dart';
@@ -32,7 +32,7 @@ void main() {
   late Directory root;
 
   setUp(() {
-    root = Directory.systemTemp.createTempSync('reclash-release-summary-');
+    root = Directory.systemTemp.createTempSync('rainclash-release-summary-');
   });
 
   tearDown(() {

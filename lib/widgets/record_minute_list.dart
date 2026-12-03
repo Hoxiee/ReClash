@@ -1,7 +1,7 @@
 import 'dart:collection';
 
-import 'package:reclash/models/models.dart';
-import 'package:reclash/widgets/widgets.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/widgets/widgets.dart';
 import 'package:prism_ui/prism_ui.dart'
     show
         ArrivalCacheExtentBuilder,

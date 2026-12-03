@@ -2,8 +2,8 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/subscriptions/imports/config/xray_config.dart';
-import 'package:reclash/subscriptions/imports/import.dart';
+import 'package:rainclash/subscriptions/imports/config/xray_config.dart';
+import 'package:rainclash/subscriptions/imports/import.dart';
 import 'package:yaml/yaml.dart';
 
 Map<String, Object?> _vless(String tag, String server) => {

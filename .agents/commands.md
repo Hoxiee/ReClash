@@ -34,13 +34,13 @@ autostart disabled. It exercises the shipped GUI and Core; UAC, TUN and clean-OS
 
 ### macOS Helper signing
 
-A Developer ID certificate and Team ID keep the `SMAppService`/`SMJobBless` path. Set `RECLASH_MACOS_TEAM_ID` and
-`RECLASH_MACOS_SIGNING_IDENTITY` for `setup.dart`, or the matching `FLUTTER_XCODE_*` settings for a direct Xcode build.
+A Developer ID certificate and Team ID keep the `SMAppService`/`SMJobBless` path. Set `RAINCLASH_MACOS_TEAM_ID` and
+`RAINCLASH_MACOS_SIGNING_IDENTITY` for `setup.dart`, or the matching `FLUTTER_XCODE_*` settings for a direct Xcode build.
 
 Without a Developer ID, create a Code Signing identity in Keychain Access (Certificate Assistant → Create a Certificate →
 Self Signed Root → Code Signing), open the certificate's Trust settings and choose **Always Trust** for Code Signing, then
-pass its name as `RECLASH_MACOS_SIGNING_IDENTITY`, leaving `RECLASH_MACOS_TEAM_ID` unset. The app is self-signed at build
-time, and the first TUN enable installs the Helper as a root launchd daemon after one administrator prompt. Move ReClash
+pass its name as `RAINCLASH_MACOS_SIGNING_IDENTITY`, leaving `RAINCLASH_MACOS_TEAM_ID` unset. The app is self-signed at build
+time, and the first TUN enable installs the Helper as a root launchd daemon after one administrator prompt. Move RainClash
 to `/Applications` first; the installer refuses App Translocation. The Helper pins the app certificate SHA-256 and the
 Helper/Core SHA-256, so a rebuild that changes either bundled binary asks for the administrator password again to
 refresh the launchd Helper; a rebuild with identical Helper and Core binaries reuses it.
@@ -129,10 +129,10 @@ Use `flutter test`, not `dart test`, because models pull in Flutter types.
 
 A development build takes over the host exactly like a release: it creates the TUN device, sets the system proxy, on
 macOS rewrites the system DNS, registers itself as the login item, and on Windows and Linux starts its Core through the
-shared privileged Helper, which stops the Core an installed ReClash is running. Only the data directory is kept apart,
-and only for some builds: a macOS and a Linux debug build are `com.reclash.debug` (the GApplication ID, so a running
+shared privileged Helper, which stops the Core an installed RainClash is running. Only the data directory is kept apart,
+and only for some builds: a macOS and a Linux debug build are `com.rainclash.debug` (the GApplication ID, so a running
 release is not activated in its place, and with it the data directory and lock) and an Android debug build
-`com.reclash.dev`, while profile and release builds, and every Windows build, share the directory and preferences of the
+`com.rainclash.dev`, while profile and release builds, and every Windows build, share the directory and preferences of the
 installed app. A Linux debug build still shares the privileged Helper, the TUN device and the loopback ports. Safe mode keeps all of the host changes off and never opens the Core's listeners or external
 controller, so it does not compete with the installed app for the mixed, DNS, RESTful API and other loopback ports:
 
@@ -385,7 +385,7 @@ architectures. Every tag run produces `SHA256SUMS`, available as a separate Acti
 GitHub release; prerelease tags publish a GitHub prerelease without changing the latest stable release.
 Homebrew and F-Droid publishing require their configured secrets and remain stable-only; manual builds never publish.
 Telegram announcements use the public Bot API with `TELEGRAM_BOT_TOKEN` only. The bot must be a channel administrator
-with permission to post. `TELEGRAM_CHAT_ID` is an optional Actions variable (default `@ReClashApp`). No API ID, API hash,
+with permission to post. `TELEGRAM_CHAT_ID` is an optional Actions variable (default `@RainClashApp`). No API ID, API hash,
 local Bot API container, or Python dependencies are needed. Each announcement is a `sendPhoto` post: a 1280x720 release
 card (`render card` writes the SVG, the pinned resvg CLI rasterizes it to `card.png`) with a caption of at most 1024
 characters (`telegram.md` plus heading and links, highlights in an expandable quote), one button row (All files plus
@@ -395,8 +395,8 @@ Preview without sending: `TAG=v0.1.0-pre.1 python3 -I release_telegram.py --dry-
 `python3 -I -m unittest discover -s test/tool -p changelog_telegram_test.py`.
 
 Release text is authored, not derived from commits. Every tag ships `release_notes/<tag>.md`, which CI renders between
-the `<!-- reclash:changelog:begin/end -->` markers of the release body and which `CHANGELOG.md` is generated from, and
-`release_summaries/<tag>.json`, which follows as the hidden `<!-- reclash:update:json … -->` payload the update sheet
+the `<!-- rainclash:changelog:begin/end -->` markers of the release body and which `CHANGELOG.md` is generated from, and
+`release_summaries/<tag>.json`, which follows as the hidden `<!-- rainclash:update:json … -->` payload the update sheet
 and the Telegram post read. The `release` skill holds the workflow and the writing rules.
 
 ```bash
@@ -419,24 +419,24 @@ GitHub marks `-pre.N` tags as prereleases, not the latest stable release.
 
 ### Website
 
-`../reclash-site/` is the independent `Hoxiee/reclash-site` repository; `site` is a relative symlink to it for local
+`../rainclash-site/` is the independent `Hoxiee/rainclash-site` repository; `site` is a relative symlink to it for local
 navigation. Its Nuxt site is built and deployed by that repository, not by the application release jobs. Public behavior changes include the affected website documentation; read
 [site-documentation.md](site-documentation.md) for canonical sources, snapshot synchronization and separate commit/push
-boundaries. Read `../reclash-site/AGENTS.md` before editing website code.
+boundaries. Read `../rainclash-site/AGENTS.md` before editing website code.
 
 ```bash
-git clone https://github.com/Hoxiee/reclash-site.git ../reclash-site
-npm --prefix ../reclash-site ci
+git clone https://github.com/Hoxiee/rainclash-site.git ../rainclash-site
+npm --prefix ../rainclash-site ci
 node tool/site_docs.mjs --sync
 node tool/site_docs.mjs --check
-npm --prefix ../reclash-site run check
-npm --prefix ../reclash-site run test:e2e
+npm --prefix ../rainclash-site run check
+npm --prefix ../rainclash-site run test:e2e
 ```
 
 Clone only when the sibling checkout is absent; keep an existing checkout on its working branch.
-`tool/build_site.sh` delegates to the Nuxt build and produces `../reclash-site/.output/public` without deleting a
-caller-supplied output path. Preview the generated site with `npm --prefix ../reclash-site run preview`; live development uses
-`npm --prefix ../reclash-site run dev`. Neither command deploys it. The documentation workflow checks out the website's default branch alongside the app.
+`tool/build_site.sh` delegates to the Nuxt build and produces `../rainclash-site/.output/public` without deleting a
+caller-supplied output path. Preview the generated site with `npm --prefix ../rainclash-site run preview`; live development uses
+`npm --prefix ../rainclash-site run dev`. Neither command deploys it. The documentation workflow checks out the website's default branch alongside the app.
 Local changes in either repository need their own publication authority before CI can verify them together.
 
 Fork Atlas is a separate, loopback-only maintenance tool, not public website content:
@@ -474,7 +474,7 @@ Run `flutter analyze --no-fatal-infos` before committing; CI runs the same comma
 Release builds run for `v*` tag pushes. Pull requests to `main` and `dev` run the checks.
 A manual run checks the repository by default; enable `build_packages` to also build the complete package matrix
 without publishing. Manual package artifacts are retained for seven days. Android packages without signing secrets
-use the debug signing key and `com.reclash.dev`; tag builds require release signing secrets.
+use the debug signing key and `com.rainclash.dev`; tag builds require release signing secrets.
 Root analysis excludes `plugins/**`, and root tests do not discover nested
 plugin packages, so parallel jobs validate the rest from their own package
 directories: `plugins` (local Flutter packages and the setup build tool), `go`
@@ -518,7 +518,7 @@ bash tool/worktrees.sh prune      # remove clean worktrees; add --force to drop 
 Use one isolated worktree per active feature; keep parallel agents off the same branch/index:
 
 ```bash
-git worktree add ../ReClash-tools -b feature/tools-workspace dev
+git worktree add ../RainClash-tools -b feature/tools-workspace dev
 bash tool/worktrees.sh list
 ```
 
@@ -529,7 +529,7 @@ only after the user explicitly authorizes it, and remove the clean worktree/bran
 git switch dev
 git merge --ff-only feature/tools-workspace
 git push origin dev
-git worktree remove ../ReClash-tools
+git worktree remove ../RainClash-tools
 git branch -d feature/tools-workspace
 ```
 

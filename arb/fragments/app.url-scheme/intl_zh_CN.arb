@@ -12,7 +12,7 @@
   "urlSchemeToggle": "切换连接",
   "urlSchemeToggleDesc": "未连接时连接，已连接时断开。",
   "urlSchemeOpen": "显示应用",
-  "urlSchemeOpenDesc": "将 ReClash 显示在前台。",
+  "urlSchemeOpenDesc": "将 RainClash 显示在前台。",
   "urlSchemeClose": "关闭应用",
   "urlSchemeCloseDesc": "按设置的关闭行为操作。",
   "urlSchemeAdd": "添加订阅",
@@ -58,7 +58,7 @@
   },
   "urlSchemeConversionWarning": "转换会省略部分内容。请在导入时审阅并确认这些更改。",
   "urlSchemeConfirmTitle": "外部应用命令",
-  "urlSchemeConfirmMessage": "此链接请求“{action}”。允许 ReClash 执行此操作吗？",
+  "urlSchemeConfirmMessage": "此链接请求“{action}”。允许 RainClash 执行此操作吗？",
   "@urlSchemeConfirmMessage": {
     "placeholders": {
       "action": {
@@ -102,7 +102,6 @@
   "profileImportEncrypted": "订阅已加密，添加时会要求输入密钥。",
   "profileImportFormat": "订阅格式",
   "profileImportFormatClient": "与 {client} 应用收到的一致",
-  "profileImportFormatReclash": "为 ReClash 自动选择最佳格式",
   "profileImportServerCount": "{count, plural, other{{count} 个服务器}}",
   "profileImportAlreadyAdded": "已作为“{name}”添加",
   "profileImportLosses": "部分内容不受支持，添加前会让你查看。",
@@ -116,5 +115,6 @@
   "profileImportTryOtherFormat": "未添加任何内容。可以选择其他格式后重试。",
   "profilePasteFromClipboard": "从剪贴板粘贴",
   "urlSchemeDoctorDesc": "打开诊断；带 ?check= 时只打开一个问题。",
-  "urlSchemeFixDesc": "请求应用由服务商支持团队签名的修复；确认前不会做任何更改。"
+  "urlSchemeFixDesc": "请求应用由服务商支持团队签名的修复；确认前不会做任何更改。",
+  "profileImportFormatRainClash": "为 RainClash 自动选择最佳格式"
 }

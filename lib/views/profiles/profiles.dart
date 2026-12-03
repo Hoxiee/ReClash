@@ -1,16 +1,16 @@
 import 'dart:async';
 
-import 'package:reclash/common/common.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/subscriptions/metadata/metadata.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/views/profiles/custom/custom.dart';
-import 'package:reclash/views/profiles/extend/extend.dart';
-import 'package:reclash/views/site_lock.dart';
-import 'package:reclash/widgets/widgets.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/subscriptions/metadata/metadata.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/views/profiles/custom/custom.dart';
+import 'package:rainclash/views/profiles/extend/extend.dart';
+import 'package:rainclash/views/site_lock.dart';
+import 'package:rainclash/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:prism_ui/common_button.dart' as prism;
 import 'package:flutter/services.dart';

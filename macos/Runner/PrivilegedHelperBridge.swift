@@ -6,14 +6,14 @@ import Security
 
 final class PrivilegedHelperBridge {
     private let channel: FlutterMethodChannel
-    private let queue = DispatchQueue(label: "com.reclash.helper.bridge")
-    private let installQueue = DispatchQueue(label: "com.reclash.helper.install")
+    private let queue = DispatchQueue(label: "com.rainclash.helper.bridge")
+    private let installQueue = DispatchQueue(label: "com.rainclash.helper.install")
     private var client: RCHelperClient?
     private var currentIdentity: HelperIdentity?
     private var installInFlight = false
 
     init(messenger: FlutterBinaryMessenger) {
-        channel = FlutterMethodChannel(name: "reclash/privileged_helper", binaryMessenger: messenger)
+        channel = FlutterMethodChannel(name: "rainclash/privileged_helper", binaryMessenger: messenger)
         channel.setMethodCallHandler { [weak self] call, result in
             guard let self else { return }
             self.queue.async { self.handle(call, result: result) }
@@ -63,7 +63,7 @@ final class PrivilegedHelperBridge {
 
     private func context() throws -> (HelperIdentity, HelperBundle) {
         guard geteuid() != 0 else {
-            throw HelperFailure(code: "clientRejected", detail: "Run the ReClash GUI as your ordinary user, not root.")
+            throw HelperFailure(code: "clientRejected", detail: "Run the RainClash GUI as your ordinary user, not root.")
         }
         let identity = try HelperIdentity.current(isHelper: false)
         let bundle = try HelperBundle.validate(at: Bundle.main.bundleURL, identity: identity, manifest: nil)
@@ -113,7 +113,7 @@ final class PrivilegedHelperBridge {
     private func currentAppExecutableHash() throws -> String {
         guard let executable = Bundle.main.executableURL,
               executable.path == executable.standardizedFileURL.path else {
-            throw HelperFailure(code: "bundleInvalid", detail: "The running ReClash executable is unavailable.")
+            throw HelperFailure(code: "bundleInvalid", detail: "The running RainClash executable is unavailable.")
         }
         return try CodeTrust.hash(executable)
     }
@@ -149,7 +149,7 @@ final class PrivilegedHelperBridge {
         if let owner = HelperInstaller.existingOwnerUid(identity), owner != getuid() {
             throw HelperFailure(
                 code: "helperOwnedByAnotherUser",
-                detail: "This ReClash Helper belongs to another macOS user."
+                detail: "This RainClash Helper belongs to another macOS user."
             )
         }
         guard launchdJobLoaded(identity) else {
@@ -252,7 +252,7 @@ final class PrivilegedHelperBridge {
                     throw HelperFailure(code: "requestInvalid", detail: "The managed Core launch fields are invalid.")
                 }
                 guard try status(identity, bundle: bundle) == "enabled" else {
-                    throw HelperFailure(code: "authorizationRequired", detail: "Enable this signed ReClash Helper explicitly before starting TUN.")
+                    throw HelperFailure(code: "authorizationRequired", detail: "Enable this signed RainClash Helper explicitly before starting TUN.")
                 }
                 var request = bundleRequest("start", bundle: bundle)
                 request["sessionId"] = session
@@ -317,7 +317,7 @@ final class PrivilegedHelperBridge {
                     } else if value["protocolVersion"] as? Int != 1 ||
                                 value["trustMode"] as? String != identity.trustMode.name {
                         self.complete(result, ["status": errorStatus, "code": "helperOutdated",
-                                               "detail": "Register the Helper from this ReClash version."])
+                                               "detail": "Register the Helper from this RainClash version."])
                     } else { self.complete(result, ["status": "enabled"]) }
                 }
             }

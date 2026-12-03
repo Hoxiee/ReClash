@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:reclash/common/boot_record.dart';
-import 'package:reclash/common/constant.dart';
-import 'package:reclash/plugins/app.dart';
+import 'package:rainclash/common/boot_record.dart';
+import 'package:rainclash/common/constant.dart';
+import 'package:rainclash/plugins/app.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 

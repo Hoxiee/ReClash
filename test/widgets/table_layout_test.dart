@@ -1,4 +1,4 @@
-import 'package:reclash/ui/table_layout.dart';
+import 'package:rainclash/ui/table_layout.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _columns = [

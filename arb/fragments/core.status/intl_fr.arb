@@ -21,5 +21,5 @@
   "coreRuntimeConfigReadFailed": "Impossible de lire la configuration d’exécution",
   "unexpectedErrorTip": "Impossible de terminer l’action : {detail}",
   "coreCrashStoppedTitle": "Connexion arrêtée",
-  "coreCrashStoppedBody": "Le Core s’est arrêté de façon inattendue et n’a pas repris après un redémarrage. ReClash a désactivé la connexion et libéré le proxy système. Relancez-la quand vous êtes prêt."
+  "coreCrashStoppedBody": "Le Core s’est arrêté de façon inattendue et n’a pas repris après un redémarrage. RainClash a désactivé la connexion et libéré le proxy système. Relancez-la quand vous êtes prêt."
 }

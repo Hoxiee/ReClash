@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'dart:collection';
 
-import 'package:reclash/common/common.dart';
-import 'package:reclash/features/form/form.dart';
-import 'package:reclash/providers/config.dart';
-import 'package:reclash/widgets/widgets.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/features/form/form.dart';
+import 'package:rainclash/providers/config.dart';
+import 'package:rainclash/widgets/widgets.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';

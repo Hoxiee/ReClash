@@ -1,4 +1,4 @@
-import 'package:reclash/ui/shape.dart';
+import 'package:rainclash/ui/shape.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:qr/qr.dart';
 

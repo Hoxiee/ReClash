@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:reclash/common/update_summary.dart';
+import 'package:rainclash/common/update_summary.dart';
 import 'package:test/test.dart';
 
 import '../../tool/src/changelog/digest.dart';
@@ -75,7 +75,7 @@ void main() {
   ]);
 
   setUp(() {
-    repo = Directory.systemTemp.createTempSync('reclash-changelog-');
+    repo = Directory.systemTemp.createTempSync('rainclash-changelog-');
     git(['init', '--quiet', '--initial-branch=main']);
     git(['config', 'user.email', 'changelog-test@example.com']);
     git(['config', 'user.name', 'Changelog test']);

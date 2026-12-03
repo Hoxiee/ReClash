@@ -413,20 +413,20 @@ fn run(ticket: &Ticket, address: &str, home_dir: &str, expected_sha256: &str) ->
     let app = std::env::current_exe()?;
     if !app
         .file_name()
-        .is_some_and(|name| name.to_string_lossy().eq_ignore_ascii_case("ReClash.exe"))
+        .is_some_and(|name| name.to_string_lossy().eq_ignore_ascii_case("RainClash.exe"))
     {
         return Err(io::Error::other("windows_app_image_mismatch"));
     }
     let executable = app
         .parent()
         .ok_or_else(|| io::Error::other("windows_missing_app_directory"))?
-        .join("ReClashCore.exe");
+        .join("RainClashCore.exe");
     let own_pid = std::process::id();
     let own_session = process_session(own_pid)?;
     let own_created = creation_time(unsafe { GetCurrentProcess() })?;
     let sid = own_sid()?;
     let name = format!(
-        r"\\.\pipe\ReClash.bootstrap.{own_pid}.{}",
+        r"\\.\pipe\RainClash.bootstrap.{own_pid}.{}",
         ticket.session_id
     );
     let resources = Arc::new(LaunchResources {

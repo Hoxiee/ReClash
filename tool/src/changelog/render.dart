@@ -1,9 +1,9 @@
-import 'package:reclash/common/update_summary.dart';
+import 'package:rainclash/common/update_summary.dart';
 
 import 'notes.dart';
 
-const releaseBeginMarker = '<!-- reclash:changelog:begin -->';
-const releaseEndMarker = '<!-- reclash:changelog:end -->';
+const releaseBeginMarker = '<!-- rainclash:changelog:begin -->';
+const releaseEndMarker = '<!-- rainclash:changelog:end -->';
 
 // Telegram caps a photo caption at 1024; release_telegram.py adds up to 117 more.
 const _telegramLimit = 900;

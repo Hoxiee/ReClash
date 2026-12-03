@@ -5,17 +5,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/common/setup_check.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/providers/action.dart';
-import 'package:reclash/providers/config.dart';
-import 'package:reclash/providers/app.dart';
-import 'package:reclash/providers/setup.dart';
-import 'package:reclash/subscriptions/compatibility/clients.dart';
-import 'package:reclash/subscriptions/external_link.dart';
-import 'package:reclash/subscriptions/transport/transport.dart';
-import 'package:reclash/models/profile.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/common/setup_check.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/providers/action.dart';
+import 'package:rainclash/providers/config.dart';
+import 'package:rainclash/providers/app.dart';
+import 'package:rainclash/providers/setup.dart';
+import 'package:rainclash/subscriptions/compatibility/clients.dart';
+import 'package:rainclash/subscriptions/external_link.dart';
+import 'package:rainclash/subscriptions/transport/transport.dart';
+import 'package:rainclash/models/profile.dart';
 
 class _Window extends Mock implements WindowPort {}
 
@@ -104,8 +104,8 @@ void main() {
   });
 
   Future<void> execute(
-    ReClashCommand command, {
-    Future<bool> Function(ReClashCommand)? confirm,
+    RainClashCommand command, {
+    Future<bool> Function(RainClashCommand)? confirm,
   }) => container
       .read(urlSchemeActionProvider.notifier)
       .execute(command, confirm: confirm ?? (_) async => true);
@@ -116,7 +116,7 @@ void main() {
       var confirmations = 0;
       session.setActive(true);
       await execute(
-        ReClashCommand.open,
+        RainClashCommand.open,
         confirm: (_) async {
           confirmations++;
           return true;
@@ -130,10 +130,10 @@ void main() {
 
   test('no command but open runs before setup or consent', () async {
     for (final command in [
-      ReClashCommand.connect,
-      ReClashCommand.disconnect,
-      ReClashCommand.toggle,
-      ReClashCommand.close,
+      RainClashCommand.connect,
+      RainClashCommand.disconnect,
+      RainClashCommand.toggle,
+      RainClashCommand.close,
     ]) {
       session.setActive(true);
       await expectLater(execute(command), throwsA(isA<MessageException>()));
@@ -147,14 +147,14 @@ void main() {
   });
 
   test('close runs once setup is done and consent exists', () async {
-    await execute(ReClashCommand.close);
+    await execute(RainClashCommand.close);
     expect(systemAction.closes, 1);
   });
 
   test('profile commands are not dispatched as application actions', () async {
-    await execute(ReClashCommand.add);
-    await execute(ReClashCommand.importProfile);
-    await execute(ReClashCommand.installConfig);
+    await execute(RainClashCommand.add);
+    await execute(RainClashCommand.importProfile);
+    await execute(RainClashCommand.installConfig);
     verifyNever(window.show);
     expect(common.requests, isEmpty);
   });
@@ -162,10 +162,10 @@ void main() {
   test(
     'connect and disconnect delegate explicit intents after confirmation',
     () async {
-      final confirmed = <ReClashCommand>[];
+      final confirmed = <RainClashCommand>[];
       for (final command in [
-        ReClashCommand.connect,
-        ReClashCommand.disconnect,
+        RainClashCommand.connect,
+        RainClashCommand.disconnect,
       ]) {
         await execute(
           command,
@@ -175,7 +175,10 @@ void main() {
           },
         );
       }
-      expect(confirmed, [ReClashCommand.connect, ReClashCommand.disconnect]);
+      expect(confirmed, [
+        RainClashCommand.connect,
+        RainClashCommand.disconnect,
+      ]);
       expect(common.requests, [true, false]);
     },
   );
@@ -183,7 +186,7 @@ void main() {
   test(
     'disconnect still requests stop while runtime is already stopped',
     () async {
-      await execute(ReClashCommand.disconnect);
+      await execute(RainClashCommand.disconnect);
       expect(common.requests, [false]);
     },
   );
@@ -191,26 +194,26 @@ void main() {
   test(
     'a declined action changes neither connection nor application state',
     () async {
-      await execute(ReClashCommand.connect, confirm: (_) async => false);
-      await execute(ReClashCommand.close, confirm: (_) async => false);
+      await execute(RainClashCommand.connect, confirm: (_) async => false);
+      await execute(RainClashCommand.close, confirm: (_) async => false);
       expect(common.requests, isEmpty);
       expect(systemAction.closes, 0);
     },
   );
 
   test('toggle confirmation names the actual resolved action', () async {
-    final confirmed = <ReClashCommand>[];
+    final confirmed = <RainClashCommand>[];
     for (final running in [false, true]) {
       container.read(runTimeProvider.notifier).value = running ? 0 : null;
       await execute(
-        ReClashCommand.toggle,
+        RainClashCommand.toggle,
         confirm: (action) async {
           confirmed.add(action);
           return true;
         },
       );
     }
-    expect(confirmed, [ReClashCommand.connect, ReClashCommand.disconnect]);
+    expect(confirmed, [RainClashCommand.connect, RainClashCommand.disconnect]);
     expect(common.requests, [true, false]);
   });
 
@@ -218,9 +221,9 @@ void main() {
     'toggle applies only the action actually confirmed if runtime changes',
     () async {
       await execute(
-        ReClashCommand.toggle,
+        RainClashCommand.toggle,
         confirm: (action) async {
-          expect(action, ReClashCommand.connect);
+          expect(action, RainClashCommand.connect);
           container.read(runTimeProvider.notifier).value = 0;
           return true;
         },
@@ -235,9 +238,9 @@ void main() {
       session.setActive(true);
       var confirmations = 0;
       for (final command in [
-        ReClashCommand.connect,
-        ReClashCommand.disconnect,
-        ReClashCommand.toggle,
+        RainClashCommand.connect,
+        RainClashCommand.disconnect,
+        RainClashCommand.toggle,
       ]) {
         await expectLater(
           execute(
@@ -258,7 +261,7 @@ void main() {
   test('setup is checked again after awaiting confirmation', () async {
     await expectLater(
       execute(
-        ReClashCommand.connect,
+        RainClashCommand.connect,
         confirm: (_) async {
           session.setActive(true);
           return true;
@@ -274,7 +277,7 @@ void main() {
     () async {
       await expectLater(
         execute(
-          ReClashCommand.connect,
+          RainClashCommand.connect,
           confirm: (_) async {
             throw StateError('dialog failed');
           },
@@ -282,7 +285,7 @@ void main() {
         throwsStateError,
       );
       expect(common.requests, isEmpty);
-      await execute(ReClashCommand.disconnect);
+      await execute(RainClashCommand.disconnect);
       expect(common.requests, [false]);
     },
   );
@@ -291,7 +294,7 @@ void main() {
     final entered = Completer<void>();
     final gate = Completer<bool>();
     final pending = execute(
-      ReClashCommand.connect,
+      RainClashCommand.connect,
       confirm: (_) {
         entered.complete();
         return gate.future;
@@ -307,7 +310,7 @@ void main() {
   group('handleLink', () {
     Future<void> handle(
       String input, {
-      Future<bool> Function(ReClashCommand)? confirmCommand,
+      Future<bool> Function(RainClashCommand)? confirmCommand,
       Future<ProfileLinkImport?> Function(ProfileLinkSource)? confirmImport,
       Future<void> Function(String, String)? openRouting,
       Future<void> Function(String?)? openDoctor,
@@ -353,7 +356,7 @@ void main() {
       var opened = 0;
       await expectLater(
         handle(
-          'reclash://routing?p=%2A%2A',
+          'rainclash://routing?p=%2A%2A',
           openRouting: (_, _) async => opened++,
         ),
         throwsA(
@@ -368,10 +371,10 @@ void main() {
     });
 
     test('commands never dispatch to the profile importer', () async {
-      final confirmed = <ReClashCommand>[];
+      final confirmed = <RainClashCommand>[];
       var imports = 0;
       await handle(
-        'reclash://disconnect',
+        'rainclash://disconnect',
         confirmCommand: (action) async {
           confirmed.add(action);
           return true;
@@ -381,7 +384,7 @@ void main() {
           return const ProfileLinkImport();
         },
       );
-      expect(confirmed, [ReClashCommand.disconnect]);
+      expect(confirmed, [RainClashCommand.disconnect]);
       expect(common.requests, [false]);
       expect(imports, 0);
       expect(profiles.sources, isEmpty);
@@ -391,7 +394,7 @@ void main() {
       session.setActive(true);
       var confirmations = 0;
       await handle(
-        'reclash://open',
+        'rainclash://open',
         confirmCommand: (_) async {
           confirmations++;
           return true;
@@ -431,7 +434,7 @@ void main() {
       () async {
         const content = 'proxies: []\nrules: [MATCH,DIRECT]';
         final link = await buildUrlSchemeLink(
-          ReClashCommand.importProfile,
+          RainClashCommand.importProfile,
           payload: content,
           name: 'Home',
         );
@@ -503,7 +506,7 @@ void main() {
     });
 
     test('fix links open the confirmation sheet and nothing else', () async {
-      const link = 'reclash://fix?p=e30&s=AA';
+      const link = 'rainclash://fix?p=e30&s=AA';
       final opened = <String>[];
       await handle(
         link,
@@ -519,7 +522,7 @@ void main() {
     test('doctor and routing links dispatch during setup', () async {
       session.setActive(true);
       var opened = 0;
-      for (final input in ['reclash://doctor', encodeRcxLink('rcx: 1\n')]) {
+      for (final input in ['rainclash://doctor', encodeRcxLink('rcx: 1\n')]) {
         await handle(
           input,
           openDoctor: (_) async => opened++,
@@ -535,7 +538,7 @@ void main() {
       await handle('https://example.com/one');
       await handle('https://example.com/two');
       await expectLater(
-        handle('reclash://connect'),
+        handle('rainclash://connect'),
         throwsA(isA<MessageException>()),
       );
       expect(
@@ -575,7 +578,7 @@ void main() {
     test('malformed links fail before confirmation or import', () async {
       var confirmations = 0;
       for (final input in [
-        'reclash://connect?trusted=true',
+        'rainclash://connect?trusted=true',
         'incy://crypt2/AAAA',
       ]) {
         await expectLater(
@@ -634,7 +637,7 @@ void main() {
     test(
       'an invalidated application does not reveal or confirm commands',
       () async {
-        await handle('reclash://connect', isCurrent: () => false);
+        await handle('rainclash://connect', isCurrent: () => false);
         verifyNever(window.show);
         expect(common.requests, isEmpty);
       },

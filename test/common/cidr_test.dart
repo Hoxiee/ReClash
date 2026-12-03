@@ -1,5 +1,5 @@
-import 'package:reclash/common/cidr.dart';
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/common/cidr.dart';
+import 'package:rainclash/models/models.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

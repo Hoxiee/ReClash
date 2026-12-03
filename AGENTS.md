@@ -37,7 +37,7 @@ Read these only when the task touches their area:
   summary, not part of the change. Edit a file surgically when a rewrite would give the same result, keep scratch checks
   out of the repository, and commit tests only where the task asks for them or the neighbouring code already keeps them.
 - Public behavior changes include the affected website documentation in the same task. Read `.agents/site-documentation.md`
-  and `../reclash-site/AGENTS.md`; keep canonical documents, website snapshots and exported schemas aligned. If documentation is
+  and `../rainclash-site/AGENTS.md`; keep canonical documents, website snapshots and exported schemas aligned. If documentation is
   unaffected or a source commit is not authorized, report that explicitly rather than silently leaving the site stale.
   The site is a separate repository: committing or pushing the application never authorizes a website commit or deploy.
 - Comments are allowed and sometimes necessary; excess is the problem. A comment must carry something the code cannot
@@ -49,8 +49,8 @@ Read these only when the task touches their area:
   touch. Preserve
   `// ignore:`-style directives, license headers, codegen markers, and vendored upstream comments. See
   [.agents/rules.md](.agents/rules.md) for what belongs in a test or in `.agents/` instead.
-- Start ReClash on the host only as a safe mode build, and end only processes you started, by recorded pid. Never
-  kill a ReClash instance by name; the user's own instance is not yours to close. See
+- Start RainClash on the host only as a safe mode build, and end only processes you started, by recorded pid. Never
+  kill a RainClash instance by name; the user's own instance is not yours to close. See
   [.agents/rules.md](.agents/rules.md).
 - Use `flutter test`, not `dart test`, because models pull in Flutter types.
 - Run `dart tool/prepare.dart` after checkout or source changes, before direct Flutter commands. It resolves dependencies

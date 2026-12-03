@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:reclash/common/launch.dart';
-import 'package:reclash/common/launch_linux.dart';
+import 'package:rainclash/common/launch.dart';
+import 'package:rainclash/common/launch_linux.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -44,15 +44,15 @@ class _FakeBackend extends AutoLaunchBackend {
 class _XdgFixture {
   _XdgFixture({
     Map<String, String>? environment,
-    String executable = '/opt/ReClash/ReClash',
-  }) : root = Directory.systemTemp.createTempSync('reclash-autostart-') {
+    String executable = '/opt/RainClash/RainClash',
+  }) : root = Directory.systemTemp.createTempSync('rainclash-autostart-') {
     addTearDown(() {
       if (root.existsSync()) root.deleteSync(recursive: true);
     });
     final env = environment ?? {'HOME': root.path};
     autostart = XdgAutostart(
       executable: executable,
-      appName: 'ReClash',
+      appName: 'RainClash',
       environment: env,
     );
   }
@@ -62,7 +62,7 @@ class _XdgFixture {
 
   File entry(Map<String, String> environment) {
     final configHome = XdgAutostart.xdgConfigHome(environment)!;
-    return File('$configHome/autostart/ReClash.desktop');
+    return File('$configHome/autostart/RainClash.desktop');
   }
 }
 
@@ -92,26 +92,26 @@ void main() {
     expect(
       AutoLaunch.resolveLaunchExecutable(
         platform: 'linux',
-        environment: {'APPIMAGE': '/home/a b/ReClash.AppImage'},
-        resolvedExecutable: '/tmp/.mount/random/ReClash',
+        environment: {'APPIMAGE': '/home/a b/RainClash.AppImage'},
+        resolvedExecutable: '/tmp/.mount/random/RainClash',
       ),
-      '/home/a b/ReClash.AppImage',
+      '/home/a b/RainClash.AppImage',
     );
     expect(
       AutoLaunch.resolveLaunchAppPath(
         platform: 'linux',
-        environment: {'APPIMAGE': '/home/a b/ReClash.AppImage'},
-        resolvedExecutable: '/tmp/.mount/random/ReClash',
+        environment: {'APPIMAGE': '/home/a b/RainClash.AppImage'},
+        resolvedExecutable: '/tmp/.mount/random/RainClash',
       ),
-      '"/home/a b/ReClash.AppImage"',
+      '"/home/a b/RainClash.AppImage"',
     );
     expect(
       AutoLaunch.resolveLaunchAppPath(
         platform: 'windows',
         environment: {},
-        resolvedExecutable: r'C:\Program Files\ReClash\ReClash.exe',
+        resolvedExecutable: r'C:\Program Files\RainClash\RainClash.exe',
       ),
-      r'"C:\Program Files\ReClash\ReClash.exe"',
+      r'"C:\Program Files\RainClash\RainClash.exe"',
     );
   });
 
@@ -120,13 +120,13 @@ void main() {
       AutoLaunch.resolveLaunchAppPath(
         platform: 'linux',
         environment: {},
-        resolvedExecutable: r'/home/a/%$b/ReClash',
+        resolvedExecutable: r'/home/a/%$b/RainClash',
       ),
-      r'"/home/a/%%\$b/ReClash"',
+      r'"/home/a/%%\$b/RainClash"',
     );
     expect(
-      quoteDesktopExec(r'/home/a/"b`c\d/ReClash'),
-      r'"/home/a/\"b\`c\\d/ReClash"',
+      quoteDesktopExec(r'/home/a/"b`c\d/RainClash'),
+      r'"/home/a/\"b\`c\\d/RainClash"',
     );
   });
 
@@ -236,8 +236,8 @@ void main() {
 
       final contents = await entry.readAsString();
       expect(contents, contains('Type=Application'));
-      expect(contents, contains('Exec="/opt/ReClash/ReClash"'));
-      expect(contents, contains('TryExec=/opt/ReClash/ReClash'));
+      expect(contents, contains('Exec="/opt/RainClash/RainClash"'));
+      expect(contents, contains('TryExec=/opt/RainClash/RainClash'));
       expect(contents, contains('X-GNOME-Autostart-enabled=true'));
 
       expect(await fixture.autostart.disable(), isTrue);
@@ -253,11 +253,11 @@ void main() {
       );
       expect(
         fixture.entry({'HOME': home, 'XDG_CONFIG_HOME': xdg.path}).path,
-        '${xdg.path}/autostart/ReClash.desktop',
+        '${xdg.path}/autostart/RainClash.desktop',
       );
       expect(await fixture.autostart.enable(), isTrue);
       expect(
-        File('${xdg.path}/autostart/ReClash.desktop').existsSync(),
+        File('${xdg.path}/autostart/RainClash.desktop').existsSync(),
         isTrue,
       );
 
@@ -273,7 +273,7 @@ void main() {
     test('moves a legacy HOME entry into XDG_CONFIG_HOME', () async {
       final home = fixtureRoot();
       final xdg = Directory('$home/xdg')..createSync();
-      final legacy = File('$home/.config/autostart/ReClash.desktop')
+      final legacy = File('$home/.config/autostart/RainClash.desktop')
         ..createSync(recursive: true);
       legacy.writeAsStringSync('[Desktop Entry]\nType=Application\n');
       final fixture = _XdgFixture(
@@ -283,7 +283,7 @@ void main() {
       expect(await fixture.autostart.enable(), isTrue);
       expect(legacy.existsSync(), isFalse);
       expect(
-        File('${xdg.path}/autostart/ReClash.desktop').existsSync(),
+        File('${xdg.path}/autostart/RainClash.desktop').existsSync(),
         isTrue,
       );
     });
@@ -295,15 +295,15 @@ void main() {
       expect(await entry.exists(), isTrue);
 
       final moved = XdgAutostart(
-        executable: '/opt/ReClash/ReClash-new',
-        appName: 'ReClash',
+        executable: '/opt/RainClash/RainClash-new',
+        appName: 'RainClash',
         environment: {'HOME': fixture.root.path},
       );
       expect(await moved.isEnabled(), isFalse);
       expect(await moved.enable(), isTrue);
       expect(
         await entry.readAsString(),
-        contains('Exec="/opt/ReClash/ReClash-new"'),
+        contains('Exec="/opt/RainClash/RainClash-new"'),
       );
     });
 
@@ -315,7 +315,7 @@ void main() {
       await entry.writeAsString(
         '[Desktop Entry]\n'
         'Type=Application\n'
-        'Exec="/opt/ReClash/ReClash"\n'
+        'Exec="/opt/RainClash/RainClash"\n'
         'Hidden=true\n',
       );
       expect(await fixture.autostart.isEnabled(), isFalse);
@@ -324,7 +324,7 @@ void main() {
       await entry.writeAsString(
         '[Desktop Entry]\n'
         'Type=Application\n'
-        'Exec="/opt/ReClash/ReClash"\n'
+        'Exec="/opt/RainClash/RainClash"\n'
         'X-GNOME-Autostart-enabled=false\n',
       );
       expect(await fixture.autostart.isEnabled(), isFalse);
@@ -341,7 +341,7 @@ void main() {
       await entry.writeAsString(
         '[Desktop Entry]\r\n'
         'Type=Application\r\n'
-        'Exec="/opt/ReClash/ReClash"\r\n',
+        'Exec="/opt/RainClash/RainClash"\r\n',
       );
       expect(await fixture.autostart.isEnabled(), isTrue);
     });
@@ -369,23 +369,23 @@ void main() {
       expect(await FileSystemEntity.isLink(entry.path), isTrue);
       expect(
         managed.readAsStringSync(),
-        contains('Exec="/opt/ReClash/ReClash"'),
+        contains('Exec="/opt/RainClash/RainClash"'),
       );
     });
 
     test('refuses a sandboxed session and a path it cannot encode', () async {
       final fixture = _XdgFixture(
-        environment: {'HOME': fixtureRoot(), 'FLATPAK_ID': 'com.reclash'},
+        environment: {'HOME': fixtureRoot(), 'FLATPAK_ID': 'com.rainclash'},
       );
       expect(fixture.autostart.isSupported, isFalse);
       expect(await fixture.autostart.enable(), isFalse);
 
       final snap = _XdgFixture(
-        environment: {'HOME': fixtureRoot(), 'SNAP': '/snap/reclash/1'},
+        environment: {'HOME': fixtureRoot(), 'SNAP': '/snap/rainclash/1'},
       );
       expect(snap.autostart.isSupported, isFalse);
 
-      final broken = _XdgFixture(executable: '/opt/ReClash\nReClash');
+      final broken = _XdgFixture(executable: '/opt/RainClash\nRainClash');
       expect(broken.autostart.isSupported, isFalse);
 
       final noHome = _XdgFixture(environment: {});
@@ -408,7 +408,7 @@ void main() {
 
 String fixtureRoot() {
   final directory = Directory.systemTemp.createTempSync(
-    'reclash-autostart-root-',
+    'rainclash-autostart-root-',
   );
   addTearDown(() => directory.deleteSync(recursive: true));
   return directory.path;

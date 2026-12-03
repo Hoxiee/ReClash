@@ -1,4 +1,4 @@
-import 'package:reclash/common/ip_sources.dart';
+import 'package:rainclash/common/ip_sources.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 List<IpSource> _enabled(

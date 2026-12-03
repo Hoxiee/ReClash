@@ -1,11 +1,11 @@
 import 'package:drift/native.dart';
-import 'package:reclash/core/controller.dart';
-import 'package:reclash/core/interface.dart';
-import 'package:reclash/database/database.dart' as db;
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/providers/action.dart';
-import 'package:reclash/providers/core.dart';
+import 'package:rainclash/core/controller.dart';
+import 'package:rainclash/core/interface.dart';
+import 'package:rainclash/database/database.dart' as db;
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/providers/action.dart';
+import 'package:rainclash/providers/core.dart';
 import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';

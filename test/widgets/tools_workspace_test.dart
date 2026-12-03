@@ -8,45 +8,45 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
 
-import 'package:reclash/core/controller.dart';
-import 'package:reclash/core/desktop/model.dart';
-import 'package:reclash/core/interface.dart';
-import 'package:reclash/core/method.dart';
-import 'package:reclash/widgets/widgets.dart';
-import 'package:reclash/pages/editor.dart';
-import 'package:reclash/views/tools/core.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/features/form/form.dart';
-import 'package:reclash/features/seasonal/providers.dart';
-import 'package:reclash/features/url_scheme/inspect.dart';
-import 'package:reclash/views/url_scheme.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/manager/app_manager.dart';
-import 'package:reclash/pages/home.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/navigation_title.dart';
+import 'package:rainclash/core/controller.dart';
+import 'package:rainclash/core/desktop/model.dart';
+import 'package:rainclash/core/interface.dart';
+import 'package:rainclash/core/method.dart';
+import 'package:rainclash/widgets/widgets.dart';
+import 'package:rainclash/pages/editor.dart';
+import 'package:rainclash/views/tools/core.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/features/form/form.dart';
+import 'package:rainclash/features/seasonal/providers.dart';
+import 'package:rainclash/features/url_scheme/inspect.dart';
+import 'package:rainclash/views/url_scheme.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/manager/app_manager.dart';
+import 'package:rainclash/pages/home.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/navigation_title.dart';
 
-import 'package:reclash/views/config/filters.dart';
-import 'package:reclash/views/config/routing.dart';
-import 'package:reclash/views/config/user_agents.dart';
-import 'package:reclash/views/tools/catalog.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/models/tools.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/providers/wallpaper.dart';
-import 'package:reclash/ui/wallpaper_image.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/l10n/l10n.dart';
+import 'package:rainclash/views/config/filters.dart';
+import 'package:rainclash/views/config/routing.dart';
+import 'package:rainclash/views/config/user_agents.dart';
+import 'package:rainclash/views/tools/catalog.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/models/tools.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/providers/wallpaper.dart';
+import 'package:rainclash/ui/wallpaper_image.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/l10n/l10n.dart';
 import 'package:prism_ui/split_workspace.dart';
-import 'package:reclash/views/tools.dart';
-import 'package:reclash/views/proxies/routing_scenario.dart';
-import 'package:reclash/views/region.dart';
-import 'package:reclash/views/tools/global_search.dart';
-import 'package:reclash/views/tools/navigation.dart';
-import 'package:reclash/views/tools/search.dart';
-import 'package:reclash/widgets/settings/setting_target.dart';
-import 'package:reclash/widgets/settings/setting_spec.dart';
-import 'package:reclash/widgets/wallpaper.dart';
+import 'package:rainclash/views/tools.dart';
+import 'package:rainclash/views/proxies/routing_scenario.dart';
+import 'package:rainclash/views/region.dart';
+import 'package:rainclash/views/tools/global_search.dart';
+import 'package:rainclash/views/tools/navigation.dart';
+import 'package:rainclash/views/tools/search.dart';
+import 'package:rainclash/widgets/settings/setting_target.dart';
+import 'package:rainclash/widgets/settings/setting_spec.dart';
+import 'package:rainclash/widgets/wallpaper.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -841,8 +841,8 @@ void main() {
     testWidgets('compact Tools pages leave only the system bottom inset '
         'with floating=$floating', (tester) async {
       globalState.packageInfo = PackageInfo(
-        appName: 'ReClash',
-        packageName: 'com.reclash',
+        appName: 'RainClash',
+        packageName: 'com.rainclash',
         version: '1.0.0',
         buildNumber: '1',
       );
@@ -1153,8 +1153,8 @@ void main() {
         .read(hotKeyPlatformProvider.notifier)
         .value = const HotkeyPlatformState(
       systemSupported: false,
-      applicationId: 'com.reclash',
-      exportDirectory: '/tmp/reclash-hotkeys',
+      applicationId: 'com.rainclash',
+      exportDirectory: '/tmp/rainclash-hotkeys',
     );
     container
         .read(toolsSessionProvider.notifier)
@@ -1558,8 +1558,8 @@ void main() {
           ),
         );
     globalState.packageInfo = PackageInfo(
-      appName: 'ReClash',
-      packageName: 'com.reclash',
+      appName: 'RainClash',
+      packageName: 'com.rainclash',
       version: '0.1.0',
       buildNumber: '1',
     );

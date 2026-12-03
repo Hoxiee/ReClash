@@ -4,8 +4,8 @@ import 'package:prism_ui/measure.dart' as prism;
 import 'package:prism_ui/page_background.dart';
 import 'package:prism_ui/surface.dart' as prism;
 import 'package:prism_ui/theme_data.dart' as prism;
-import 'package:reclash/ui/surface.dart' show ElevatedColorScheme;
-import 'package:reclash/ui/tooltip.dart' show appTooltipTheme;
+import 'package:rainclash/ui/surface.dart' show ElevatedColorScheme;
+import 'package:rainclash/ui/tooltip.dart' show appTooltipTheme;
 
 /// The app's resolved font, which Material keeps private inside its text styles.
 class PrismFont extends material.ThemeExtension<PrismFont> {

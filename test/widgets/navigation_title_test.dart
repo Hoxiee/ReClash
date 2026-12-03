@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/ui/navigation_title.dart';
-import 'package:reclash/ui/typography.dart';
+import 'package:rainclash/ui/navigation_title.dart';
+import 'package:rainclash/ui/typography.dart';
 
 void main() {
   testWidgets(

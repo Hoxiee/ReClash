@@ -1,4 +1,4 @@
-package com.reclash.service.modules
+package com.rainclash.service.modules
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

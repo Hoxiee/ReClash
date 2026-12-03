@@ -1,5 +1,5 @@
 {
-  description = "ReClash Linux development environment and NixOS package";
+  description = "RainClash Linux development environment and NixOS package";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/7687e73ff4391c39d61e37f5628756e47bfb0cdf";
 
@@ -60,10 +60,10 @@
             stdenv.cc.cc.lib
           ];
           prepare = pkgs.writeShellApplication {
-            name = "reclash-prepare";
+            name = "rainclash-prepare";
             text = ''
               if [[ ! -f plugins/rust_api/rust/rust-toolchain.toml || ! -f tool/prepare.dart ]]; then
-                echo 'Run reclash-prepare from the ReClash repository root.' >&2
+                echo 'Run rainclash-prepare from the RainClash repository root.' >&2
                 exit 1
               fi
               if [[ ! -f upstream/mihomo/go.mod ]]; then
@@ -104,7 +104,7 @@
               export RUSTUP_HOME="$PWD/.dart_tool/nix/rustup"
               export CARGO_HOME="$PWD/.dart_tool/nix/cargo"
               printf '%s\n' \
-                'ReClash Linux dev shell. First initialize submodules, then run reclash-prepare.' \
+                'RainClash Linux dev shell. First initialize submodules, then run rainclash-prepare.' \
                 'SDKs and native hooks require network access on first use. See .agents/nix.md.'
             '';
           };

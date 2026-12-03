@@ -1,10 +1,10 @@
 {
-  "schema": "reclash.report@1",
+  "schema": "rainclash.report@1",
   "manifest": {
     "id": "RC-7Q2M-K4XD",
     "createdAt": "2026-11-03T18:42:10.000Z",
     "app": {
-      "name": "ReClash",
+      "name": "RainClash",
       "version": "0.1.0-pre.4",
       "build": "104",
       "flavor": "stable"
@@ -53,7 +53,7 @@
       "skipped": 1
     },
     "note": "Stopped working after the evening update",
-    "app": "ReClash 0.1.0-pre.4 (104, stable)",
+    "app": "RainClash 0.1.0-pre.4 (104, stable)",
     "os": "Android 15 (SDK 35)",
     "device": "Google Pixel 8",
     "profile": "Example VPN"

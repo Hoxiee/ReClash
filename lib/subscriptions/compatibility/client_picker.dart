@@ -1,8 +1,8 @@
 import 'package:flutter/services.dart'
     show FilteringTextInputFormatter, LengthLimitingTextInputFormatter;
-import 'package:reclash/common/common.dart';
-import 'package:reclash/features/form/form.dart';
-import 'package:reclash/widgets/widgets.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/features/form/form.dart';
+import 'package:rainclash/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'client_labels.dart';

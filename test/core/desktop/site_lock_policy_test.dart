@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/core/desktop/helper_client.dart';
-import 'package:reclash/core/desktop/site_lock_policy.dart';
-import 'package:reclash/models/site_lock.dart';
+import 'package:rainclash/core/desktop/helper_client.dart';
+import 'package:rainclash/core/desktop/site_lock_policy.dart';
+import 'package:rainclash/models/site_lock.dart';
 
 const _tick = Duration(seconds: 15);
 

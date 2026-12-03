@@ -2,12 +2,12 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/common/backup.dart';
-import 'package:reclash/subscriptions/compatibility/cache.dart';
-import 'package:reclash/subscriptions/compatibility/clients.dart';
-import 'package:reclash/subscriptions/compatibility/import_policy.dart';
-import 'package:reclash/subscriptions/imports/import.dart';
-import 'package:reclash/subscriptions/metadata/preferences.dart';
+import 'package:rainclash/common/backup.dart';
+import 'package:rainclash/subscriptions/compatibility/cache.dart';
+import 'package:rainclash/subscriptions/compatibility/clients.dart';
+import 'package:rainclash/subscriptions/compatibility/import_policy.dart';
+import 'package:rainclash/subscriptions/imports/import.dart';
+import 'package:rainclash/subscriptions/metadata/preferences.dart';
 
 void main() {
   late Directory directory;
@@ -25,7 +25,7 @@ void main() {
   String fingerprint({
     String url = 'https://example.test/sub?token=SECRET',
     String key = 'SECRET-AGE',
-    String userAgent = 'ReClash/test',
+    String userAgent = 'RainClash/test',
     SubscriptionPreferences preferences = const SubscriptionPreferences(),
     String? locale,
   }) => subscriptionClientFingerprint(
@@ -64,7 +64,7 @@ void main() {
       for (final changed in [
         fingerprint(url: 'https://other.test/sub'),
         fingerprint(key: 'another key'),
-        fingerprint(userAgent: 'ReClash/new'),
+        fingerprint(userAgent: 'RainClash/new'),
         fingerprint(locale: 'ru'),
         fingerprint(
           preferences: const SubscriptionPreferences(

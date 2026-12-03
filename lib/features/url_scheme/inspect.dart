@@ -3,18 +3,18 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/features/form/form.dart';
-import 'package:reclash/subscriptions/compatibility/client_labels.dart';
-import 'package:reclash/subscriptions/compatibility/clients.dart';
-import 'package:reclash/subscriptions/external_link.dart';
-import 'package:reclash/subscriptions/imports/import.dart';
-import 'package:reclash/widgets/url_scheme_labels.dart';
-import 'package:reclash/widgets/widgets.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/features/form/form.dart';
+import 'package:rainclash/subscriptions/compatibility/client_labels.dart';
+import 'package:rainclash/subscriptions/compatibility/clients.dart';
+import 'package:rainclash/subscriptions/external_link.dart';
+import 'package:rainclash/subscriptions/imports/import.dart';
+import 'package:rainclash/widgets/url_scheme_labels.dart';
+import 'package:rainclash/widgets/widgets.dart';
 
 typedef _Inspection = ({
-  ReClashCommand? command,
+  RainClashCommand? command,
   ProfileLinkSource? source,
   SubscriptionImportResult? config,
 });

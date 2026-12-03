@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:reclash/common/common.dart';
-import 'package:reclash/core/desktop/helper_client.dart';
-import 'package:reclash/enum/enum.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/core/desktop/helper_client.dart';
+import 'package:rainclash/enum/enum.dart';
 
 typedef KillSwitchConfig = ({KillSwitchMode mode, String tun, bool allowLan});
 

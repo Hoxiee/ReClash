@@ -1,9 +1,9 @@
 import 'dart:async';
 
-import 'package:reclash/common/common.dart';
-import 'package:reclash/core/desktop/helper_client.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/site_lock.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/core/desktop/helper_client.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/site_lock.dart';
 
 enum SiteLockHostStatus { inactive, applied, helperUnavailable, failed }
 

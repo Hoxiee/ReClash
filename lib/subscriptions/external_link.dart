@@ -5,8 +5,8 @@ import 'dart:typed_data';
 import 'package:crypto/crypto.dart';
 import 'package:cryptography/cryptography.dart';
 import 'package:flutter/widgets.dart' show BuildContext;
-import 'package:reclash/common/url_scheme.dart';
-import 'package:reclash/common/protocol.dart';
+import 'package:rainclash/common/url_scheme.dart';
+import 'package:rainclash/common/protocol.dart';
 
 import 'compatibility/clients.dart';
 import 'transport/transport.dart';
@@ -91,7 +91,7 @@ Future<ProfileLinkSource> _resolve(String input, int depth) async {
     if (!command.command.isProfile) {
       throw const UrlSchemeException(UrlSchemeIssue.invalidLink);
     }
-    return command.command == ReClashCommand.importProfile
+    return command.command == RainClashCommand.importProfile
         ? ProfileLinkSource(
             bytes: await decodeUrlSchemeConfig(command.payload!),
             name: command.name,

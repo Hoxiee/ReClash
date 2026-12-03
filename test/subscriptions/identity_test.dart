@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/subscriptions/identity/device_identity.dart';
+import 'package:rainclash/subscriptions/identity/device_identity.dart';
 
 class _MemoryStorage implements DeviceIdentityStorage {
   String? value;
@@ -63,7 +63,7 @@ void main() {
       expect(
         fields?['x-hwid'],
         sha256
-            .convert(utf8.encode('ReClash/HWID/v1\u0000source-value'))
+            .convert(utf8.encode('RainClash/HWID/v1\u0000source-value'))
             .toString()
             .substring(0, 32),
       );

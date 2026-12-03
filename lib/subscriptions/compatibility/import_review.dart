@@ -1,10 +1,10 @@
-import 'package:reclash/common/common.dart';
-import 'package:reclash/subscriptions/imports/import.dart';
-import 'package:reclash/subscriptions/imports/routing/skipped_node.dart';
-import 'package:reclash/ui/code_label.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/subscriptions/imports/import.dart';
+import 'package:rainclash/subscriptions/imports/routing/skipped_node.dart';
+import 'package:rainclash/ui/code_label.dart';
 
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/widgets/widgets.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'client_labels.dart';
@@ -232,7 +232,7 @@ class _SubscriptionImportReviewPageState
                           onPressed: () =>
                               setState(() => _remember = !_remember),
                           title: Text(l10n.subscriptionImportRememberConsent),
-                          trailing: Switch(
+                          trailing: CommonSwitch(
                             value: _remember,
                             onChanged: (value) =>
                                 setState(() => _remember = value),

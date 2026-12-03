@@ -1,12 +1,12 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:reclash/common/boot_record.dart';
-import 'package:reclash/subscriptions/notification/record.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/common/system_dns.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/common/boot_record.dart';
+import 'package:rainclash/subscriptions/notification/record.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/common/system_dns.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict'
-import { createHash } from 'node:crypto'
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -7,18 +6,18 @@ import test from 'node:test'
 import { siteSources, synchronizeSite } from '../../tool/site_docs.mjs'
 
 function fixture(t) {
-  const workspace = mkdtempSync(join(tmpdir(), 'reclash-site-docs-'))
+  const workspace = mkdtempSync(join(tmpdir(), 'rainclash-site-docs-'))
   t.after(() => rmSync(workspace, { recursive: true, force: true }))
-  const root = join(workspace, 'ReClash')
+  const root = join(workspace, 'RainClash')
   mkdirSync(root)
-  mkdirSync(join(workspace, 'reclash-site'))
-  symlinkSync('../reclash-site', join(root, 'site'), 'dir')
+  mkdirSync(join(workspace, 'rainclash-site'))
+  symlinkSync('../rainclash-site', join(root, 'site'), 'dir')
   const put = (path, value) => {
     const file = join(root, path)
     mkdirSync(dirname(file), { recursive: true })
     writeFileSync(file, value)
   }
-  put('site/package.json', '{"name":"reclash-site"}')
+  put('site/package.json', '{"name":"rainclash-site"}')
   for (const [source, target] of siteSources) {
     put(source, '{"version":1}\n')
     put(`site/${target}`, '{"version":1}\n')
@@ -27,16 +26,16 @@ function fixture(t) {
   put('docs/manifest.json', manifest)
   put('site/content/docs/manifest.json', manifest)
   put('docs/zh-CN/auto-routing/README.md', '# Unpublished\n')
-  const files = {}
+  const pages = []
   for (const language of ['en', 'ru']) {
     for (const file of ['README.md', 'auto-routing/README.md']) {
       const text = `# ${language} ${file}\n`
       put(`docs/${language}/${file}`, text)
       put(`site/content/docs/${language}/${file}`, text)
-      files[`${language}/${file}`] = createHash('sha256').update(text).digest('hex')
+      if (language === 'en') pages.push({ file })
     }
   }
-  put('site/content/docs/catalogue.json', JSON.stringify({ source: { repository: 'https://github.com/Hoxiee/ReClash', commit: 'a'.repeat(40) }, files }))
+  put('site/content/docs/catalogue.json', JSON.stringify({ source: { repository: 'https://github.com/Hoxiee/RainClash', commit: 'a'.repeat(40) }, pages }))
   return { root, put }
 }
 
@@ -54,7 +53,7 @@ test('the sibling checkout works without the shortcut or submodule configuration
 test('a missing sibling checkout reports the required location', t => {
   const { root } = fixture(t)
   rmSync(join(root, 'site/package.json'))
-  assert.throws(() => synchronizeSite(root), /Clone Hoxiee\/reclash-site beside ReClash/)
+  assert.throws(() => synchronizeSite(root), /Clone Hoxiee\/rainclash-site beside RainClash/)
 })
 
 test('stale exports fail a check and only explicit synchronization copies them', t => {
@@ -95,5 +94,5 @@ test('a changed manifest or newly published language requires a new snapshot', t
 test('the website repository is an explicit integration boundary', t => {
   const { root, put } = fixture(t)
   put('site/package.json', '{"name":"other-site"}')
-  assert.throws(() => synchronizeSite(root, { write: true }), /sibling website must be the reclash-site repository/)
+  assert.throws(() => synchronizeSite(root, { write: true }), /sibling website must be the rainclash-site repository/)
 })

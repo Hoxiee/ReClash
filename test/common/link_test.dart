@@ -2,10 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/common/link.dart';
-import 'package:reclash/common/protocol.dart';
-import 'package:reclash/common/url_scheme.dart';
-import 'package:reclash/state.dart';
+import 'package:rainclash/common/link.dart';
+import 'package:rainclash/common/protocol.dart';
+import 'package:rainclash/common/url_scheme.dart';
+import 'package:rainclash/state.dart';
 
 void main() {
   late LinkManager manager;
@@ -46,7 +46,7 @@ void main() {
     () async {
       await listen();
       const input =
-          'reclash://install-config?url=https%3A%2F%2Fexample.com%2Fsub'
+          'rainclash://install-config?url=https%3A%2F%2Fexample.com%2Fsub'
           '&name=Home';
       await emit(input);
       expect(received, [input]);
@@ -56,10 +56,10 @@ void main() {
   test('known malformed links reach the user-facing parser', () async {
     await listen();
     const inputs = [
-      'reclash://install-config',
-      'reclash://install-config?url=',
-      'reclash://open-profile?url=https://example.com/a.yaml',
-      'reclash://add?url=%ZZ',
+      'rainclash://install-config',
+      'rainclash://install-config?url=',
+      'rainclash://open-profile?url=https://example.com/a.yaml',
+      'rainclash://add?url=%ZZ',
     ];
     for (final input in inputs) {
       await emit(input);
@@ -92,18 +92,18 @@ void main() {
     final first = manager.subscription;
     await listen();
     expect(manager.subscription, isNot(same(first)));
-    await emit('reclash://open');
-    expect(received, ['reclash://open']);
+    await emit('rainclash://open');
+    expect(received, ['rainclash://open']);
   });
 
   test('a launch argument and its plugin echo execute only once', () async {
-    manager.seedInitialLink(['--verbose', 'reclash://connect']);
+    manager.seedInitialLink(['--verbose', 'rainclash://connect']);
     expect(received, isEmpty);
     await listen();
-    await emit('reclash://connect');
-    expect(received, ['reclash://connect']);
-    await emit('reclash://connect');
-    expect(received, ['reclash://connect', 'reclash://connect']);
+    await emit('rainclash://connect');
+    expect(received, ['rainclash://connect']);
+    await emit('rainclash://connect');
+    expect(received, ['rainclash://connect', 'rainclash://connect']);
     await listen();
     expect(received, hasLength(2));
   });
@@ -126,7 +126,7 @@ void main() {
   });
 
   test('destroy discards an undelivered launch argument', () async {
-    manager.seedInitialLink(['reclash://connect']);
+    manager.seedInitialLink(['rainclash://connect']);
     manager.destroy();
     await listen();
     expect(received, isEmpty);
@@ -138,23 +138,23 @@ void main() {
       final gate = Completer<void>();
       await listen((link) async {
         received.add(link);
-        if (link == 'reclash://connect') await gate.future;
+        if (link == 'rainclash://connect') await gate.future;
       });
-      await emit('reclash://connect');
-      await emit('reclash://connect');
-      await emit('reclash://disconnect');
-      await emit('reclash://disconnect');
-      await emit('reclash://open');
-      expect(received, ['reclash://connect']);
+      await emit('rainclash://connect');
+      await emit('rainclash://connect');
+      await emit('rainclash://disconnect');
+      await emit('rainclash://disconnect');
+      await emit('rainclash://open');
+      expect(received, ['rainclash://connect']);
       gate.complete();
       await Future<void>.delayed(Duration.zero);
       expect(received, [
-        'reclash://connect',
-        'reclash://disconnect',
-        'reclash://open',
+        'rainclash://connect',
+        'rainclash://disconnect',
+        'rainclash://open',
       ]);
-      await emit('reclash://disconnect');
-      expect(received.last, 'reclash://disconnect');
+      await emit('rainclash://disconnect');
+      expect(received.last, 'rainclash://disconnect');
       expect(received, hasLength(4));
     },
   );
@@ -163,25 +163,25 @@ void main() {
     final gate = Completer<void>();
     await listen((link) async {
       received.add(link);
-      if (link == 'reclash://connect') await gate.future;
+      if (link == 'rainclash://connect') await gate.future;
     });
-    await emit('reclash://connect');
+    await emit('rainclash://connect');
     for (var i = 0; i < 9; i++) {
-      await emit('reclash://add?url=https://example.com/$i');
+      await emit('rainclash://add?url=https://example.com/$i');
     }
-    await emit('reclash://add?url=https://example.com/7');
+    await emit('rainclash://add?url=https://example.com/7');
     expect(errors, 1);
     gate.complete();
     await Future<void>.delayed(Duration.zero);
     expect(received, [
-      'reclash://connect',
-      for (var i = 0; i < 8; i++) 'reclash://add?url=https://example.com/$i',
+      'rainclash://connect',
+      for (var i = 0; i < 8; i++) 'rainclash://add?url=https://example.com/$i',
     ]);
   });
 
   test('rejects oversized events before queueing them', () async {
     await listen();
-    await emit('reclash://import/${'a' * urlSchemeMaxLength}');
+    await emit('rainclash://import/${'a' * urlSchemeMaxLength}');
     expect(received, isEmpty);
     expect(errors, 1);
   });
@@ -189,28 +189,28 @@ void main() {
   test('a handler failure releases the queue for the next event', () async {
     await listen((link) {
       received.add(link);
-      if (link == 'reclash://connect') throw StateError('failed');
+      if (link == 'rainclash://connect') throw StateError('failed');
     });
-    await emit('reclash://connect');
-    await emit('reclash://open');
+    await emit('rainclash://connect');
+    await emit('rainclash://open');
     expect(errors, 1);
-    expect(received, ['reclash://connect', 'reclash://open']);
+    expect(received, ['rainclash://connect', 'rainclash://open']);
   });
 
   test('stream errors are reported without stopping later events', () async {
     await listen();
     links.addError(StateError('stream failed'));
-    await emit('reclash://open');
+    await emit('rainclash://open');
     expect(errors, 1);
-    expect(received, ['reclash://open']);
+    expect(received, ['rainclash://open']);
   });
 
   test('an unavailable stream still delivers the launch argument', () async {
     manager.stringLinkStream = () => throw StateError('unavailable');
-    manager.seedInitialLink(['reclash://open']);
+    manager.seedInitialLink(['rainclash://open']);
     await listen();
     expect(errors, 1);
-    expect(received, ['reclash://open']);
+    expect(received, ['rainclash://open']);
   });
 
   test(
@@ -222,24 +222,24 @@ void main() {
         received.add(link);
         await oldGate.future;
       });
-      await emit('reclash://connect');
-      await emit('reclash://close');
+      await emit('rainclash://connect');
+      await emit('rainclash://close');
       manager.destroy();
       await listen((link) async {
         received.add(link);
-        if (link == 'reclash://open') await newGate.future;
+        if (link == 'rainclash://open') await newGate.future;
       });
-      await emit('reclash://open');
+      await emit('rainclash://open');
       oldGate.complete();
       await Future<void>.delayed(Duration.zero);
-      await emit('reclash://disconnect');
-      expect(received, ['reclash://connect', 'reclash://open']);
+      await emit('rainclash://disconnect');
+      expect(received, ['rainclash://connect', 'rainclash://open']);
       newGate.complete();
       await Future<void>.delayed(Duration.zero);
       expect(received, [
-        'reclash://connect',
-        'reclash://open',
-        'reclash://disconnect',
+        'rainclash://connect',
+        'rainclash://open',
+        'rainclash://disconnect',
       ]);
     },
   );
@@ -248,7 +248,7 @@ void main() {
     await listen();
     manager.destroy();
     manager.destroy();
-    await emit('reclash://open');
+    await emit('rainclash://open');
     expect(manager.subscription, isNull);
     expect(links.hasListener, isFalse);
     expect(received, isEmpty);
@@ -262,8 +262,10 @@ void main() {
       debugPrint = (message, {wrapWidth}) => output.add(message);
       addTearDown(() => debugPrint = previous);
       await listen();
-      await emit('reclash://add?url=https%3A%2F%2Fexample.com%2Fsecret-token');
-      expect(output, ['[APP] onAppLink: reclash']);
+      await emit(
+        'rainclash://add?url=https%3A%2F%2Fexample.com%2Fsecret-token',
+      );
+      expect(output, ['[APP] onAppLink: rainclash']);
     },
   );
 
@@ -288,8 +290,8 @@ void main() {
 
     test('preserves named profile links and deep-link wrappers', () {
       for (final input in [
-        'reclash://install-config?url=https%3A%2F%2Fexample.com%2Fsub&name=Home',
-        'reclash://import?data=cHJveGllczogW10=',
+        'rainclash://install-config?url=https%3A%2F%2Fexample.com%2Fsub&name=Home',
+        'rainclash://import?data=cHJveGllczogW10=',
         'incy://crypt1/AbCdEfGh',
         'happ://add/https%3A%2F%2Fexample.com%2Fsub',
         'vmess://AbCdEfGh==',
@@ -305,7 +307,7 @@ void main() {
           '',
           'plain text',
           'https://',
-          'reclash://connect',
+          'rainclash://connect',
           'clash://install-config?url=not-a-url',
           'clash://open-profile?url=https://example.com/a.yaml',
           'other://install-config?url=https://example.com/a.yaml',
@@ -325,7 +327,7 @@ void main() {
       expect(
         profileUrlFromQrCodes([
           'plain text',
-          'reclash://install-config?url=https://example.com/first.yaml',
+          'rainclash://install-config?url=https://example.com/first.yaml',
           'https://example.com/second.yaml',
         ]),
         'https://example.com/first.yaml',

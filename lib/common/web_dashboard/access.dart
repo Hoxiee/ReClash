@@ -6,8 +6,8 @@ import 'dart:typed_data';
 import 'package:dio/dio.dart';
 import 'package:html/parser.dart' as html_parser;
 import 'package:path/path.dart' as p;
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/clash_config.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/clash_config.dart';
 
 import 'dashboard.dart';
 

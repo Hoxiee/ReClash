@@ -1,9 +1,9 @@
-import 'package:reclash/common/common.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/plugins/app.dart';
-import 'package:reclash/plugins/notification.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/state.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/plugins/app.dart';
+import 'package:rainclash/plugins/notification.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/state.dart';
 
 class NoticeRequest {
   const NoticeRequest({

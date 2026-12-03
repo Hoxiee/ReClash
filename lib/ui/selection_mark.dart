@@ -1,6 +1,6 @@
-import 'package:reclash/ui/context.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/shape.dart';
+import 'package:rainclash/ui/context.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/shape.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SelectionCheck extends StatelessWidget {

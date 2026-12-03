@@ -1,4 +1,4 @@
-import 'package:reclash/common/search.dart';
+import 'package:rainclash/common/search.dart';
 import 'package:test/test.dart';
 
 void main() {

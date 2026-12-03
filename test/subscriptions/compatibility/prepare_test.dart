@@ -3,9 +3,9 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/subscriptions/compatibility/prepare.dart';
-import 'package:reclash/subscriptions/imports/import.dart';
-import 'package:reclash/subscriptions/transport/transport.dart';
+import 'package:rainclash/subscriptions/compatibility/prepare.dart';
+import 'package:rainclash/subscriptions/imports/import.dart';
+import 'package:rainclash/subscriptions/transport/transport.dart';
 
 import '../../helpers/app_paths.dart';
 

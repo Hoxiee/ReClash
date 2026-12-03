@@ -1,9 +1,9 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/features/speed_test/types.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/models/speed_test.dart';
+import 'package:rainclash/features/speed_test/types.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/models/speed_test.dart';
 
 void main() {
   test('latency uses the median and consecutive-sample jitter', () {

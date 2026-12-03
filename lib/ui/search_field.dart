@@ -1,11 +1,11 @@
-import 'package:reclash/common/input_limits.dart';
-import 'package:reclash/ui/button.dart';
-import 'package:reclash/ui/focus.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/l10n.dart';
-import 'package:reclash/ui/shape.dart';
-import 'package:reclash/ui/surface.dart';
-import 'package:reclash/ui/typography.dart';
+import 'package:rainclash/common/input_limits.dart';
+import 'package:rainclash/ui/button.dart';
+import 'package:rainclash/ui/focus.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/l10n.dart';
+import 'package:rainclash/ui/shape.dart';
+import 'package:rainclash/ui/surface.dart';
+import 'package:rainclash/ui/typography.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Below this many items a sheet is short enough to scan without a search.

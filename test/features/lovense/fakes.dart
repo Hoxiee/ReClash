@@ -1,6 +1,6 @@
-import 'package:reclash/features/lovense/client.dart';
-import 'package:reclash/features/lovense/controller.dart';
-import 'package:reclash/features/lovense/models.dart';
+import 'package:rainclash/features/lovense/client.dart';
+import 'package:rainclash/features/lovense/controller.dart';
+import 'package:rainclash/features/lovense/models.dart';
 
 LovenseToy fakeLovenseToy({
   String id = 'toy1',

@@ -3,16 +3,16 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/core/desktop/linux_helper.dart';
-import 'package:reclash/core/desktop/macos_helper.dart';
-import 'package:reclash/core/desktop/model.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/pages/editor.dart';
-import 'package:reclash/widgets/widgets.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/core/desktop/linux_helper.dart';
+import 'package:rainclash/core/desktop/macos_helper.dart';
+import 'package:rainclash/core/desktop/model.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/pages/editor.dart';
+import 'package:rainclash/widgets/widgets.dart';
 
 class CoreSection extends ConsumerStatefulWidget {
   const CoreSection({super.key, required this.onOpen});

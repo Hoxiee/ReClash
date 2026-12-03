@@ -2,8 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart' show compute;
-import 'package:reclash/common/common.dart';
-import 'package:reclash/enum/enum.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/enum/enum.dart';
 
 import '../transport/header_policy.dart';
 import '../transport/transport.dart';

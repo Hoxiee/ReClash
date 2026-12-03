@@ -1,14 +1,14 @@
 import 'dart:io';
 
-import 'package:reclash/common/common.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/subscriptions/metadata/preferences.dart';
-import 'package:reclash/ui/prism_theme.dart';
-import 'package:reclash/views/profiles/edit.dart';
-import 'package:reclash/widgets/widgets.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/subscriptions/metadata/preferences.dart';
+import 'package:rainclash/ui/prism_theme.dart';
+import 'package:rainclash/views/profiles/edit.dart';
+import 'package:rainclash/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -127,8 +127,8 @@ void main() {
     tempDir = Directory.systemTemp.createTempSync('edit_profile_focus_test');
     await useAppPaths(tempDir);
     globalState.packageInfo = PackageInfo(
-      appName: 'ReClash',
-      packageName: 'com.reclash',
+      appName: 'RainClash',
+      packageName: 'com.rainclash',
       version: '1.0.0',
       buildNumber: '1',
     );

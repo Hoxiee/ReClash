@@ -1,15 +1,15 @@
-import 'package:reclash/bootstrap.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/providers/app.dart';
-import 'package:reclash/providers/config.dart';
-import 'package:reclash/state.dart';
+import 'package:rainclash/bootstrap.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/providers/app.dart';
+import 'package:rainclash/providers/config.dart';
+import 'package:rainclash/state.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:riverpod/riverpod.dart';
 
 final _packageInfo = PackageInfo(
-  appName: 'ReClash',
-  packageName: 'com.reclash',
+  appName: 'RainClash',
+  packageName: 'com.rainclash',
   version: '1.2.3',
   buildNumber: '1',
 );
@@ -44,7 +44,7 @@ void main() {
       setGlobalUa('');
 
       expect(globalState.ua, _packageInfo.ua);
-      expect(globalState.ua, contains('ReClash/v1.2.3'));
+      expect(globalState.ua, contains('RainClash/v1.2.3'));
     });
 
     test('prefers the configured global user agent', () {

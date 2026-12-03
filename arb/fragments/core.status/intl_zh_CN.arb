@@ -21,5 +21,5 @@
   "coreRuntimeConfigReadFailed": "无法读取运行时配置",
   "unexpectedErrorTip": "无法完成操作：{detail}",
   "coreCrashStoppedTitle": "连接已停止",
-  "coreCrashStoppedBody": "内核意外停止，重启后也未能恢复。ReClash 已关闭连接并释放系统代理。准备好后请重新启动。"
+  "coreCrashStoppedBody": "内核意外停止，重启后也未能恢复。RainClash 已关闭连接并释放系统代理。准备好后请重新启动。"
 }

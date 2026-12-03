@@ -2,9 +2,9 @@ fn main() {
     let core_sha256 = std::env::var("CORE_SHA256").unwrap_or_default();
     let core_name = std::env::var("CORE_NAME").unwrap_or_else(|_| {
         if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows") {
-            "ReClashCore.exe"
+            "RainClashCore.exe"
         } else {
-            "ReClashCore"
+            "RainClashCore"
         }
         .to_string()
     });

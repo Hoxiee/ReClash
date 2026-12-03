@@ -1,5 +1,5 @@
 {
-  "name": "ReClash Subscription Provider Standard",
+  "name": "RainClash Subscription Provider Standard",
   "version": 1,
   "limits": {
     "headerBytes": 8192,
@@ -383,7 +383,7 @@
   ],
   "headers": [
     {
-      "name": "reclash-aliases",
+      "name": "rainclash-aliases",
       "direction": "response",
       "encoding": "boolean",
       "multiplicity": "singleton",
@@ -801,7 +801,7 @@
       "available": true
     },
     {
-      "name": "reclash-config",
+      "name": "rainclash-config",
       "direction": "response",
       "encoding": "url",
       "multiplicity": "singleton",
@@ -814,7 +814,7 @@
       "available": true
     },
     {
-      "name": "reclash-update",
+      "name": "rainclash-update",
       "direction": "response",
       "encoding": "url",
       "multiplicity": "singleton",

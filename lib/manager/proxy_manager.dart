@@ -1,5 +1,5 @@
-import 'package:reclash/common/proxy.dart';
-import 'package:reclash/providers/state.dart';
+import 'package:rainclash/common/proxy.dart';
+import 'package:rainclash/providers/state.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

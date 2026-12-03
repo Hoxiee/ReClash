@@ -1,9 +1,9 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/common/url_scheme.dart';
-import 'package:reclash/subscriptions/compatibility/clients.dart';
-import 'package:reclash/subscriptions/external_link.dart';
+import 'package:rainclash/common/url_scheme.dart';
+import 'package:rainclash/subscriptions/compatibility/clients.dart';
+import 'package:rainclash/subscriptions/external_link.dart';
 
 const _crypt1 =
     'incy://crypt1/AAECAwQFBgcICQoLNyILfyzDr1Fxn34D88TTDqLf-oNELzHPSWrfIN3ASn0soKcNUVYYzdAANve-SW7JDPuJ-GGTPfEfbvjoEyKSsaSQ3JCaY_oxLvPAJlQ1Q3coiTWpUzouWimxoDCBYcDphGTtc6h4CtDKVWhFaTYiPvE';
@@ -182,7 +182,7 @@ void main() {
       final envelope =
           'https://example.com/share?url=${Uri.encodeComponent(_crypt1)}';
       final link = await buildUrlSchemeLink(
-        ReClashCommand.installConfig,
+        RainClashCommand.installConfig,
         payload: envelope,
         name: 'Home',
       );
@@ -211,20 +211,20 @@ void main() {
     'all app profile commands preserve their name and payload type',
     () async {
       for (final command in [
-        ReClashCommand.add,
-        ReClashCommand.installConfig,
-        ReClashCommand.importProfile,
+        RainClashCommand.add,
+        RainClashCommand.installConfig,
+        RainClashCommand.importProfile,
       ]) {
         final link = await buildUrlSchemeLink(
           command,
           name: 'Home',
-          payload: command == ReClashCommand.importProfile
+          payload: command == RainClashCommand.importProfile
               ? 'proxies: []'
               : 'https://example.com/sub',
         );
         final result = await resolveProfileLink(link);
         expect(result.name, 'Home');
-        if (command == ReClashCommand.importProfile) {
+        if (command == RainClashCommand.importProfile) {
           expect(utf8.decode(result.bytes!), 'proxies: []');
         } else {
           expect(result.url, 'https://example.com/sub');
@@ -268,7 +268,7 @@ void main() {
       '%ZZ',
       'happ%3A%2F%2Fadd%2Fhttps%3A%2F%2Fexample.com%2Fsub%',
       'other://add/data',
-      'reclash://connect',
+      'rainclash://connect',
       'happ://add',
       'incy://unknown/data',
       'incy://add/https%ZZ',

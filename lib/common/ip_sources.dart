@@ -1,5 +1,5 @@
-import 'package:reclash/common/regional/country_profile.dart';
-import 'package:reclash/enum/enum.dart';
+import 'package:rainclash/common/regional/country_profile.dart';
+import 'package:rainclash/enum/enum.dart';
 
 /// A service that tells the outbound address, rates it, or both.
 enum IpSource {

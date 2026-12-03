@@ -5,12 +5,12 @@ import 'package:cross_file/cross_file.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/common/exception.dart';
-import 'package:reclash/common/wallpaper_store.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/providers/config.dart';
-import 'package:reclash/providers/wallpaper.dart';
+import 'package:rainclash/common/exception.dart';
+import 'package:rainclash/common/wallpaper_store.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/providers/config.dart';
+import 'package:rainclash/providers/wallpaper.dart';
 import 'package:riverpod/riverpod.dart';
 
 final class _PickedFile extends PlatformFile {

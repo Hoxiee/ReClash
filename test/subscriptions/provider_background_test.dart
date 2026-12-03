@@ -6,16 +6,16 @@ import 'package:crypto/crypto.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/common/wallpaper_store.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/config.dart';
-import 'package:reclash/providers/database.dart';
-import 'package:reclash/providers/provider_settings.dart';
-import 'package:reclash/providers/wallpaper.dart';
+import 'package:rainclash/common/wallpaper_store.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/config.dart';
+import 'package:rainclash/providers/database.dart';
+import 'package:rainclash/providers/provider_settings.dart';
+import 'package:rainclash/providers/wallpaper.dart';
 import '../helpers/provider_presentation.dart';
 import '../helpers/test_profiles.dart';
-import 'package:reclash/subscriptions/provider_settings.dart';
-import 'package:reclash/ui/wallpaper_image.dart';
+import 'package:rainclash/subscriptions/provider_settings.dart';
+import 'package:rainclash/ui/wallpaper_image.dart';
 
 final _svg = utf8.encode(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">'
@@ -64,7 +64,7 @@ void main() {
 
   setUp(() async {
     root = await Directory.systemTemp.createTemp(
-      'reclash-provider-background-',
+      'rainclash-provider-background-',
     );
     store = WallpaperStore(directory: () async => root);
   });

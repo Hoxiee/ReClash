@@ -5,7 +5,7 @@ import 'package:win32_registry/win32_registry.dart';
 import 'constant.dart' show shareLinkSchemes;
 import 'print.dart';
 
-const configProtocolSchemes = ['clash', 'clashmeta', 'reclash'];
+const configProtocolSchemes = ['clash', 'clashmeta', 'rainclash'];
 const deepLinkProtocolSchemes = ['incy', 'happ'];
 const shareProtocolSchemes = [...shareLinkSchemes];
 const protocolSchemes = [
@@ -33,9 +33,9 @@ class ProtocolRegistrationPlan {
 
   String get command => '"$executable" "%1"';
 
-  String get applicationKey => r'Software\ReClash\UrlHandler';
+  String get applicationKey => r'Software\RainClash\UrlHandler';
 
-  String get progId => 'ReClash.Url.$scheme';
+  String get progId => 'RainClash.Url.$scheme';
 
   String get progIdKey => 'Software\\Classes\\$progId';
 
@@ -56,7 +56,7 @@ class LinuxProtocolRegistrationPlan {
     required this.applicationsDir,
   });
 
-  String get desktopId => 'reclash-url-handler.desktop';
+  String get desktopId => 'rainclash-url-handler.desktop';
 
   String get desktopPath => '$applicationsDir/$desktopId';
 
@@ -68,7 +68,7 @@ class LinuxProtocolRegistrationPlan {
   String get desktopEntry => [
     '[Desktop Entry]',
     'Type=Application',
-    'Name=ReClash',
+    'Name=RainClash',
     'NoDisplay=true',
     'Exec=$exec',
     'MimeType=${mimeTypes.join(';')};',
@@ -110,7 +110,7 @@ class Protocol {
     try {
       application.setValue(
         'ApplicationName',
-        const RegistryValue.string('ReClash'),
+        const RegistryValue.string('RainClash'),
       );
       final associations = application.create('URLAssociations');
       try {
@@ -123,7 +123,10 @@ class Protocol {
     }
     final registered = CURRENT_USER.create(r'Software\RegisteredApplications');
     try {
-      registered.setValue('ReClash', RegistryValue.string(plan.applicationKey));
+      registered.setValue(
+        'RainClash',
+        RegistryValue.string(plan.applicationKey),
+      );
     } finally {
       registered.close();
     }

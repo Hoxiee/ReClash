@@ -12,7 +12,7 @@
   "urlSchemeToggle": "Переключить подключение",
   "urlSchemeToggleDesc": "Подключиться, если выключено; отключиться, если работает.",
   "urlSchemeOpen": "Показать приложение",
-  "urlSchemeOpenDesc": "Показать окно ReClash.",
+  "urlSchemeOpenDesc": "Показать окно RainClash.",
   "urlSchemeClose": "Закрыть приложение",
   "urlSchemeCloseDesc": "Закрыть приложение согласно настройке закрытия.",
   "urlSchemeAdd": "Добавить подписку",
@@ -58,7 +58,7 @@
   },
   "urlSchemeConversionWarning": "При преобразовании часть содержимого пропускается. Проверьте и подтвердите изменения во время импорта.",
   "urlSchemeConfirmTitle": "Внешняя команда приложения",
-  "urlSchemeConfirmMessage": "Ссылка запрашивает действие «{action}». Разрешить ReClash выполнить его?",
+  "urlSchemeConfirmMessage": "Ссылка запрашивает действие «{action}». Разрешить RainClash выполнить его?",
   "@urlSchemeConfirmMessage": {
     "placeholders": {
       "action": {
@@ -102,7 +102,6 @@
   "profileImportEncrypted": "Подписка зашифрована — ключ спросим при добавлении.",
   "profileImportFormat": "Формат подписки",
   "profileImportFormatClient": "Как её получает приложение {client}",
-  "profileImportFormatReclash": "Лучший формат для ReClash, подбирается автоматически",
   "profileImportServerCount": "{count, plural, one{{count} сервер} few{{count} сервера} many{{count} серверов} other{{count} сервера}}",
   "profileImportAlreadyAdded": "Уже добавлена как «{name}»",
   "profileImportLosses": "Часть настроек не поддерживается — покажем их перед добавлением.",
@@ -116,5 +115,6 @@
   "profileImportTryOtherFormat": "Ничего не добавлено. Можно выбрать другой формат и попробовать снова.",
   "profilePasteFromClipboard": "Вставить из буфера обмена",
   "urlSchemeDoctorDesc": "Открывает диагностику; с ?check= открывает одну проблему.",
-  "urlSchemeFixDesc": "Предлагает применить исправление, подписанное поддержкой провайдера; ничего не меняется без вашего подтверждения."
+  "urlSchemeFixDesc": "Предлагает применить исправление, подписанное поддержкой провайдера; ничего не меняется без вашего подтверждения.",
+  "profileImportFormatRainClash": "Лучший формат для RainClash, подбирается автоматически"
 }

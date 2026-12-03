@@ -11,7 +11,7 @@
   "webDashboardAccessTip": "El acceso es local y está protegido por un secreto. Abrir el panel no cambia la configuración guardada del controlador externo.",
   "webDashboardNoAccess": "Sin sesión de panel",
   "webDashboardEmbeddedAccess": "El acceso termina al cerrar el panel",
-  "webDashboardBrowserAccess": "El acceso del navegador permanece hasta finalizarlo o salir de ReClash",
+  "webDashboardBrowserAccess": "El acceso del navegador permanece hasta finalizarlo o salir de RainClash",
   "webDashboardEndAccess": "Finalizar acceso al panel",
   "webDashboardAccessEnded": "Acceso al panel finalizado",
   "webDashboardDownloading": "Descargando panel",

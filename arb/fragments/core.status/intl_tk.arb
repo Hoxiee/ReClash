@@ -21,5 +21,5 @@
   "coreRuntimeConfigReadFailed": "Iş wagty konfigurasiýasyny okap bolmady",
   "unexpectedErrorTip": "Hereket ýerine ýetirilip bilinmedi: {detail}",
   "coreCrashStoppedTitle": "Baglanyşyk saklandy",
-  "coreCrashStoppedBody": "Ýadro garaşylmadyk ýagdaýda saklandy we täzeden başlatmakdan soň-da dikeldilmedi. ReClash baglanyşygy öçürdi we ulgamyň proksisini boşatdy. Taýyn bolanyňyzda ony ýene açyň."
+  "coreCrashStoppedBody": "Ýadro garaşylmadyk ýagdaýda saklandy we täzeden başlatmakdan soň-da dikeldilmedi. RainClash baglanyşygy öçürdi we ulgamyň proksisini boşatdy. Taýyn bolanyňyzda ony ýene açyň."
 }

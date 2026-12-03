@@ -4,11 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:reclash/common/app_ports.dart';
-import 'package:reclash/core/desktop/privilege.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/ui/ui.dart';
-import 'package:reclash/widgets/tun_privilege_setup_dialog.dart';
+import 'package:rainclash/common/app_ports.dart';
+import 'package:rainclash/core/desktop/privilege.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/ui/ui.dart';
+import 'package:rainclash/widgets/tun_privilege_setup_dialog.dart';
 
 import '../helpers/test_app.dart';
 

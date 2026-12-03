@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:reclash/ui/navigator.dart';
-import 'package:reclash/ui/sheet_navigator.dart';
+import 'package:rainclash/ui/navigator.dart';
+import 'package:rainclash/ui/sheet_navigator.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';

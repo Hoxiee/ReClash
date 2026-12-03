@@ -1,13 +1,13 @@
 #!/bin/bash
 set -euo pipefail
 if [[ $# != 1 || "$1" != *.app || ! -d "$1" ]]; then
-    echo 'Usage: verify_bundle.sh /path/to/ReClash.app' >&2
+    echo 'Usage: verify_bundle.sh /path/to/RainClash.app' >&2
     exit 2
 fi
 bundle="$1"
 app_id="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$bundle/Contents/Info.plist")"
 helper_id="$app_id.helper"
-core="$bundle/Contents/MacOS/ReClashCore"
+core="$bundle/Contents/MacOS/RainClashCore"
 helper="$bundle/Contents/Library/LaunchServices/$helper_id"
 manifest="$bundle/Contents/Resources/manifest.json"
 plist="$bundle/Contents/Library/LaunchDaemons/$helper_id.plist"
@@ -68,4 +68,4 @@ expected_helper="$(/usr/bin/plutil -extract helperSha256 raw -o - "$manifest")"
 [[ "$(/usr/bin/shasum -a 256 "$helper" | /usr/bin/awk '{print $1}')" == "$expected_helper" ]]
 [[ "$(/usr/libexec/PlistBuddy -c 'Print :BundleProgram' "$plist")" == "Contents/Library/LaunchServices/$helper_id" ]]
 /usr/bin/plutil -lint "$plist"
-echo 'ReClash Helper bundle verified; registration and TUN runtime still require macOS testing.'
+echo 'RainClash Helper bundle verified; registration and TUN runtime still require macOS testing.'

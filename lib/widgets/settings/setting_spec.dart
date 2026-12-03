@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart' show ThemeMode;
-import 'package:reclash/enum/enum.dart' show NavigationLayout;
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/models/tool_route.dart';
+import 'package:rainclash/enum/enum.dart' show NavigationLayout;
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/models/tool_route.dart';
 
 enum SettingCondition {
   always,

@@ -1,7 +1,7 @@
-import 'package:reclash/ui/inherited.dart';
-import 'package:reclash/ui/navigator_resizable.dart';
-import 'package:reclash/ui/paged_sheet.dart';
-import 'package:reclash/ui/sheet.dart';
+import 'package:rainclash/ui/inherited.dart';
+import 'package:rainclash/ui/navigator_resizable.dart';
+import 'package:rainclash/ui/paged_sheet.dart';
+import 'package:rainclash/ui/sheet.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 

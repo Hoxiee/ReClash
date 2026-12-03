@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
-import 'package:reclash/features/doctor/account/standing.dart';
-import 'package:reclash/features/doctor/cause.dart';
-import 'package:reclash/features/doctor/finding.dart';
-import 'package:reclash/features/doctor/supervisor/health.dart';
+import 'package:rainclash/features/doctor/account/standing.dart';
+import 'package:rainclash/features/doctor/cause.dart';
+import 'package:rainclash/features/doctor/finding.dart';
+import 'package:rainclash/features/doctor/supervisor/health.dart';
 
 /// The button's lifecycle look; [paused] is a run the on-demand rules hold.
 enum PowerLink { off, connecting, on, paused }

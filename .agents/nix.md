@@ -14,7 +14,7 @@ Run from the repository root with Nix flakes enabled:
 git submodule update --init --recursive
 nix flake lock
 nix develop
-reclash-prepare
+rainclash-prepare
 flutter analyze --no-fatal-infos
 flutter build linux --release
 ```
@@ -26,7 +26,7 @@ flutter run -d linux --dart-define=SAFE_MODE=true
 ```
 
 The shell does not download dependencies, initialize submodules, edit manifests,
-or start the application on entry. `reclash-prepare` explicitly downloads the
+or start the application on entry. `rainclash-prepare` explicitly downloads the
 pinned Rust toolchain for the native host and calls `dart tool/prepare.dart` to
 resolve Pub dependencies and generate the ignored ARBs, localization Dart,
 models, providers and database code. The Dart generators also run the normal
@@ -76,7 +76,7 @@ Dart is not stored in Git.
   host concern; on non-NixOS, a host-compatible graphics wrapper such as nixGL
   may be necessary. Neither native graphics nor Wayland behavior is verified.
 - Privileged TUN additionally requires the real host's systemd and polkit. Safe
-  mode must remain the default for local launches next to an installed ReClash.
+  mode must remain the default for local launches next to an installed RainClash.
 
 ## Application Package
 
@@ -91,8 +91,10 @@ The Core must stay byte-identical to the release manifest, so the build asserts
 it; the Helper embeds the Core hash at build time and refuses to spawn a Core
 that differs. Never make the Core dynamic with patching.
 
-The release pin lives in `nix/release.nix`: one version and one SRI hash per
-system, generated, never edited for a bump. The `nix-pin` job in `build.yaml`
+The release pin lives in `nix/release.nix`: one asset prefix, one version and
+one SRI hash per system, generated, never edited for a bump. The prefix keeps
+the existing pre-rename pin buildable; generated pins use `RainClash`. The
+`nix-pin` job in `build.yaml`
 runs after a tag release is published, hashes the built `.deb` artifacts with
 `tool/nix_release.dart bump --version <tag> --dist dist`, builds the x86_64
 package from the published URL, rechecks both published assets with
@@ -109,13 +111,13 @@ Without `--dist` both commands download the assets from the release.
 
 Installing the package outside the module gives an unprivileged GUI only: the
 Helper refuses to run outside
-`/var/lib/reclash-helper-<uid>/bundles/<coreSha>-<helperSha>`, and a store path
+`/var/lib/rainclash-helper-<uid>/bundles/<coreSha>-<helperSha>`, and a store path
 never has that shape.
 
 ## NixOS Module
 
 ```nix
-services.reclash = {
+services.rainclash = {
   enable = true;
   helperUsers.alice = {
     uid = 1000;
@@ -125,7 +127,7 @@ services.reclash = {
 ```
 
 The module installs the package and one systemd unit per listed user, named
-`reclash-helper-<uid>.service`. Activation, after user creation, resolves the
+`rainclash-helper-<uid>.service`. Activation, after user creation, resolves the
 bundle id from the packaged manifest, copies the Helper, Core and manifest into a
 root-owned `0555` directory, points `bundles/current` at it, and prunes stale
 hash-addressed bundles. The unit executes through `current`, which the kernel
@@ -169,9 +171,9 @@ flutter test test/tool/nix_release_test.dart test/tool/flutter_pin_test.dart
 The built package's manifest carries the patched Helper hash and the released
 Core hash. The official Flutter derivation was built and its `flutter --version`
 and `dart --version` run from the read-only store. A `nixosSystem` using the
-module, `services.reclash.enable = true` and one `helperUsers` entry evaluated to
+module, `services.rainclash.enable = true` and one `helperUsers` entry evaluated to
 a system derivation with its assertions; the generated
-`reclash-helper-1000.service` passes `systemd-analyze verify` (with `ExecStart`
+`rainclash-helper-1000.service` passes `systemd-analyze verify` (with `ExecStart`
 pointed at an existing binary, because activation creates the real path).
 
 Not verified here: a full `nix develop` on a NixOS host, `dart tool/prepare.dart`,

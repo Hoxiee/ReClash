@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
-import 'package:reclash/common/window.dart';
-import 'package:reclash/models/config.dart';
+import 'package:rainclash/common/window.dart';
+import 'package:rainclash/models/config.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:screen_retriever/screen_retriever.dart';

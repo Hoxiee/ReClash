@@ -1,11 +1,11 @@
 script_template: inno_setup.iss
-app_id: E642C6C1-B712-41C2-969E-3C2049CA883F
-app_name: ReClash
+app_id: 5E7A1C93-2B4D-4F68-9A31-7C0D5B8E4A26
+app_name: RainClash
 publisher_name: Hoxiee
-publisher_url: https://github.com/Hoxiee/ReClash
-display_name: ReClash
-executable_name: ReClash.exe
-output_base_file_name: ReClash.exe
+publisher_url: https://github.com/Hoxiee/RainClash
+display_name: RainClash
+executable_name: RainClash.exe
+output_base_file_name: RainClash.exe
 # Resolved against the project root: flutter_distributor turns this into an
 # absolute path via Directory.current.
 setup_icon_file: windows\runner\resources\app_icon.ico
@@ -19,4 +19,4 @@ locales:
   - lang: ko
     file: ..\windows\packaging\exe\Korean.isl
 privileges_required: lowest
-install_dir_name: '{localappdata}\Programs\ReClash'
+install_dir_name: '{localappdata}\Programs\RainClash'

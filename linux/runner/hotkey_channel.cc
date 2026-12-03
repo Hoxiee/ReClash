@@ -25,7 +25,7 @@ HotkeyChannel::HotkeyChannel(GtkApplication* application,
   (void)display;
 #endif
   g_autoptr(FlStandardMethodCodec) codec = fl_standard_method_codec_new();
-  channel_ = fl_method_channel_new(messenger, "com.reclash/hotkeys",
+  channel_ = fl_method_channel_new(messenger, "com.rainclash/hotkeys",
                                    FL_METHOD_CODEC(codec));
   fl_method_channel_set_method_call_handler(channel_, method_call, this, nullptr);
 }

@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:reclash/common/common.dart';
-import 'package:reclash/enum/enum.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/enum/enum.dart';
 import 'package:flutter/foundation.dart';
 
 /// Keeps two processes off one data directory. Raising the running window is

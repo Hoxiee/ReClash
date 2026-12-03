@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/subscriptions/imports/config/singbox_config.dart';
-import 'package:reclash/subscriptions/imports/subscription/subscription_links.dart';
+import 'package:rainclash/subscriptions/imports/config/singbox_config.dart';
+import 'package:rainclash/subscriptions/imports/subscription/subscription_links.dart';
 import 'package:yaml/yaml.dart';
 
 Map<String, Object?> _vless(String tag, String server) => {

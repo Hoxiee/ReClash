@@ -1,15 +1,15 @@
 import 'dart:math' as math;
 
-import 'package:reclash/common/common.dart';
-import 'package:reclash/core/core.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/subscriptions/metadata/hints.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/widgets/widgets.dart';
-import 'package:reclash/widgets/announcement_card.dart';
-import 'package:reclash/widgets/kill_switch_notice.dart';
-import 'package:reclash/widgets/provider_cards.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/core/core.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/subscriptions/metadata/hints.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/widgets/widgets.dart';
+import 'package:rainclash/widgets/announcement_card.dart';
+import 'package:rainclash/widgets/kill_switch_notice.dart';
+import 'package:rainclash/widgets/provider_cards.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 

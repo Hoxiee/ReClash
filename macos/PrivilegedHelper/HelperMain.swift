@@ -2,7 +2,7 @@ import Darwin
 import Foundation
 
 private func runCoreExec() throws -> Never {
-    guard Array(CommandLine.arguments.dropFirst()) == ["--reclash-core-exec", "--bootstrap-fd", "3"],
+    guard Array(CommandLine.arguments.dropFirst()) == ["--rainclash-core-exec", "--bootstrap-fd", "3"],
           getuid() == 0, geteuid() == 0 else {
         throw HelperFailure(code: "bootstrapInvalid", detail: "Only the signed root Helper may execute the Core bootstrap.")
     }
@@ -54,7 +54,7 @@ private func runCoreExec() throws -> Never {
     _ = try SecurePaths.home(home, uid: uid, appIdentifier: identity.appIdentifier)
     try SecurePaths.socket(address, uid: uid)
     let core = URL(fileURLWithPath: corePath)
-    guard core.lastPathComponent == "ReClashCore" else {
+    guard core.lastPathComponent == "RainClashCore" else {
         throw HelperFailure(code: "bootstrapInvalid", detail: "The fixed managed Core executable is required.")
     }
     try ManagedCoreStore.verify(core, identity: identity, manifest: manifest, hash: hash)
@@ -77,7 +77,7 @@ struct PrivilegedHelperMain {
                 throw HelperFailure(code: "bootstrapInvalid", detail: "The Helper must be started by the system service manager.")
             }
             let identity = try HelperIdentity.current(isHelper: true)
-            let queue = DispatchQueue(label: "com.reclash.helper.owner")
+            let queue = DispatchQueue(label: "com.rainclash.helper.owner")
             let owner = HelperCoreOwner(identity: identity, queue: queue)
             let listener = RCHelperListener(serviceName: identity.serviceName, queue: queue, delegate: owner)
             signal(SIGTERM, SIG_IGN)

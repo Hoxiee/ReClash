@@ -1,7 +1,7 @@
 const webDashboardRecoveryFileName = 'sw.js';
 
 const _zashboardSetupBootstrap = r'''
-<script id="reclash-zashboard-setup">
+<script id="rainclash-zashboard-setup">
 if (location.hash.startsWith('#/setup?')) {
   const query = new URLSearchParams(location.hash.slice(8));
   if (query.has('hostname') && query.has('port') && query.has('secret')) {

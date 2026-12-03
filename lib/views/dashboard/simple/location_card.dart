@@ -1,24 +1,24 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/common/service_probe.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/features/proxy_chains/proxy_chains.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/outbound_ip.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/ui.dart';
-import 'package:reclash/views/chains/editor.dart';
-import 'package:reclash/views/chains/issues.dart';
-import 'package:reclash/views/chains/marks.dart';
-import 'package:reclash/views/chains/state.dart';
-import 'package:reclash/views/dashboard/simple/flag.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/views/dashboard/style.dart';
-import 'package:reclash/views/dashboard/widgets/card.dart';
-import 'package:reclash/views/dashboard/widgets/proxy_groups.dart';
-import 'package:reclash/views/proxies/routing_country.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/common/service_probe.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/features/proxy_chains/proxy_chains.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/outbound_ip.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/ui.dart';
+import 'package:rainclash/views/chains/editor.dart';
+import 'package:rainclash/views/chains/issues.dart';
+import 'package:rainclash/views/chains/marks.dart';
+import 'package:rainclash/views/chains/state.dart';
+import 'package:rainclash/views/dashboard/simple/flag.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/views/dashboard/style.dart';
+import 'package:rainclash/views/dashboard/widgets/card.dart';
+import 'package:rainclash/views/dashboard/widgets/proxy_groups.dart';
+import 'package:rainclash/views/proxies/routing_country.dart';
 
 /// Where traffic leaves, with the next best exits one tap away, so changing
 /// country never needs the proxies page.

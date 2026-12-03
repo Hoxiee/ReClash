@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/views/site_lock_exits.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/views/site_lock_exits.dart';
 
 const _nl = SiteLockExitCandidate(
   type: 'vless',

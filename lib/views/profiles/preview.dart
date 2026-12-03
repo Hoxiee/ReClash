@@ -1,6 +1,6 @@
-import 'package:reclash/models/profile.dart';
-import 'package:reclash/pages/editor.dart';
-import 'package:reclash/providers/action.dart';
+import 'package:rainclash/models/profile.dart';
+import 'package:rainclash/pages/editor.dart';
+import 'package:rainclash/providers/action.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

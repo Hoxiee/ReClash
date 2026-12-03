@@ -324,7 +324,7 @@ void validateWindowsArtifacts(
     };
     if (suffix == null) continue;
     final file = File(
-      p.join(rootDir, 'dist', 'ReClash-$version-windows-$arch$suffix'),
+      p.join(rootDir, 'dist', 'RainClash-$version-windows-$arch$suffix'),
     );
     if (!file.existsSync() || file.lengthSync() == 0) {
       throw StateError('Missing Windows package: ${file.path}');
@@ -404,10 +404,10 @@ Map<String, String> createPackageProcessEnvironment({
     _pubCacheBin(),
     Platform.environment['PATH'] ?? '',
   ].join(platform == 'windows' ? ';' : ':');
-  final team = macosTeamId ?? Platform.environment['RECLASH_MACOS_TEAM_ID'];
+  final team = macosTeamId ?? Platform.environment['RAINCLASH_MACOS_TEAM_ID'];
   final identity =
       macosSigningIdentity ??
-      Platform.environment['RECLASH_MACOS_SIGNING_IDENTITY'];
+      Platform.environment['RAINCLASH_MACOS_SIGNING_IDENTITY'];
   return {
     'ANDROID_ARCH': ?androidArch,
     // flutter_tools passes FLUTTER_XCODE_* to xcodebuild as build settings.

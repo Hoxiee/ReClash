@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:reclash/common/common.dart';
-import 'package:reclash/ui/ui.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/ui/ui.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ResetDataDialog extends StatefulWidget {

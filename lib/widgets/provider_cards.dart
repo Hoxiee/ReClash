@@ -3,17 +3,17 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/features/speed_test/sheet.dart';
-import 'package:reclash/plugins/app.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/subscriptions/metadata/metadata.dart';
-import 'package:reclash/subscriptions/metadata/provider_cards.dart';
-import 'package:reclash/views/dashboard/widgets/profile_detail.dart';
-import 'package:reclash/views/doctor/doctor.dart';
-import 'package:reclash/widgets/icon.dart';
-import 'package:reclash/widgets/provider_cards_view.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/features/speed_test/sheet.dart';
+import 'package:rainclash/plugins/app.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/subscriptions/metadata/metadata.dart';
+import 'package:rainclash/subscriptions/metadata/provider_cards.dart';
+import 'package:rainclash/views/dashboard/widgets/profile_detail.dart';
+import 'package:rainclash/views/doctor/doctor.dart';
+import 'package:rainclash/widgets/icon.dart';
+import 'package:rainclash/widgets/provider_cards_view.dart';
 
 final _currentMetadataProvider = Provider<SubscriptionMetadata?>(
   (ref) => ref.watch(

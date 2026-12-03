@@ -1,4 +1,4 @@
-import 'package:reclash/ui/theme_cross_fade.dart';
+import 'package:rainclash/ui/theme_cross_fade.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';

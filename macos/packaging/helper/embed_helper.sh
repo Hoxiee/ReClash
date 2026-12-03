@@ -8,7 +8,7 @@ launch_daemons="$bundle/Contents/Library/LaunchDaemons"
 app_id="$PRODUCT_BUNDLE_IDENTIFIER"
 helper_id="$app_id.helper"
 helper="$BUILT_PRODUCTS_DIR/$helper_id"
-core="$macos/ReClashCore"
+core="$macos/RainClashCore"
 info="$bundle/Contents/Info.plist"
 mkdir -p "$launch_services" "$launch_daemons" "$bundle/Contents/Resources"
 if [[ ! -f "$helper" || ! -f "$core" ]]; then

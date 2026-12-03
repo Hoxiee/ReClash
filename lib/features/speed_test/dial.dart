@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/ui/ui.dart';
+import 'package:rainclash/ui/ui.dart';
 
 /// Mbit/s marks of the dial. Equal arcs between uneven marks keep both a slow
 /// mobile link and a gigabit one readable on the same scale.

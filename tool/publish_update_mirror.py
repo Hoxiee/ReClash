@@ -89,7 +89,7 @@ def publish(dist):
             allowed_error=WRITE_CONFLICT,
         )
 
-    with TemporaryDirectory(prefix='reclash-update-catalog-') as directory:
+    with TemporaryDirectory(prefix='rainclash-update-catalog-') as directory:
         path = Path(directory) / CATALOG
         for _ in range(6):
             response = s3('get-object', CATALOG, str(path), allowed_error=MISSING_KEY)

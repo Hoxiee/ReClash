@@ -1,7 +1,7 @@
-import 'package:reclash/core/core.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/providers.dart';
+import 'package:rainclash/core/core.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/providers.dart';
 import 'package:riverpod/riverpod.dart';
 
 import '../cause.dart';

@@ -130,7 +130,7 @@ void main() {
     for (final name in releaseAssetNames('VERSION')) {
       expect(template, contains('/download/vVERSION/$name'), reason: name);
     }
-    expect(template, isNot(contains('reclash:release-epoch')));
+    expect(template, isNot(contains('rainclash:release-epoch')));
     expect(template, contains('SHA256SUMS'));
   });
 

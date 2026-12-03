@@ -233,4 +233,4 @@ The journal keeps the last 200 entries of kinds `switch`, `stranded`, `change`, 
 | Scenario | A scenario sets the tunnel mode only until the user picks one, and drives only the groups it names. |
 | Routes | Routes become groups and rules only at config apply, steer traffic only in rule mode, never take over an existing group, and a route that cannot apply is a visible problem. |
 | Bundle | An export carries every non-built-in profile it references; an import never replaces a profile the user already has. |
-| Thin fork | The mihomo fork carries provider health-check suppression, route fingerprints and direct-split hooks plus minimal safety hooks; policy interpretation stays in the ReClash core. |
+| Thin fork | The mihomo fork carries provider health-check suppression, route fingerprints and direct-split hooks plus minimal safety hooks; policy interpretation stays in the RainClash core. |

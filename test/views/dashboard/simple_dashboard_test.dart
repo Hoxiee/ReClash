@@ -7,42 +7,42 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:reclash/features/doctor/environment/scanner.dart';
-import 'package:reclash/common/app_update_state.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/common/network_cost.dart';
-import 'package:reclash/core/controller.dart';
-import 'package:reclash/core/interface.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/features/doctor/providers.dart';
-import 'package:reclash/features/doctor/supervisor/network.dart';
-import 'package:reclash/features/traffic_forecast/forecast.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/pages/home.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/subscriptions/metadata/hints.dart';
-import 'package:reclash/subscriptions/metadata/metadata.dart';
-import 'package:reclash/subscriptions/metadata/provider_config.dart';
-import 'package:reclash/subscriptions/metadata/provider_power_labels.dart';
-import 'package:reclash/providers/service_status.dart';
-import 'package:reclash/subscriptions/provider_settings.dart';
-import 'package:reclash/views/dashboard/dashboard.dart';
-import 'package:reclash/views/dashboard/simple/flag.dart';
-import 'package:reclash/views/dashboard/simple/home.dart';
-import 'package:reclash/views/dashboard/simple/location_card.dart';
-import 'package:reclash/views/dashboard/simple/mode_card.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/page_swipe.dart';
-import 'package:reclash/views/dashboard/widgets/card.dart';
-import 'package:reclash/views/dashboard/simple/power_button.dart';
-import 'package:reclash/views/dashboard/simple/simple_dashboard.dart';
-import 'package:reclash/views/dashboard/simple/simplest.dart';
-import 'package:reclash/views/dashboard/simple/services_card.dart';
-import 'package:reclash/views/dashboard/simple/subscription_card.dart';
-import 'package:reclash/views/dashboard/simple/traffic_card.dart';
-import 'package:reclash/views/dashboard/simple/widget_list.dart';
-import 'package:reclash/widgets/announcement_card.dart';
+import 'package:rainclash/features/doctor/environment/scanner.dart';
+import 'package:rainclash/common/app_update_state.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/common/network_cost.dart';
+import 'package:rainclash/core/controller.dart';
+import 'package:rainclash/core/interface.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/features/doctor/providers.dart';
+import 'package:rainclash/features/doctor/supervisor/network.dart';
+import 'package:rainclash/features/traffic_forecast/forecast.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/pages/home.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/subscriptions/metadata/hints.dart';
+import 'package:rainclash/subscriptions/metadata/metadata.dart';
+import 'package:rainclash/subscriptions/metadata/provider_config.dart';
+import 'package:rainclash/subscriptions/metadata/provider_power_labels.dart';
+import 'package:rainclash/providers/service_status.dart';
+import 'package:rainclash/subscriptions/provider_settings.dart';
+import 'package:rainclash/views/dashboard/dashboard.dart';
+import 'package:rainclash/views/dashboard/simple/flag.dart';
+import 'package:rainclash/views/dashboard/simple/home.dart';
+import 'package:rainclash/views/dashboard/simple/location_card.dart';
+import 'package:rainclash/views/dashboard/simple/mode_card.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/page_swipe.dart';
+import 'package:rainclash/views/dashboard/widgets/card.dart';
+import 'package:rainclash/views/dashboard/simple/power_button.dart';
+import 'package:rainclash/views/dashboard/simple/simple_dashboard.dart';
+import 'package:rainclash/views/dashboard/simple/simplest.dart';
+import 'package:rainclash/views/dashboard/simple/services_card.dart';
+import 'package:rainclash/views/dashboard/simple/subscription_card.dart';
+import 'package:rainclash/views/dashboard/simple/traffic_card.dart';
+import 'package:rainclash/views/dashboard/simple/widget_list.dart';
+import 'package:rainclash/widgets/announcement_card.dart';
 
 import '../../helpers/preferences.dart';
 import '../../helpers/test_app.dart';
@@ -516,8 +516,8 @@ void main() {
   group('a pending app update', () {
     void pendingUpdate() {
       globalState.packageInfo = PackageInfo(
-        appName: 'ReClash',
-        packageName: 'com.reclash',
+        appName: 'RainClash',
+        packageName: 'com.rainclash',
         version: '0.8.95',
         buildNumber: '1',
       );

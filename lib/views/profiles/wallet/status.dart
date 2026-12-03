@@ -1,15 +1,15 @@
 import 'dart:math' as math;
 import 'dart:ui' show Color;
 
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/features/power/attention.dart';
-import 'package:reclash/features/power/face.dart' show PowerAction;
-import 'package:reclash/models/models.dart';
-import 'package:reclash/subscriptions/branding/brand.dart';
-import 'package:reclash/subscriptions/branding/color.dart';
-import 'package:reclash/subscriptions/metadata/metadata.dart';
-import 'package:reclash/subscriptions/metadata/provider_conditions.dart';
-import 'package:reclash/subscriptions/notification/record.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/features/power/attention.dart';
+import 'package:rainclash/features/power/face.dart' show PowerAction;
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/subscriptions/branding/brand.dart';
+import 'package:rainclash/subscriptions/branding/color.dart';
+import 'package:rainclash/subscriptions/metadata/metadata.dart';
+import 'package:rainclash/subscriptions/metadata/provider_conditions.dart';
+import 'package:rainclash/subscriptions/notification/record.dart';
 
 enum WalletState { ok, critical, expired }
 

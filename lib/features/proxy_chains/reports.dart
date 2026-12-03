@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/core/method.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/core.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/core/method.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/core.dart';
 
 /// The Core's chain reports of the last apply by chain id; null until the
 /// first fetch. `SetupAction` refreshes it after every apply.

@@ -11,7 +11,7 @@ NSDictionary *RCCopySystemJob(NSString *label) {
 }
 
 static NSError *RCXPCError(NSString *detail) {
-    return [NSError errorWithDomain:@"com.reclash.helper.xpc" code:1
+    return [NSError errorWithDomain:@"com.rainclash.helper.xpc" code:1
                           userInfo:@{NSLocalizedDescriptionKey: detail}];
 }
 

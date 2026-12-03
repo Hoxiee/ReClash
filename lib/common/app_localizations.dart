@@ -1,21 +1,21 @@
-import 'package:reclash/common/constant.dart';
-import 'package:reclash/common/exception.dart';
-import 'package:reclash/common/network_error.dart';
-import 'package:reclash/common/print.dart';
-import 'package:reclash/common/url_scheme.dart';
-import 'package:reclash/core/desktop/launch_policy.dart';
-import 'package:reclash/core/desktop/privilege.dart';
-import 'package:reclash/core/desktop/model.dart';
-import 'package:reclash/core/desktop/windows_launcher.dart';
-import 'package:reclash/core/desktop/macos_helper.dart';
-import 'package:reclash/core/method.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/models/profile.dart';
-import 'package:reclash/subscriptions/compatibility/policy.dart';
-import 'package:reclash/subscriptions/transport/transport.dart';
+import 'package:rainclash/common/constant.dart';
+import 'package:rainclash/common/exception.dart';
+import 'package:rainclash/common/network_error.dart';
+import 'package:rainclash/common/print.dart';
+import 'package:rainclash/common/url_scheme.dart';
+import 'package:rainclash/core/desktop/launch_policy.dart';
+import 'package:rainclash/core/desktop/privilege.dart';
+import 'package:rainclash/core/desktop/model.dart';
+import 'package:rainclash/core/desktop/windows_launcher.dart';
+import 'package:rainclash/core/desktop/macos_helper.dart';
+import 'package:rainclash/core/method.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/models/profile.dart';
+import 'package:rainclash/subscriptions/compatibility/policy.dart';
+import 'package:rainclash/subscriptions/transport/transport.dart';
 import 'package:material_ui/material_ui.dart';
 
-export 'package:reclash/common/ui_localizations.dart';
+export 'package:rainclash/common/ui_localizations.dart';
 
 final currentAppLocalizations = AppLocalizations.current;
 

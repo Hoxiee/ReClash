@@ -1,8 +1,8 @@
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/views/dashboard/widgets/outbound_mode.dart';
-import 'package:reclash/widgets/widgets.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/views/dashboard/widgets/outbound_mode.dart';
+import 'package:rainclash/widgets/widgets.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

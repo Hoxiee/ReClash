@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/features/doctor/cause.dart';
-import 'package:reclash/features/doctor/probes/clock.dart';
-import 'package:reclash/features/doctor/probes/scheduler.dart';
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/features/doctor/cause.dart';
+import 'package:rainclash/features/doctor/probes/clock.dart';
+import 'package:rainclash/features/doctor/probes/scheduler.dart';
+import 'package:rainclash/models/models.dart';
 
 final _start = DateTime(2026, 10, 29, 12);
 

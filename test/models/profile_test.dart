@@ -1,11 +1,11 @@
 import 'dart:convert';
 
-import 'package:reclash/common/common.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/subscriptions/compatibility/clients.dart';
-import 'package:reclash/subscriptions/metadata/metadata.dart';
-import 'package:reclash/subscriptions/metadata/preferences.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/subscriptions/compatibility/clients.dart';
+import 'package:rainclash/subscriptions/metadata/metadata.dart';
+import 'package:rainclash/subscriptions/metadata/preferences.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -109,7 +109,7 @@ void main() {
         final created = Profile.normal(url: 'https://example.test/sub');
         expect(
           created.subscriptionPreferences.client.preset,
-          SubscriptionClientPreset.reclash,
+          SubscriptionClientPreset.rainclash,
         );
 
         final old = Map<String, Object?>.from(
@@ -128,7 +128,7 @@ void main() {
         final restored = Profile.fromJson(old);
         expect(
           restored.subscriptionPreferences.client.preset,
-          SubscriptionClientPreset.reclash,
+          SubscriptionClientPreset.rainclash,
         );
         expect(restored.subscriptionPreferences.intervalOverride, isFalse);
       },

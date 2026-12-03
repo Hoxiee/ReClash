@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:reclash/models/speed_test.dart';
+import 'package:rainclash/models/speed_test.dart';
 
 part 'generated/speed_test_result.freezed.dart';
 part 'generated/speed_test_result.g.dart';

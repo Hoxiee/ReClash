@@ -16,7 +16,7 @@ final _log = Logger('setup_hooks');
 
 /// CI sets `build_assets: false` for `flutter test`; no test loads the Core.
 /// Tooling that runs before a candidate Core compiles sets
-/// `RECLASH_SKIP_BUILD=1`.
+/// `RAINCLASH_SKIP_BUILD=1`.
 final class CoreBuilder implements Builder {
   const CoreBuilder({
     CoreBuildFunction build = buildPlatform,
@@ -34,8 +34,8 @@ final class CoreBuilder implements Builder {
     if (input.userDefines['build_assets'] == false) {
       return 'user-define build_assets=false';
     }
-    if ((_environment ?? Platform.environment)['RECLASH_SKIP_BUILD'] == '1') {
-      return 'RECLASH_SKIP_BUILD=1';
+    if ((_environment ?? Platform.environment)['RAINCLASH_SKIP_BUILD'] == '1') {
+      return 'RAINCLASH_SKIP_BUILD=1';
     }
     return null;
   }
@@ -146,7 +146,7 @@ final class CoreBuilder implements Builder {
         !File(p.join(rootDir, 'pubspec.yaml')).existsSync()) {
       throw InfraError(
         message:
-            'The setup package must live at plugins/setup of the ReClash '
+            'The setup package must live at plugins/setup of the RainClash '
             'repository; $rootDir has no core/ and pubspec.yaml',
       );
     }

@@ -1,4 +1,4 @@
-import 'package:reclash/common/yaml_writer.dart';
+import 'package:rainclash/common/yaml_writer.dart';
 import 'package:yaml/yaml.dart';
 
 class Yaml {

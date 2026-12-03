@@ -1,4 +1,4 @@
-import 'package:reclash/common/function.dart';
+import 'package:rainclash/common/function.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 

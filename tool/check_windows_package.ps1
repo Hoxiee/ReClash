@@ -9,12 +9,12 @@ param(
 $ErrorActionPreference = 'Stop'
 $ZipPath = (Resolve-Path $ZipPath).Path
 $SetupPath = (Resolve-Path $SetupPath).Path
-$root = Join-Path ([IO.Path]::GetTempPath()) ('reclash-package-' + [guid]::NewGuid())
+$root = Join-Path ([IO.Path]::GetTempPath()) ('rainclash-package-' + [guid]::NewGuid())
 $installed = Join-Path $root 'installed'
 $expanded = Join-Path $root 'zip'
 $diagnostics = Join-Path $root 'logs'
-$corePath = Join-Path $installed 'ReClashCore.exe'
-$serviceRoot = Join-Path ([Environment]::GetFolderPath('ProgramFiles')) 'ReClash Service'
+$corePath = Join-Path $installed 'RainClashCore.exe'
+$serviceRoot = Join-Path ([Environment]::GetFolderPath('ProgramFiles')) 'RainClash Service'
 $process = $null
 $uninstaller = $null
 $coreProcess = $null
@@ -26,7 +26,7 @@ function Start-InstalledApp {
     $script:launch++
     $output = Join-Path $diagnostics "gui-$launch.stdout.log"
     $errors = Join-Path $diagnostics "gui-$launch.stderr.log"
-    $script:process = Start-Process -FilePath "$installed/ReClash.exe" -WorkingDirectory $installed `
+    $script:process = Start-Process -FilePath "$installed/RainClash.exe" -WorkingDirectory $installed `
         -RedirectStandardOutput $output -RedirectStandardError $errors -PassThru
     $null = $process.Handle
     $deadline = [DateTime]::UtcNow.AddSeconds(60)
@@ -58,10 +58,10 @@ function Confirm-OwnedExit {
 }
 
 function Confirm-RelaunchedApp {
-    $guiPath = Join-Path $installed 'ReClash.exe'
+    $guiPath = Join-Path $installed 'RainClash.exe'
     $deadline = [DateTime]::UtcNow.AddSeconds(60)
     do {
-        $guis = @(Get-Process -Name 'ReClash' -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $guiPath })
+        $guis = @(Get-Process -Name 'RainClash' -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $guiPath })
         $cores = @(Get-InstalledCores)
         if ($guis.Count -eq 1 -and $guis[0].MainWindowHandle -ne 0 -and $cores.Count -eq 1) {
             $script:process = $guis[0]
@@ -87,7 +87,7 @@ function Assert-Signature([string]$Path) {
 }
 
 function Get-InstalledCores {
-    Get-CimInstance Win32_Process -Filter "Name = 'ReClashCore.exe'" |
+    Get-CimInstance Win32_Process -Filter "Name = 'RainClashCore.exe'" |
         Where-Object { $_.ExecutablePath -eq $corePath } |
         ForEach-Object {
             $candidate = Get-Process -Id $_.ProcessId -ErrorAction SilentlyContinue
@@ -98,9 +98,9 @@ function Get-InstalledCores {
         }
 }
 
-function Assert-NoReClashService([string]$Context) {
-    if (Get-Service -Name 'ReClashService' -ErrorAction SilentlyContinue) {
-        throw "${Context}: ReClashService is still registered"
+function Assert-NoRainClashService([string]$Context) {
+    if (Get-Service -Name 'RainClashService' -ErrorAction SilentlyContinue) {
+        throw "${Context}: RainClashService is still registered"
     }
     if (Test-Path -LiteralPath $serviceRoot) { throw "${Context}: $serviceRoot still exists" }
 }
@@ -126,16 +126,16 @@ try {
     & dart run "$PSScriptRoot/windows_package.dart" @validation
     if ($LASTEXITCODE -ne 0) { throw 'ZIP validation failed' }
     Expand-Archive -LiteralPath $ZipPath -DestinationPath $expanded
-    foreach ($file in @($SetupPath, "$expanded/ReClash.exe", "$expanded/ReClashCore.exe",
-            "$expanded/ReClashService.exe", "$expanded/rust_api.dll")) {
+    foreach ($file in @($SetupPath, "$expanded/RainClash.exe", "$expanded/RainClashCore.exe",
+            "$expanded/RainClashService.exe", "$expanded/rust_api.dll")) {
         Assert-Signature $file
     }
     if (-not $AllowInstall) { return }
-    if (Get-Process -Name 'ReClash', 'ReClashCore', 'ReClashService', 'ReClashHelperService' -ErrorAction SilentlyContinue) {
-        throw 'Installation smoke requires a disposable Windows session with no running ReClash'
+    if (Get-Process -Name 'RainClash', 'RainClashCore', 'RainClashService', 'RainClashHelperService' -ErrorAction SilentlyContinue) {
+        throw 'Installation smoke requires a disposable Windows session with no running RainClash'
     }
-    Assert-NoReClashService 'Installation smoke requires a disposable Windows session'
-    $appIds = @('E642C6C1-B712-41C2-969E-3C2049CA883F_is1', '728B3532-C74B-4870-9068-BE70FE12A3E6_is1')
+    Assert-NoRainClashService 'Installation smoke requires a disposable Windows session'
+    $appIds = @('5E7A1C93-2B4D-4F68-9A31-7C0D5B8E4A26_is1', 'E642C6C1-B712-41C2-969E-3C2049CA883F_is1', '728B3532-C74B-4870-9068-BE70FE12A3E6_is1')
     foreach ($hive in @('HKLM:', 'HKCU:')) {
         foreach ($view in @('Software', 'Software\WOW6432Node')) {
             foreach ($appId in $appIds) {
@@ -150,10 +150,10 @@ try {
         "/DIR=`"$installed`"", "/LOG=`"$diagnostics/setup.log`"")
     & dart run "$PSScriptRoot/windows_package.dart" --arch $Arch --zip $ZipPath --compare-installed $installed
     if ($LASTEXITCODE -ne 0) { throw 'Installed payload does not match the ZIP' }
-    $version = (Get-Item "$installed/ReClash.exe").VersionInfo
+    $version = (Get-Item "$installed/RainClash.exe").VersionInfo
     $appData = Join-Path ([Environment]::GetFolderPath('ApplicationData')) `
         (Join-Path $version.CompanyName $version.ProductName)
-    if (Test-Path $appData) { throw 'Installation smoke requires a disposable Windows account with no ReClash data' }
+    if (Test-Path $appData) { throw 'Installation smoke requires a disposable Windows account with no RainClash data' }
     New-Item -ItemType Directory -Path $appData | Out-Null
     $ownsAppData = $true
     $config = @{
@@ -189,10 +189,10 @@ try {
             Invoke-Setup $uninstaller @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART',
                 "/LOG=`"$diagnostics/uninstall.log`"")
             Confirm-OwnedExit
-            if (Test-Path "$installed/ReClash.exe") { throw 'Uninstaller left the installed GUI behind' }
-            if (Test-Path "$installed/ReClashCore.exe") { throw 'Uninstaller left the installed Core behind' }
-            if (Test-Path "$installed/ReClashService.exe") { throw 'Uninstaller left the installed service behind' }
-            Assert-NoReClashService 'After uninstall'
+            if (Test-Path "$installed/RainClash.exe") { throw 'Uninstaller left the installed GUI behind' }
+            if (Test-Path "$installed/RainClashCore.exe") { throw 'Uninstaller left the installed Core behind' }
+            if (Test-Path "$installed/RainClashService.exe") { throw 'Uninstaller left the installed service behind' }
+            Assert-NoRainClashService 'After uninstall'
         } catch { $cleanupErrors += $_ }
     }
     if ($null -ne $process) {

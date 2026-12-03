@@ -11,7 +11,7 @@
   "webDashboardAccessTip": "Доступ локальный и защищён секретом. Открытие панели не меняет сохранённые настройки внешнего контроллера.",
   "webDashboardNoAccess": "Нет активной сессии панели",
   "webDashboardEmbeddedAccess": "Доступ завершится при закрытии панели",
-  "webDashboardBrowserAccess": "Доступ из браузера действует до его завершения здесь или выхода из ReClash",
+  "webDashboardBrowserAccess": "Доступ из браузера действует до его завершения здесь или выхода из RainClash",
   "webDashboardEndAccess": "Завершить доступ к панели",
   "webDashboardAccessEnded": "Доступ к панели завершён",
   "webDashboardDownloading": "Загрузка панели",

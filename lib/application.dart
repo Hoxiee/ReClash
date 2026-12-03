@@ -2,30 +2,30 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/bootstrap.dart';
-import 'package:reclash/common/system_dns.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/manager/hotkey_manager.dart';
-import 'package:reclash/manager/manager.dart';
-import 'package:reclash/models/profile.dart';
-import 'package:reclash/plugins/app.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/providers/setup.dart';
-import 'package:reclash/widgets/wallpaper.dart';
-import 'package:reclash/views/proxies/routing_import.dart';
-import 'package:reclash/views/setup.dart';
-import 'package:reclash/features/doctor/explain.dart';
-import 'package:reclash/features/doctor/fixlink/sheet.dart';
-import 'package:reclash/views/doctor/doctor.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/subscriptions/compatibility/policy.dart';
-import 'package:reclash/subscriptions/transport/transport.dart';
-import 'package:reclash/widgets/profile_import_dialog.dart';
-import 'package:reclash/widgets/url_scheme_labels.dart';
-import 'package:reclash/ui/prism_theme.dart';
-import 'package:reclash/ui/ui.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/bootstrap.dart';
+import 'package:rainclash/common/system_dns.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/manager/hotkey_manager.dart';
+import 'package:rainclash/manager/manager.dart';
+import 'package:rainclash/models/profile.dart';
+import 'package:rainclash/plugins/app.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/providers/setup.dart';
+import 'package:rainclash/widgets/wallpaper.dart';
+import 'package:rainclash/views/proxies/routing_import.dart';
+import 'package:rainclash/views/setup.dart';
+import 'package:rainclash/features/doctor/explain.dart';
+import 'package:rainclash/features/doctor/fixlink/sheet.dart';
+import 'package:rainclash/views/doctor/doctor.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/subscriptions/compatibility/policy.dart';
+import 'package:rainclash/subscriptions/transport/transport.dart';
+import 'package:rainclash/widgets/profile_import_dialog.dart';
+import 'package:rainclash/widgets/url_scheme_labels.dart';
+import 'package:rainclash/ui/prism_theme.dart';
+import 'package:rainclash/ui/ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -142,7 +142,7 @@ class ApplicationState extends ConsumerState<Application> {
                     action,
                     currentAppLocalizations,
                   ),
-                  destructive: action == ReClashCommand.close,
+                  destructive: action == RainClashCommand.close,
                   message: TextSpan(
                     text: currentAppLocalizations.urlSchemeConfirmMessage(
                       urlSchemeCommandLabel(action, currentAppLocalizations),

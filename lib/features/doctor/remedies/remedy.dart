@@ -14,7 +14,7 @@ enum RemedyReach {
   /// Our config, caches, profiles, and the Core through its lifecycle owner.
   app,
 
-  /// System state ReClash itself set and recorded as its own.
+  /// System state RainClash itself set and recorded as its own.
   own,
 
   foreign,

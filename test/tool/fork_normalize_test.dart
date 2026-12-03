@@ -57,9 +57,9 @@ void main() {
       expect(
         f.git.read(
           tree,
-          'plugins/wifi_ssid/android/src/main/kotlin/com/reclash/Plugin.kt',
+          'plugins/wifi_ssid/android/src/main/kotlin/com/rainclash/Plugin.kt',
         ),
-        'package com.reclash\n',
+        'package com.rainclash\n',
       );
     },
   );
@@ -142,7 +142,7 @@ void main() {
       expect(n.apply(a).write(), a);
       expect(f.git.oid('HEAD'), head);
       expect(f.git.dirty, status);
-      expect(f.git.read(a, 'lib/code.dart'), contains('package:reclash/'));
+      expect(f.git.read(a, 'lib/code.dart'), contains('package:rainclash/'));
     },
   );
   test(

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/views/site_lock_editor.dart';
+import 'package:rainclash/views/site_lock_editor.dart';
 
 void main() {
   group('normalizeSiteLockEntries', () {

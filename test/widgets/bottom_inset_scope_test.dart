@@ -1,8 +1,8 @@
-import 'package:reclash/ui/context.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/inherited.dart';
-import 'package:reclash/ui/models.dart';
-import 'package:reclash/ui/scaffold.dart';
+import 'package:rainclash/ui/context.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/inherited.dart';
+import 'package:rainclash/ui/models.dart';
+import 'package:rainclash/ui/scaffold.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 

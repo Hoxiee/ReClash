@@ -1,11 +1,11 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/features/doctor/environment/facts.dart';
-import 'package:reclash/features/doctor/environment/linux.dart';
-import 'package:reclash/features/doctor/environment/macos.dart';
-import 'package:reclash/features/doctor/environment/reader.dart';
-import 'package:reclash/features/doctor/environment/tunnels.dart';
+import 'package:rainclash/features/doctor/environment/facts.dart';
+import 'package:rainclash/features/doctor/environment/linux.dart';
+import 'package:rainclash/features/doctor/environment/macos.dart';
+import 'package:rainclash/features/doctor/environment/reader.dart';
+import 'package:rainclash/features/doctor/environment/tunnels.dart';
 
 const _procRoute = '''
 Iface	Destination	Gateway 	Flags	RefCnt	Use	Metric	Mask		MTU	Window	IRTT
@@ -44,12 +44,12 @@ void main() {
     final fact = buildTunnels(
       adapters: [
         const AdapterInfo(name: 'tun0'),
-        const AdapterInfo(name: 'ReClash'),
+        const AdapterInfo(name: 'RainClash'),
         const AdapterInfo(name: 'wlan0'),
         const AdapterInfo(name: 'wg0', description: 'wireguard'),
       ],
       routes: routes,
-      ours: 'ReClash',
+      ours: 'RainClash',
     );
     expect(fact.ours?.kind, TunnelKind.other);
     expect(fact.ours?.defaultRoute, isFalse);
@@ -65,11 +65,11 @@ void main() {
 
   test('matches our adapter name case-insensitively', () {
     final fact = buildTunnels(
-      adapters: const [AdapterInfo(name: 'reclash', description: 'Wintun')],
+      adapters: const [AdapterInfo(name: 'rainclash', description: 'Wintun')],
       routes: const [],
-      ours: 'ReClash',
+      ours: 'RainClash',
     );
-    expect(fact.ours?.name, 'reclash');
+    expect(fact.ours?.name, 'rainclash');
     expect(fact.foreign, isEmpty);
   });
 
@@ -82,16 +82,16 @@ void main() {
         metric: 100,
       ),
       RouteEntry(
-        adapter: 'ReClash',
+        adapter: 'RainClash',
         destination: InternetAddress('0.0.0.0'),
         prefix: 1,
         metric: 1,
       ),
     ];
     final fact = buildTunnels(
-      adapters: const [AdapterInfo(name: 'ReClash', description: 'Wintun')],
+      adapters: const [AdapterInfo(name: 'RainClash', description: 'Wintun')],
       routes: routes,
-      ours: 'ReClash',
+      ours: 'RainClash',
     );
     expect(fact.ours?.kind, TunnelKind.wintun);
     expect(fact.ours?.defaultRoute, isTrue);
@@ -256,9 +256,9 @@ resolver #1
       parseScutilProxy('<dictionary> {\n  HTTPEnable : 0\n}')?.enabled,
       isFalse,
     );
-    final owner = parseLsofOwner('p812\ncReClashCore\n');
+    final owner = parseLsofOwner('p812\ncRainClashCore\n');
     expect(owner?.pid, 812);
-    expect(owner?.name, 'ReClashCore');
+    expect(owner?.name, 'RainClashCore');
   });
 
   test('parses the Windows ProxyServer forms', () {

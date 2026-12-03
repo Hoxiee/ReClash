@@ -3,15 +3,15 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_new_shapes/material_new_shapes.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/features/doctor/path.dart';
-import 'package:reclash/features/doctor/providers.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/ui.dart';
-import 'package:reclash/views/dashboard/style.dart';
-import 'package:reclash/views/dashboard/widgets/card.dart';
-import 'package:reclash/views/doctor/path.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/features/doctor/path.dart';
+import 'package:rainclash/features/doctor/providers.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/ui.dart';
+import 'package:rainclash/views/dashboard/style.dart';
+import 'package:rainclash/views/dashboard/widgets/card.dart';
+import 'package:rainclash/views/doctor/path.dart';
 
 /// The connection path as a chain of step badges.
 class SimplePathCard extends ConsumerStatefulWidget {

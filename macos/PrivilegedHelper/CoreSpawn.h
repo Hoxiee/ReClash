@@ -1,5 +1,5 @@
-#ifndef RECLASH_CORE_SPAWN_H
-#define RECLASH_CORE_SPAWN_H
+#ifndef RAINCLASH_CORE_SPAWN_H
+#define RAINCLASH_CORE_SPAWN_H
 #include <stddef.h>
 #include <sys/types.h>
 

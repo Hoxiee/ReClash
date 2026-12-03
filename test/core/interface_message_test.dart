@@ -1,8 +1,8 @@
-import 'package:reclash/core/desktop/model.dart';
-import 'package:reclash/core/interface.dart';
-import 'package:reclash/core/method.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/core/desktop/model.dart';
+import 'package:rainclash/core/interface.dart';
+import 'package:rainclash/core/method.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
 import 'package:test/test.dart';
 
 class _SilentCore extends CoreHandlerInterface {

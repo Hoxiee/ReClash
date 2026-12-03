@@ -47,7 +47,7 @@
 
 | 响应头 | 方向 | 编码 | 敏感 |
 | --- | --- | --- | --- |
-| `reclash-aliases` | 响应 | boolean | 否 |
+| `rainclash-aliases` | 响应 | boolean | 否 |
 | `x-hwid` | 请求 | lowercase-hex-32 | 是 |
 | `x-device-os` | 请求 | ascii | 是 |
 | `x-ver-os` | 请求 | ascii | 是 |
@@ -78,7 +78,7 @@
 | `subscription-name` | 响应 | text-or-base64-prefixed | 否 |
 | `profile-update-interval` | 响应 | decimal | 否 |
 | `hide-url` | 响应 | boolean | 否 |
-| `reclash-config` | 响应 | url | 否 |
-| `reclash-update` | 响应 | url | 否 |
+| `rainclash-config` | 响应 | url | 否 |
+| `rainclash-update` | 响应 | url | 否 |
 | `flclashx-newdomain` | 响应 | host-list | 否 |
 | `new-domain` | 响应 | host-list | 否 |

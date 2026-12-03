@@ -40,6 +40,6 @@
   "fixLinkActionFreePort": "空いているポートに変更",
   "fixLinkActionFreeDeviceName": "TUN デバイスに空いている名前を付ける",
   "fixLinkActionTunnelRestart": "トンネルを再起動",
-  "fixLinkActionClearOwnProxy": "ReClash が残したシステムプロキシを解除",
+  "fixLinkActionClearOwnProxy": "RainClash が残したシステムプロキシを解除",
   "fixLinkActionOther": "修正「{id}」を実行"
 }

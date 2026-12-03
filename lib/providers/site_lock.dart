@@ -1,10 +1,10 @@
 import 'package:collection/collection.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/core/desktop/helper_client.dart';
-import 'package:reclash/core/desktop/site_lock_policy.dart';
-import 'package:reclash/core/method.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/core/desktop/helper_client.dart';
+import 'package:rainclash/core/desktop/site_lock_policy.dart';
+import 'package:rainclash/core/method.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 

@@ -1,10 +1,10 @@
-import 'package:reclash/common/common.dart';
-import 'package:reclash/common/ip_quality.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/config.dart';
-import 'package:reclash/providers/ip_quality.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/widgets/widgets.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/common/ip_quality.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/config.dart';
+import 'package:rainclash/providers/ip_quality.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/widgets/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 

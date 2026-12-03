@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:reclash/database/database.dart';
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/database/database.dart';
+import 'package:rainclash/models/models.dart';
 import 'package:test/test.dart';
 
 void main() {

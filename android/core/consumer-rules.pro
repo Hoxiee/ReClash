@@ -1,2 +1,2 @@
 -keep class go.** { *; }
--keep class com.reclash.core.mobile.** { *; }
+-keep class com.rainclash.core.mobile.** { *; }

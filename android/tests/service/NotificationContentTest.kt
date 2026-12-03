@@ -1,9 +1,9 @@
-package com.reclash.service.modules
+package com.rainclash.service.modules
 
-import com.reclash.service.models.NotificationComponent
-import com.reclash.service.models.NotificationParams
-import com.reclash.service.models.NotificationSettings
-import com.reclash.service.models.Traffic
+import com.rainclash.service.models.NotificationComponent
+import com.rainclash.service.models.NotificationParams
+import com.rainclash.service.models.NotificationSettings
+import com.rainclash.service.models.Traffic
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch

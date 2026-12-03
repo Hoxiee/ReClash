@@ -1,10 +1,10 @@
 import 'dart:convert';
 
-import 'package:reclash/common/constant.dart';
-import 'package:reclash/common/ip_sources.dart';
-import 'package:reclash/common/regional/country_profile.dart';
-import 'package:reclash/core/controller.dart';
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/common/constant.dart';
+import 'package:rainclash/common/ip_sources.dart';
+import 'package:rainclash/common/regional/country_profile.dart';
+import 'package:rainclash/core/controller.dart';
+import 'package:rainclash/models/models.dart';
 import 'package:flutter/foundation.dart';
 
 const directOutbound = 'DIRECT';

@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
-import 'package:reclash/enum/enum.dart';
+import 'package:rainclash/enum/enum.dart';
 
 import 'hotkey_export.dart';
 
@@ -23,7 +23,7 @@ class HotkeyPlatformState {
 class LinuxHotkeys {
   LinuxHotkeys({
     required this.onAction,
-    MethodChannel channel = const MethodChannel('com.reclash/hotkeys'),
+    MethodChannel channel = const MethodChannel('com.rainclash/hotkeys'),
   }) : _channel = channel;
 
   final void Function(HotAction) onAction;

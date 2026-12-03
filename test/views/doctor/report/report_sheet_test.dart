@@ -5,24 +5,24 @@ import 'dart:typed_data';
 import 'package:dio/dio.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/features/doctor/report/collector.dart';
-import 'package:reclash/features/doctor/report/redact.dart';
-import 'package:reclash/features/doctor/report/report.dart';
-import 'package:reclash/views/doctor/report/capture.dart';
-import 'package:reclash/features/doctor/report/sweep.dart';
-import 'package:reclash/views/doctor/report/delivery.dart';
-import 'package:reclash/views/doctor/report/progress.dart';
-import 'package:reclash/views/doctor/report/report_sheet.dart';
-import 'package:reclash/views/doctor/report/result.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/features/doctor/report/collector.dart';
+import 'package:rainclash/features/doctor/report/redact.dart';
+import 'package:rainclash/features/doctor/report/report.dart';
+import 'package:rainclash/views/doctor/report/capture.dart';
+import 'package:rainclash/features/doctor/report/sweep.dart';
+import 'package:rainclash/views/doctor/report/delivery.dart';
+import 'package:rainclash/views/doctor/report/progress.dart';
+import 'package:rainclash/views/doctor/report/report_sheet.dart';
+import 'package:rainclash/views/doctor/report/result.dart';
 
 import '../../../helpers/preferences.dart';
 import '../../../helpers/test_app.dart';
 
 final _result = ReportResult(
   id: 'RC-AB12-CD34',
-  path: '/tmp/reclash-report-2026-11-04-1200-RC-AB12-CD34.zip',
-  summary: '# ReClash report RC-AB12-CD34\n\n- Verdict: fail at server\n',
+  path: '/tmp/rainclash-report-2026-11-04-1200-RC-AB12-CD34.zip',
+  summary: '# RainClash report RC-AB12-CD34\n\n- Verdict: fail at server\n',
   sizes: const {'README.md': 900, '01-summary.md': 300},
   createdAt: DateTime.utc(2026, 11, 4, 12),
   redaction: ReportRedaction.provider,
@@ -501,7 +501,7 @@ void main() {
 
     setUp(() async {
       dir = await Directory.systemTemp.createTemp('report_upload');
-      final file = File('${dir.path}/reclash-report-RC-AB12-CD34.zip')
+      final file = File('${dir.path}/rainclash-report-RC-AB12-CD34.zip')
         ..writeAsBytesSync([80, 75, 5, 6]);
       report = ReportResult(
         id: _result.id,
@@ -535,7 +535,7 @@ void main() {
       expect(adapter.body, contains('name="summary"'));
       expect(
         adapter.body,
-        contains('name="report"; filename="reclash-report-RC-AB12-CD34.zip"'),
+        contains('name="report"; filename="rainclash-report-RC-AB12-CD34.zip"'),
       );
       expect(adapter.body, contains('application/zip'));
       expect(receipt.ticket, '42');

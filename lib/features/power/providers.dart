@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/features/doctor/providers.dart';
-import 'package:reclash/features/proxy_chains/providers.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/subscriptions/metadata/metadata.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/features/doctor/providers.dart';
+import 'package:rainclash/features/proxy_chains/providers.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/subscriptions/metadata/metadata.dart';
 
 import 'attention.dart';
 import 'face.dart';

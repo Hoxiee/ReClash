@@ -1,5 +1,5 @@
-import 'package:reclash/features/connection/tracker_speed_ranker.dart';
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/features/connection/tracker_speed_ranker.dart';
+import 'package:rainclash/models/models.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 TrackerInfo _tracker(

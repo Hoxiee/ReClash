@@ -2,9 +2,9 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:reclash/core/desktop/launcher.dart';
-import 'package:reclash/core/desktop/model.dart';
-import 'package:reclash/core/desktop/transport.dart';
+import 'package:rainclash/core/desktop/launcher.dart';
+import 'package:rainclash/core/desktop/model.dart';
+import 'package:rainclash/core/desktop/transport.dart';
 
 final class FakeDesktopCoreTransport implements DesktopCoreTransport {
   @override

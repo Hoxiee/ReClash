@@ -1,6 +1,6 @@
 # Sharing
 
-Bundles, export and import, `reclash://routing` links, provider delivery, consent, rcxlint and the JSON schema.
+Bundles, export and import, `rainclash://routing` links, provider delivery, consent, rcxlint and the JSON schema.
 
 ## Bundles
 
@@ -49,7 +49,7 @@ on collision. An empty result uses the last segment of the id. References become
 | Format | Content |
 | --- | --- |
 | **Export to clipboard** | YAML text. |
-| **Copy link** | A `reclash://routing?p=…` link. |
+| **Copy link** | A `rainclash://routing?p=…` link. |
 | **Export file** | `<name>.rcx.yaml`. |
 
 ## Import
@@ -65,14 +65,14 @@ Plain documents are named from their title. Bundle items are named from their ke
 
 | Form | Content |
 | --- | --- |
-| `reclash://routing?p=<payload>` | The document, raw DEFLATE-compressed and unpadded base64url-encoded. Payload at most 128 KiB; decoded text at most 64 KiB. |
-| `reclash://routing?url=https://…` | The app fetches the document from the HTTPS URL; at most 64 KiB. |
+| `rainclash://routing?p=<payload>` | The document, raw DEFLATE-compressed and unpadded base64url-encoded. Payload at most 128 KiB; decoded text at most 64 KiB. |
+| `rainclash://routing?url=https://…` | The app fetches the document from the HTTPS URL; at most 64 KiB. |
 
 The link carries exactly one of `p` or `url`, with no path or fragment. Opening it starts the import review.
 
 ## Provider delivery
 
-A subscription serves RCX through the `routing` section of its provider manifest, the YAML file named by the `reclash-config` header. The section has `profiles`, `scenarios`, `scenario` and `bindings` (bindings by group name). The subscription body carries no RCX keys.
+A subscription serves RCX through the `routing` section of its provider manifest, the YAML file named by the `rainclash-config` header. The section has `profiles`, `scenarios`, `scenario` and `bindings` (bindings by group name). The subscription body carries no RCX keys.
 
 Provider profiles and scenarios get the ids `provider/<name>`. Field syntax and delivery details are in
 [Provider manifest](../providers/manifest.md#routing).

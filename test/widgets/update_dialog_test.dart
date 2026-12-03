@@ -1,16 +1,16 @@
 import 'dart:io';
 
-import 'package:reclash/common/common.dart';
-import 'package:reclash/common/update.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/providers/action.dart';
-import 'package:reclash/providers/app.dart';
-import 'package:reclash/providers/config.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/ui/ui.dart';
-import 'package:reclash/widgets/update_sheet.dart';
-import 'package:reclash/common/app_update_state.dart';
-import 'package:reclash/providers/app_update.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/common/update.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/providers/action.dart';
+import 'package:rainclash/providers/app.dart';
+import 'package:rainclash/providers/config.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/ui/ui.dart';
+import 'package:rainclash/widgets/update_sheet.dart';
+import 'package:rainclash/common/app_update_state.dart';
+import 'package:rainclash/providers/app_update.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -22,17 +22,17 @@ import '../helpers/test_update_runtime.dart';
 const _runningVersion = '0.8.95';
 
 const _notes =
-    '<!-- reclash:changelog:begin -->\n'
+    '<!-- rainclash:changelog:begin -->\n'
     '### Breaking changes\n\n'
     '- Re-import backups\n\n'
     '### New\n\n'
     '- Override scripts\n'
-    '<!-- reclash:changelog:end -->\n';
+    '<!-- rainclash:changelog:end -->\n';
 
 const _bulletsOnly =
-    '<!-- reclash:changelog:begin -->\n'
+    '<!-- rainclash:changelog:begin -->\n'
     '- Override scripts\n'
-    '<!-- reclash:changelog:end -->\n';
+    '<!-- rainclash:changelog:end -->\n';
 
 class _UpdateSource implements AppUpdateSource {
   const _UpdateSource();
@@ -116,8 +116,8 @@ void main() {
 
   setUpAll(() {
     globalState.packageInfo = PackageInfo(
-      appName: 'ReClash',
-      packageName: 'com.reclash',
+      appName: 'RainClash',
+      packageName: 'com.rainclash',
       version: _runningVersion,
       buildNumber: '1',
     );
@@ -335,7 +335,7 @@ void main() {
       release: release(
         '> [!WARNING]\n'
         '> **Pre-release — for personal testing only.** Stability is still poor.\n\n'
-        'Third ReClash pre-release.\n\n'
+        'Third RainClash pre-release.\n\n'
         "## What's new since pre.2\n\n"
         '- In-app updates: the client finds new builds.\n\n'
         '## Fixes since pre.2\n\n'
@@ -425,14 +425,14 @@ void main() {
     (tester) async {
       await pumpApp(tester);
       final notes =
-          '<!-- reclash:changelog:begin -->\n'
+          '<!-- rainclash:changelog:begin -->\n'
           '### Breaking changes\n\n'
           '${List.generate(7, (index) => '- Migration $index\n').join()}\n'
           '### New\n\n'
           '- New feature\n\n'
           '### Fixed\n\n'
           '- Last fix\n'
-          '<!-- reclash:changelog:end -->\n';
+          '<!-- rainclash:changelog:end -->\n';
       final shown = _showOffer(
         tester.element(find.byType(Scaffold)),
         release: release(notes),

@@ -1,7 +1,6 @@
 {
   "subscriptionClientRequestAs": "Запрашивать как",
   "subscriptionClientAuto": "Автоматически",
-  "subscriptionClientReclash": "ReClash",
   "subscriptionClientClashMeta": "Clash Meta",
   "subscriptionClientClash": "Clash",
   "subscriptionClientHapp": "Happ",
@@ -82,7 +81,7 @@
   "subscriptionImportShowAll": "Показать все ({count})",
   "subscriptionImportLeftOutTitle": "Не переносится",
   "subscriptionImportOtherLosses": "Часть параметров серверов не поддерживается и будет опущена",
-  "subscriptionImportLeftOutHint": "Вместо этих частей источника ReClash применит собственные настройки.",
+  "subscriptionImportLeftOutHint": "Вместо этих частей источника RainClash применит собственные настройки.",
   "subscriptionImportAdd": "{count, plural, one{Добавить {count} сервер} few{Добавить {count} сервера} many{Добавить {count} серверов} other{Добавить {count} сервера}}",
   "walletActive": "Активен",
   "walletLeft": "Осталось",
@@ -117,5 +116,6 @@
   "walletCurrent": "Используемый",
   "profileInvalid": "Невалидный конфиг",
   "profileInvalidTip": "Сохранено как черновик: ядро пока не может применить конфиг. Повторит при следующем обновлении.",
-  "profileDraft": "Черновик"
+  "profileDraft": "Черновик",
+  "subscriptionClientRainClash": "RainClash"
 }

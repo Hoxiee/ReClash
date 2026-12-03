@@ -1,6 +1,6 @@
 ---
 name: fork-maintenance
-description: Use when auditing the ReClash fork baseline, preparing or resolving FlClash vendor syncs, changing fork contracts or normalization, inspecting upstream impact, or verifying and accepting a sync candidate.
+description: Use when auditing the RainClash fork baseline, preparing or resolving FlClash vendor syncs, changing fork contracts or normalization, inspecting upstream impact, or verifying and accepting a sync candidate.
 ---
 
 # Fork Maintenance
@@ -19,13 +19,13 @@ Keep release tags unchanged. Never merge an old product base back into the new d
 
 ## Product Decisions
 
-Lead the operation proactively: inventory and explain incoming changes, forecast the resulting ReClash behavior, recommend
+Lead the operation proactively: inventory and explain incoming changes, forecast the resulting RainClash behavior, recommend
 choices, and give the maintainer concrete comparison checklists. Own the technical checks, review JSON, open questions,
 progress checkpoints and next permitted step; do not wait for the maintainer to discover the changes or manage the process.
 Integrate their parallel findings, investigate indirect effects, and reopen affected decisions or evidence when needed.
 
 Before release replay, read `.fork/product.yaml` and generate `--json review --source <local-raw-oid>` (with `--after` for a
-recipe chain). Compare the accepted upstream, current committed ReClash and incoming upstream, including inherited behavior
+recipe chain). Compare the accepted upstream, current committed RainClash and incoming upstream, including inherited behavior
 and unclassified or indirect UI changes. Group the full inventory into meaningful cards; give a recommendation, benefits,
 losses, alternatives and evidence. Ask about material or uncertain product changes even when no contract or merge conflict
 flags them. Do not prefer a variant merely because it is newer or downstream-owned. Routine nonvisual changes need a

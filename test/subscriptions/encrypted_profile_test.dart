@@ -5,16 +5,16 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/core/controller.dart';
-import 'package:reclash/core/interface.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/subscriptions/compatibility/cache.dart';
-import 'package:reclash/subscriptions/compatibility/clients.dart';
-import 'package:reclash/subscriptions/imports/import.dart';
-import 'package:reclash/subscriptions/metadata/metadata.dart';
-import 'package:reclash/subscriptions/metadata/preferences.dart';
-import 'package:reclash/subscriptions/transport/transport.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/core/controller.dart';
+import 'package:rainclash/core/interface.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/subscriptions/compatibility/cache.dart';
+import 'package:rainclash/subscriptions/compatibility/clients.dart';
+import 'package:rainclash/subscriptions/imports/import.dart';
+import 'package:rainclash/subscriptions/metadata/metadata.dart';
+import 'package:rainclash/subscriptions/metadata/preferences.dart';
+import 'package:rainclash/subscriptions/transport/transport.dart';
 
 import '../helpers/app_paths.dart';
 
@@ -103,7 +103,7 @@ void main() {
         return '';
       });
       final prepared = await value.prepareUpdate(
-        defaultUserAgent: 'ReClash/test',
+        defaultUserAgent: 'RainClash/test',
         transport: _Transport(
           _encrypted,
           headers: {
@@ -136,7 +136,7 @@ void main() {
       final transport = _Transport(_encrypted);
       await expectLater(
         value.prepareUpdate(
-          defaultUserAgent: 'ReClash/test',
+          defaultUserAgent: 'RainClash/test',
           transport: transport,
           decrypt: controller.decryptProfilePayload,
         ),
@@ -162,7 +162,7 @@ void main() {
       });
       await expectLater(
         value.prepareUpdate(
-          defaultUserAgent: 'ReClash/test',
+          defaultUserAgent: 'RainClash/test',
           transport: transport,
           decrypt: controller.decryptProfilePayload,
         ),
@@ -190,7 +190,7 @@ void main() {
         return landing.future;
       });
       final pending = value.prepareUpdate(
-        defaultUserAgent: 'ReClash/test',
+        defaultUserAgent: 'RainClash/test',
         transport: _Transport(_encrypted),
         cancellation: cancellation,
         decrypt: controller.decryptProfilePayload,
@@ -219,7 +219,7 @@ void main() {
       ).thenAnswer((_) async => 'invalid test config');
       await expectLater(
         value.prepareUpdate(
-          defaultUserAgent: 'ReClash/test',
+          defaultUserAgent: 'RainClash/test',
           transport: transport,
           validate: (path, _) => controller.validateConfig(path),
         ),
@@ -241,7 +241,7 @@ void main() {
     () async {
       final value = profile();
       final prepared = await value.prepareUpdate(
-        defaultUserAgent: 'ReClash/test',
+        defaultUserAgent: 'RainClash/test',
         transport: _Transport(_plain),
       );
       for (final edited in [
@@ -291,7 +291,7 @@ void main() {
         ),
       );
       final prepared = await value.prepareUpdate(
-        defaultUserAgent: 'ReClash/test',
+        defaultUserAgent: 'RainClash/test',
         transport: _Transport(
           _plain,
           headers: {
@@ -317,7 +317,7 @@ void main() {
       ),
     );
     final prepared = await value.prepareUpdate(
-      defaultUserAgent: 'ReClash/test',
+      defaultUserAgent: 'RainClash/test',
       transport: _Transport(_plain),
     );
     final key = subscriptionClientCacheKey(
@@ -350,7 +350,7 @@ void main() {
       ),
     );
     final prepared = await value.prepareUpdate(
-      defaultUserAgent: 'ReClash/test',
+      defaultUserAgent: 'RainClash/test',
       transport: _Transport(_plain),
     );
     final key = subscriptionClientCacheKey(

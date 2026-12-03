@@ -40,6 +40,6 @@
   "fixLinkActionFreePort": "Passer à un port libre",
   "fixLinkActionFreeDeviceName": "Donner un nom libre à l’interface TUN",
   "fixLinkActionTunnelRestart": "Redémarrer le tunnel",
-  "fixLinkActionClearOwnProxy": "Retirer le proxy système laissé par ReClash",
+  "fixLinkActionClearOwnProxy": "Retirer le proxy système laissé par RainClash",
   "fixLinkActionOther": "Lancer le correctif « {id} »"
 }

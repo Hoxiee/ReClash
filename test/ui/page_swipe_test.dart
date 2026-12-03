@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/ui/drag_back.dart';
-import 'package:reclash/ui/page_swipe.dart';
+import 'package:rainclash/ui/drag_back.dart';
+import 'package:rainclash/ui/page_swipe.dart';
 
 class _BackRoute extends PageRoute<void> with DragBackRouteMixin<void> {
   _BackRoute({this.child = const SizedBox.expand(key: ValueKey('pushed'))});

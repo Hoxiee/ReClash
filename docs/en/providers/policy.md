@@ -1,8 +1,8 @@
 # Safety policy
 
-What a provider can enforce in ReClash so that the user cannot undo it.
+What a provider can enforce in RainClash so that the user cannot undo it.
 
-A policy has up to two parts. The **rule** sits in the subscription body as plain mihomo config, so every client honors it. The **switch** sits in the manifest's `policy` section and makes ReClash enforce the rule.
+A policy has up to two parts. The **rule** sits in the subscription body as plain mihomo config, so every client honors it. The **switch** sits in the manifest's `policy` section and makes RainClash enforce the rule.
 
 | You want | Subscription body | Manifest |
 | --- | --- | --- |
@@ -162,7 +162,7 @@ Removes editing on both dashboards. The layout you set in [`widgets`](manifest.m
 | A `policy` value is invalid | The whole section is withdrawn; the [inspector](rollout.md#subscription-inspector) shows a warning. |
 | The manifest fetch fails | The last valid copy keeps its locks. |
 | The subscription update fails | Nothing changes. |
-| The response no longer has `reclash-config`, or the manifest was never fetched | No locks. The body's rules work as plain mihomo config. |
+| The response no longer has `rainclash-config`, or the manifest was never fetched | No locks. The body's rules work as plain mihomo config. |
 | The user switches profile | The new profile's policy applies. |
 | The mode or the lock changes | Open connections are closed. |
 

@@ -1,10 +1,10 @@
 import 'dart:async';
 
-import 'package:reclash/models/common.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/pages/home.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/ui/ui.dart';
+import 'package:rainclash/models/common.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/pages/home.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/ui/ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -31,7 +31,7 @@ void main() {
     action = _SystemAction();
     tips = [];
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(const MethodChannel('com.reclash/app'), (
+        .setMockMethodCallHandler(const MethodChannel('com.rainclash/app'), (
           call,
         ) async {
           tips.add(call);
@@ -41,7 +41,10 @@ void main() {
 
   tearDown(() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(const MethodChannel('com.reclash/app'), null);
+        .setMockMethodCallHandler(
+          const MethodChannel('com.rainclash/app'),
+          null,
+        );
   });
 
   Future<void> pumpHome(
@@ -159,7 +162,7 @@ void main() {
   testWidgets('failed native prompt does not arm exit', (tester) async {
     await pumpHome(tester);
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(const MethodChannel('com.reclash/app'), (
+        .setMockMethodCallHandler(const MethodChannel('com.rainclash/app'), (
           call,
         ) async {
           throw PlatformException(code: 'unavailable');
@@ -171,7 +174,7 @@ void main() {
       throwsA(isA<PlatformException>()),
     );
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(const MethodChannel('com.reclash/app'), (
+        .setMockMethodCallHandler(const MethodChannel('com.rainclash/app'), (
           call,
         ) async {
           tips.add(call);

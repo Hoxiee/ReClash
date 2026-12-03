@@ -3,10 +3,10 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:collection/collection.dart';
-import 'package:reclash/l10n/l10n.dart' show AppLocalizations;
-import 'package:reclash/common/common.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/subscriptions/transport/header_policy.dart';
+import 'package:rainclash/l10n/l10n.dart' show AppLocalizations;
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/subscriptions/transport/header_policy.dart';
 import 'package:prism_ui/icons/glyph.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';

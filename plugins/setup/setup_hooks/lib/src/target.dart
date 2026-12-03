@@ -37,8 +37,8 @@ class Target {
   bool get hasHelper => goos == 'linux' || goos == 'windows';
 
   String get helperProtocolVersion => switch (goos) {
-    'linux' => '10',
-    'windows' => '10',
+    'linux' => '11',
+    'windows' => '11',
     _ => throw BuildException('No Helper protocol for $this'),
   };
 

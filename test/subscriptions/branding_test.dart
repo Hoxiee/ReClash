@@ -4,11 +4,11 @@ import 'dart:ui' show Color;
 
 import 'package:flutter/painting.dart' show HSVColor;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/subscriptions/branding/brand.dart';
-import 'package:reclash/subscriptions/branding/color.dart';
-import 'package:reclash/subscriptions/branding/resolver.dart';
-import 'package:reclash/subscriptions/metadata/metadata.dart';
-import 'package:reclash/subscriptions/transport/transport.dart';
+import 'package:rainclash/subscriptions/branding/brand.dart';
+import 'package:rainclash/subscriptions/branding/color.dart';
+import 'package:rainclash/subscriptions/branding/resolver.dart';
+import 'package:rainclash/subscriptions/metadata/metadata.dart';
+import 'package:rainclash/subscriptions/transport/transport.dart';
 
 final _resolvedAt = DateTime.utc(2026, 11, 15, 12);
 const _brandArgb = 0xFF2255AA;

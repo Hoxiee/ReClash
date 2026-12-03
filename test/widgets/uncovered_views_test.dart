@@ -3,24 +3,24 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
-import 'package:reclash/common/l10n_labels.dart';
-import 'package:reclash/common/app_localizations.dart';
-import 'package:reclash/common/request.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/features/form/form.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/pages/editor.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/views/about.dart';
-import 'package:reclash/views/config/rules.dart';
-import 'package:reclash/views/config/scripts.dart';
-import 'package:reclash/views/profiles/extend/standard.dart';
-import 'package:reclash/views/proxies/proxies.dart';
-import 'package:reclash/widgets/update_sheet.dart';
-import 'package:reclash/widgets/widgets.dart';
+import 'package:rainclash/common/l10n_labels.dart';
+import 'package:rainclash/common/app_localizations.dart';
+import 'package:rainclash/common/request.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/features/form/form.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/pages/editor.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/views/about.dart';
+import 'package:rainclash/views/config/rules.dart';
+import 'package:rainclash/views/config/scripts.dart';
+import 'package:rainclash/views/profiles/extend/standard.dart';
+import 'package:rainclash/views/proxies/proxies.dart';
+import 'package:rainclash/widgets/update_sheet.dart';
+import 'package:rainclash/widgets/widgets.dart';
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -136,8 +136,8 @@ void main() {
     // AboutView reads globalState.packageInfo, which only the real app bootstrap
     // populates.
     globalState.packageInfo = PackageInfo(
-      appName: 'ReClash',
-      packageName: 'com.reclash',
+      appName: 'RainClash',
+      packageName: 'com.rainclash',
       version: '0.0.0',
       buildNumber: '1',
     );

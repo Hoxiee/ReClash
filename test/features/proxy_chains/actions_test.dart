@@ -1,14 +1,14 @@
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:reclash/core/controller.dart';
-import 'package:reclash/core/interface.dart';
-import 'package:reclash/database/database.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/features/proxy_chains/proxy_chains.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/state.dart';
+import 'package:rainclash/core/controller.dart';
+import 'package:rainclash/core/interface.dart';
+import 'package:rainclash/database/database.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/features/proxy_chains/proxy_chains.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/state.dart';
 import 'package:riverpod/riverpod.dart';
 
 import '../../helpers/test_profiles.dart';

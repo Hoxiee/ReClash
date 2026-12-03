@@ -1,4 +1,4 @@
-import 'package:reclash/plugins/doctor.dart';
+import 'package:rainclash/plugins/doctor.dart';
 
 import '../cause.dart';
 import '../finding.dart';

@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/features/seasonal/calendar.dart';
-import 'package:reclash/features/seasonal/providers.dart';
-import 'package:reclash/providers/config.dart';
-import 'package:reclash/providers/provider_settings.dart';
-import 'package:reclash/subscriptions/metadata/hints.dart';
+import 'package:rainclash/features/seasonal/calendar.dart';
+import 'package:rainclash/features/seasonal/providers.dart';
+import 'package:rainclash/providers/config.dart';
+import 'package:rainclash/providers/provider_settings.dart';
+import 'package:rainclash/subscriptions/metadata/hints.dart';
 
 import '../../helpers/provider_presentation.dart';
 

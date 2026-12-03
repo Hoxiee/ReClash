@@ -1,10 +1,10 @@
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/ui.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:prism_ui/card_surface.dart';
-import 'package:reclash/ui/prism_theme.dart';
+import 'package:rainclash/ui/prism_theme.dart';
 
 final _theme = ThemeData(
   colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),

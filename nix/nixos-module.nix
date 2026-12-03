@@ -6,13 +6,13 @@
 }:
 
 let
-  cfg = config.services.reclash;
+  cfg = config.services.rainclash;
   package = cfg.package;
   jq = lib.getExe pkgs.jq;
-  helper = "${package}/opt/ReClash/ReClashHelperService";
-  core = "${package}/opt/ReClash/ReClashCore";
-  manifest = "${package}/opt/ReClash/manifest.json";
-  root = uid: "/var/lib/reclash-helper-${toString uid}";
+  helper = "${package}/opt/RainClash/RainClashHelperService";
+  core = "${package}/opt/RainClash/RainClashCore";
+  manifest = "${package}/opt/RainClash/manifest.json";
+  root = uid: "/var/lib/rainclash-helper-${toString uid}";
   state = uid: "${root uid}/state";
   current = uid: "${root uid}/bundles/current";
 
@@ -22,8 +22,8 @@ let
       uid = spec.uid;
       gid = spec.gid;
     in
-    lib.nameValuePair "reclash-helper-${toString uid}" {
-      description = "ReClash network Helper for ${user}";
+    lib.nameValuePair "rainclash-helper-${toString uid}" {
+      description = "RainClash network Helper for ${user}";
       wantedBy = [ "multi-user.target" ];
       wants = [ "network-pre.target" ];
       before = [ "network-pre.target" ];
@@ -45,10 +45,10 @@ let
         NotifyAccess = "main";
         User = user;
         Group = toString gid;
-        ExecStart = "${current uid}/ReClashHelperService";
+        ExecStart = "${current uid}/RainClashHelperService";
         Environment = [
-          "RECLASH_HELPER_OWNER_UID=${toString uid}"
-          "RECLASH_HELPER_OWNER_GID=${toString gid}"
+          "RAINCLASH_HELPER_OWNER_UID=${toString uid}"
+          "RAINCLASH_HELPER_OWNER_GID=${toString gid}"
           "STATE_DIRECTORY=${state uid}"
         ];
         AmbientCapabilities = [
@@ -73,7 +73,7 @@ let
           "AF_NETLINK"
           "AF_PACKET"
         ];
-        RuntimeDirectory = "reclash-helper-${toString uid}";
+        RuntimeDirectory = "rainclash-helper-${toString uid}";
         RuntimeDirectoryMode = "0700";
         UMask = "0077";
         KillMode = "control-group";
@@ -98,11 +98,11 @@ let
         install -d -m 0755 -o root -g root ${rootDir} ${bundles}
         install -d -m 0700 -o ${toString uid} -g ${toString gid} ${stateDir}
         id="$(${jq} -er '[.coreSha256, .helperSha256] | join("-")' ${manifest})" \
-          || { echo "ReClash bundle manifest is invalid" >&2; exit 1; }
+          || { echo "RainClash bundle manifest is invalid" >&2; exit 1; }
         bundle="${bundles}/$id"
         install -d -m 0755 -o root -g root "$bundle"
-        install -m 0555 -o root -g root ${helper} "$bundle/ReClashHelperService"
-        install -m 0555 -o root -g root ${core} "$bundle/ReClashCore"
+        install -m 0555 -o root -g root ${helper} "$bundle/RainClashHelperService"
+        install -m 0555 -o root -g root ${core} "$bundle/RainClashCore"
         install -m 0444 -o root -g root ${manifest} "$bundle/manifest.json"
         chmod 0555 "$bundle"
         ln -sfn "$id" ${bundles}/current
@@ -117,13 +117,13 @@ let
     '';
 in
 {
-  options.services.reclash = {
-    enable = lib.mkEnableOption "ReClash";
+  options.services.rainclash = {
+    enable = lib.mkEnableOption "RainClash";
 
     package = lib.mkOption {
       type = lib.types.package;
       default = packageDefault;
-      description = "ReClash package to install.";
+      description = "RainClash package to install.";
     };
 
     helperUsers = lib.mkOption {
@@ -149,10 +149,10 @@ in
         };
       };
       description = ''
-        Users that get a declarative ReClash Helper service. The UID and GID
+        Users that get a declarative RainClash Helper service. The UID and GID
         must match the NixOS account: the Helper runs as that user, listens on
         the owner socket under /run and checks its installed bundle under
-        /var/lib/reclash-helper-<uid>. A non-root UID and GID are required.
+        /var/lib/rainclash-helper-<uid>. A non-root UID and GID are required.
       '';
     };
   };
@@ -163,19 +163,19 @@ in
     assertions = [
       {
         assertion = lib.all (spec: spec.uid > 0 && spec.gid > 0) (lib.attrValues cfg.helperUsers);
-        message = "services.reclash.helperUsers needs a non-root uid and gid.";
+        message = "services.rainclash.helperUsers needs a non-root uid and gid.";
       }
       {
         assertion = lib.all (user: builtins.hasAttr user config.users.users) (
           lib.attrNames cfg.helperUsers
         );
-        message = "services.reclash.helperUsers references an undeclared NixOS user.";
+        message = "services.rainclash.helperUsers references an undeclared NixOS user.";
       }
     ];
 
     systemd.services = lib.mapAttrs' helperService cfg.helperUsers;
 
-    system.activationScripts.reclashHelper = lib.mkIf (cfg.helperUsers != { }) {
+    system.activationScripts.rainclashHelper = lib.mkIf (cfg.helperUsers != { }) {
       deps = [ "users" ];
       text = ''
         ${lib.concatStringsSep "\n" (lib.mapAttrsToList installBundle cfg.helperUsers)}

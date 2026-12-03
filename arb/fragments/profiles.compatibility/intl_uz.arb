@@ -1,7 +1,6 @@
 {
   "subscriptionClientRequestAs": "So‘rov mijozi",
   "subscriptionClientAuto": "Avtomatik",
-  "subscriptionClientReclash": "ReClash",
   "subscriptionClientClashMeta": "Clash Meta",
   "subscriptionClientClash": "Clash",
   "subscriptionClientHapp": "Happ",
@@ -82,7 +81,7 @@
   "subscriptionImportShowAll": "Hammasini ko‘rsatish ({count})",
   "subscriptionImportLeftOutTitle": "Ko‘chirilmaydi",
   "subscriptionImportOtherLosses": "Ba’zi server sozlamalari qo‘llab-quvvatlanmaydi va tashlab yuboriladi",
-  "subscriptionImportLeftOutHint": "Manbaning bu qismlari o‘rniga ReClash o‘z sozlamalarini qo‘llaydi.",
+  "subscriptionImportLeftOutHint": "Manbaning bu qismlari o‘rniga RainClash o‘z sozlamalarini qo‘llaydi.",
   "subscriptionImportAdd": "{count} ta serverni qo‘shish",
   "walletActive": "Faol",
   "walletLeft": "Qoldi",
@@ -117,5 +116,6 @@
   "walletCurrent": "Ishlatilmoqda",
   "profileInvalid": "Notoʻgʻri konfiguratsiya",
   "profileInvalidTip": "Qoralama sifatida saqlandi: yadro hozircha qo‘llay olmaydi. Keyingi yangilanishda qayta uriniladi.",
-  "profileDraft": "Qoralama"
+  "profileDraft": "Qoralama",
+  "subscriptionClientRainClash": "RainClash"
 }

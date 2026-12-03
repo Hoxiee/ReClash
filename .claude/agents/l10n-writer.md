@@ -29,7 +29,7 @@ the English text, and where each message appears. You write the other locales an
 ## Translation
 
 - Match the tone and length of neighbouring messages in the same locale; UI labels stay short.
-- Keep `ReClash`, `FlClash`, `Clash`, `Mihomo`, protocol names, and file formats untranslated.
+- Keep `RainClash`, `FlClash`, `Clash`, `Mihomo`, protocol names, and file formats untranslated.
 - `zh_CN` uses Simplified Chinese; `kk`, `tk`, and `uz` use the script their existing messages use.
 - When the English text is ambiguous for translation, pick the meaning the context gives and say so in the report.
 

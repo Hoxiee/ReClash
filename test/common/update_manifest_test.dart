@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/common/update_manifest.dart';
+import 'package:rainclash/common/update_manifest.dart';
 
 final _seed = List<int>.generate(32, (index) => index + 1);
 final _otherSeed = List<int>.generate(32, (index) => 100 + index);

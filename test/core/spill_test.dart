@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:reclash/core/method.dart';
-import 'package:reclash/core/spill.dart';
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/core/method.dart';
+import 'package:rainclash/core/spill.dart';
+import 'package:rainclash/models/models.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart';
 

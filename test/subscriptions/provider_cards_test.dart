@@ -2,14 +2,14 @@ import 'dart:math';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/providers/config.dart';
-import 'package:reclash/providers/provider_settings.dart';
-import 'package:reclash/subscriptions/metadata/hints.dart';
-import 'package:reclash/subscriptions/metadata/metadata.dart';
-import 'package:reclash/subscriptions/metadata/provider_cards.dart';
-import 'package:reclash/subscriptions/metadata/provider_config.dart';
-import 'package:reclash/subscriptions/metadata/provider_conditions.dart';
-import 'package:reclash/subscriptions/metadata/provider_power_labels.dart';
+import 'package:rainclash/providers/config.dart';
+import 'package:rainclash/providers/provider_settings.dart';
+import 'package:rainclash/subscriptions/metadata/hints.dart';
+import 'package:rainclash/subscriptions/metadata/metadata.dart';
+import 'package:rainclash/subscriptions/metadata/provider_cards.dart';
+import 'package:rainclash/subscriptions/metadata/provider_config.dart';
+import 'package:rainclash/subscriptions/metadata/provider_conditions.dart';
+import 'package:rainclash/subscriptions/metadata/provider_power_labels.dart';
 
 ProviderCardsResult parse(Object? json) => parseProviderCards(json);
 

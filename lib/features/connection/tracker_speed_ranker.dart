@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/models/models.dart';
 
 class _SpeedSample {
   final int upload;

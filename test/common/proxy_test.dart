@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:reclash/common/proxy.dart';
-import 'package:reclash/models/models.dart' show ProxyState;
+import 'package:rainclash/common/proxy.dart';
+import 'package:rainclash/models/models.dart' show ProxyState;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:proxy/proxy.dart';
 

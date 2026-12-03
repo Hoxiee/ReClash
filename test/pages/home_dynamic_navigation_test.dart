@@ -1,21 +1,21 @@
 import 'dart:async';
 
-import 'package:reclash/common/app_ports.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/models/tools.dart';
-import 'package:reclash/pages/home.dart';
-import 'package:reclash/manager/hotkey_manager.dart';
-import 'package:reclash/common/desktop/hotkeys.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/widgets/widgets.dart';
+import 'package:rainclash/common/app_ports.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/models/tools.dart';
+import 'package:rainclash/pages/home.dart';
+import 'package:rainclash/manager/hotkey_manager.dart';
+import 'package:rainclash/common/desktop/hotkeys.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/widgets/widgets.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/views/navigation.dart';
+import 'package:rainclash/views/navigation.dart';
 
 import '../helpers/glyph_finders.dart';
 import '../helpers/test_app.dart';

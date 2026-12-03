@@ -1,4 +1,4 @@
-import 'package:reclash/common/app_localizations.dart';
+import 'package:rainclash/common/app_localizations.dart';
 
 import 'clients.dart';
 import 'preview.dart';
@@ -9,7 +9,7 @@ extension SubscriptionClientPresetLabel on SubscriptionClientPreset {
     final l10n = currentAppLocalizations;
     return switch (this) {
       SubscriptionClientPreset.auto => l10n.subscriptionClientAuto,
-      SubscriptionClientPreset.reclash => l10n.subscriptionClientDefault,
+      SubscriptionClientPreset.rainclash => l10n.subscriptionClientDefault,
       SubscriptionClientPreset.flClashX => 'FlClashX',
       SubscriptionClientPreset.clashMeta => l10n.subscriptionClientClashMeta,
       SubscriptionClientPreset.clash => l10n.subscriptionClientClash,

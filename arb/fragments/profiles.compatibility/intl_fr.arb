@@ -1,7 +1,6 @@
 {
   "subscriptionClientRequestAs": "Demander en tant que",
   "subscriptionClientAuto": "Automatiquement",
-  "subscriptionClientReclash": "ReClash",
   "subscriptionClientClashMeta": "Clash Meta",
   "subscriptionClientClash": "Clash",
   "subscriptionClientHapp": "Happ",
@@ -82,7 +81,7 @@
   "subscriptionImportShowAll": "Tout afficher ({count})",
   "subscriptionImportLeftOutTitle": "Non repris",
   "subscriptionImportOtherLosses": "Certaines options des serveurs ne sont pas prises en charge et sont ignorées",
-  "subscriptionImportLeftOutHint": "ReClash applique ses propres réglages à la place de ces parties de la source.",
+  "subscriptionImportLeftOutHint": "RainClash applique ses propres réglages à la place de ces parties de la source.",
   "subscriptionImportAdd": "{count, plural, one{Ajouter 1 serveur} other{Ajouter {count} serveurs}}",
   "walletActive": "Actif",
   "walletLeft": "Restant",
@@ -117,5 +116,6 @@
   "walletCurrent": "Utilisé",
   "profileInvalid": "Configuration invalide",
   "profileInvalidTip": "Enregistré comme brouillon : le cœur ne peut pas encore l’appliquer. Nouvelle tentative à la prochaine mise à jour.",
-  "profileDraft": "Brouillon"
+  "profileDraft": "Brouillon",
+  "subscriptionClientRainClash": "RainClash"
 }

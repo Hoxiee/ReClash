@@ -1,4 +1,4 @@
-import 'package:reclash/common/preferences.dart';
+import 'package:rainclash/common/preferences.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Backs [preferences] with a fresh in-memory store holding [values].

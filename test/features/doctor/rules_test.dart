@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/features/doctor/cause.dart';
-import 'package:reclash/features/doctor/finding.dart';
-import 'package:reclash/features/doctor/rules/rules.dart';
-import 'package:reclash/features/doctor/snapshot.dart';
-import 'package:reclash/plugins/doctor.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/features/doctor/cause.dart';
+import 'package:rainclash/features/doctor/finding.dart';
+import 'package:rainclash/features/doctor/rules/rules.dart';
+import 'package:rainclash/features/doctor/snapshot.dart';
+import 'package:rainclash/plugins/doctor.dart';
 
 final _now = DateTime(2026, 10, 29, 12);
 
@@ -240,7 +240,7 @@ void main() {
       final finding = vpnLostRule(
         _snapshot().withFact(
           Facts.vpnLostTo,
-          Fact('ReClash Dev, FlClash', at: _now),
+          Fact('RainClash Dev, FlClash', at: _now),
         ),
       )!;
 
@@ -250,7 +250,7 @@ void main() {
       expect(finding.evidence, ['device.vpnLostTo']);
       expect(finding.titleKey, 'doctorVpnLostTitle');
       expect(finding.detailKey, 'doctorVpnLostDetail');
-      expect(finding.args['apps'], 'ReClash Dev, FlClash');
+      expect(finding.args['apps'], 'RainClash Dev, FlClash');
       expect(finding.remedyIds, ['device.openVpnSettings']);
     });
   });

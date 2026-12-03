@@ -1,7 +1,7 @@
-import 'package:reclash/ui/context.dart';
-import 'package:reclash/ui/metrics.dart';
-import 'package:reclash/ui/scroll_behavior.dart';
-import 'package:reclash/ui/shape.dart';
+import 'package:rainclash/ui/context.dart';
+import 'package:rainclash/ui/metrics.dart';
+import 'package:rainclash/ui/scroll_behavior.dart';
+import 'package:rainclash/ui/shape.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';

@@ -33,11 +33,11 @@ def run(root):
             'macOS 12 support was changed')
     require('__info_plist' in project and '__launchd_plist' in project, 'SMJobBless sections are missing')
     app_info = read(root, 'macos/Runner/Configs/AppInfo.xcconfig')
-    require('PRODUCT_BUNDLE_IDENTIFIER = com.reclash' in app_info,
-            'AppInfo must keep the com.reclash identifier')
-    for identifier in ['com.reclash', 'com.reclash.debug']:
-        require(f'RECLASH_APP_IDENTIFIER = {identifier}' in project,
-                f'Helper target must keep RECLASH_APP_IDENTIFIER = {identifier}')
+    require('PRODUCT_BUNDLE_IDENTIFIER = com.rainclash' in app_info,
+            'AppInfo must keep the com.rainclash identifier')
+    for identifier in ['com.rainclash', 'com.rainclash.debug']:
+        require(f'RAINCLASH_APP_IDENTIFIER = {identifier}' in project,
+                f'Helper target must keep RAINCLASH_APP_IDENTIFIER = {identifier}')
 
     xpc = read(root, 'macos/Shared/HelperXPC.m')
     require('SecCodeCreateWithXPCMessage' in xpc, 'XPC messages must use their kernel audit token')
@@ -55,11 +55,11 @@ def run(root):
                   'helperHash == manifest.helperSha256',
                   'coreHash == manifest.coreSha256']:
         require(token in policy, f'Missing signing/path guard: {token}')
-    require('identifier == "com.reclash"' in policy and
-            'identifier == "com.reclash.debug"' in policy,
+    require('identifier == "com.rainclash"' in policy and
+            'identifier == "com.rainclash.debug"' in policy,
             'HelperPolicy must agree with the two supported app identifiers')
     bridge = read(root, 'macos/Runner/PrivilegedHelperBridge.swift')
-    for token in ['reclash/privileged_helper', '#available(macOS 13.0', 'SMAppService.daemon',
+    for token in ['rainclash/privileged_helper', '#available(macOS 13.0', 'SMAppService.daemon',
                   'SMJobBless', 'SMJobRemove', 'kSMRightModifySystemDaemons',
                   'case .requiresApproval', 'prepareUnregister', 'HelperInstaller',
                   'updateRequired', 'manifest.coreSha256 == bundle.coreHash']:

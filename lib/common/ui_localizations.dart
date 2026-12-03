@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:prism_ui/l10n.dart' as prism;
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/ui/l10n.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/ui/l10n.dart';
 
 // material_ui generates localization data for a fixed language list that lacks
 // tk; without these clones MaterialLocalizations.of stays null for them and

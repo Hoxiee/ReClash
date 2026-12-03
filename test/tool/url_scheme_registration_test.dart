@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/common/protocol.dart';
-import 'package:reclash/common/url_scheme.dart';
+import 'package:rainclash/common/protocol.dart';
+import 'package:rainclash/common/url_scheme.dart';
 import 'package:yaml/yaml.dart';
 
 Set<String> _androidValues(String filter, String name) => {
@@ -29,8 +29,8 @@ void main() {
       advertised.addAll(schemes);
       for (final scheme in schemes) {
         final expected = switch (scheme) {
-          'reclash' => {
-            for (final command in ReClashCommand.values) command.host,
+          'rainclash' => {
+            for (final command in RainClashCommand.values) command.host,
           },
           'clash' || 'clashmeta' => {'install-config'},
           'incy' => {'crypt1', 'add', 'import'},
@@ -96,9 +96,12 @@ void main() {
         r'procedure RemoveUserRegistrations;([\s\S]*?)function PrepareToInstall',
       ).firstMatch(installer)!.group(1)!;
       expect(cleanup, contains('and PointsIntoApp(Value) then'));
-      expect(cleanup, contains(r'Software\Classes\ReClash.Url.'));
+      expect(cleanup, contains(r'Software\Classes\RainClash.Url.'));
       expect(cleanup, contains(r'\OpenWithProgids'));
-      expect(cleanup, contains(r'Software\ReClash\UrlHandler\URLAssociations'));
+      expect(
+        cleanup,
+        contains(r'Software\RainClash\UrlHandler\URLAssociations'),
+      );
       expect(cleanup, isNot(contains(r'\UserChoice')));
     },
   );
@@ -112,14 +115,14 @@ void main() {
       ]) {
         final plan = ProtocolRegistrationPlan(
           scheme: scheme,
-          executable: 'ReClash.exe',
+          executable: 'RainClash.exe',
         );
         expect(plan.claimsDefault, isFalse, reason: scheme);
-        expect(plan.progId, 'ReClash.Url.$scheme');
+        expect(plan.progId, 'RainClash.Url.$scheme');
       }
       const linux = LinuxProtocolRegistrationPlan(
         schemes: protocolSchemes,
-        executable: '/opt/ReClash',
+        executable: '/opt/RainClash',
         applicationsDir: '/tmp/applications',
       );
       expect(linux.mimeTypes, hasLength(protocolSchemes.length));

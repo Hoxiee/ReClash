@@ -1,5 +1,5 @@
 import 'package:collection/collection.dart';
-import 'package:reclash/enum/enum.dart';
+import 'package:rainclash/enum/enum.dart';
 import 'package:flutter/foundation.dart';
 
 const recordFacetMaxOptions = 12;

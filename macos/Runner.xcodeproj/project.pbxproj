@@ -29,7 +29,7 @@
 		33CC11132044BFA00003C045 /* MainFlutterWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33CC11122044BFA00003C045 /* MainFlutterWindow.swift */; };
 		78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */ = {isa = PBXBuildFile; productRef = 78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */; };
 		F5131FDD2EF0F1A500A1748D /* LaunchAtLogin in Frameworks */ = {isa = PBXBuildFile; productRef = F5131FDC2EF0F1A500A1748D /* LaunchAtLogin */; };
-		F51BB7CB2EF0267400E05D67 /* ReClashCore in Copy Core */ = {isa = PBXBuildFile; fileRef = F51BB7CA2EF0267400E05D67 /* ReClashCore */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		F51BB7CB2EF0267400E05D67 /* RainClashCore in Copy Core */ = {isa = PBXBuildFile; fileRef = F51BB7CA2EF0267400E05D67 /* RainClashCore */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		F9A000000000000000000014 = {isa = PBXBuildFile; fileRef = F9A000000000000000000001; };
 		F9A000000000000000000015 = {isa = PBXBuildFile; fileRef = F9A000000000000000000002; };
 		F9A000000000000000000016 = {isa = PBXBuildFile; fileRef = F9A000000000000000000003; };
@@ -61,7 +61,7 @@
 			containerPortal = 33CC10E52044A3C60003C045;
 			proxyType = 1;
 			remoteGlobalIDString = F9A000000000000000000009;
-			remoteInfo = "ReClash Privileged Helper";
+			remoteInfo = "RainClash Privileged Helper";
 		};
 /* End PBXContainerItemProxy section */
 
@@ -82,7 +82,7 @@
 			dstPath = "";
 			dstSubfolderSpec = 6;
 			files = (
-				F51BB7CB2EF0267400E05D67 /* ReClashCore in Copy Core */,
+				F51BB7CB2EF0267400E05D67 /* RainClashCore in Copy Core */,
 			);
 			name = "Copy Core";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -94,7 +94,7 @@
 		331C80D7294CF71000263BE5 /* RunnerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunnerTests.swift; sourceTree = "<group>"; };
 		333000ED22D3DE5D00554162 /* Warnings.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Warnings.xcconfig; sourceTree = "<group>"; };
 		335BBD1A22A9A15E00E9071D /* GeneratedPluginRegistrant.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GeneratedPluginRegistrant.swift; sourceTree = "<group>"; };
-		33CC10ED2044A3C60003C045 /* ReClash.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ReClash.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		33CC10ED2044A3C60003C045 /* RainClash.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RainClash.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		33CC10F02044A3C60003C045 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		33CC10F22044A3C60003C045 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Assets.xcassets; path = Runner/Assets.xcassets; sourceTree = "<group>"; };
 		33CC10F52044A3C60003C045 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/MainMenu.xib; sourceTree = "<group>"; };
@@ -109,7 +109,7 @@
 		78E0A7A72DC9AD7400C4905E /* FlutterGeneratedPluginSwiftPackage */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = FlutterGeneratedPluginSwiftPackage; path = ephemeral/Packages/FlutterGeneratedPluginSwiftPackage; sourceTree = "<group>"; };
 		7AFA3C8E1D35360C0083082E /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
 		9740EEB21CF90195004384FC /* Debug.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
-		F51BB7CA2EF0267400E05D67 /* ReClashCore */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.executable"; path = ReClashCore; sourceTree = BUILT_PRODUCTS_DIR; };
+		F51BB7CA2EF0267400E05D67 /* RainClashCore */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.executable"; path = RainClashCore; sourceTree = BUILT_PRODUCTS_DIR; };
 		F9A000000000000000000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Runner/PrivilegedHelperBridge.swift; sourceTree = SOURCE_ROOT; };
 		F9A000000000000000000002 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/HelperPolicy.swift; sourceTree = SOURCE_ROOT; };
 		F9A000000000000000000003 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Shared/HelperXPC.m; sourceTree = SOURCE_ROOT; };
@@ -117,7 +117,7 @@
 		F9A000000000000000000005 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivilegedHelper/HelperCoreOwner.swift; sourceTree = SOURCE_ROOT; };
 		F9A000000000000000000006 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = PrivilegedHelper/CoreSpawn.c; sourceTree = SOURCE_ROOT; };
 		F9A00000000000000000001C = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Runner/HelperInstaller.swift; sourceTree = SOURCE_ROOT; };
-		F9A000000000000000000007 = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = com.reclash.helper; sourceTree = BUILT_PRODUCTS_DIR; };
+		F9A000000000000000000007 = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = com.rainclash.helper; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -163,7 +163,7 @@
 		33CC10E42044A3C60003C045 = {
 			isa = PBXGroup;
 			children = (
-				F51BB7CA2EF0267400E05D67 /* ReClashCore */,
+				F51BB7CA2EF0267400E05D67 /* RainClashCore */,
 				33FAB671232836740065AC1E /* Runner */,
 				F9A000000000000000000008 /* Privileged Helper */,
 				33CEB47122A05771004F2AC0 /* Flutter */,
@@ -175,7 +175,7 @@
 		33CC10EE2044A3C60003C045 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				33CC10ED2044A3C60003C045 /* ReClash.app */,
+				33CC10ED2044A3C60003C045 /* RainClash.app */,
 				331C80D5294CF71000263BE5 /* RunnerTests.xctest */,
 				F9A000000000000000000007 /* Privileged Helper */,
 			);
@@ -277,10 +277,10 @@
 				78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */,
 			);
 			productName = Runner;
-			productReference = 33CC10ED2044A3C60003C045 /* ReClash.app */;
+			productReference = 33CC10ED2044A3C60003C045 /* RainClash.app */;
 			productType = "com.apple.product-type.application";
 		};
-		F9A000000000000000000009 /* ReClash Privileged Helper */ = {
+		F9A000000000000000000009 /* RainClash Privileged Helper */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = F9A000000000000000000013;
 			buildPhases = (
@@ -290,8 +290,8 @@
 			);
 			buildRules = ();
 			dependencies = ();
-			name = "ReClash Privileged Helper";
-			productName = com.reclash.helper;
+			name = "RainClash Privileged Helper";
+			productName = com.rainclash.helper;
 			productReference = F9A000000000000000000007;
 			productType = "com.apple.product-type.tool";
 		};
@@ -346,7 +346,7 @@
 				33CC10EC2044A3C60003C045 /* Runner */,
 				331C80D4294CF70F00263BE5 /* RunnerTests */,
 				33CC111A2044C6BA0003C045 /* Flutter Assemble */,
-				F9A000000000000000000009 /* ReClash Privileged Helper */,
+				F9A000000000000000000009 /* RainClash Privileged Helper */,
 			);
 		};
 /* End PBXProject section */
@@ -423,11 +423,11 @@
 			outputFileListPaths = (
 			);
 			outputPaths = (
-				"$(BUILT_PRODUCTS_DIR)/ReClashCore",
+				"$(BUILT_PRODUCTS_DIR)/RainClashCore",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "core=\"$SRCROOT/../libclash/macos/ReClashCore\"\nif [ ! -f \"$core\" ]; then\n  echo \"error: $core is missing; the setup build hook produced no Core\"\n  exit 1\nfi\nslices=\"$(lipo -archs \"$core\")\"\nfor arch in $ARCHS; do\n  case \" $slices \" in\n    *\" $arch \"*) ;;\n    *) echo \"error: $core has no $arch slice (has: $slices)\"; exit 1 ;;\n  esac\ndone\nif ! cmp -s \"$core\" \"$BUILT_PRODUCTS_DIR/ReClashCore\"; then\n  cp -f \"$core\" \"$BUILT_PRODUCTS_DIR/ReClashCore\"\nfi\n";
+			shellScript = "core=\"$SRCROOT/../libclash/macos/RainClashCore\"\nif [ ! -f \"$core\" ]; then\n  echo \"error: $core is missing; the setup build hook produced no Core\"\n  exit 1\nfi\nslices=\"$(lipo -archs \"$core\")\"\nfor arch in $ARCHS; do\n  case \" $slices \" in\n    *\" $arch \"*) ;;\n    *) echo \"error: $core has no $arch slice (has: $slices)\"; exit 1 ;;\n  esac\ndone\nif ! cmp -s \"$core\" \"$BUILT_PRODUCTS_DIR/RainClashCore\"; then\n  cp -f \"$core\" \"$BUILT_PRODUCTS_DIR/RainClashCore\"\nfi\n";
 		};
 		F9A00000000000000000000C /* Prepare Helper Metadata */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -436,8 +436,8 @@
 			files = ();
 			name = "Prepare Helper Metadata";
 			outputPaths = (
-				"$(DERIVED_FILE_DIR)/ReClashHelperMetadata/info.plist",
-				"$(DERIVED_FILE_DIR)/ReClashHelperMetadata/launchd.plist",
+				"$(DERIVED_FILE_DIR)/RainClashHelperMetadata/info.plist",
+				"$(DERIVED_FILE_DIR)/RainClashHelperMetadata/launchd.plist",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/bash;
@@ -529,7 +529,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.follow.flClash.RunnerTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ReClash.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ReClash";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RainClash.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/RainClash";
 			};
 			name = Debug;
 		};
@@ -543,7 +543,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.follow.flClash.RunnerTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ReClash.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ReClash";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RainClash.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/RainClash";
 			};
 			name = Release;
 		};
@@ -557,7 +557,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.follow.flClash.RunnerTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ReClash.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ReClash";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RainClash.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/RainClash";
 			};
 			name = Profile;
 		};
@@ -620,7 +620,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				INFOPLIST_FILE = Runner/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = ReClash;
+				INFOPLIST_KEY_CFBundleDisplayName = RainClash;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -757,13 +757,13 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				INFOPLIST_FILE = Runner/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = ReClash;
+				INFOPLIST_KEY_CFBundleDisplayName = RainClash;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.reclash.debug;
+				PRODUCT_BUNDLE_IDENTIFIER = com.rainclash.debug;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_OBJC_BRIDGING_HEADER = "$(SRCROOT)/Shared/Helper-Bridging-Header.h";
@@ -783,7 +783,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				INFOPLIST_FILE = Runner/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = ReClash;
+				INFOPLIST_KEY_CFBundleDisplayName = RainClash;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -825,10 +825,10 @@
 				GENERATE_INFOPLIST_FILE = NO;
 				HEADER_SEARCH_PATHS = ("$(inherited)", "$(SRCROOT)/Shared", "$(SRCROOT)/PrivilegedHelper");
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
-				OTHER_LDFLAGS = ("$(inherited)", "-framework", Security, "-sectcreate", __TEXT, __info_plist, "$(DERIVED_FILE_DIR)/ReClashHelperMetadata/info.plist", "-sectcreate", __TEXT, __launchd_plist, "$(DERIVED_FILE_DIR)/ReClashHelperMetadata/launchd.plist");
-				PRODUCT_BUNDLE_IDENTIFIER = com.reclash.debug.helper;
-				PRODUCT_NAME = com.reclash.debug.helper;
-				RECLASH_APP_IDENTIFIER = com.reclash.debug;
+				OTHER_LDFLAGS = ("$(inherited)", "-framework", Security, "-sectcreate", __TEXT, __info_plist, "$(DERIVED_FILE_DIR)/RainClashHelperMetadata/info.plist", "-sectcreate", __TEXT, __launchd_plist, "$(DERIVED_FILE_DIR)/RainClashHelperMetadata/launchd.plist");
+				PRODUCT_BUNDLE_IDENTIFIER = com.rainclash.debug.helper;
+				PRODUCT_NAME = com.rainclash.debug.helper;
+				RAINCLASH_APP_IDENTIFIER = com.rainclash.debug;
 				SKIP_INSTALL = YES;
 				SWIFT_OBJC_BRIDGING_HEADER = "$(SRCROOT)/Shared/Helper-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
@@ -847,10 +847,10 @@
 				GENERATE_INFOPLIST_FILE = NO;
 				HEADER_SEARCH_PATHS = ("$(inherited)", "$(SRCROOT)/Shared", "$(SRCROOT)/PrivilegedHelper");
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
-				OTHER_LDFLAGS = ("$(inherited)", "-framework", Security, "-sectcreate", __TEXT, __info_plist, "$(DERIVED_FILE_DIR)/ReClashHelperMetadata/info.plist", "-sectcreate", __TEXT, __launchd_plist, "$(DERIVED_FILE_DIR)/ReClashHelperMetadata/launchd.plist");
-				PRODUCT_BUNDLE_IDENTIFIER = com.reclash.helper;
-				PRODUCT_NAME = com.reclash.helper;
-				RECLASH_APP_IDENTIFIER = com.reclash;
+				OTHER_LDFLAGS = ("$(inherited)", "-framework", Security, "-sectcreate", __TEXT, __info_plist, "$(DERIVED_FILE_DIR)/RainClashHelperMetadata/info.plist", "-sectcreate", __TEXT, __launchd_plist, "$(DERIVED_FILE_DIR)/RainClashHelperMetadata/launchd.plist");
+				PRODUCT_BUNDLE_IDENTIFIER = com.rainclash.helper;
+				PRODUCT_NAME = com.rainclash.helper;
+				RAINCLASH_APP_IDENTIFIER = com.rainclash;
 				SKIP_INSTALL = YES;
 				SWIFT_OBJC_BRIDGING_HEADER = "$(SRCROOT)/Shared/Helper-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
@@ -869,10 +869,10 @@
 				GENERATE_INFOPLIST_FILE = NO;
 				HEADER_SEARCH_PATHS = ("$(inherited)", "$(SRCROOT)/Shared", "$(SRCROOT)/PrivilegedHelper");
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
-				OTHER_LDFLAGS = ("$(inherited)", "-framework", Security, "-sectcreate", __TEXT, __info_plist, "$(DERIVED_FILE_DIR)/ReClashHelperMetadata/info.plist", "-sectcreate", __TEXT, __launchd_plist, "$(DERIVED_FILE_DIR)/ReClashHelperMetadata/launchd.plist");
-				PRODUCT_BUNDLE_IDENTIFIER = com.reclash.helper;
-				PRODUCT_NAME = com.reclash.helper;
-				RECLASH_APP_IDENTIFIER = com.reclash;
+				OTHER_LDFLAGS = ("$(inherited)", "-framework", Security, "-sectcreate", __TEXT, __info_plist, "$(DERIVED_FILE_DIR)/RainClashHelperMetadata/info.plist", "-sectcreate", __TEXT, __launchd_plist, "$(DERIVED_FILE_DIR)/RainClashHelperMetadata/launchd.plist");
+				PRODUCT_BUNDLE_IDENTIFIER = com.rainclash.helper;
+				PRODUCT_NAME = com.rainclash.helper;
+				RAINCLASH_APP_IDENTIFIER = com.rainclash;
 				SKIP_INSTALL = YES;
 				SWIFT_OBJC_BRIDGING_HEADER = "$(SRCROOT)/Shared/Helper-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;

@@ -1,9 +1,9 @@
-import 'package:reclash/ui/context.dart';
-import 'package:reclash/ui/inherited.dart';
-import 'package:reclash/ui/liquid_glass.dart';
-import 'package:reclash/ui/navigation_dock.dart';
-import 'package:reclash/ui/shape.dart';
-import 'package:reclash/ui/surface.dart';
+import 'package:rainclash/ui/context.dart';
+import 'package:rainclash/ui/inherited.dart';
+import 'package:rainclash/ui/liquid_glass.dart';
+import 'package:rainclash/ui/navigation_dock.dart';
+import 'package:rainclash/ui/shape.dart';
+import 'package:rainclash/ui/surface.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Floats [bar] over the foot of [body] as a sheet's docked search floats,

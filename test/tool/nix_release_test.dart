@@ -8,12 +8,12 @@ void main() {
   test('release assets and URLs follow the published names', () {
     expect(
       assetName('0.1.0-pre.15', 'amd64'),
-      'ReClash-0.1.0-pre.15-linux-amd64.deb',
+      'RainClash-0.1.0-pre.15-linux-amd64.deb',
     );
     expect(
       assetUrl('0.1.0', 'arm64'),
-      'https://github.com/Hoxiee/ReClash/releases/download/v0.1.0/'
-      'ReClash-0.1.0-linux-arm64.deb',
+      'https://github.com/Hoxiee/RainClash/releases/download/v0.1.0/'
+      'RainClash-0.1.0-linux-arm64.deb',
     );
   });
 
@@ -34,13 +34,14 @@ void main() {
       'aarch64-linux': 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=',
     };
     final source = renderReleaseNix('0.1.0-pre.4', hashes);
+    expect(source, contains('assetPrefix = "RainClash";'));
     expect(pinnedVersion(source), '0.1.0-pre.4');
     expect(pinnedHash(source, 'x86_64-linux'), hashes['x86_64-linux']);
     expect(pinnedHash(source, 'aarch64-linux'), hashes['aarch64-linux']);
   });
 
   test('local assets hash to the SRI form Nix expects', () async {
-    final directory = await Directory.systemTemp.createTemp('reclash-nix-');
+    final directory = await Directory.systemTemp.createTemp('rainclash-nix-');
     try {
       final asset = File('${directory.path}/asset.deb');
       await asset.writeAsString('abc');

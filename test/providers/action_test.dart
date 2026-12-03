@@ -1,19 +1,19 @@
 import 'dart:async';
 
-import 'package:reclash/core/controller.dart';
-import 'package:reclash/core/desktop/privilege.dart';
-import 'package:reclash/core/desktop/model.dart';
-import 'package:reclash/core/interface.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/action.dart';
-import 'package:reclash/providers/app.dart';
-import 'package:reclash/providers/config.dart';
-import 'package:reclash/providers/core.dart';
-import 'package:reclash/providers/database.dart';
-import 'package:reclash/providers/state.dart';
-import 'package:reclash/state.dart';
+import 'package:rainclash/core/controller.dart';
+import 'package:rainclash/core/desktop/privilege.dart';
+import 'package:rainclash/core/desktop/model.dart';
+import 'package:rainclash/core/interface.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/action.dart';
+import 'package:rainclash/providers/app.dart';
+import 'package:rainclash/providers/config.dart';
+import 'package:rainclash/providers/core.dart';
+import 'package:rainclash/providers/database.dart';
+import 'package:rainclash/providers/state.dart';
+import 'package:rainclash/state.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -58,8 +58,8 @@ void main() {
       );
       globalState.container = container;
       globalState.packageInfo = PackageInfo(
-        appName: 'ReClash',
-        packageName: 'com.reclash',
+        appName: 'RainClash',
+        packageName: 'com.rainclash',
         version: '1.0.0',
         buildNumber: '1',
       );

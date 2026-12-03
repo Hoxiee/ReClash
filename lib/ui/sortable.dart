@@ -1,6 +1,6 @@
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/l10n.dart';
-import 'package:reclash/ui/models.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/l10n.dart';
+import 'package:rainclash/ui/models.dart';
 import 'package:flutter/widgets.dart';
 
 export 'package:prism_ui/sortable.dart';

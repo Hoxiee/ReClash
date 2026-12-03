@@ -1,8 +1,8 @@
-// Package extensions runs protocol extensions: separate executables speaking reclash-ext/1, exposed to mihomo as
-// the "extension" outbound. testdata/protocol.json is the wire fixture the SDK in reclash-extensions tests against.
+// Package extensions runs protocol extensions: separate executables speaking rainclash-ext/1, exposed to mihomo as
+// the "extension" outbound. testdata/protocol.json is the wire fixture the SDK in rainclash-extensions tests against.
 package extensions
 
-// ProtocolVersion is the reclash-ext protocol this Core speaks.
+// ProtocolVersion is the rainclash-ext protocol this Core speaks.
 const ProtocolVersion = 1
 
 // SupportedProtocols is reported in CoreInfo.extensionProtocol.

@@ -1,7 +1,6 @@
 {
   "subscriptionClientRequestAs": "Soragyň müşderisi",
   "subscriptionClientAuto": "Awtomatiki",
-  "subscriptionClientReclash": "ReClash",
   "subscriptionClientClashMeta": "Clash Meta",
   "subscriptionClientClash": "Clash",
   "subscriptionClientHapp": "Happ",
@@ -82,7 +81,7 @@
   "subscriptionImportShowAll": "Hemmesini görkez ({count})",
   "subscriptionImportLeftOutTitle": "Geçirilmeýär",
   "subscriptionImportOtherLosses": "Serwerleriň käbir sazlamalary goldanylmaýar we taşlanýar",
-  "subscriptionImportLeftOutHint": "Çeşmäniň bu bölekleriniň ýerine ReClash öz sazlamalaryny ulanýar.",
+  "subscriptionImportLeftOutHint": "Çeşmäniň bu bölekleriniň ýerine RainClash öz sazlamalaryny ulanýar.",
   "subscriptionImportAdd": "{count} serwer goş",
   "walletActive": "Işjeň",
   "walletLeft": "Galdy",
@@ -117,5 +116,6 @@
   "walletCurrent": "Ulanylýar",
   "profileInvalid": "Nädogry konfigurasiýa",
   "profileInvalidTip": "Garažow görnüşinde saklandy: ýadro entek ulanyp bilmeýär. Indiki täzelenmede gaýtalanar.",
-  "profileDraft": "Garažow"
+  "profileDraft": "Garažow",
+  "subscriptionClientRainClash": "RainClash"
 }

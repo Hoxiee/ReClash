@@ -1,13 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/features/doctor/cause.dart';
-import 'package:reclash/features/power/face.dart';
-import 'package:reclash/subscriptions/metadata/hints.dart';
-import 'package:reclash/subscriptions/metadata/provider_power_labels.dart';
-import 'package:reclash/ui/icons/app_glyphs.dart';
-import 'package:reclash/views/dashboard/simple/home_view.dart';
-import 'package:reclash/views/dashboard/simple/power_button.dart';
-import 'package:reclash/widgets/icon.dart';
+import 'package:rainclash/features/doctor/cause.dart';
+import 'package:rainclash/features/power/face.dart';
+import 'package:rainclash/subscriptions/metadata/hints.dart';
+import 'package:rainclash/subscriptions/metadata/provider_power_labels.dart';
+import 'package:rainclash/ui/icons/app_glyphs.dart';
+import 'package:rainclash/views/dashboard/simple/home_view.dart';
+import 'package:rainclash/views/dashboard/simple/power_button.dart';
+import 'package:rainclash/widgets/icon.dart';
 
 import '../../../helpers/test_app.dart';
 

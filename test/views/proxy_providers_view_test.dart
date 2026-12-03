@@ -1,18 +1,18 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:reclash/common/common.dart';
-import 'package:reclash/core/controller.dart';
-import 'package:reclash/core/interface.dart';
-import 'package:reclash/core/method.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/pages/editor.dart';
-import 'package:reclash/providers/app.dart';
-import 'package:reclash/providers/core.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/views/proxies/providers.dart';
-import 'package:reclash/widgets/widgets.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/core/controller.dart';
+import 'package:rainclash/core/interface.dart';
+import 'package:rainclash/core/method.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/pages/editor.dart';
+import 'package:rainclash/providers/app.dart';
+import 'package:rainclash/providers/core.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/views/proxies/providers.dart';
+import 'package:rainclash/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -70,7 +70,7 @@ void main() {
   setUpAll(() async {
     await initEditorNative();
     core = _MockCoreHandlerInterface();
-    home = Directory.systemTemp.createTempSync('reclash-providers-');
+    home = Directory.systemTemp.createTempSync('rainclash-providers-');
   });
 
   setUp(() => reset(core));

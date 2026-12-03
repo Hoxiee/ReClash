@@ -4,9 +4,9 @@ import 'facts.dart';
 
 enum ConflictKind { vpnClient, dpiBypass, proxy, tlsScanner }
 
-/// Software known to take the same traffic as ReClash. Detection is by effect;
+/// Software known to take the same traffic as RainClash. Detection is by effect;
 /// an entry only names what was already found. Every name is lowercase, and
-/// none is ours: our Core runs as `ReClashCore`.
+/// none is ours: our Core runs as `RainClashCore`.
 @immutable
 final class ConflictEntry {
   const ConflictEntry({

@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/ui/page_background.dart';
+import 'package:rainclash/ui/page_background.dart';
 
 void main() {
   testWidgets('nested page backgrounds are deduplicated within one route', (

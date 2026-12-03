@@ -4,7 +4,7 @@ import 'package:code_forge/code_forge.dart'
         CodeForgeCompletionRequest,
         CodeForgeSnippet,
         CodeForgeSuggestion;
-import 'package:reclash/enum/enum.dart' show RuleTarget;
+import 'package:rainclash/enum/enum.dart' show RuleTarget;
 
 import 'clash_schema.dart';
 import 'completion_matcher.dart';

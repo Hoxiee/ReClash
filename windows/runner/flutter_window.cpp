@@ -12,7 +12,7 @@
 namespace {
 UINT MaintenanceMessage() {
   static const UINT message =
-      ::RegisterWindowMessageW(L"ReClash.InstalledProductMaintenance");
+      ::RegisterWindowMessageW(L"RainClash.InstalledProductMaintenance");
   return message;
 }
 

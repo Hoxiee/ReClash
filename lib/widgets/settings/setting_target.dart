@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/ui/context.dart';
-import 'package:reclash/ui/shape.dart';
-import 'package:reclash/ui/inherited.dart';
-import 'package:reclash/widgets/settings/setting_spec.dart';
+import 'package:rainclash/ui/context.dart';
+import 'package:rainclash/ui/shape.dart';
+import 'package:rainclash/ui/inherited.dart';
+import 'package:rainclash/widgets/settings/setting_spec.dart';
 
 class SettingsRevealScope extends InheritedWidget {
   const SettingsRevealScope({

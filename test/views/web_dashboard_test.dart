@@ -3,17 +3,17 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/common/web_dashboard/dashboard.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/providers/action.dart';
-import 'package:reclash/providers/app.dart';
-import 'package:reclash/providers/config.dart';
-import 'package:reclash/providers/database.dart';
-import 'package:reclash/providers/web_dashboard.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/ui/ui.dart';
-import 'package:reclash/views/config/web_dashboard.dart';
-import 'package:reclash/views/config/web_dashboard_page.dart';
+import 'package:rainclash/common/web_dashboard/dashboard.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/providers/action.dart';
+import 'package:rainclash/providers/app.dart';
+import 'package:rainclash/providers/config.dart';
+import 'package:rainclash/providers/database.dart';
+import 'package:rainclash/providers/web_dashboard.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/ui/ui.dart';
+import 'package:rainclash/views/config/web_dashboard.dart';
+import 'package:rainclash/views/config/web_dashboard_page.dart';
 import 'package:webview_flutter_platform_interface/webview_flutter_platform_interface.dart'
     as web;
 
@@ -453,7 +453,9 @@ void main() {
         .keepForBrowser(active.owner);
     await pump(tester);
     expect(
-      find.text('Browser access stays active until you end it or quit ReClash'),
+      find.text(
+        'Browser access stays active until you end it or quit RainClash',
+      ),
       findsOneWidget,
     );
     await tester.tap(find.byTooltip('End dashboard access'));

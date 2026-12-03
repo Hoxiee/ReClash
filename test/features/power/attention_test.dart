@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/features/power/attention.dart';
-import 'package:reclash/features/power/face.dart';
-import 'package:reclash/subscriptions/metadata/metadata.dart';
+import 'package:rainclash/features/power/attention.dart';
+import 'package:rainclash/features/power/face.dart';
+import 'package:rainclash/subscriptions/metadata/metadata.dart';
 
 final _now = DateTime.utc(2026, 11, 9, 12);
 

@@ -1,5 +1,5 @@
-name: reclash_site_preview
-description: Website builder kernel and live preview built from ReClash sources.
+name: rainclash_site_preview
+description: Website builder kernel and live preview built from RainClash sources.
 publish_to: 'none'
 environment:
   sdk: '>=3.10.0 <4.0.0'
@@ -10,7 +10,7 @@ dependencies:
   flutter_svg: any
   intl: any
   material_ui: any
-  reclash:
+  rainclash:
     path: ..
 
 dev_dependencies:

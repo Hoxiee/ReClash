@@ -1,9 +1,9 @@
 import 'dart:io';
 
 import 'package:drift/native.dart';
-import 'package:reclash/database/database.dart' as fl;
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/database/database.dart' as fl;
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqlite3/sqlite3.dart';
 
@@ -285,7 +285,7 @@ void main() {
     late File file;
 
     setUp(() async {
-      directory = Directory.systemTemp.createTempSync('reclash-db-backup-');
+      directory = Directory.systemTemp.createTempSync('rainclash-db-backup-');
       file = File('${directory.path}/database.sqlite');
       final seed = fl.Database(NativeDatabase(file));
       await seed.customSelect('SELECT 1').get();
@@ -950,7 +950,7 @@ void main() {
 
   for (final upstream in [false, true]) {
     test(
-      'v21 ${upstream ? 'FlClash' : 'ReClash'} converges without losing rows',
+      'v21 ${upstream ? 'FlClash' : 'RainClash'} converges without losing rows',
       () async {
         raw.execute(
           'INSERT INTO profiles (id, type, label, url, extend_type, '
@@ -1092,7 +1092,7 @@ void main() {
     expect(_columnsOf(raw, 'profiles'), contains('subscription_preferences'));
     expect(_columnsOf(raw, 'profiles'), contains('subscription_snapshot'));
     expect(_columnsOf(raw, 'clash_providers'), contains('request_headers'));
-    expect(profile.subscriptionPreferences.client.preset.name, 'reclash');
+    expect(profile.subscriptionPreferences.client.preset.name, 'rainclash');
     expect(profile.subscriptionPreferences.intervalOverride, isFalse);
     expect(profile.subscriptionSnapshot, isNull);
     expect(_hasTable(raw, 'ip_qualities'), isTrue);

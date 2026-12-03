@@ -1,5 +1,5 @@
-import 'package:reclash/providers/app.dart';
-import 'package:reclash/ui/ui.dart';
+import 'package:rainclash/providers/app.dart';
+import 'package:rainclash/ui/ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';

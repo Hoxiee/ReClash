@@ -1,5 +1,5 @@
-import 'package:reclash/ui/context.dart';
-import 'package:reclash/ui/typography.dart';
+import 'package:rainclash/ui/context.dart';
+import 'package:rainclash/ui/typography.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'card.dart';

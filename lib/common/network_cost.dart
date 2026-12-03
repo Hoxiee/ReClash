@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart';
-import 'package:reclash/plugins/app.dart';
+import 'package:rainclash/plugins/app.dart';
 
 enum NetworkCost { unmetered, metered, unknown, offline }
 

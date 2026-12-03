@@ -9,12 +9,12 @@
 浏览器订阅页面恰好带有一个链接元素:
 
 ```text
-<link rel="reclash-preview" href="/reclash/preview/account-scoped-token">
+<link rel="rainclash-preview" href="/rainclash/preview/account-scoped-token">
 ```
 
 - 相对 URL 相对于最终页面 URL 解析。
 - 端点必须与页面同源(协议、主机和端口),不能是页面本身,也不能包含片段。
-- ReClash 不会探测常规路径,也不会运行 JavaScript 来寻找它。
+- RainClash 不会探测常规路径,也不会运行 JavaScript 来寻找它。
 - 通过 URL 中不透明的账户级令牌实现个性化。不要要求设备 ID 或浏览器登录。
 
 ## 请求
@@ -72,11 +72,11 @@
 - 不要在响应中放入配置或连接密钥。
 - 对账户相关的响应发送 `Cache-Control: private, no-store`。让私有令牌远离日志和公共缓存。
 
-ReClash 无法强制服务端保持只读行为。只有用户的“添加”操作才会开始订阅下载和任何设备标识。预览数据仅用于显示:它不会更改设置、路由、传输身份、客户端预设或已存储的 URL,也不会作为订阅元数据保留。以 [`provider.type`](manifest.md#provider) 形式发送的同一个 `subscription.type` 会标记已保存的配置档。
+RainClash 无法强制服务端保持只读行为。只有用户的“添加”操作才会开始订阅下载和任何设备标识。预览数据仅用于显示:它不会更改设置、路由、传输身份、客户端预设或已存储的 URL,也不会作为订阅元数据保留。以 [`provider.type`](manifest.md#provider) 形式发送的同一个 `subscription.type` 会标记已保存的配置档。
 
 ## 现有面板
 
-没有此 API 时,ReClash 仍会读取:
+没有此 API 时,RainClash 仍会读取:
 
 | 来源 | 数据 |
 | --- | --- |

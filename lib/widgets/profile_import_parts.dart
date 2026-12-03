@@ -2,13 +2,13 @@ import 'dart:typed_data';
 
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/common/datetime.dart';
-import 'package:reclash/common/number_text.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/subscriptions/metadata/metadata.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/ui.dart';
-import 'package:reclash/widgets/subscription_kind_chip.dart';
+import 'package:rainclash/common/datetime.dart';
+import 'package:rainclash/common/number_text.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/subscriptions/metadata/metadata.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/ui.dart';
+import 'package:rainclash/widgets/subscription_kind_chip.dart';
 
 /// The provider's logo, its initial, or [glyph] in a stage badge whose ring
 /// spins while [loading] and otherwise shows [value].

@@ -1,6 +1,6 @@
 # 分享
 
-包、导出与导入、`reclash://routing` 链接、服务商交付、同意、rcxlint 和 JSON schema。
+包、导出与导入、`rainclash://routing` 链接、服务商交付、同意、rcxlint 和 JSON schema。
 
 ## 包
 
@@ -45,7 +45,7 @@ profiles:
 | 格式 | 内容 |
 | --- | --- |
 | **导出剪贴板** | YAML 文本。 |
-| **复制链接** | 一个 `reclash://routing?p=…` 链接。 |
+| **复制链接** | 一个 `rainclash://routing?p=…` 链接。 |
 | **导出文件** | `<name>.rcx.yaml`。 |
 
 ## 导入
@@ -58,14 +58,14 @@ profiles:
 
 | 形式 | 内容 |
 | --- | --- |
-| `reclash://routing?p=<payload>` | 文档，经原始 DEFLATE 压缩并以无填充 base64url 编码。载荷最大 128 KiB；解码后的文本最大 64 KiB。 |
-| `reclash://routing?url=https://…` | 应用从该 HTTPS URL 获取文档；最大 64 KiB。 |
+| `rainclash://routing?p=<payload>` | 文档，经原始 DEFLATE 压缩并以无填充 base64url 编码。载荷最大 128 KiB；解码后的文本最大 64 KiB。 |
+| `rainclash://routing?url=https://…` | 应用从该 HTTPS URL 获取文档；最大 64 KiB。 |
 
 链接恰好携带 `p` 或 `url` 之一，不含路径或片段。打开它会开始导入审阅。
 
 ## 服务商交付
 
-订阅通过其服务商清单（`reclash-config` 请求头所指的 YAML 文件）的 `routing` 部分提供 RCX。该部分包含 `profiles`、`scenarios`、`scenario` 和 `bindings`（绑定按组名划分）。订阅正文不含任何 RCX 键。
+订阅通过其服务商清单（`rainclash-config` 请求头所指的 YAML 文件）的 `routing` 部分提供 RCX。该部分包含 `profiles`、`scenarios`、`scenario` 和 `bindings`（绑定按组名划分）。订阅正文不含任何 RCX 键。
 
 服务商的配置和场景获得 id `provider/<name>`。字段语法和交付细节见[服务商清单](../providers/manifest.md#routing)。
 

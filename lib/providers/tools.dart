@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:reclash/common/common.dart';
-import 'package:reclash/models/tools.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/models/tools.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'generated/tools.g.dart';

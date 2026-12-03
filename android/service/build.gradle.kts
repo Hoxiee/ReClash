@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.reclash.service"
+    namespace = "com.rainclash.service"
     compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {

@@ -1,4 +1,4 @@
-package com.reclash.service.models
+package com.rainclash.service.models
 
 import java.util.Locale
 import org.junit.After

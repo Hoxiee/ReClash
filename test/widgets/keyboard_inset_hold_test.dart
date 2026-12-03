@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:reclash/ui/inherited.dart';
-import 'package:reclash/ui/keyboard_inset_hold.dart';
+import 'package:rainclash/ui/inherited.dart';
+import 'package:rainclash/ui/keyboard_inset_hold.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 

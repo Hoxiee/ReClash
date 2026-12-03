@@ -1,15 +1,15 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/subscriptions/compatibility/clients.dart';
+import 'package:rainclash/subscriptions/compatibility/clients.dart';
 
 void main() {
   group('subscriptionClientRequestHeaders', () {
-    test('uses the configured default identity for ReClash', () {
+    test('uses the configured default identity for RainClash', () {
       expect(
         subscriptionClientRequestHeaders(
-          SubscriptionClientPreset.reclash,
-          defaultUserAgent: 'ReClash/test',
+          SubscriptionClientPreset.rainclash,
+          defaultUserAgent: 'RainClash/test',
         ),
-        {'User-Agent': 'ReClash/test'},
+        {'User-Agent': 'RainClash/test'},
       );
     });
 
@@ -17,7 +17,7 @@ void main() {
       expect(
         subscriptionClientRequestHeaders(
           SubscriptionClientPreset.flClashX,
-          defaultUserAgent: 'ReClash/test',
+          defaultUserAgent: 'RainClash/test',
           operatingSystem: 'windows',
         ),
         {'User-Agent': 'FlClash X/v0.4.2 core/v1.19.28 Platform/windows'},
@@ -38,7 +38,7 @@ void main() {
           expect(
             subscriptionClientRequestHeaders(
               SubscriptionClientPreset.happ,
-              defaultUserAgent: 'ReClash/test',
+              defaultUserAgent: 'RainClash/test',
               locale: 'ru_RU',
               operatingSystem: os,
             ),
@@ -56,7 +56,7 @@ void main() {
         expect(
           subscriptionClientRequestHeaders(
             SubscriptionClientPreset.happ,
-            defaultUserAgent: 'ReClash/test',
+            defaultUserAgent: 'RainClash/test',
             locale: locale,
             operatingSystem: 'android',
           ).keys,
@@ -69,7 +69,7 @@ void main() {
       String agent(SubscriptionClientPreset preset) =>
           subscriptionClientRequestHeaders(
             preset,
-            defaultUserAgent: 'ReClash/test',
+            defaultUserAgent: 'RainClash/test',
             operatingSystem: 'android',
           )['User-Agent']!;
       expect(
@@ -84,7 +84,7 @@ void main() {
       expect(
         subscriptionClientRequestHeaders(
           SubscriptionClientPreset.incy,
-          defaultUserAgent: 'ReClash/test',
+          defaultUserAgent: 'RainClash/test',
           locale: 'en-US',
         ),
         {
@@ -101,7 +101,7 @@ void main() {
       expect(
         subscriptionClientRequestHeaders(
           SubscriptionClientPreset.custom,
-          defaultUserAgent: 'ReClash/test',
+          defaultUserAgent: 'RainClash/test',
           customUserAgent: '  panel-client/1  ',
         ),
         {'User-Agent': 'panel-client/1'},
@@ -112,7 +112,7 @@ void main() {
       expect(
         () => subscriptionClientRequestHeaders(
           SubscriptionClientPreset.custom,
-          defaultUserAgent: 'ReClash/test',
+          defaultUserAgent: 'RainClash/test',
         ),
         throwsFormatException,
       );
@@ -131,7 +131,7 @@ void main() {
     test('returns immutable request headers', () {
       final headers = subscriptionClientRequestHeaders(
         SubscriptionClientPreset.clashMeta,
-        defaultUserAgent: 'ReClash/test',
+        defaultUserAgent: 'RainClash/test',
       );
       expect(() => headers['User-Agent'] = 'mutated', throwsUnsupportedError);
     });

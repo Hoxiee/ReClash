@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/services.dart';
-import 'package:reclash/common/path.dart';
+import 'package:rainclash/common/path.dart';
 
 import 'core_manifest.dart';
 import 'launcher.dart';
@@ -67,7 +67,7 @@ final class NativeMacOSHelperPort implements MacOSHelperPort {
   final MethodChannel channel;
 
   const NativeMacOSHelperPort({
-    this.channel = const MethodChannel('reclash/privileged_helper'),
+    this.channel = const MethodChannel('rainclash/privileged_helper'),
   });
 
   Future<Map<Object?, Object?>> _invoke(

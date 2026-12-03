@@ -1,12 +1,12 @@
 import 'dart:async';
 
-import 'package:reclash/common/cache.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/plugins/app.dart';
-import 'package:reclash/subscriptions/transport/transport.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/ui.dart';
-import 'package:reclash/widgets/provider_image.dart';
+import 'package:rainclash/common/cache.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/plugins/app.dart';
+import 'package:rainclash/subscriptions/transport/transport.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/ui.dart';
+import 'package:rainclash/widgets/provider_image.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';

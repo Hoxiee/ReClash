@@ -4,21 +4,21 @@ import 'dart:typed_data';
 import 'dart:async';
 
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/subscriptions/compatibility/clients.dart';
-import 'package:reclash/subscriptions/compatibility/cache.dart';
-import 'package:reclash/subscriptions/compatibility/import_policy.dart';
-import 'package:reclash/subscriptions/compatibility/prepare.dart';
-import 'package:reclash/subscriptions/compatibility/policy.dart';
-import 'package:reclash/subscriptions/imports/import.dart';
-import 'package:reclash/subscriptions/metadata/metadata.dart';
-import 'package:reclash/subscriptions/metadata/preferences.dart';
-import 'package:reclash/subscriptions/metadata/provider_config_store.dart';
-import 'package:reclash/subscriptions/metadata/provider_policy.dart';
-import 'package:reclash/subscriptions/protocol/codec.dart';
-import 'package:reclash/subscriptions/transport/header_policy.dart';
-import 'package:reclash/subscriptions/transport/transport.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/subscriptions/compatibility/clients.dart';
+import 'package:rainclash/subscriptions/compatibility/cache.dart';
+import 'package:rainclash/subscriptions/compatibility/import_policy.dart';
+import 'package:rainclash/subscriptions/compatibility/prepare.dart';
+import 'package:rainclash/subscriptions/compatibility/policy.dart';
+import 'package:rainclash/subscriptions/imports/import.dart';
+import 'package:rainclash/subscriptions/metadata/metadata.dart';
+import 'package:rainclash/subscriptions/metadata/preferences.dart';
+import 'package:rainclash/subscriptions/metadata/provider_config_store.dart';
+import 'package:rainclash/subscriptions/metadata/provider_policy.dart';
+import 'package:rainclash/subscriptions/protocol/codec.dart';
+import 'package:rainclash/subscriptions/transport/header_policy.dart';
+import 'package:rainclash/subscriptions/transport/transport.dart';
 
 import 'clash_config.dart';
 

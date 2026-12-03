@@ -1,9 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/plugins/app.dart';
-import 'package:reclash/providers/providers.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/plugins/app.dart';
+import 'package:rainclash/providers/providers.dart';
 
 import 'controller.dart';
 import 'engine.dart';

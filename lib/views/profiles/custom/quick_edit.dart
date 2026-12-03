@@ -1,9 +1,9 @@
 import 'dart:async';
 
-import 'package:reclash/common/common.dart';
-import 'package:reclash/pages/editor.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/ui.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/pages/editor.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/ui.dart';
 import 'package:material_ui/material_ui.dart';
 
 IconButtonData customQuickEditAction(

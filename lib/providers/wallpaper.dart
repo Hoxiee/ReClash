@@ -5,15 +5,15 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:reclash/common/app_localizations.dart';
-import 'package:reclash/common/exception.dart';
-import 'package:reclash/common/path.dart';
-import 'package:reclash/common/picker.dart';
-import 'package:reclash/common/preferences.dart';
-import 'package:reclash/common/wallpaper_store.dart';
-import 'package:reclash/models/wallpaper.dart';
-import 'package:reclash/providers/config.dart';
-import 'package:reclash/ui/wallpaper_image.dart';
+import 'package:rainclash/common/app_localizations.dart';
+import 'package:rainclash/common/exception.dart';
+import 'package:rainclash/common/path.dart';
+import 'package:rainclash/common/picker.dart';
+import 'package:rainclash/common/preferences.dart';
+import 'package:rainclash/common/wallpaper_store.dart';
+import 'package:rainclash/models/wallpaper.dart';
+import 'package:rainclash/providers/config.dart';
+import 'package:rainclash/ui/wallpaper_image.dart';
 
 final wallpaperStoreProvider = Provider<WallpaperStore>(
   (_) => WallpaperStore(

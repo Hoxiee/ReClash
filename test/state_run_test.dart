@@ -1,12 +1,12 @@
 import 'dart:async';
 
-import 'package:reclash/common/common.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/manager/status_manager.dart';
-import 'package:reclash/providers/app.dart';
-import 'package:reclash/providers/database.dart';
-import 'package:reclash/state.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/manager/status_manager.dart';
+import 'package:rainclash/providers/app.dart';
+import 'package:rainclash/providers/database.dart';
+import 'package:rainclash/state.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

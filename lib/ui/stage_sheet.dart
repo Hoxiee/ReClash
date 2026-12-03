@@ -1,10 +1,10 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/ui/context.dart';
-import 'package:reclash/ui/sheet.dart';
-import 'package:reclash/ui/surface.dart';
-import 'package:reclash/ui/typography.dart';
+import 'package:rainclash/ui/context.dart';
+import 'package:rainclash/ui/sheet.dart';
+import 'package:rainclash/ui/surface.dart';
+import 'package:rainclash/ui/typography.dart';
 
 const _contentMaxWidth = 520.0;
 const _badgeSize = 96.0;

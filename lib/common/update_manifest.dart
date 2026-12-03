@@ -14,7 +14,7 @@ const updateManifestKeys = ['13jh6ngw81CHozTu2OASUVQvv538qIH4XDjo2zaD0Z8='];
 const updateManifestFileName = 'update-manifest.json';
 const updateManifestLimit = 1024 * 1024;
 
-const _domain = 'reclash-update-v1';
+const _domain = 'rainclash-update-v1';
 final _token = RegExp(r'^[0-9A-Za-z._+-]+$');
 final _sha256 = RegExp(r'^[0-9a-f]{64}$');
 

@@ -1,13 +1,13 @@
 use anyhow::{bail, Result};
 use serde::{Deserialize, Serialize};
 
-pub const SERVICE_NAME: &str = "ReClashService";
-pub const SERVICE_DISPLAY_NAME: &str = "ReClash Service";
-pub const SERVICE_EXE: &str = "ReClashService.exe";
+pub const SERVICE_NAME: &str = "RainClashService";
+pub const SERVICE_DISPLAY_NAME: &str = "RainClash Service";
+pub const SERVICE_EXE: &str = "RainClashService.exe";
 pub const MANIFEST_NAME: &str = "manifest.json";
-pub const INSTALL_ROOT_NAME: &str = "ReClash Service";
-pub const INSTALL_MUTEX: &str = r"Global\ReClashServiceInstall";
-pub const PROTOCOL: &str = "10";
+pub const INSTALL_ROOT_NAME: &str = "RainClash Service";
+pub const INSTALL_MUTEX: &str = r"Global\RainClashServiceInstall";
+pub const PROTOCOL: &str = "11";
 pub const MAX_MANIFEST_BYTES: u64 = 4096;
 /// Owner Administrators and no inheritance, so neither Program Files nor a
 /// later change to it can hand a non-admin write access to the installed pair.
@@ -74,7 +74,7 @@ impl std::fmt::Display for InstallFailure {
 
 impl std::error::Error for InstallFailure {}
 
-/// The exit code and `reclash-service-error` code a failed maintenance command
+/// The exit code and `rainclash-service-error` code a failed maintenance command
 /// reports; anything not classified is exit code 1.
 pub fn failure_exit(error: &anyhow::Error) -> (i32, &'static str) {
     error
@@ -102,7 +102,7 @@ impl Manifest {
             || !is_hash(&manifest.helper_sha256)
             || manifest.helper_protocol_version != PROTOCOL
         {
-            bail!("invalid ReClash Service bundle manifest");
+            bail!("invalid RainClash Service bundle manifest");
         }
         Ok(manifest)
     }
@@ -222,12 +222,12 @@ mod tests {
 
     #[test]
     fn names_follow_the_service_contract() {
-        assert_eq!(SERVICE_NAME, "ReClashService");
-        assert_eq!(SERVICE_DISPLAY_NAME, "ReClash Service");
-        assert_eq!(SERVICE_EXE, "ReClashService.exe");
+        assert_eq!(SERVICE_NAME, "RainClashService");
+        assert_eq!(SERVICE_DISPLAY_NAME, "RainClash Service");
+        assert_eq!(SERVICE_EXE, "RainClashService.exe");
         assert_eq!(MANIFEST_NAME, "manifest.json");
-        assert_eq!(INSTALL_ROOT_NAME, "ReClash Service");
-        assert_eq!(INSTALL_MUTEX, r"Global\ReClashServiceInstall");
+        assert_eq!(INSTALL_ROOT_NAME, "RainClash Service");
+        assert_eq!(INSTALL_MUTEX, r"Global\RainClashServiceInstall");
     }
 
     #[test]
@@ -268,7 +268,7 @@ mod tests {
 
     #[test]
     fn the_bundle_is_addressed_by_both_hashes() {
-        let manifest = Manifest::parse(manifest_json("10").as_bytes()).unwrap();
+        let manifest = Manifest::parse(manifest_json("11").as_bytes()).unwrap();
 
         assert_eq!(manifest.id(), format!("{CORE}-{HELPER}"));
         assert!(manifest.matches(CORE, HELPER));
@@ -280,11 +280,11 @@ mod tests {
     fn rejects_manifests_of_another_protocol_or_shape() {
         assert!(Manifest::parse(manifest_json("9").as_bytes()).is_err());
         assert!(Manifest::parse(manifest_json("8").as_bytes()).is_err());
-        let extra = manifest_json("10").replace('}', r#","extra":true}"#);
+        let extra = manifest_json("11").replace('}', r#","extra":true}"#);
         assert!(Manifest::parse(extra.as_bytes()).is_err());
-        let upper = manifest_json("10").replace(CORE, &CORE.replace('1', "A"));
+        let upper = manifest_json("11").replace(CORE, &CORE.replace('1', "A"));
         assert!(Manifest::parse(upper.as_bytes()).is_err());
-        let padded = format!("{}{}", manifest_json("10"), " ".repeat(4096));
+        let padded = format!("{}{}", manifest_json("11"), " ".repeat(4096));
         assert!(Manifest::parse(padded.as_bytes()).is_err());
     }
 
@@ -298,7 +298,7 @@ mod tests {
         assert!(is_prunable(&staging_name(42, 1_700_000_000), &current));
         for name in [
             "notes.txt",
-            "ReClashService.exe",
+            "RainClashService.exe",
             ".staging-",
             ".staging-42",
             ".staging-x-1",

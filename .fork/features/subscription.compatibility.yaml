@@ -9,7 +9,7 @@ must:
   safe-retries: Automatic negotiation retries only response-format incompatibility and stops on transport, authorization, consent, timeout, and rate-limit failures.
   lossy-preview: Imports with omitted sections or skipped nodes are staged and cannot commit without explicit acceptance.
   preserve-old-profile: Failed, cancelled, or rejected updates leave the stored config and metadata unchanged.
-  defaults: Existing profiles retain the ReClash request identity while newly added URL profiles default to Auto.
+  defaults: Existing profiles retain the RainClash request identity while newly added URL profiles default to Auto.
   explicit-auto: Happ and INCY hints seed the client choice but never override an explicit Auto selection.
   unknown-format: Unknown payloads are not treated as valid empty Clash configurations or silently imported.
   regional-hwid: An unset global HWID choice follows the region, on for Russia, and turning it off there asks first.

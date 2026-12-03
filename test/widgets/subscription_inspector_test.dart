@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/subscriptions/metadata/metadata.dart';
-import 'package:reclash/widgets/widgets.dart';
+import 'package:rainclash/subscriptions/metadata/metadata.dart';
+import 'package:rainclash/widgets/widgets.dart';
 
 import '../helpers/test_app.dart';
 

@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/providers/providers.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/providers/providers.dart';
 import 'package:riverpod/riverpod.dart';
 
 import 'facts.dart';
@@ -61,7 +61,7 @@ final class RelevantDomains {
   final Set<String> test;
   final Set<String> services;
 
-  /// The role of [domain] or of the closest parent listed; ReClash's own
+  /// The role of [domain] or of the closest parent listed; RainClash's own
   /// domains win over services. System loopback names have none: the OS
   /// defines them, so a `hosts` line for them is not an override.
   DomainRole? roleOf(String domain) {

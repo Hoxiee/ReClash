@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/features/doctor/cause.dart';
-import 'package:reclash/features/doctor/finding.dart';
-import 'package:reclash/features/doctor/rules/rules.dart';
-import 'package:reclash/features/doctor/snapshot.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/features/doctor/cause.dart';
+import 'package:rainclash/features/doctor/finding.dart';
+import 'package:rainclash/features/doctor/rules/rules.dart';
+import 'package:rainclash/features/doctor/snapshot.dart';
 
 final _now = DateTime(2026, 11, 3, 12);
 
@@ -62,7 +62,7 @@ const _theirs = TunnelAdapter(
   description: 'Foo Tunnel',
   defaultRoute: true,
 );
-const _ours = TunnelAdapter(name: 'ReClash', kind: TunnelKind.wintun);
+const _ours = TunnelAdapter(name: 'RainClash', kind: TunnelKind.wintun);
 
 void main() {
   group('hostsServerRule', () {
@@ -336,7 +336,7 @@ void main() {
     test('stays silent for another name, TUN off or missing facts', () {
       final facts = <FactKey<Object>, Object>{
         Facts.tunEnabled: true,
-        Facts.tunDevice: 'ReClash',
+        Facts.tunDevice: 'RainClash',
         Facts.tunnels: const TunnelsFact(foreign: [_theirs]),
       };
       expect(tunnelNameRule(_with(facts)), isNull);

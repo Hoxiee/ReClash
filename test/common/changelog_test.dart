@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/common/common.dart';
+import 'package:rainclash/common/common.dart';
 
 String _body(String notes) =>
     '$releaseNotesBeginMarker\n$notes\n$releaseNotesEndMarker\n'
-    '\n<!-- reclash:update:json\n{}\n-->\n| Platform | Download |\n';
+    '\n<!-- rainclash:update:json\n{}\n-->\n| Platform | Download |\n';
 
 void main() {
   group('parseReleaseNotes', () {

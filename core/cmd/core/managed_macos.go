@@ -15,7 +15,7 @@ const macOSBootstrapLimit = 4096
 
 var macOSSessionPattern = regexp.MustCompile(`^[0-9a-f]{32}$`)
 var macOSHashPattern = regexp.MustCompile(`^[0-9a-f]{64}$`)
-var macOSSocketPattern = regexp.MustCompile(`^/tmp/ReClashSocket_[0-9a-f]{32}\.sock$`)
+var macOSSocketPattern = regexp.MustCompile(`^/tmp/RainClashSocket_[0-9a-f]{32}\.sock$`)
 
 type macOSBootstrap struct {
 	Version       int    `json:"version"`
@@ -47,7 +47,7 @@ func readMacOSBootstrap(reader io.Reader) (macOSBootstrap, error) {
 		bootstrap.ClientPID <= 1 || !macOSHashPattern.MatchString(bootstrap.CoreSHA256) {
 		return bootstrap, errors.New("invalid managed macOS bootstrap identity")
 	}
-	if bootstrap.AppIdentifier != "com.reclash" && bootstrap.AppIdentifier != "com.reclash.debug" {
+	if bootstrap.AppIdentifier != "com.rainclash" && bootstrap.AppIdentifier != "com.rainclash.debug" {
 		return bootstrap, errors.New("invalid managed macOS application identity")
 	}
 	if !canonicalMacOSPath(bootstrap.AccountHome) || !canonicalMacOSPath(bootstrap.HomeDir) {
@@ -57,7 +57,7 @@ func readMacOSBootstrap(reader io.Reader) (macOSBootstrap, error) {
 	if bootstrap.HomeDir != expectedHome {
 		return bootstrap, errors.New("managed macOS home is outside the signed client's application scope")
 	}
-	expectedCore := path.Join("/Library/Application Support/ReClash/ManagedCore", bootstrap.AppIdentifier, bootstrap.CoreSHA256, "ReClashCore")
+	expectedCore := path.Join("/Library/Application Support/RainClash/ManagedCore", bootstrap.AppIdentifier, bootstrap.CoreSHA256, "RainClashCore")
 	if bootstrap.CorePath != expectedCore {
 		return bootstrap, errors.New("managed macOS Core is outside its fixed hash-addressed scope")
 	}

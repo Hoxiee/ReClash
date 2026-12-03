@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/core/desktop/macos_helper.dart';
-import 'package:reclash/core/desktop/model.dart';
+import 'package:rainclash/core/desktop/macos_helper.dart';
+import 'package:rainclash/core/desktop/model.dart';
 
 const _session = '0123456789abcdef0123456789abcdef';
 const _hash =
@@ -11,7 +11,7 @@ const _hash =
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('reclash/privileged_helper');
+  const channel = MethodChannel('rainclash/privileged_helper');
 
   tearDown(() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -53,16 +53,16 @@ void main() {
     const port = NativeMacOSHelperPort();
     final started = await port.start(
       sessionId: _session,
-      address: '/tmp/ReClashSocket_42.sock',
-      homeDir: '/Users/test/Library/Application Support/com.reclash',
+      address: '/tmp/RainClashSocket_42.sock',
+      homeDir: '/Users/test/Library/Application Support/com.rainclash',
       coreSha256: _hash,
     );
     expect(started.pid, 42);
     expect(request!.method, 'start');
     expect(request!.arguments, {
       'sessionId': _session,
-      'address': '/tmp/ReClashSocket_42.sock',
-      'homeDir': '/Users/test/Library/Application Support/com.reclash',
+      'address': '/tmp/RainClashSocket_42.sock',
+      'homeDir': '/Users/test/Library/Application Support/com.rainclash',
       'coreSha256': _hash,
     });
   });

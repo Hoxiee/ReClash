@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
 
 import '../environment/reader.dart';
 import '../snapshot.dart';
@@ -130,7 +130,7 @@ class ClearOwnProxyRemedy implements Remedy {
         !proxy.enabled ||
         !isLoopbackHost(proxy.host) ||
         proxy.port != own) {
-      throw StateError('the system proxy is not one ReClash set');
+      throw StateError('the system proxy is not one RainClash set');
     }
     if (!await _clear(own)) throw StateError('$id: the proxy was not cleared');
   }

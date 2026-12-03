@@ -36,8 +36,8 @@ Future<void> main(List<String> arguments) async {
           'Manifest finalization requires a staging directory',
         );
       }
-      final core = File(p.join(bundlePath, 'ReClashCore.exe'));
-      final service = File(p.join(bundlePath, 'ReClashService.exe'));
+      final core = File(p.join(bundlePath, 'RainClashCore.exe'));
+      final service = File(p.join(bundlePath, 'RainClashService.exe'));
       final manifest = File(p.join(bundlePath, 'manifest.json'));
       final value = jsonDecode(await manifest.readAsString());
       if (value is! Map<String, dynamic>) {

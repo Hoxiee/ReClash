@@ -1,14 +1,14 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:reclash/subscriptions/protocol/registry.dart';
+import 'package:rainclash/subscriptions/protocol/registry.dart';
 
 const _jsonPath = 'provider_standard.g.json';
 const _markdownPath = 'docs/en/providers/standard.md';
 
 void main(List<String> arguments) {
   final json = const JsonEncoder.withIndent('  ').convert({
-    'name': 'ReClash Subscription Provider Standard',
+    'name': 'RainClash Subscription Provider Standard',
     'version': subscriptionStandardVersion,
     'limits': {
       'headerBytes': subscriptionHeaderLimit,

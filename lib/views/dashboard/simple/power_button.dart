@@ -4,19 +4,19 @@ import 'dart:math' as math;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
-import 'package:reclash/features/power/face.dart';
-import 'package:reclash/subscriptions/metadata/hints.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/views/dashboard/simple/egg.dart';
-import 'package:reclash/views/dashboard/style.dart';
-import 'package:reclash/views/dashboard/widgets/card.dart';
-import 'package:reclash/ui/ui.dart';
-import 'package:reclash/widgets/provider_image.dart';
+import 'package:rainclash/features/power/face.dart';
+import 'package:rainclash/subscriptions/metadata/hints.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/views/dashboard/simple/egg.dart';
+import 'package:rainclash/views/dashboard/style.dart';
+import 'package:rainclash/views/dashboard/widgets/card.dart';
+import 'package:rainclash/ui/ui.dart';
+import 'package:rainclash/widgets/provider_image.dart';
 import 'package:material_new_shapes/material_new_shapes.dart';
 import 'package:material_ui/material_ui.dart';
 
-export 'package:reclash/features/power/face.dart' show PowerLink, PowerTone;
-export 'package:reclash/views/dashboard/simple/egg.dart'
+export 'package:rainclash/features/power/face.dart' show PowerLink, PowerTone;
+export 'package:rainclash/views/dashboard/simple/egg.dart'
     show EggConfig, EggStage, EggStatus;
 
 /// The verdict glyph on the rim; [tone] picks its fill.

@@ -4,7 +4,7 @@
   "setupLanguageDescription": "Выберите язык, чтобы прочитать соглашение. Позже его можно изменить.",
   "setupLanguageContinue": "Продолжить",
   "setupProfileTitle": "Добавьте профиль подключения",
-  "setupProfileDescription": "ReClash не предоставляет серверы. Добавьте подписку или конфигурацию вашего провайдера.",
+  "setupProfileDescription": "RainClash не предоставляет серверы. Добавьте подписку или конфигурацию вашего провайдера.",
   "setupProfileImport": "Импортировать профиль",
   "setupProfileLinkHint": "Ссылка подписки или подключения",
   "setupCoverageTitle": "Какие приложения подключать?",
@@ -29,7 +29,7 @@
       }
     }
   },
-  "setupAutoConnect": "Подключаться при открытии ReClash",
+  "setupAutoConnect": "Подключаться при открытии RainClash",
   "setupAutoConnectDescription": "Включать это подключение вместе с приложением.",
   "setupRepeat": "Проверить ещё раз",
   "setupReceipt": "Ваше подключение",
@@ -54,7 +54,7 @@
   "setupUnknownError": "Операция не завершилась. Повторите попытку или откройте подробности.",
   "setupReceiptRegion": "Регион",
   "setupRegionTitle": "Откуда вы подключаетесь?",
-  "setupRegionStepDescription": "ReClash подстроит DNS, MTU и прямые маршруты под сети вашей страны. Язык интерфейса не изменится.",
+  "setupRegionStepDescription": "RainClash подстроит DNS, MTU и прямые маршруты под сети вашей страны. Язык интерфейса не изменится.",
   "setupRegionUnchosen": "Если ничего не выбрать, текущие региональные настройки останутся прежними.",
   "setupRecommended": "Рекомендуется",
   "setupDirectTitle": "Местные сайты и приложения — напрямую",

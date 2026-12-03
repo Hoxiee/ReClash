@@ -1,6 +1,6 @@
 # 请求头
 
-ReClash 获取订阅时发送的内容、如何选择客户端身份，以及如何处理重定向、状态码和备用主机。
+RainClash 获取订阅时发送的内容、如何选择客户端身份，以及如何处理重定向、状态码和备用主机。
 
 ## 客户端请求头
 
@@ -14,11 +14,11 @@ ReClash 获取订阅时发送的内容、如何选择客户端身份，以及如
 
 ## 客户端预设
 
-配置的“请求客户端”设置决定使用哪个预设。新配置使用“自动”；在该设置出现之前创建的配置使用 ReClash。
+配置的“请求客户端”设置决定使用哪个预设。新配置使用“自动”；在该设置出现之前创建的配置使用 RainClash。
 
 | 预设 | `User-Agent` | 额外请求头 |
 | --- | --- | --- |
-| ReClash | `ReClash/v<version> clash-verge Platform/<os>` | — |
+| RainClash | `RainClash/v<version> clash-verge Platform/<os>` | — |
 | FlClashX | `FlClash X/v0.4.2 core/v1.19.28 Platform/<os>` | — |
 | Clash Meta | `ClashMetaForAndroid/2.11.36.Meta` | — |
 | Clash | `ClashForAndroid/2.5.12` | — |
@@ -28,11 +28,11 @@ ReClash 获取订阅时发送的内容、如何选择客户端身份，以及如
 | v2rayNG | `v2rayNG/2.3.11` | — |
 | 自定义 User-Agent | 用户输入的文本，最多 512 个字符，不含控制字符 | — |
 
-`<os>` 为 `android`、`windows`、`macos` 或 `linux`。应用级的 User-Agent 设置可以替换 ReClash 的值。
+`<os>` 为 `android`、`windows`、`macos` 或 `linux`。应用级的 User-Agent 设置可以替换 RainClash 的值。
 
 ### 自动协商
 
-“自动”首先尝试上次成功的预设，然后按表中从 ReClash 到 v2rayNG 的顺序尝试。会发送相同请求头的预设会被跳过。20 秒内最多尝试 8 次。
+“自动”首先尝试上次成功的预设，然后按表中从 RainClash 到 v2rayNG 的顺序尝试。会发送相同请求头的预设会被跳过。20 秒内最多尝试 8 次。
 
 只有在返回 `406`、`415` 或无法识别正文格式时，才会尝试下一个预设。其他任何失败都会终止协商。
 
@@ -48,7 +48,7 @@ ReClash 获取订阅时发送的内容、如何选择客户端身份，以及如
 
 ## 响应格式
 
-ReClash 在本地检测正文格式。原生 Clash YAML 保持原样；分享链接列表、Xray JSON（单个配置或数组）、sing-box JSON、WireGuard 以及受支持的 Amnezia 容器会在 Core 校验之前转换为 Clash YAML。
+RainClash 在本地检测正文格式。原生 Clash YAML 保持原样；分享链接列表、Xray JSON（单个配置或数组）、sing-box JSON、WireGuard 以及受支持的 Amnezia 容器会在 Core 校验之前转换为 Clash YAML。
 
 分享链接列表接受纯文本、Base64 和 Base64url。支持的协议方案包括 `mierus`、`tt`（TrustTunnel）、`socks5h`、`hysteria2+realm` 和 `hy2+realm`；Mieru 链接可以定义多组端口/协议。设置了 anti-DPI、客户端随机前缀或多个地址的 TrustTunnel 链接导入时会带有丢失警告，因为 Core 无法表达这些字段。在可识别的列表中，无法识别或格式错误的节点链接会被报告为已跳过。
 
@@ -97,7 +97,7 @@ transport:
 
 | 请求头 | 值 |
 | --- | --- |
-| `x-hwid` | 对 `ReClash/HWID/v1\0` 与平台 ID 做 SHA-256 后，取前 32 个小写十六进制字符。 |
+| `x-hwid` | 对 `RainClash/HWID/v1\0` 与平台 ID 做 SHA-256 后，取前 32 个小写十六进制字符。 |
 | `x-device-os`、`x-ver-os`、`x-device-model` | 操作系统名称、操作系统版本和设备型号。这三个请求头与 `x-hwid` 一同发送；平台未报告的值为空。 |
 
 平台 ID 在 Android 上是 `ANDROID_ID`，在 Windows 上是 `MachineGuid`，在 macOS 上是系统 GUID，在 Linux 上是 `/etc/machine-id`。若不存在则使用随机值。该 ID 按设备保存，对所有配置相同，并且不包含在备份中。它是一个假名标识符，不是硬件证明。

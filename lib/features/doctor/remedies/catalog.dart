@@ -1,4 +1,4 @@
-import 'package:reclash/enum/enum.dart';
+import 'package:rainclash/enum/enum.dart';
 
 import 'remedy.dart';
 

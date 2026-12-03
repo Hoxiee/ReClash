@@ -2,14 +2,14 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/subscriptions/compatibility/clients.dart';
-import 'package:reclash/subscriptions/metadata/metadata.dart';
-import 'package:reclash/subscriptions/metadata/preferences.dart';
-import 'package:reclash/subscriptions/metadata/provider_config.dart';
-import 'package:reclash/subscriptions/protocol/codec.dart';
-import 'package:reclash/subscriptions/protocol/registry.dart';
-import 'package:reclash/subscriptions/transport/header_policy.dart';
-import 'package:reclash/subscriptions/transport/transport.dart';
+import 'package:rainclash/subscriptions/compatibility/clients.dart';
+import 'package:rainclash/subscriptions/metadata/metadata.dart';
+import 'package:rainclash/subscriptions/metadata/preferences.dart';
+import 'package:rainclash/subscriptions/metadata/provider_config.dart';
+import 'package:rainclash/subscriptions/protocol/codec.dart';
+import 'package:rainclash/subscriptions/protocol/registry.dart';
+import 'package:rainclash/subscriptions/transport/header_policy.dart';
+import 'package:rainclash/subscriptions/transport/transport.dart';
 
 import '../helpers/provider_presentation.dart';
 
@@ -54,7 +54,7 @@ void main() {
           'authorization': 'secret',
           'x-hwid': 'a' * 32,
           'x-custom-token': 'secret',
-          'user-agent': 'ReClash',
+          'user-agent': 'RainClash',
           'accept-language': 'en',
         };
         expect(
@@ -63,7 +63,7 @@ void main() {
             Uri.parse('https://one.example/sub'),
             Uri.parse('https://two.example/sub'),
           ),
-          {'user-agent': 'ReClash', 'accept-language': 'en'},
+          {'user-agent': 'RainClash', 'accept-language': 'en'},
         );
         expect(
           redirectSubscriptionHeaders(
@@ -90,10 +90,10 @@ void main() {
     test('redacts credentials and custom values in diagnostics', () {
       expect(
         redactSubscriptionHeaders({
-          'User-Agent': 'ReClash',
+          'User-Agent': 'RainClash',
           'Authorization': 'secret',
         }),
-        {'User-Agent': 'ReClash', 'Authorization': '[redacted]'},
+        {'User-Agent': 'RainClash', 'Authorization': '[redacted]'},
       );
     });
   });
@@ -117,9 +117,9 @@ void main() {
       );
       final headers = subscriptionFieldHeaders.toList();
       expect(headers.toSet(), hasLength(headers.length));
-      expect(headers.where((header) => header.startsWith('reclash-')), [
-        'reclash-config',
-        'reclash-update',
+      expect(headers.where((header) => header.startsWith('rainclash-')), [
+        'rainclash-config',
+        'rainclash-update',
       ]);
     });
 
@@ -162,27 +162,27 @@ void main() {
       );
     });
 
-    test('removed reclash headers warn and decode nothing', () {
+    test('removed rainclash headers warn and decode nothing', () {
       final result = readSubscriptionMetadata({
-        'reclash-servicename': ['Provider'],
-        'reclash-routing': ['https://routing.example.test/bundle.yaml'],
+        'rainclash-servicename': ['Provider'],
+        'rainclash-routing': ['https://routing.example.test/bundle.yaml'],
       });
       expect(result.metadata.fields, isEmpty);
       expect(
         result.warnings,
         containsAll([
-          'Unsupported provider field: reclash-servicename',
-          'Unsupported provider field: reclash-routing',
+          'Unsupported provider field: rainclash-servicename',
+          'Unsupported provider field: rainclash-routing',
         ]),
       );
     });
 
     group('alias headers', () {
-      test('reclash-aliases turns aliases off unless true', () {
+      test('rainclash-aliases turns aliases off unless true', () {
         Map<String, Object?> fields(String? value) => readSubscriptionMetadata({
           'flclashx-servicename': ['Name'],
           'support-url': ['https://t.me/support'],
-          'reclash-aliases': ?(value == null ? null : [value]),
+          'rainclash-aliases': ?(value == null ? null : [value]),
         }).metadata.fields;
 
         expect(fields(null)['provider.name'], 'Name');
@@ -190,28 +190,28 @@ void main() {
         expect(fields('0'), {'provider.supportUrl': 'https://t.me/support'});
         final invalid = readSubscriptionMetadata({
           'flclashx-servicename': ['Name'],
-          'reclash-aliases': ['maybe'],
+          'rainclash-aliases': ['maybe'],
         });
         expect(invalid.metadata.fields, isEmpty);
-        expect(invalid.warnings, ['Invalid provider field: reclash-aliases']);
+        expect(invalid.warnings, ['Invalid provider field: rainclash-aliases']);
       });
 
       test(
-        'a manifest pointer turns aliases off unless reclash-aliases is true',
+        'a manifest pointer turns aliases off unless rainclash-aliases is true',
         () {
           Map<String, Object?> fields(
             Map<String, List<String>> extra, {
             bool secure = true,
           }) => readSubscriptionMetadata({
             'flclashx-servicename': ['Name'],
-            'reclash-config': ['https://example.net/reclash.yaml'],
+            'rainclash-config': ['https://example.net/rainclash.yaml'],
             ...extra,
           }, secure: secure).metadata.fields;
 
           expect(fields({})['provider.name'], isNull);
           expect(
             fields({
-              'reclash-aliases': ['1'],
+              'rainclash-aliases': ['1'],
             })['provider.name'],
             'Name',
           );
@@ -362,7 +362,7 @@ void main() {
 
     test('the manifest address needs an HTTPS response', () {
       final headers = {
-        'reclash-config': ['https://cdn.example.test/config.yaml'],
+        'rainclash-config': ['https://cdn.example.test/config.yaml'],
       };
       expect(
         readSubscriptionMetadata(
@@ -375,7 +375,7 @@ void main() {
       expect(plain.metadata.fields, isEmpty);
       expect(
         plain.warnings,
-        contains('Provider field needs an HTTPS response: reclash-config'),
+        contains('Provider field needs an HTTPS response: rainclash-config'),
       );
     });
 
@@ -499,7 +499,7 @@ void main() {
       expect(metadata.supportUploadUrl, 'https://support.example.test/upload');
 
       final headers = readSubscriptionMetadata({
-        'reclash-support-key': [key],
+        'rainclash-support-key': [key],
       }, secure: true);
       expect(headers.metadata.supportKeys, isEmpty);
     });
@@ -586,7 +586,7 @@ void main() {
         final old = SubscriptionPreferences.safeFromJson(null);
         expect(old.intervalOverride, isFalse);
         expect(old.headers, isEmpty);
-        expect(old.client.preset.name, 'reclash');
+        expect(old.client.preset.name, 'rainclash');
 
         const saved = SubscriptionPreferences(
           headers: {'x-token': 'secret'},

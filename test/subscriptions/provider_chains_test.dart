@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/features/proxy_chains/proxy_chains.dart';
-import 'package:reclash/subscriptions/metadata/provider_chains.dart';
-import 'package:reclash/subscriptions/metadata/provider_config.dart';
+import 'package:rainclash/features/proxy_chains/proxy_chains.dart';
+import 'package:rainclash/subscriptions/metadata/provider_chains.dart';
+import 'package:rainclash/subscriptions/metadata/provider_config.dart';
 
 void main() {
   ProviderConfigResult parse(String chains) =>

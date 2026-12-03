@@ -57,7 +57,7 @@
   "fixLinkActionFreePort": "Move to a free port",
   "fixLinkActionFreeDeviceName": "Give the TUN device a free name",
   "fixLinkActionTunnelRestart": "Restart the tunnel",
-  "fixLinkActionClearOwnProxy": "Clear the system proxy ReClash left behind",
+  "fixLinkActionClearOwnProxy": "Clear the system proxy RainClash left behind",
   "fixLinkActionOther": "Run the fix “{id}”",
   "@fixLinkActionOther": {
     "placeholders": {

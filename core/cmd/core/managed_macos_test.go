@@ -12,10 +12,10 @@ import (
 func validMacOSBootstrap() macOSBootstrap {
 	return macOSBootstrap{
 		Version: 1, SessionID: strings.Repeat("a", 32),
-		Address: "/tmp/ReClashSocket_0123456789abcdef0123456789abcdef.sock", OwnerUID: 501, OwnerGID: 20, ClientPID: 123,
-		HomeDir:    "/Users/test/Library/Application Support/com.reclash",
-		CoreSHA256: strings.Repeat("b", 64), AppIdentifier: "com.reclash", AccountHome: "/Users/test",
-		CorePath: "/Library/Application Support/ReClash/ManagedCore/com.reclash/" + strings.Repeat("b", 64) + "/ReClashCore",
+		Address: "/tmp/RainClashSocket_0123456789abcdef0123456789abcdef.sock", OwnerUID: 501, OwnerGID: 20, ClientPID: 123,
+		HomeDir:    "/Users/test/Library/Application Support/com.rainclash",
+		CoreSHA256: strings.Repeat("b", 64), AppIdentifier: "com.rainclash", AccountHome: "/Users/test",
+		CorePath: "/Library/Application Support/RainClash/ManagedCore/com.rainclash/" + strings.Repeat("b", 64) + "/RainClashCore",
 	}
 }
 
@@ -43,7 +43,7 @@ func TestManagedMacOSBootstrapRejectsUnscopedValues(t *testing.T) {
 		"traversal": func(v *macOSBootstrap) { v.AccountHome = "/Users/test/../root" },
 		"binary":    func(v *macOSBootstrap) { v.CorePath = "/bin/sh" },
 		"hash":      func(v *macOSBootstrap) { v.CoreSHA256 = strings.Repeat("B", 64) },
-		"alpha":     func(v *macOSBootstrap) { v.AppIdentifier = "com.reclash.alpha" },
+		"alpha":     func(v *macOSBootstrap) { v.AppIdentifier = "com.rainclash.alpha" },
 	}
 	for name, mutate := range cases {
 		t.Run(name, func(t *testing.T) {

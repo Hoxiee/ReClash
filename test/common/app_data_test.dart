@@ -1,10 +1,10 @@
 import 'dart:io';
 
 import 'package:drift/drift.dart';
-import 'package:reclash/common/app_data.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/common/web_dashboard/dashboard.dart';
-import 'package:reclash/database/database.dart' as db;
+import 'package:rainclash/common/app_data.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/common/web_dashboard/dashboard.dart';
+import 'package:rainclash/database/database.dart' as db;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart';
 
@@ -17,7 +17,7 @@ void main() {
   late Directory home;
 
   setUpAll(() async {
-    home = Directory.systemTemp.createTempSync('reclash-app-data-');
+    home = Directory.systemTemp.createTempSync('rainclash-app-data-');
     await useAppPaths(home);
   });
 
@@ -89,11 +89,11 @@ void main() {
         await file.parent.create(recursive: true);
         await file.writeAsString('private data');
       }
-      final backup = File(join(home.path, 'backups', 'ReClash_backup.ZIP'));
+      final backup = File(join(home.path, 'backups', 'RainClash_backup.ZIP'));
       await backup.parent.create(recursive: true);
       await backup.writeAsString('backup archive');
       final outside = await Directory.systemTemp.createTemp(
-        'reclash-reset-outside-',
+        'rainclash-reset-outside-',
       );
       addTearDown(() => outside.delete(recursive: true));
       final outsideFile = File(join(outside.path, 'untouched'));

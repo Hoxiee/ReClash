@@ -18,13 +18,13 @@ void main() {
                 ).readAsStringSync(),
               )
               as YamlMap;
-      expect(config['app_id'], 'E642C6C1-B712-41C2-969E-3C2049CA883F');
+      expect(config['app_id'], '5E7A1C93-2B4D-4F68-9A31-7C0D5B8E4A26');
       expect(config['publisher_name'], 'Hoxiee');
       expect(config.containsKey('publisher'), isFalse);
       expect(config['create_desktop_icon'], isTrue);
       expect(config['privileges_required'], 'lowest');
       expect(config['install_dir_name'], contains('{localappdata}'));
-      expect(config['executable_name'], 'ReClash.exe');
+      expect(config['executable_name'], 'RainClash.exe');
       expect(
         installer.split('[Run]').last,
         contains('runasoriginaluser nowait postinstall skipifsilent'),
@@ -108,7 +108,7 @@ void main() {
         installer,
         contains("{% if ARCH == 'arm64' %}arm64{% else %}x64compatible"),
       );
-      expect(installer, contains('SetupMutex=ReClashSetupMutex'));
+      expect(installer, contains('SetupMutex=RainClashSetupMutex'));
       expect(
         installer,
         contains('UninstallDisplayIcon={app}\\{{EXECUTABLE_NAME}}'),
@@ -142,13 +142,14 @@ void main() {
           .singleWhere(
             (step) => step['name'] == 'Validate Windows Core bootstrap',
           );
-      expect(bootstrap['env']['RECLASH_REQUIRE_WINDOWS_BOOTSTRAP'], '1');
+      expect(bootstrap['env']['RAINCLASH_REQUIRE_WINDOWS_BOOTSTRAP'], '1');
       expect(bootstrap['run'], contains('-count=1 -timeout=5m ./cmd/core'));
       expect(jobs['upload']['needs'], contains('validate-windows-packages'));
       final smoke = File('tool/check_windows_package.ps1').readAsStringSync();
       expect(smoke, contains('upgrade.log'));
       expect(smoke, contains('Confirm-OwnedExit'));
       expect(smoke, contains('Get-AuthenticodeSignature'));
+      expect(smoke, contains('5E7A1C93-2B4D-4F68-9A31-7C0D5B8E4A26_is1'));
       expect(smoke, isNot(contains('Stop-Process -Name')));
       expect(smoke, isNot(contains('installed/config')));
     },
@@ -161,7 +162,7 @@ void main() {
       expect(installer, isNot(contains('KillProcesses')));
       expect(installer, contains('QueryFullProcessImageName'));
       expect(installer, contains('CompareText(Path, ExpandConstant'));
-      expect(installer, contains('ReClash.InstalledProductMaintenance'));
+      expect(installer, contains('RainClash.InstalledProductMaintenance'));
       expect(
         installer,
         contains('WaitForSingleObject(ShutdownHandles[i], 20000)'),
@@ -169,7 +170,7 @@ void main() {
       final runner = File(
         'windows/runner/flutter_window.cpp',
       ).readAsStringSync();
-      expect(runner, contains('ReClash.InstalledProductMaintenance'));
+      expect(runner, contains('RainClash.InstalledProductMaintenance'));
       expect(runner, contains('"end-session"'));
       expect(runner, isNot(contains('TerminateProcess')));
       expect(installer, contains("CustomMessage('CloseInstalledApp')"));
@@ -177,7 +178,7 @@ void main() {
         installer,
         contains("CustomMessage('LegacyServiceRemovalFailed')"),
       );
-      expect(installer, isNot(contains("Result := 'Close ReClash")));
+      expect(installer, isNot(contains("Result := 'Close RainClash")));
       final uninstall = installer
           .split('function InitializeUninstall(): Boolean;')
           .last
@@ -195,7 +196,7 @@ void main() {
   test(
     'legacy service removal validates fixed product image before stopping it',
     () {
-      expect(installer, contains('Services\\ReClashHelperService'));
+      expect(installer, contains('Services\\RainClashHelperService'));
       expect(installer, contains("'ImagePath', Value"));
       expect(installer, contains('CompareText(Value, Expected) <> 0'));
       expect(installer, contains("ExpandConstant('{sys}\\sc.exe')"));
@@ -216,34 +217,34 @@ void main() {
           .split('function InitializeUninstall')
           .first;
       expect(postInstall, contains('ssPostInstall'));
-      expect(postInstall, contains("RunReClashService('upgrade')"));
+      expect(postInstall, contains("RunRainClashService('upgrade')"));
       final uninstall = installer
           .split('procedure CurUninstallStepChanged')
           .last
           .split('usPostUninstall')
           .first;
       expect(uninstall, contains('CurUninstallStep = usUninstall'));
-      expect(uninstall, contains("RunReClashService('uninstall')"));
+      expect(uninstall, contains("RunRainClashService('uninstall')"));
       expect(uninstall, contains("CustomMessage('ServiceRemovalFailed')"));
       final runner = installer
-          .split('function RunReClashService')
+          .split('function RunRainClashService')
           .last
           .split('procedure ClearStaleProxy')
           .first;
-      expect(runner, contains("ExpandConstant('{app}\\ReClashService.exe')"));
+      expect(runner, contains("ExpandConstant('{app}\\RainClashService.exe')"));
       expect(runner, contains('SW_HIDE, ewWaitUntilTerminated, ResultCode'));
       expect(runner, contains('Log('));
     },
   );
 
   test(
-    'Windows bundle stages ReClashService, no legacy helper, and app-local runtime',
+    'Windows bundle stages RainClashService, no legacy helper, and app-local runtime',
     () {
       final cmake = File('windows/CMakeLists.txt').readAsStringSync();
-      expect(cmake, isNot(contains('ReClashHelperService.exe')));
+      expect(cmake, isNot(contains('RainClashHelperService.exe')));
       expect(cmake, isNot(contains('Stop-Process')));
-      expect(cmake, contains('ReClashCore.exe'));
-      expect(cmake, contains('ReClashService.exe'));
+      expect(cmake, contains('RainClashCore.exe'));
+      expect(cmake, contains('RainClashService.exe'));
       expect(cmake, contains('manifest.json'));
       expect(cmake, contains('if(NOT CMAKE_INSTALL_SYSTEM_RUNTIME_LIBS)'));
       expect(cmake, contains('message(FATAL_ERROR "MSVC runtime'));

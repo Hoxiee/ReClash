@@ -3,11 +3,11 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:reclash/core/desktop/rpc_client.dart';
-import 'package:reclash/core/event.dart';
-import 'package:reclash/core/method.dart';
-import 'package:reclash/core/spill.dart';
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/core/desktop/rpc_client.dart';
+import 'package:rainclash/core/event.dart';
+import 'package:rainclash/core/method.dart';
+import 'package:rainclash/core/spill.dart';
+import 'package:rainclash/models/models.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart';
 

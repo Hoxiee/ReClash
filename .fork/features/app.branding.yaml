@@ -6,8 +6,8 @@ must:
   application: About, setup wizard and desktop integrations use the current glyph on the established icon paths; Windows ICOs have no background.
   mark: Android vectors and normal tray sources retain the shared three-bar mark, with monochrome themed and notification icons.
   launcher: Android adaptive foreground and monochrome layers stay centered with padding inside the 66 dp circular safe zone.
-  website: The independent sibling Hoxiee/reclash-site repository owns the public site's three-bar mark and its visual verification; the application does not duplicate its renderer.
-  television: TV uses a full-bleed 320x180 launcher banner from self-contained vector artwork with an outlined ReClash wordmark.
+  website: The independent sibling Hoxiee/rainclash-site repository owns the public site's three-bar mark and its visual verification; the application does not duplicate its renderer.
+  television: TV uses a full-bleed 320x180 launcher banner from self-contained vector artwork with an outlined RainClash wordmark.
 watch:
   - assets_source/images/icon/**
   - assets/images/icon.png
@@ -24,7 +24,7 @@ watch:
   - android/app/src/main/res/values/ic_launcher_background.xml
   - android/app/src/main/res/values/colors.xml
   - android/service/src/main/res/drawable/ic*.xml
-  - android/service/src/main/java/com/reclash/service/modules/NotificationModule.kt
+  - android/service/src/main/java/com/rainclash/service/modules/NotificationModule.kt
   - linux/runner/my_application.cc
   - linux/packaging/*/make_config.yaml
   - windows/runner/resources/app_icon.ico

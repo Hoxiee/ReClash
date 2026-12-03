@@ -1,13 +1,13 @@
 import 'dart:async';
 
-import 'package:reclash/common/app_localizations.dart';
-import 'package:reclash/pages/scan.dart';
-import 'package:reclash/providers/config.dart';
-import 'package:reclash/ui/activate_box.dart';
-import 'package:reclash/ui/button.dart' show TonalButton;
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/null_status.dart';
-import 'package:reclash/ui/surface.dart';
+import 'package:rainclash/common/app_localizations.dart';
+import 'package:rainclash/pages/scan.dart';
+import 'package:rainclash/providers/config.dart';
+import 'package:rainclash/ui/activate_box.dart';
+import 'package:rainclash/ui/button.dart' show TonalButton;
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/null_status.dart';
+import 'package:rainclash/ui/surface.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

@@ -2,20 +2,20 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/common/service_probe.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/features/ip_quality/ip_quality_sheet.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/ip_quality.dart';
-import 'package:reclash/providers/outbound_ip.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/providers/routed_probe.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/ui.dart';
-import 'package:reclash/views/dashboard/probe_start_hold.dart';
-import 'package:reclash/views/dashboard/style.dart';
-import 'package:reclash/views/dashboard/widgets/card.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/common/service_probe.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/features/ip_quality/ip_quality_sheet.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/ip_quality.dart';
+import 'package:rainclash/providers/outbound_ip.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/providers/routed_probe.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/ui.dart';
+import 'package:rainclash/views/dashboard/probe_start_hold.dart';
+import 'package:rainclash/views/dashboard/style.dart';
+import 'package:rainclash/views/dashboard/widgets/card.dart';
 
 /// The IP check put as the question it answers: will sites treat this
 /// address as a person or as a VPN.

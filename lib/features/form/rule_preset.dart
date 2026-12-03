@@ -1,10 +1,10 @@
-import 'package:reclash/common/common.dart';
-import 'package:reclash/common/regional/country_profile.dart';
-import 'package:reclash/common/regional/region_labels.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/models/clash_config.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/widgets/widgets.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/common/regional/country_profile.dart';
+import 'package:rainclash/common/regional/region_labels.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/models/clash_config.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
 enum RulePreset {

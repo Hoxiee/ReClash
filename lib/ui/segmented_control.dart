@@ -1,13 +1,13 @@
 import 'dart:ui' show ImageFilter;
 
-import 'package:reclash/ui/button.dart';
-import 'package:reclash/ui/context.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/liquid_glass.dart';
-import 'package:reclash/ui/shape.dart';
-import 'package:reclash/ui/surface.dart';
-import 'package:reclash/ui/navigation_dock.dart';
-import 'package:reclash/ui/typography.dart';
+import 'package:rainclash/ui/button.dart';
+import 'package:rainclash/ui/context.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/liquid_glass.dart';
+import 'package:rainclash/ui/shape.dart';
+import 'package:rainclash/ui/surface.dart';
+import 'package:rainclash/ui/navigation_dock.dart';
+import 'package:rainclash/ui/typography.dart';
 import 'package:flutter/physics.dart';
 import 'package:material_ui/material_ui.dart';
 

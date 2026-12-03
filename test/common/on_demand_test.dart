@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/common/on_demand.dart';
+import 'package:rainclash/common/on_demand.dart';
 
 void main() {
   test('SSID matching preserves case and meaningful whitespace', () {

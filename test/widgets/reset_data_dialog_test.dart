@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:reclash/ui/ui.dart';
-import 'package:reclash/widgets/reset_data_dialog.dart';
+import 'package:rainclash/ui/ui.dart';
+import 'package:rainclash/widgets/reset_data_dialog.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 

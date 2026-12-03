@@ -1,11 +1,11 @@
 import 'dart:async';
 
-import 'package:reclash/ui/dialog.dart';
-import 'package:reclash/ui/inherited.dart';
-import 'package:reclash/ui/sheet.dart';
-import 'package:reclash/ui/sheet_navigator.dart';
-import 'package:reclash/ui/shape.dart';
-import 'package:reclash/ui/surface.dart';
+import 'package:rainclash/ui/dialog.dart';
+import 'package:rainclash/ui/inherited.dart';
+import 'package:rainclash/ui/sheet.dart';
+import 'package:rainclash/ui/sheet_navigator.dart';
+import 'package:rainclash/ui/shape.dart';
+import 'package:rainclash/ui/surface.dart';
 import 'package:material_ui/material_ui.dart';
 
 const double _width = 440;

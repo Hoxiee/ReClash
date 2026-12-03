@@ -1,8 +1,8 @@
 import 'package:dio/dio.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/app.dart';
-import 'package:reclash/state.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/app.dart';
+import 'package:rainclash/state.dart';
 import 'package:material_ui/material_ui.dart';
 
 String compactError(Object error) {

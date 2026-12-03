@@ -1,12 +1,12 @@
 import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/subscriptions/metadata/metadata.dart';
-import 'package:reclash/subscriptions/notification/notice.dart';
-import 'package:reclash/subscriptions/notification/record.dart';
-import 'package:reclash/subscriptions/notification/reminder.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/subscriptions/metadata/metadata.dart';
+import 'package:rainclash/subscriptions/notification/notice.dart';
+import 'package:rainclash/subscriptions/notification/record.dart';
+import 'package:rainclash/subscriptions/notification/reminder.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:reclash/common/preferences.dart';
+import 'package:rainclash/common/preferences.dart';
 
 import 'client.dart';
 import 'models.dart';

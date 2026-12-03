@@ -1,9 +1,9 @@
-import 'package:reclash/enum/enum.dart';
+import 'package:rainclash/enum/enum.dart';
 
 const webDashboardDirectoryName = 'web-dashboard';
 const webDashboardWorkDirectoryName = '.web-dashboard-work';
 const webDashboardEntryName = 'index.html';
-const webDashboardManifestName = '.reclash-panel.json';
+const webDashboardManifestName = '.rainclash-panel.json';
 const webDashboardMaxDownloadBytes = 64 * 1024 * 1024;
 const webDashboardMaxExtractedBytes = 256 * 1024 * 1024;
 const webDashboardMaxFileBytes = 32 * 1024 * 1024;
@@ -79,7 +79,7 @@ class WebDashboardEndpoint {
         'secret': secret,
         if (flavor == WebDashboardFlavor.zashboard) ...{
           'protocol': controller.scheme,
-          'label': 'ReClash',
+          'label': 'RainClash',
           'disableUpgradeCore': '1',
           'disableTunMode': '1',
         } else

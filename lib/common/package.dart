@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:reclash/enum/enum.dart';
+import 'package:rainclash/enum/enum.dart';
 
 import 'common.dart';
 
@@ -103,8 +103,8 @@ List<Map<String, dynamic>> selectIntermediateReleases(
     );
 }
 
-const releaseNotesBeginMarker = '<!-- reclash:changelog:begin -->';
-const releaseNotesEndMarker = '<!-- reclash:changelog:end -->';
+const releaseNotesBeginMarker = '<!-- rainclash:changelog:begin -->';
+const releaseNotesEndMarker = '<!-- rainclash:changelog:end -->';
 
 List<String> parseReleaseBody(String? body) {
   if (body == null) return [];

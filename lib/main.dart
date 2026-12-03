@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/pages/error.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/pages/error.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:rust_api/rust_api.dart';
@@ -39,8 +39,8 @@ void main(List<String> args) {
         await RustLib.init();
         final version = await system.init();
         final container = await bootstrap.init(version);
-        await ReClashHttpOverrides.trustCoreRoots();
-        HttpOverrides.global = ReClashHttpOverrides(container);
+        await RainClashHttpOverrides.trustCoreRoots();
+        HttpOverrides.global = RainClashHttpOverrides(container);
         request.attach(container.read);
         runApp(
           UncontrolledProviderScope(

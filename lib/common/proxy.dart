@@ -1,11 +1,11 @@
 import 'dart:async';
 
-import 'package:reclash/common/constant.dart';
-import 'package:reclash/common/preferences.dart';
-import 'package:reclash/common/print.dart';
-import 'package:reclash/common/system.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart' show ProxyState;
+import 'package:rainclash/common/constant.dart';
+import 'package:rainclash/common/preferences.dart';
+import 'package:rainclash/common/print.dart';
+import 'package:rainclash/common/system.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart' show ProxyState;
 import 'package:proxy/proxy.dart';
 
 final proxy = system.isDesktop && !safeModeBuild ? Proxy() : null;
@@ -14,7 +14,7 @@ final systemProxyQueue = proxy == null
     ? null
     : SystemProxyQueue(proxy!, record: const PreferencesOwnProxyRecord());
 
-/// The port of the system proxy ReClash applied, kept across restarts so a
+/// The port of the system proxy RainClash applied, kept across restarts so a
 /// proxy a crash left behind is still recognised as ours.
 abstract interface class OwnProxyRecord {
   Future<int?> read();

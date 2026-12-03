@@ -1,7 +1,6 @@
 {
   "subscriptionClientRequestAs": "Сұрау клиенті",
   "subscriptionClientAuto": "Автоматты",
-  "subscriptionClientReclash": "ReClash",
   "subscriptionClientClashMeta": "Clash Meta",
   "subscriptionClientClash": "Clash",
   "subscriptionClientHapp": "Happ",
@@ -82,7 +81,7 @@
   "subscriptionImportShowAll": "Барлығын көрсету ({count})",
   "subscriptionImportLeftOutTitle": "Көшірілмейді",
   "subscriptionImportOtherLosses": "Сервердің кейбір параметрлеріне қолдау жоқ, олар алынып тасталады",
-  "subscriptionImportLeftOutHint": "Бастапқы көздің осы бөліктерінің орнына ReClash өз баптауларын қолданады.",
+  "subscriptionImportLeftOutHint": "Бастапқы көздің осы бөліктерінің орнына RainClash өз баптауларын қолданады.",
   "subscriptionImportAdd": "{count} серверді қосу",
   "walletActive": "Белсенді",
   "walletLeft": "Қалды",
@@ -117,5 +116,6 @@
   "walletCurrent": "Қолданыста",
   "profileInvalid": "Жарамсыз конфигурация",
   "profileInvalidTip": "Жоба ретінде сақталды: ядро әзірге қолдана алмайды. Келесі жаңартуда қайталанады.",
-  "profileDraft": "Жоба"
+  "profileDraft": "Жоба",
+  "subscriptionClientRainClash": "RainClash"
 }

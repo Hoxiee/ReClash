@@ -209,7 +209,7 @@ void main() {
 
   test('configured preparation does not fetch before a source is reviewed', () {
     expect(() => f.service.prepare('no-fetch'), failsWith('review --source'));
-    expect(f.git.exists('refs/reclash/upstream/no-fetch'), isFalse);
+    expect(f.git.exists('refs/rainclash/upstream/no-fetch'), isFalse);
   });
 
   test(
@@ -302,7 +302,7 @@ void main() {
       expect(receipt['source'], source);
       expect(receipt['productReview'], expected);
       expect(receipt['productReviewDigest'], productReviewDigest(expected));
-      expect(f.git.oid('refs/reclash/upstream/captured'), source);
+      expect(f.git.oid('refs/rainclash/upstream/captured'), source);
     },
   );
 

@@ -1,6 +1,6 @@
 use std::io;
 
-pub const RPC_PREFIX: &str = r"\\.\pipe\ReClashCore_";
+pub const RPC_PREFIX: &str = r"\\.\pipe\RainClashCore_";
 
 pub fn lower_hex(value: &str, length: usize) -> bool {
     value.len() == length
@@ -83,7 +83,7 @@ mod tests {
         assert!(launch(
             SESSION,
             &format!("{RPC_PREFIX}{}", "a".repeat(32)),
-            r"C:\Users\owner\ReClash",
+            r"C:\Users\owner\RainClash",
             &"b".repeat(64),
         )
         .is_ok());
@@ -91,7 +91,7 @@ mod tests {
             assert!(launch(
                 SESSION,
                 &format!("{RPC_PREFIX}{suffix}"),
-                r"C:\Users\owner\ReClash",
+                r"C:\Users\owner\RainClash",
                 &"b".repeat(64),
             )
             .is_err());
@@ -122,7 +122,7 @@ mod tests {
             )
             .is_err());
         }
-        assert!(local_path(r"\\?\C:\Users\owner\ReClash"));
+        assert!(local_path(r"\\?\C:\Users\owner\RainClash"));
         assert!(session(&"A".repeat(32)).is_err());
     }
 

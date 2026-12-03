@@ -1,5 +1,5 @@
-import 'package:reclash/ui/shape.dart';
-import 'package:reclash/ui/side_sheet.dart';
+import 'package:rainclash/ui/shape.dart';
+import 'package:rainclash/ui/side_sheet.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 

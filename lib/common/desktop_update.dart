@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:ffi/ffi.dart';
 import 'package:flutter/foundation.dart';
 import 'package:path/path.dart' as p;
-import 'package:reclash/common/app_update.dart';
+import 'package:rainclash/common/app_update.dart';
 import 'package:win32/win32.dart' as win32;
 
 typedef ProcessStarter =
@@ -79,7 +79,7 @@ DesktopUpdater? detectDesktopUpdater({
 
 bool _isWritableDirectory(String directory) {
   try {
-    Directory(directory).createTempSync('.reclash-write-').deleteSync();
+    Directory(directory).createTempSync('.rainclash-write-').deleteSync();
     return true;
   } on FileSystemException {
     return false;
@@ -132,7 +132,7 @@ class _WindowsUpdater implements DesktopUpdater {
   @override
   UpdateAsset? selectAsset(Object? assets, String tag) => _selectNamedAsset(
     assets,
-    'ReClash-${_versionOf(tag)}-windows-$_arch$fileSuffix',
+    'RainClash-${_versionOf(tag)}-windows-$_arch$fileSuffix',
   );
 
   @override
@@ -175,7 +175,7 @@ class _LinuxUpdater implements DesktopUpdater {
   @override
   UpdateAsset? selectAsset(Object? assets, String tag) => _selectNamedAsset(
     assets,
-    'ReClash-${_versionOf(tag)}-linux-amd64$fileSuffix',
+    'RainClash-${_versionOf(tag)}-linux-amd64$fileSuffix',
   );
 
   @override
@@ -183,7 +183,7 @@ class _LinuxUpdater implements DesktopUpdater {
       _start('/bin/sh', [
         '-c',
         linuxUpdateScript,
-        'reclash-update',
+        'rainclash-update',
         '$pid',
         path,
         _target,
@@ -208,7 +208,7 @@ class _MacUpdater implements DesktopUpdater {
   @override
   UpdateAsset? selectAsset(Object? assets, String tag) => _selectNamedAsset(
     assets,
-    'ReClash-${_versionOf(tag)}-macos-$_arch$fileSuffix',
+    'RainClash-${_versionOf(tag)}-macos-$_arch$fileSuffix',
   );
 
   @override
@@ -216,7 +216,7 @@ class _MacUpdater implements DesktopUpdater {
       _start('/bin/sh', [
         '-c',
         macosUpdateScript,
-        'reclash-update',
+        'rainclash-update',
         '$pid',
         path,
         _bundle,
@@ -292,7 +292,7 @@ while kill -0 "$pid" 2>/dev/null; do
   sleep 0.2
 done
 replace() {
-  mnt=$(mktemp -d "${TMPDIR:-/tmp}/reclash-update.XXXXXX") || { mnt=; return 1; }
+  mnt=$(mktemp -d "${TMPDIR:-/tmp}/rainclash-update.XXXXXX") || { mnt=; return 1; }
   hdiutil attach -nobrowse -readonly -noverify -mountpoint "$mnt" "$dmg" \
     >/dev/null || return 1
   app=; count=0

@@ -1,8 +1,8 @@
-import 'package:reclash/plugins/app.dart';
-import 'package:reclash/common/app_localizations.dart';
+import 'package:rainclash/plugins/app.dart';
+import 'package:rainclash/common/app_localizations.dart';
 
-const serviceNotificationChannel = 'ReClash';
-const subscriptionNotificationChannel = 'reclash_subscription_reminders';
+const serviceNotificationChannel = 'RainClash';
+const subscriptionNotificationChannel = 'rainclash_subscription_reminders';
 
 class AndroidNotificationStatus {
   const AndroidNotificationStatus({

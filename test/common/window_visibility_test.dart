@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:reclash/common/window.dart';
+import 'package:rainclash/common/window.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class _FakeNativeWindow {

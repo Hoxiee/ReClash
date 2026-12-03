@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/images/icon.png" alt="ReClash" width="88">
+<img src="assets/images/icon.png" alt="RainClash" width="88">
 
-# ReClash
+# RainClash
 
 **На связи с интернетом — и с тем, кто его даёт.**
 
@@ -11,14 +11,14 @@
 
 [English](README.md) · **Русский** · [简体中文](README_zh_CN.md)
 
-[![Release](https://img.shields.io/github/v/release/Hoxiee/ReClash?include_prereleases&style=flat-square&label=release)](https://github.com/Hoxiee/ReClash/releases)
-[![Downloads](https://img.shields.io/github/downloads/Hoxiee/ReClash/total?style=flat-square&logo=github)](https://github.com/Hoxiee/ReClash/releases)
-[![License](https://img.shields.io/github/license/Hoxiee/ReClash?style=flat-square)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/Hoxiee/RainClash?include_prereleases&style=flat-square&label=release)](https://github.com/Hoxiee/RainClash/releases)
+[![Downloads](https://img.shields.io/github/downloads/Hoxiee/RainClash/total?style=flat-square&logo=github)](https://github.com/Hoxiee/RainClash/releases)
+[![License](https://img.shields.io/github/license/Hoxiee/RainClash?style=flat-square)](LICENSE)
 
-[Сайт](https://reclash.pages.dev) · [Скачать](#скачать) · [Документация](#документация) · [Список изменений](CHANGELOG.md) ·
+[Сайт](https://rainclash.pages.dev) · [Скачать](#скачать) · [Документация](#документация) · [Список изменений](CHANGELOG.md) ·
 [Сборка из исходников](#сборка-из-исходников)
 
-<a href="https://t.me/ReClashApp"><img alt="Telegram-канал" src="https://img.shields.io/badge/%D0%9A%D0%B0%D0%BD%D0%B0%D0%BB-%D1%80%D0%B5%D0%BB%D0%B8%D0%B7%D1%8B_%D0%B8_%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D0%B8-26A5E4?style=for-the-badge&logo=telegram&logoColor=white"></a>
+<a href="https://t.me/RainClashApp"><img alt="Telegram-канал" src="https://img.shields.io/badge/%D0%9A%D0%B0%D0%BD%D0%B0%D0%BB-%D1%80%D0%B5%D0%BB%D0%B8%D0%B7%D1%8B_%D0%B8_%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D0%B8-26A5E4?style=for-the-badge&logo=telegram&logoColor=white"></a>
 <a href="https://t.me/+YcBp-q29GIU5ODcy"><img alt="Telegram-чат" src="https://img.shields.io/badge/%D0%A7%D0%B0%D1%82-%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%D1%8B_%D0%B8_%D0%B8%D0%B4%D0%B5%D0%B8-26A5E4?style=for-the-badge&logo=telegram&logoColor=white"></a>
 
 Новые версии сначала появляются в канале. Вопросы, настройки и идеи — в чате.
@@ -28,14 +28,14 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="snapshots/preview-dark.png">
-    <img alt="Главный экран ReClash в окне на компьютере и на телефоне" src="snapshots/preview.png" width="92%">
+    <img alt="Главный экран RainClash в окне на компьютере и на телефоне" src="snapshots/preview.png" width="92%">
   </picture>
 </p>
 
 > [!NOTE]
-> ReClash в предварительной версии. Пока линия 0.1 не устоялась, релизы выходят как пре-релизы `0.1.0-pre.N`.
+> RainClash 0.1.0 — первый релиз с новой identity приложения. ReClash не обновляется автоматически: установите RainClash вручную и восстановите backup.
 
-## Что ReClash делает за вас
+## Что RainClash делает за вас
 
 - **ChatGPT, Claude и Gemini не увидят не ту страну.** [Привязка сайтов](docs/ru/site-lock/README.md) отправляет выбранные сайты только
   через выбранные серверы выхода — или никуда, при любом режиме и правилах. Остальной трафик идёт как обычно.
@@ -51,10 +51,10 @@
 
 ## Для провайдеров
 
-Ваш логотип, ваши объявления, ваши пользователи — на связи, а не в тикетах. Один заголовок `reclash-config` в ответе
+Ваш логотип, ваши объявления, ваши пользователи — на связи, а не в тикетах. Один заголовок `rainclash-config` в ответе
 подписки указывает на манифест, и клиент показывает ваш логотип, цвета, фон и кнопку подключения, объявления и
 уведомления о работах, ссылки на поддержку и продление, а также настройки, которые одобрит пользователь. Ни SDK, ни
-своего приложения. Манифест собирается на [сайте](https://reclash.pages.dev), подробности — в
+своего приложения. Манифест собирается на [сайте](https://rainclash.pages.dev), подробности — в
 [руководстве для провайдеров](docs/ru/providers/README.md).
 
 ## Ещё
@@ -77,12 +77,12 @@
 ## Короткий обзор
 
 <p align="center">
-  <img alt="Обзор ReClash на компьютере" src="snapshots/tour-desktop.gif" width="100%">
+  <img alt="Обзор RainClash на компьютере" src="snapshots/tour-desktop.gif" width="100%">
   <br><sub>Компьютер: обычная подписка, затем Ember Line и Halo в оформлении своих провайдеров</sub>
 </p>
 
 <p align="center">
-  <img alt="Обзор ReClash на телефоне" src="snapshots/tour-mobile.gif" width="300">
+  <img alt="Обзор RainClash на телефоне" src="snapshots/tour-mobile.gif" width="300">
   <br><sub>То же на телефоне</sub>
 </p>
 
@@ -113,21 +113,21 @@
 
 ## Скачать
 
-Последняя сборка — на [GitHub Releases](https://github.com/Hoxiee/ReClash/releases) и на
-[сайте](https://reclash.pages.dev). В каждом релизе есть файл `SHA256SUMS` для проверки загрузки.
+Последняя сборка — на [GitHub Releases](https://github.com/Hoxiee/RainClash/releases) и на
+[сайте](https://rainclash.pages.dev). В каждом релизе есть файл `SHA256SUMS` для проверки загрузки.
 
 | Платформа | Пакеты | Примечания |
 | --- | --- | --- |
 | Android 7 и новее | APK для `arm64-v8a`, `armeabi-v7a` и `x86_64` | Большинству телефонов нужен `arm64-v8a`. |
 | Windows 10 и новее | Установщик (`-setup.exe`) или портативный `.zip`, для x64 и ARM64 | На Snapdragon и других ARM-ноутбуках берите ARM64. Сборки не подписаны, поэтому SmartScreen или Smart App Control могут предупредить или заблокировать запуск: в SmartScreen нажмите «Подробнее» → «Выполнить в любом случае». |
-| macOS 12 и новее | DMG для Apple Silicon (`arm64`) и Intel (`amd64`) | Сборка не из App Store. Перед включением TUN переместите ReClash в `/Applications`: установщик отказывается от App Translocation. DMG может быть подписан Developer ID; без этого сертификата сборка подписывается self-signed или ad-hoc. При первом включении TUN — а также после обновления, меняющего встроенные Helper или Core (или исполняемый файл ad-hoc-сборки), — macOS один раз запросит пароль администратора для установки или обновления локального launchd Helper, поэтому нотаризация для TUN не нужна. Скачанная сборка всё равно блокируется Gatekeeper до «Всё равно открыть». На macOS 15 и новее «Открыть» в контекстном меню больше не обходит Gatekeeper: попробуйте открыть приложение один раз, затем зайдите в Системные настройки → Конфиденциальность и безопасность → «Всё равно открыть». |
+| macOS 12 и новее | DMG для Apple Silicon (`arm64`) и Intel (`amd64`) | Сборка не из App Store. Перед включением TUN переместите RainClash в `/Applications`: установщик отказывается от App Translocation. DMG может быть подписан Developer ID; без этого сертификата сборка подписывается self-signed или ad-hoc. При первом включении TUN — а также после обновления, меняющего встроенные Helper или Core (или исполняемый файл ad-hoc-сборки), — macOS один раз запросит пароль администратора для установки или обновления локального launchd Helper, поэтому нотаризация для TUN не нужна. Скачанная сборка всё равно блокируется Gatekeeper до «Всё равно открыть». На macOS 15 и новее «Открыть» в контекстном меню больше не обходит Gatekeeper: попробуйте открыть приложение один раз, затем зайдите в Системные настройки → Конфиденциальность и безопасность → «Всё равно открыть». |
 | Linux | `.deb`, `.rpm` и `.pkg.tar.xz` для Arch, для x64 и ARM64; AppImage для x64 | См. примечание про трей ниже. |
 
 <p>
-  <a href="https://github.com/Hoxiee/ReClash/releases"><img alt="Get it on GitHub" src="snapshots/get-it-on-github.svg" height="56"></a>
+  <a href="https://github.com/Hoxiee/RainClash/releases"><img alt="Get it on GitHub" src="snapshots/get-it-on-github.svg" height="56"></a>
 </p>
 
-У ReClash своё имя пакета и своя папка данных, поэтому он ставится рядом с FlClash и не трогает его.
+У RainClash своё имя пакета и своя папка данных, поэтому он ставится рядом с FlClash и не трогает его.
 
 **Значок в трее на Linux.** Пакет `.deb` сам ставит зависимости. С AppImage или `.rpm` установите библиотеку
 AyatanaAppIndicator, чтобы значок в трее появился:
@@ -137,40 +137,40 @@ sudo apt-get install libayatana-appindicator3-1   # Debian и Ubuntu
 sudo dnf install libayatana-appindicator-gtk3     # Fedora
 ```
 
-**Компьютер без пользователя.** ReClash запускает ядро только после принятия дисклеймера. Где нажать некому, например в
+**Компьютер без пользователя.** RainClash запускает ядро только после принятия дисклеймера. Где нажать некому, например в
 контейнере, задайте в окружении приложения `FLCLASH_ACCEPT_DISCLAIMER=1`, чтобы принять его при первом запуске.
 
 ## Использование
 
 **Импорт подписки по ссылке.** Ссылка такого вида импортирует подписку. Так же работают схемы `clash://` и
 `clashmeta://`, ссылки импорта INCY и Happ и обычные URI прокси вроде `vless://` или `hysteria2://`.
-[Сайт](https://reclash.pages.dev) собирает такую ссылку из адреса подписки.
+[Сайт](https://rainclash.pages.dev) собирает такую ссылку из адреса подписки.
 
 ```text
-reclash://install-config?url=<URL-encoded ссылка на подписку>
+rainclash://install-config?url=<URL-encoded ссылка на подписку>
 ```
 
-**Управление ссылками.** `reclash://connect`, `reclash://disconnect` и `reclash://toggle` переключают прокси;
+**Управление ссылками.** `rainclash://connect`, `rainclash://disconnect` и `rainclash://toggle` переключают прокси;
 остальные, включая ссылки для обмена профилем автомаршрутизации, перечислены в Инструменты › URL-схема.
 
 **Автоматизация на Android.** Tasker, MacroDroid и похожие приложения могут включать, выключать и переключать прокси,
 запуская activity с одним из этих действий:
 
 ```text
-com.reclash.action.START
-com.reclash.action.STOP
-com.reclash.action.TOGGLE
+com.rainclash.action.START
+com.rainclash.action.STOP
+com.rainclash.action.TOGGLE
 ```
 
 С компьютера то же самое работает через adb:
 
 ```bash
-adb shell am start -a com.reclash.action.TOGGLE
+adb shell am start -a com.rainclash.action.TOGGLE
 ```
 
 ## Документация
 
-[Сайт](https://reclash.pages.dev) публикует документацию на русском и английском; её исходники лежат в
+[Сайт](https://rainclash.pages.dev) публикует документацию на русском и английском; её исходники лежат в
 [`docs/`](docs/ru/README.md).
 
 - [Автомаршрутизация](docs/ru/auto-routing/README.md): модель, профили, сценарии, условия и сборник рецептов.
@@ -186,8 +186,8 @@ adb shell am start -a com.reclash.action.TOGGLE
 своей системе, кроме Android, который собирается где угодно.
 
 ```bash
-git clone --recursive https://github.com/Hoxiee/ReClash.git
-cd ReClash
+git clone --recursive https://github.com/Hoxiee/RainClash.git
+cd RainClash
 dart setup.dart android   # или windows, macos, linux
 ```
 
@@ -206,19 +206,19 @@ dart setup.dart android   # или windows, macos, linux
 
 ## Поддержка
 
-Проще всего поддержать проект звездой репозитория. Релизы и новости — в [Telegram-канале](https://t.me/ReClashApp), вопросы и помощь
+Проще всего поддержать проект звездой репозитория. Релизы и новости — в [Telegram-канале](https://t.me/RainClashApp), вопросы и помощь
 с настройкой — в [Telegram-чате](https://t.me/+YcBp-q29GIU5ODcy); ошибки и пожелания — в
-[GitHub Issues](https://github.com/Hoxiee/ReClash/issues).
+[GitHub Issues](https://github.com/Hoxiee/RainClash/issues).
 
 ## Благодарности
 
-ReClash существует благодаря работе этих проектов и их мейнтейнеров.
+RainClash существует благодаря работе этих проектов и их мейнтейнеров.
 
 **Приложение**
 
-- [FlClash](https://github.com/chen08209/FlClash) от [chen08209](https://github.com/chen08209) — приложение, на котором основан ReClash.
-- [FlClashX](https://github.com/pluralplay/FlClashX) от [pluralplay](https://github.com/pluralplay) — клиент, с которого начался ReClash.
-- [mihomo](https://github.com/MetaCubeX/mihomo) от [MetaCubeX](https://github.com/MetaCubeX) — прокси-ядро, на котором построено приложение. ReClash поставляется с [rain-core](https://github.com/Hoxiee/rain-core) — своим официальным ядром mihomo с патчами.
+- [FlClash](https://github.com/chen08209/FlClash) от [chen08209](https://github.com/chen08209) — приложение, на котором основан RainClash.
+- [FlClashX](https://github.com/pluralplay/FlClashX) от [pluralplay](https://github.com/pluralplay) — клиент, с которого начался RainClash.
+- [mihomo](https://github.com/MetaCubeX/mihomo) от [MetaCubeX](https://github.com/MetaCubeX) — прокси-ядро, на котором построено приложение. RainClash поставляется с [rain-core](https://github.com/Hoxiee/rain-core) — своим официальным ядром mihomo с патчами.
 - [Koala Clash](https://github.com/coolcoala/koala-clash) от [coolcoala](https://github.com/coolcoala) — клиент, который познакомил меня с mihomo.
 
 **Ядро**
@@ -227,14 +227,14 @@ ReClash существует благодаря работе этих проек
 - [Prizrak-Core](https://github.com/legiz-ru/Prizrak-Core) от [legiz-ru](https://github.com/legiz-ru) — оттуда пришли finalmask, отпечатки Firefox, XDRIVE, REALITY и конвертер Xray-ссылок.
 - [veles](https://github.com/Rerowros/veles), [Citrus](https://github.com/getmikan/Citrus), [SlothClash](https://github.com/Nemu-x/SlothClash) и [Xray-core](https://github.com/XTLS/Xray-core) — источники отдельных патчей; разбор — в [CREDITS.md](https://github.com/Hoxiee/rain-core/blob/main/CREDITS.md).
 
-**Remnawave** — лучшая панель для подписок, и мы её рекомендуем. ReClash плотно с ней интегрирован: понимает её заголовки подписки, HWID с `x-hwid` и страницу подписки, а для её правил ответа есть [готовое правило](docs/ru/providers/rollout.md#remnawave). При этом кода Remnawave в нём нет, тело подписки остаётся обычным mihomo, и с другими панелями всё работает так же.
+**Remnawave** — лучшая панель для подписок, и мы её рекомендуем. RainClash плотно с ней интегрирован: понимает её заголовки подписки, HWID с `x-hwid` и страницу подписки, а для её правил ответа есть [готовое правило](docs/ru/providers/rollout.md#remnawave). При этом кода Remnawave в нём нет, тело подписки остаётся обычным mihomo, и с другими панелями всё работает так же.
 
-Чужие заголовки ReClash читает как синонимы, а не переносит код: заголовки Happ, INCY, v2RayTun и [Karing](https://github.com/KaringX/karing), страницы подписки [3x-ui](https://github.com/MHSanaei/3x-ui) и [Marzban](https://github.com/Gozargah/Marzban).
+Чужие заголовки RainClash читает как синонимы, а не переносит код: заголовки Happ, INCY, v2RayTun и [Karing](https://github.com/KaringX/karing), страницы подписки [3x-ui](https://github.com/MHSanaei/3x-ui) и [Marzban](https://github.com/Gozargah/Marzban).
 
-ReClash поддерживается независимо. Названия других проектов используются только для описания происхождения, совместимости и зависимостей и не означают одобрения ReClash их авторами.
+RainClash поддерживается независимо. Названия других проектов используются только для описания происхождения, совместимости и зависимостей и не означают одобрения RainClash их авторами.
 
 Полный список зависимостей и соответствующих лицензий находится в приложении и репозитории.
 
 ## Лицензия
 
-ReClash распространяется под [лицензией GPL-3.0](LICENSE).
+RainClash распространяется под [лицензией GPL-3.0](LICENSE).

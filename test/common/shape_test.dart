@@ -1,4 +1,4 @@
-import 'package:reclash/ui/ui.dart';
+import 'package:rainclash/ui/ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 

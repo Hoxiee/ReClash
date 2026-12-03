@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:path/path.dart';
-import 'package:reclash/common/common.dart';
+import 'package:rainclash/common/common.dart';
 import 'package:test/test.dart';
 
 Map<String, Object?> asset(String name, {String? digest, int? size}) => {
@@ -16,28 +16,28 @@ void main() {
     test('prefers the first supported ABI', () {
       final selected = selectAndroidUpdateAsset(
         [
-          asset('ReClash-1.0-android-armeabi-v7a.apk'),
-          asset('ReClash-1.0-android-arm64-v8a.apk'),
+          asset('RainClash-1.0-android-armeabi-v7a.apk'),
+          asset('RainClash-1.0-android-arm64-v8a.apk'),
         ],
         supportedAbis: const ['arm64-v8a', 'armeabi-v7a'],
       );
-      expect(selected?.name, 'ReClash-1.0-android-arm64-v8a.apk');
+      expect(selected?.name, 'RainClash-1.0-android-arm64-v8a.apk');
     });
 
     test('uses universal or a single unambiguous APK as fallback', () {
       expect(
         selectAndroidUpdateAsset(
-          [asset('ReClash-android-universal.apk')],
+          [asset('RainClash-android-universal.apk')],
           supportedAbis: const ['x86_64'],
         )?.name,
-        'ReClash-android-universal.apk',
+        'RainClash-android-universal.apk',
       );
       expect(
         selectAndroidUpdateAsset(
-          [asset('ReClash.apk')],
+          [asset('RainClash.apk')],
           supportedAbis: const ['arm64-v8a'],
         )?.name,
-        'ReClash.apk',
+        'RainClash.apk',
       );
     });
 
@@ -45,7 +45,7 @@ void main() {
       for (final abi in ['x86', 'x86_64', 'armeabi-v7a', 'riscv64']) {
         expect(
           selectAndroidUpdateAsset(
-            [asset('ReClash-android-$abi.apk')],
+            [asset('RainClash-android-$abi.apk')],
             supportedAbis: const ['arm64-v8a'],
           ),
           isNull,
@@ -57,7 +57,7 @@ void main() {
     test('does not guess an architecture when supported ABIs are unknown', () {
       expect(
         selectAndroidUpdateAsset([
-          asset('ReClash-android-arm64-v8a.apk'),
+          asset('RainClash-android-arm64-v8a.apk'),
         ], supportedAbis: const []),
         isNull,
       );
@@ -67,8 +67,8 @@ void main() {
       expect(
         selectAndroidUpdateAsset(
           [
-            asset('ReClash-android-x86.apk'),
-            asset('ReClash-android-x86_64.apk'),
+            asset('RainClash-android-x86.apk'),
+            asset('RainClash-android-x86_64.apk'),
           ],
           supportedAbis: const ['arm64-v8a'],
         ),
@@ -81,7 +81,7 @@ void main() {
     late Directory directory;
 
     setUp(() async {
-      directory = await Directory.systemTemp.createTemp('reclash-update-');
+      directory = await Directory.systemTemp.createTemp('rainclash-update-');
     });
 
     tearDown(() async {
@@ -134,7 +134,7 @@ void main() {
     'GC retains one cache entry and removes temporary and stale files',
     () async {
       final directory = await Directory.systemTemp.createTemp(
-        'reclash-update-gc-',
+        'rainclash-update-gc-',
       );
       addTearDown(() async {
         if (await directory.exists()) await directory.delete(recursive: true);
@@ -178,7 +178,7 @@ void main() {
     'GC keeps the most recently modified APK when no install is pending',
     () async {
       final directory = await Directory.systemTemp.createTemp(
-        'reclash-update-latest-',
+        'rainclash-update-latest-',
       );
       addTearDown(() async {
         if (await directory.exists()) await directory.delete(recursive: true);
@@ -202,7 +202,7 @@ void main() {
     'GC preserves only the explicitly retained partial and metadata',
     () async {
       final directory = await Directory.systemTemp.createTemp(
-        'reclash-update-partial-',
+        'rainclash-update-partial-',
       );
       addTearDown(() async {
         if (await directory.exists()) await directory.delete(recursive: true);

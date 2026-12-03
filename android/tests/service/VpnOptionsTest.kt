@@ -1,6 +1,6 @@
-package com.reclash.service.models
+package com.rainclash.service.models
 
-import com.reclash.common.AccessControlMode
+import com.rainclash.common.AccessControlMode
 import com.google.gson.JsonParser
 import java.net.Inet4Address
 import java.net.Inet6Address

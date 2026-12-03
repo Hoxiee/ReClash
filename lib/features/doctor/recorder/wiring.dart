@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:reclash/features/doctor/providers.dart';
+import 'package:rainclash/features/doctor/providers.dart';
 
 import 'provider.dart';
 

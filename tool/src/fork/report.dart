@@ -285,13 +285,13 @@ class MaintenanceReport {
 
   Map<String, dynamic> status(String id) {
     if (!sync.receiptFile(id).existsSync() &&
-        git.exists('refs/reclash/prepared/$id') &&
-        git.exists('refs/reclash/upstream/$id')) {
+        git.exists('refs/rainclash/prepared/$id') &&
+        git.exists('refs/rainclash/upstream/$id')) {
       return {
         'id': id,
         'status': 'history-only',
-        'source': git.oid('refs/reclash/upstream/$id'),
-        'prepared': git.oid('refs/reclash/prepared/$id'),
+        'source': git.oid('refs/rainclash/upstream/$id'),
+        'prepared': git.oid('refs/rainclash/prepared/$id'),
         'ready': false,
         'blockers': ['History-only observation has no candidate to accept'],
       };

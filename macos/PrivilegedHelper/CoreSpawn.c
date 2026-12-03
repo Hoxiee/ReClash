@@ -45,7 +45,7 @@ int rc_spawn_bootstrap(const char *helper, int child_fd, int parent_fd, pid_t *p
     for (int stream = 0; !error && stream < 3; stream++) {
         error = posix_spawn_file_actions_addopen(&actions, stream, "/dev/null", O_RDWR, 0);
     }
-    char *argv[] = {(char *)helper, "--reclash-core-exec", "--bootstrap-fd", "3", NULL};
+    char *argv[] = {(char *)helper, "--rainclash-core-exec", "--bootstrap-fd", "3", NULL};
     char *environment[] = {"PATH=/usr/bin:/bin:/usr/sbin:/sbin", "LANG=en_US.UTF-8", NULL};
     if (!error) error = posix_spawn(pid, helper, &actions, &attributes, argv, environment);
     posix_spawnattr_destroy(&attributes);
@@ -174,7 +174,7 @@ int rc_exec_core(const char *core, const char *home, const char *account_home,
     if (fcntl(fd, F_SETFD, 0) || chdir(home)) return errno;
     char *home_environment = NULL;
     if (asprintf(&home_environment, "HOME=%s", account_home) < 0) return ENOMEM;
-    char *argv[] = {(char *)core, "--reclash-macos-managed", "--bootstrap-fd", "3", NULL};
+    char *argv[] = {(char *)core, "--rainclash-macos-managed", "--bootstrap-fd", "3", NULL};
     char *environment[] = {home_environment, "PATH=/usr/bin:/bin:/usr/sbin:/sbin",
                            "LANG=en_US.UTF-8", NULL};
     execve(core, argv, environment);

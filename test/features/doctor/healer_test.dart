@@ -1,15 +1,15 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/features/doctor/environment/healer.dart';
-import 'package:reclash/features/doctor/journal.dart';
-import 'package:reclash/features/doctor/kernel.dart';
-import 'package:reclash/features/doctor/probes/scheduler.dart';
-import 'package:reclash/features/doctor/remedies/remedy.dart';
-import 'package:reclash/features/doctor/rules/rules.dart';
-import 'package:reclash/features/doctor/snapshot.dart';
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/features/doctor/environment/healer.dart';
+import 'package:rainclash/features/doctor/journal.dart';
+import 'package:rainclash/features/doctor/kernel.dart';
+import 'package:rainclash/features/doctor/probes/scheduler.dart';
+import 'package:rainclash/features/doctor/remedies/remedy.dart';
+import 'package:rainclash/features/doctor/rules/rules.dart';
+import 'package:rainclash/features/doctor/snapshot.dart';
+import 'package:rainclash/models/models.dart';
 
 final _now = DateTime(2026, 11, 3, 12);
 

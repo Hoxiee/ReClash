@@ -1,4 +1,4 @@
-import 'package:reclash/common/common.dart';
+import 'package:rainclash/common/common.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'active_polling.dart';

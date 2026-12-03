@@ -1,9 +1,9 @@
-import 'package:reclash/features/speed_test/types.dart';
-import 'package:reclash/models/speed_test.dart';
-import 'package:reclash/models/wallpaper.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/subscriptions/metadata/metadata.dart';
-import 'package:reclash/ui/color.dart';
+import 'package:rainclash/features/speed_test/types.dart';
+import 'package:rainclash/models/speed_test.dart';
+import 'package:rainclash/models/wallpaper.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/subscriptions/metadata/metadata.dart';
+import 'package:rainclash/ui/color.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'app_localizations.dart';

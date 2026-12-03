@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:reclash/providers/config.dart';
-import 'package:reclash/providers/provider_settings.dart';
+import 'package:rainclash/providers/config.dart';
+import 'package:rainclash/providers/provider_settings.dart';
 
 import 'calendar.dart';
 

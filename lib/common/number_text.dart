@@ -1,5 +1,5 @@
 import 'package:intl/intl.dart' show NumberFormat;
-import 'package:reclash/enum/enum.dart';
+import 'package:rainclash/enum/enum.dart';
 
 /// Pinned to English so every locale reads K and M, never 万 or тыс.
 final _compactFormat = NumberFormat.compact(locale: 'en');

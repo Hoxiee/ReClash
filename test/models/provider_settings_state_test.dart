@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/subscriptions/provider_settings.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/subscriptions/provider_settings.dart';
 
 import '../helpers/provider_presentation.dart';
 

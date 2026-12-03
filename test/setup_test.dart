@@ -206,10 +206,10 @@ hooks:
       final env = setup.createPackageProcessEnvironment(
         rootDir: '/repo',
         platform: 'macos',
-        macosSigningIdentity: 'ReClash Self-Signed',
+        macosSigningIdentity: 'RainClash Self-Signed',
       );
 
-      expect(env['FLUTTER_XCODE_CODE_SIGN_IDENTITY'], 'ReClash Self-Signed');
+      expect(env['FLUTTER_XCODE_CODE_SIGN_IDENTITY'], 'RainClash Self-Signed');
       expect(env['FLUTTER_XCODE_CODE_SIGN_STYLE'], 'Manual');
       expect(env, isNot(contains('FLUTTER_XCODE_DEVELOPMENT_TEAM')));
       expect(env, isNot(contains('FLUTTER_XCODE_ENABLE_HARDENED_RUNTIME')));
@@ -252,11 +252,11 @@ hooks:
           throwsStateError,
         );
         File(
-          '${dist.path}/ReClash-0.9.0-windows-amd64-setup.exe',
+          '${dist.path}/RainClash-0.9.0-windows-amd64-setup.exe',
         ).writeAsBytesSync([1]);
         setup.validateWindowsArtifacts(root.path, 'amd64', 'exe', '0.9.0');
         File(
-          '${dist.path}/ReClash-0.9.0-windows-amd64.zip',
+          '${dist.path}/RainClash-0.9.0-windows-amd64.zip',
         ).writeAsBytesSync([1]);
         expect(
           () => setup.validateWindowsArtifacts(

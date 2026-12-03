@@ -5,7 +5,7 @@ import 'dart:typed_data';
 
 import 'package:html/dom.dart';
 import 'package:html/parser.dart' as html;
-import 'package:reclash/models/profile.dart';
+import 'package:rainclash/models/profile.dart';
 
 import 'metadata/metadata.dart';
 import 'transport/transport.dart';
@@ -278,7 +278,9 @@ SubscriptionPagePreview parseSubscriptionPage(String source, {Uri? baseUri}) {
 
 Uri? _providerApiUri(Document document, Uri? baseUri) {
   if (baseUri == null) return null;
-  final links = document.querySelectorAll('link[rel="reclash-preview"][href]');
+  final links = document.querySelectorAll(
+    'link[rel="rainclash-preview"][href]',
+  );
   if (links.length != 1) return null;
   final link = _pageLink(links.single.attributes['href'], baseUri);
   final uri = link == null ? null : Uri.tryParse(link);

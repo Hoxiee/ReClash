@@ -3,17 +3,17 @@ import 'dart:math';
 
 import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/features/doctor/cause.dart';
-import 'package:reclash/features/doctor/finding.dart';
-import 'package:reclash/features/doctor/journal.dart';
-import 'package:reclash/features/doctor/path.dart';
-import 'package:reclash/features/doctor/report/archive.dart';
-import 'package:reclash/features/doctor/report/builder.dart';
-import 'package:reclash/features/doctor/report/collector.dart';
-import 'package:reclash/features/doctor/report/redact.dart';
-import 'package:reclash/features/doctor/report/registry.dart';
-import 'package:reclash/features/doctor/report/report.dart';
-import 'package:reclash/features/doctor/report/sources.dart';
+import 'package:rainclash/features/doctor/cause.dart';
+import 'package:rainclash/features/doctor/finding.dart';
+import 'package:rainclash/features/doctor/journal.dart';
+import 'package:rainclash/features/doctor/path.dart';
+import 'package:rainclash/features/doctor/report/archive.dart';
+import 'package:rainclash/features/doctor/report/builder.dart';
+import 'package:rainclash/features/doctor/report/collector.dart';
+import 'package:rainclash/features/doctor/report/redact.dart';
+import 'package:rainclash/features/doctor/report/registry.dart';
+import 'package:rainclash/features/doctor/report/report.dart';
+import 'package:rainclash/features/doctor/report/sources.dart';
 
 final _now = DateTime.utc(2026, 11, 3, 18, 42);
 const _token = 'f3a9c1e07b2d4e58';
@@ -115,7 +115,7 @@ class _Sources implements ReportSources {
   @override
   Future<Map<String, Object?>> device() async => {
     'app': {
-      'name': 'ReClash',
+      'name': 'RainClash',
       'version': '0.1.0',
       'build': '1',
       'flavor': 'stable',
@@ -323,7 +323,7 @@ void main() {
   test('build packs, redacts and records the report', () async {
     final dir = await Directory.systemTemp.createTemp('report_builder');
     addTearDown(() => dir.delete(recursive: true));
-    final stale = File('${dir.path}/out/reclash-report-old.zip')
+    final stale = File('${dir.path}/out/rainclash-report-old.zip')
       ..createSync(recursive: true)
       ..setLastModifiedSync(_now.subtract(const Duration(days: 2)));
     final registry = FileReportRegistry(

@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="atlas-token" content="__ATLAS_TOKEN__">
   <title>Fork Atlas</title>
-  <meta name="description" content="Локальная read-only мастерская сопровождения ReClash: контракты, связи, влияние изменений и история sync.">
+  <meta name="description" content="Локальная read-only мастерская сопровождения RainClash: контракты, связи, влияние изменений и история sync.">
   <link rel="icon" href="assets/glyph.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/atlas.css">
@@ -18,7 +18,7 @@
   <header class="atlas-header">
     <a class="atlas-brand" href="#map" aria-label="Fork Atlas: карта контрактов">
       <img class="atlas-glyph" src="assets/glyph.svg" width="32" height="32" alt="">
-      <span>Fork Atlas<small>Мастерская ReClash</small></span>
+      <span>Fork Atlas<small>Мастерская RainClash</small></span>
     </a>
     <div class="repo-context" id="repo-context"><span class="live-dot" aria-hidden="true"></span>Локальная копия</div>
     <div class="header-actions">
@@ -59,7 +59,7 @@
     </section>
     <section id="view-changes" class="view-panel" aria-labelledby="changes-title" hidden>
       <div class="view-heading"><div><h1 id="changes-title">Что затронет изменение?</h1><p>Прямые совпадения, транзитивное влияние и точные группы проверок.</p></div><span id="impact-stamp" class="snapshot-label"></span></div>
-      <form id="impact-form" class="comparison-controls"><label><span>Источник сравнения</span><select id="impact-mode"><option value="working">Рабочая копия vs HEAD</option><option value="staged">Staged vs HEAD</option><option value="downstream">ReClash vs vendor</option><option value="refs">Два Git refs</option><option value="paths">Один путь</option></select></label><label class="ref-field" hidden><span>От</span><input id="impact-from" type="text" value="vendor/flclash" list="git-refs" autocomplete="off"></label><label class="ref-field" hidden><span>До</span><input id="impact-to" type="text" value="dev" list="git-refs" autocomplete="off"></label><label class="path-field" hidden><span>Путь в репозитории</span><input id="impact-path" type="text" placeholder="lib/models/config.dart" autocomplete="off"></label><button type="submit" class="action-button primary">Показать влияние</button><datalist id="git-refs"></datalist></form>
+      <form id="impact-form" class="comparison-controls"><label><span>Источник сравнения</span><select id="impact-mode"><option value="working">Рабочая копия vs HEAD</option><option value="staged">Staged vs HEAD</option><option value="downstream">RainClash vs vendor</option><option value="refs">Два Git refs</option><option value="paths">Один путь</option></select></label><label class="ref-field" hidden><span>От</span><input id="impact-from" type="text" value="vendor/flclash" list="git-refs" autocomplete="off"></label><label class="ref-field" hidden><span>До</span><input id="impact-to" type="text" value="dev" list="git-refs" autocomplete="off"></label><label class="path-field" hidden><span>Путь в репозитории</span><input id="impact-path" type="text" placeholder="lib/models/config.dart" autocomplete="off"></label><button type="submit" class="action-button primary">Показать влияние</button><datalist id="git-refs"></datalist></form>
       <div id="impact-summary" class="impact-summary"></div>
       <div class="impact-layout"><aside class="change-rail"><label class="search atlas-search" for="change-search"><input id="change-search" type="search" placeholder="Файл или контракт…" autocomplete="off"></label><label><span class="sr">Фильтр изменений</span><select id="change-filter"><option value="all">Все файлы</option><option value="unclassified">Unclassified</option><option value="critical">Прямое critical-влияние</option><option value="core">Core source</option><option value="platform">Платформы</option></select></label><p id="change-count" class="small-muted"></p><div id="change-list" class="change-list"></div></aside><section id="file-detail" class="file-detail" aria-label="Diff и объяснение влияния"></section><aside id="impact-detail" class="impact-detail" aria-label="Затронутые контракты и проверки"></aside></div>
     </section>

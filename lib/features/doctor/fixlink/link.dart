@@ -149,7 +149,7 @@ FixLinkEnvelope parseFixLink(String input) {
   const malformed = FixLinkRejected(FixLinkRejection.malformed);
   final uri = Uri.tryParse(input.trim());
   if (uri == null ||
-      uri.scheme != 'reclash' ||
+      uri.scheme != 'rainclash' ||
       uri.host != 'fix' ||
       uri.userInfo.isNotEmpty ||
       uri.hasPort ||

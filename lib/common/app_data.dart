@@ -1,9 +1,9 @@
 import 'dart:io';
 
-import 'package:reclash/common/common.dart';
-import 'package:reclash/common/web_dashboard/installation.dart';
-import 'package:reclash/database/database.dart';
-import 'package:reclash/enum/enum.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/common/web_dashboard/installation.dart';
+import 'package:rainclash/database/database.dart';
+import 'package:rainclash/enum/enum.dart';
 import 'package:path/path.dart' as p;
 
 Future<void> clearAppData({bool all = false}) async {
@@ -43,7 +43,7 @@ Future<void> _clearExceptBackups(Directory directory) async {
         await entity.delete();
       }
     } else if (p.extension(entity.path).toLowerCase() != '.zip' &&
-        p.basename(entity.path) != 'ReClash.lock') {
+        p.basename(entity.path) != 'RainClash.lock') {
       await entity.delete();
     }
   }

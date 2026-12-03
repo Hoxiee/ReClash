@@ -5,16 +5,16 @@ import 'dart:io';
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
-import 'package:reclash/common/constant.dart';
-import 'package:reclash/core/desktop/helper_client.dart';
-import 'package:reclash/core/desktop/linux_helper.dart';
+import 'package:rainclash/common/constant.dart';
+import 'package:rainclash/core/desktop/helper_client.dart';
+import 'package:rainclash/core/desktop/linux_helper.dart';
 
 void main() {
   late Directory fixture;
 
   setUp(() async {
     fixture = await Directory.systemTemp.createTemp(
-      'reclash-linux-helper-test-',
+      'rainclash-linux-helper-test-',
     );
   });
 
@@ -24,7 +24,7 @@ void main() {
 
   Future<Directory> stagedFixture() async {
     final directory = await Directory(p.join(fixture.path, 'stage')).create();
-    for (final name in [appHelperService, 'ReClashCore', coreManifestName]) {
+    for (final name in [appHelperService, 'RainClashCore', coreManifestName]) {
       await File(p.join(directory.path, name)).writeAsString(name);
     }
     return directory;
@@ -80,10 +80,10 @@ void main() {
       uid: 1000,
       bundleDirectory: fixture.path,
     );
-    expect(environment.socketPath, '/run/reclash-helper-1000/helper.sock');
+    expect(environment.socketPath, '/run/rainclash-helper-1000/helper.sock');
     expect(
       await environment.installedHelperPath(),
-      '/var/lib/reclash-helper/1000/bundles/$core-$helper/$appHelperService',
+      '/var/lib/rainclash-helper/1000/bundles/$core-$helper/$appHelperService',
     );
   });
 
@@ -217,12 +217,12 @@ void main() {
       final helper = [0x7f, 0x45, 0x4c, 0x46, ...utf8.encode('helper')];
       final core = [0x7f, 0x45, 0x4c, 0x46, ...utf8.encode('core')];
       await File(p.join(fixture.path, appHelperService)).writeAsBytes(helper);
-      await File(p.join(fixture.path, 'ReClashCore')).writeAsBytes(core);
+      await File(p.join(fixture.path, 'RainClashCore')).writeAsBytes(core);
       await File(p.join(fixture.path, coreManifestName)).writeAsString(
         jsonEncode({
           'coreSha256': sha256.convert(core).toString(),
           'helperSha256': sha256.convert(helper).toString(),
-          'helperProtocolVersion': '10',
+          'helperProtocolVersion': '11',
         }),
       );
       final environment = LinuxHelperEnvironment(
@@ -237,7 +237,7 @@ void main() {
           helper,
         );
         expect(
-          await File(p.join(staged.path, 'ReClashCore')).readAsBytes(),
+          await File(p.join(staged.path, 'RainClashCore')).readAsBytes(),
           core,
         );
         final stagedManifest =
@@ -247,7 +247,7 @@ void main() {
                   ).readAsString(),
                 )
                 as Map<String, dynamic>;
-        expect(stagedManifest['helperProtocolVersion'], '10');
+        expect(stagedManifest['helperProtocolVersion'], '11');
         expect((await staged.stat()).mode & 0x1ff, 0x1c0);
         expect(
           (await File(p.join(staged.path, appHelperService)).stat()).mode &
@@ -264,23 +264,29 @@ void main() {
     'native package identity is fixed and AppImage or pacman are unowned',
     () {
       expect(
-        LinuxHelperEnvironment.nativePackageFor('/opt/ReClash', 'deb\n'),
+        LinuxHelperEnvironment.nativePackageFor('/opt/RainClash', 'deb\n'),
         'deb',
       );
       expect(
-        LinuxHelperEnvironment.nativePackageFor('/usr/share/ReClash', 'rpm\n'),
+        LinuxHelperEnvironment.nativePackageFor(
+          '/usr/share/RainClash',
+          'rpm\n',
+        ),
         'rpm',
       );
       expect(
-        LinuxHelperEnvironment.nativePackageFor('/opt/ReClash', 'rpm\n'),
+        LinuxHelperEnvironment.nativePackageFor('/opt/RainClash', 'rpm\n'),
         isNull,
       );
       expect(
-        LinuxHelperEnvironment.nativePackageFor('/opt/ReClash', 'pacman\n'),
+        LinuxHelperEnvironment.nativePackageFor('/opt/RainClash', 'pacman\n'),
         isNull,
       );
       expect(
-        LinuxHelperEnvironment.nativePackageFor('/tmp/.mount_ReClash', 'deb\n'),
+        LinuxHelperEnvironment.nativePackageFor(
+          '/tmp/.mount_RainClash',
+          'deb\n',
+        ),
         isNull,
       );
       expect(
@@ -308,14 +314,14 @@ void main() {
             10,
             1,
             '',
-            'reclash-helper-error: ${entry.key}\n${'x' * 6000}\u0000',
+            'rainclash-helper-error: ${entry.key}\n${'x' * 6000}\u0000',
           ),
           wait: () => throw StateError('failed install must not wait'),
         );
         expect(await install.install(), entry.value);
         expect(
           install.lastDiagnostic,
-          startsWith('pkexec exit=1; reclash-helper-error: ${entry.key}'),
+          startsWith('pkexec exit=1; rainclash-helper-error: ${entry.key}'),
         );
         expect(install.lastDiagnostic!.length, lessThanOrEqualTo(4096));
         expect(install.lastDiagnostic, isNot(contains('\u0000')));
@@ -350,7 +356,7 @@ void main() {
       uid: 1000,
       bundleDirectory: fixture.path,
     );
-    for (final protocol in <Object?>[9, '8', '6', null]) {
+    for (final protocol in <Object?>[9, '10', '8', '6', null]) {
       await File(p.join(fixture.path, coreManifestName)).writeAsString(
         jsonEncode({
           'coreSha256': '0' * 64,
@@ -367,25 +373,25 @@ void main() {
     final helper = [0x7f, 0x45, 0x4c, 0x46, ...utf8.encode('helper')];
     final core = [0x7f, 0x45, 0x4c, 0x46, ...utf8.encode('core')];
     await File(p.join(fixture.path, appHelperService)).writeAsBytes(helper);
-    await File(p.join(fixture.path, 'ReClashCore')).writeAsBytes(core);
+    await File(p.join(fixture.path, 'RainClashCore')).writeAsBytes(core);
     await File(p.join(fixture.path, coreManifestName)).writeAsString(
       jsonEncode({
         'coreSha256': sha256.convert(core).toString(),
         'helperSha256': sha256.convert(helper).toString(),
-        'helperProtocolVersion': '10',
+        'helperProtocolVersion': '11',
       }),
     );
     final environment = LinuxHelperEnvironment(
       uid: 1000,
       bundleDirectory: fixture.path,
     );
-    await File(p.join(fixture.path, 'ReClashCore')).delete();
+    await File(p.join(fixture.path, 'RainClashCore')).delete();
     await Link(
-      p.join(fixture.path, 'ReClashCore'),
+      p.join(fixture.path, 'RainClashCore'),
     ).create(p.join(fixture.path, appHelperService));
     await expectLater(environment.stageBundle(), throwsFormatException);
-    await Link(p.join(fixture.path, 'ReClashCore')).delete();
-    await File(p.join(fixture.path, 'ReClashCore')).writeAsString('changed');
+    await Link(p.join(fixture.path, 'RainClashCore')).delete();
+    await File(p.join(fixture.path, 'RainClashCore')).writeAsString('changed');
     await expectLater(environment.stageBundle(), throwsFormatException);
   });
 }

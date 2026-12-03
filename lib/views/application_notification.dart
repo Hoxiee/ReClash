@@ -2,17 +2,17 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/plugins/app.dart';
-import 'package:reclash/plugins/notification.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/providers/notification.dart';
-import 'package:reclash/widgets/settings/setting_target.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/widgets/widgets.dart';
-import 'package:reclash/views/notification_components.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/plugins/app.dart';
+import 'package:rainclash/plugins/notification.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/providers/notification.dart';
+import 'package:rainclash/widgets/settings/setting_target.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/widgets/widgets.dart';
+import 'package:rainclash/views/notification_components.dart';
 
 class NotificationSettingsView extends ConsumerStatefulWidget {
   const NotificationSettingsView({

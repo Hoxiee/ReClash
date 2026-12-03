@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:reclash/ui/context.dart';
-import 'package:reclash/ui/shape.dart';
+import 'package:rainclash/ui/context.dart';
+import 'package:rainclash/ui/shape.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A pulsing bar that holds the place of one line of [style] text.

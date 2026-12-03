@@ -1,9 +1,9 @@
 import 'package:prism_ui/chip.dart' as prism;
-import 'package:reclash/ui/context.dart';
-import 'package:reclash/ui/measure.dart';
-import 'package:reclash/ui/shape.dart';
-import 'package:reclash/ui/surface.dart';
-import 'package:reclash/ui/typography.dart';
+import 'package:rainclash/ui/context.dart';
+import 'package:rainclash/ui/measure.dart';
+import 'package:rainclash/ui/shape.dart';
+import 'package:rainclash/ui/surface.dart';
+import 'package:rainclash/ui/typography.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 

@@ -6,7 +6,7 @@ import 'dart:ui' as ui;
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:path/path.dart';
-import 'package:reclash/models/wallpaper.dart';
+import 'package:rainclash/models/wallpaper.dart';
 
 const maxWallpaperBytes = 20 * 1024 * 1024;
 const maxStoredWallpaperBytes = 32 * 1024 * 1024;

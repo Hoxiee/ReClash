@@ -1,8 +1,8 @@
-import 'package:reclash/common/common.dart';
-import 'package:reclash/common/ip_sources.dart';
-import 'package:reclash/providers/config.dart';
-import 'package:reclash/providers/ip_quality.dart';
-import 'package:reclash/widgets/widgets.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/common/ip_sources.dart';
+import 'package:rainclash/providers/config.dart';
+import 'package:rainclash/providers/ip_quality.dart';
+import 'package:rainclash/widgets/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 

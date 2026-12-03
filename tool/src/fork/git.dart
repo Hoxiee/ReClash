@@ -77,7 +77,7 @@ class ForkGit {
   ]).trim().split('\n').contains(old);
   String get common =>
       run(['rev-parse', '--path-format=absolute', '--git-common-dir']).trim();
-  String get stateRoot => p.join(common, 'reclash-fork');
+  String get stateRoot => p.join(common, 'rainclash-fork');
   String read(String rev, String path) =>
       run(['show', '$rev:${safePath(path)}']);
   List<int> blob(String id) {
@@ -156,7 +156,7 @@ class ForkGit {
   }
 
   void createRef(String ref, String target) {
-    if (!ref.startsWith('refs/reclash/') &&
+    if (!ref.startsWith('refs/rainclash/') &&
         !ref.startsWith('refs/heads/sync/')) {
       reject('Not an owned create-only ref: $ref');
     }
@@ -177,9 +177,9 @@ class ForkGit {
       message,
     ],
     environment: const {
-      'GIT_AUTHOR_NAME': 'ReClash maintenance',
+      'GIT_AUTHOR_NAME': 'RainClash maintenance',
       'GIT_AUTHOR_EMAIL': 'maintenance@localhost',
-      'GIT_COMMITTER_NAME': 'ReClash maintenance',
+      'GIT_COMMITTER_NAME': 'RainClash maintenance',
       'GIT_COMMITTER_EMAIL': 'maintenance@localhost',
     },
   ).trim();

@@ -2,16 +2,16 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/features/url_scheme/form.dart';
-import 'package:reclash/features/url_scheme/inspect.dart';
-import 'package:reclash/widgets/url_scheme_supported_links.dart';
-import 'package:reclash/ui/code_label.dart';
-import 'package:reclash/widgets/url_scheme_labels.dart';
-import 'package:reclash/widgets/widgets.dart';
-import 'package:reclash/widgets/settings/setting_target.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/features/url_scheme/form.dart';
+import 'package:rainclash/features/url_scheme/inspect.dart';
+import 'package:rainclash/widgets/url_scheme_supported_links.dart';
+import 'package:rainclash/ui/code_label.dart';
+import 'package:rainclash/widgets/url_scheme_labels.dart';
+import 'package:rainclash/widgets/widgets.dart';
+import 'package:rainclash/widgets/settings/setting_target.dart';
 
 class UrlSchemeView extends StatelessWidget {
   const UrlSchemeView({super.key});
@@ -35,11 +35,11 @@ class UrlSchemeView extends StatelessWidget {
     }
   }
 
-  void _buildLink(BuildContext context, [ReClashCommand? command]) {
+  void _buildLink(BuildContext context, [RainClashCommand? command]) {
     unawaited(
       showFormSheet<void>(
         context: context,
-        builder: (_) => UrlSchemeForm(command: command ?? ReClashCommand.add),
+        builder: (_) => UrlSchemeForm(command: command ?? RainClashCommand.add),
       ),
     );
   }
@@ -49,7 +49,7 @@ class UrlSchemeView extends StatelessWidget {
     final l = context.appLocalizations;
     Widget section(
       String title,
-      Iterable<ReClashCommand> commands, {
+      Iterable<RainClashCommand> commands, {
       String? footer,
     }) => generateSection(
       title: title,
@@ -84,26 +84,26 @@ class UrlSchemeView extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               section(l.urlSchemeConnection, const [
-                ReClashCommand.connect,
-                ReClashCommand.disconnect,
-                ReClashCommand.toggle,
+                RainClashCommand.connect,
+                RainClashCommand.disconnect,
+                RainClashCommand.toggle,
               ]),
               section(l.app, const [
-                ReClashCommand.open,
-                ReClashCommand.close,
-                ReClashCommand.doctor,
+                RainClashCommand.open,
+                RainClashCommand.close,
+                RainClashCommand.doctor,
               ], footer: l.urlSchemeConfirmationTip),
               section(l.urlSchemeProfiles, const [
-                ReClashCommand.add,
-                ReClashCommand.importProfile,
-                ReClashCommand.installConfig,
+                RainClashCommand.add,
+                RainClashCommand.importProfile,
+                RainClashCommand.installConfig,
               ]),
               generateSection(
                 title: l.urlSchemeSupportedLinks,
                 items: [
                   UrlSchemeSupportedLinksRow(
                     glyph: AppGlyphs.link,
-                    title: 'Clash, ClashMeta, ReClash',
+                    title: 'Clash, ClashMeta, RainClash',
                     formats: [
                       for (final scheme in configProtocolSchemes)
                         '$scheme://install-config?url={url}',
@@ -127,14 +127,16 @@ class UrlSchemeView extends StatelessWidget {
                     glyph: AppGlyphs.shuffle,
                     title: l.rcxTitle,
                     formats: const [
-                      'reclash://routing?p={data}',
-                      'reclash://routing?url={url}',
+                      'rainclash://routing?p={data}',
+                      'rainclash://routing?url={url}',
                     ],
                   ),
                   UrlSchemeSupportedLinksRow(
                     glyph: AppGlyphs.wrench,
                     title: l.fixLinkTitle,
-                    formats: const ['reclash://fix?p={payload}&s={signature}'],
+                    formats: const [
+                      'rainclash://fix?p={payload}&s={signature}',
+                    ],
                   ),
                   UrlSchemeSupportedLinksRow(
                     glyph: AppGlyphs.vpn,
@@ -153,7 +155,7 @@ class UrlSchemeView extends StatelessWidget {
     );
   }
 
-  Widget _commandRow(BuildContext context, ReClashCommand command) {
+  Widget _commandRow(BuildContext context, RainClashCommand command) {
     final l = context.appLocalizations;
     final row = DecorationListItem(
       leading: GlyphIcon(urlSchemeCommandGlyph(command)),
@@ -163,7 +165,7 @@ class UrlSchemeView extends StatelessWidget {
           final scale = MediaQuery.textScalerOf(context).scale(1);
           final wide = constraints.maxWidth >= 420 * scale;
           final link = CodeLabel(
-            'reclash://${command.host}',
+            'rainclash://${command.host}',
             maxLines: wide ? 1 : null,
           );
           return wide
@@ -183,7 +185,7 @@ class UrlSchemeView extends StatelessWidget {
       ),
       onPressed: command.isProfile
           ? () => _buildLink(context, command)
-          : () => unawaited(_copy(context, 'reclash://${command.host}')),
+          : () => unawaited(_copy(context, 'rainclash://${command.host}')),
       trailing: command.isProfile
           ? const DisclosureIndicator()
           : const GlyphIcon(AppGlyphs.copy),

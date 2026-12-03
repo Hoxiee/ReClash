@@ -4,10 +4,10 @@ project(runner LANGUAGES CXX)
 
 # The name of the executable created for the application. Change this to change
 # the on-disk name of your application.
-set(BINARY_NAME "ReClash")
+set(BINARY_NAME "RainClash")
 # The unique GTK application identifier for this application. See:
 # https://wiki.gnome.org/HowDoI/ChooseApplicationID
-set(APPLICATION_ID "com.reclash")
+set(APPLICATION_ID "com.rainclash")
 
 # Explicitly opt in to modern CMake behaviors to avoid warnings with recent
 # versions of CMake.
@@ -37,7 +37,7 @@ endif()
 # GApplication single-instance and path_provider's data directory both derive
 # from this ID; a debug build must not forward to or share state with a release.
 if(CMAKE_BUILD_TYPE MATCHES "Debug")
-  set(APPLICATION_ID "com.reclash.debug")
+  set(APPLICATION_ID "com.rainclash.debug")
 endif()
 
 # Compilation settings that should be applied to most targets.
@@ -116,8 +116,8 @@ endforeach(bundled_library)
 # Produced by the setup build hook during flutter_assemble.
 set(CORE_ARTIFACTS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../libclash/linux")
 install(PROGRAMS
-  "${CORE_ARTIFACTS_DIR}/ReClashCore"
-  "${CORE_ARTIFACTS_DIR}/ReClashHelperService"
+  "${CORE_ARTIFACTS_DIR}/RainClashCore"
+  "${CORE_ARTIFACTS_DIR}/RainClashHelperService"
   DESTINATION "${CMAKE_INSTALL_PREFIX}"
   COMPONENT Runtime)
 install(FILES "${CORE_ARTIFACTS_DIR}/manifest.json"

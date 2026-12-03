@@ -11,7 +11,7 @@
   "webDashboardAccessTip": "Kirish mahalliy va maxfiy kalit bilan himoyalangan. Panelni ochish saqlangan tashqi kontroller sozlamalarini oʻzgartirmaydi.",
   "webDashboardNoAccess": "Faol panel seansi yoʻq",
   "webDashboardEmbeddedAccess": "Panel yopilganda kirish tugaydi",
-  "webDashboardBrowserAccess": "Brauzer kirishi yakunlanguncha yoki ReClash yopilguncha faol qoladi",
+  "webDashboardBrowserAccess": "Brauzer kirishi yakunlanguncha yoki RainClash yopilguncha faol qoladi",
   "webDashboardEndAccess": "Panelga kirishni yakunlash",
   "webDashboardAccessEnded": "Panelga kirish yakunlandi",
   "webDashboardDownloading": "Panel yuklab olinmoqda",

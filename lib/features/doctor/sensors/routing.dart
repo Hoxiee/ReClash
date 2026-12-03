@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:reclash/common/proxy.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/providers/providers.dart';
+import 'package:rainclash/common/proxy.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/providers/providers.dart';
 import 'package:riverpod/riverpod.dart';
 
 import '../kernel.dart';
@@ -23,7 +23,7 @@ final effectiveUseSystemHostsProvider = Provider<bool>((ref) {
 });
 
 /// What the app means to route: TUN, its device, the system proxy, whether the
-/// Core reads `hosts`, and a system proxy ReClash left applied.
+/// Core reads `hosts`, and a system proxy RainClash left applied.
 void routingSensor(Ref ref, FactSink sink) {
   ref.listen(
     effectiveUseSystemHostsProvider,

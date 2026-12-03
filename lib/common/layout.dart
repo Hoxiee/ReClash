@@ -1,8 +1,8 @@
 import 'dart:math';
 import 'dart:ui' show Size;
 
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/ui/ui.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/ui/ui.dart';
 import 'package:flutter/widgets.dart' show BuildContext;
 
 import 'constant.dart';

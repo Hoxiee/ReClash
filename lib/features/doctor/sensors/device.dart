@@ -1,4 +1,4 @@
-import 'package:reclash/plugins/doctor.dart';
+import 'package:rainclash/plugins/doctor.dart';
 import 'package:riverpod/riverpod.dart';
 
 import '../kernel.dart';

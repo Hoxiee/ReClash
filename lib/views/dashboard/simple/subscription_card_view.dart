@@ -1,16 +1,16 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/common/number_text.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/subscriptions/metadata/metadata.dart';
-import 'package:reclash/subscriptions/metadata/provider_conditions.dart';
-import 'package:reclash/subscriptions/notification/record.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/ui.dart';
-import 'package:reclash/views/dashboard/style.dart';
-import 'package:reclash/views/dashboard/widgets/card.dart';
-import 'package:reclash/widgets/provider_image.dart';
+import 'package:rainclash/common/number_text.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/subscriptions/metadata/metadata.dart';
+import 'package:rainclash/subscriptions/metadata/provider_conditions.dart';
+import 'package:rainclash/subscriptions/notification/record.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/ui.dart';
+import 'package:rainclash/views/dashboard/style.dart';
+import 'package:rainclash/views/dashboard/widgets/card.dart';
+import 'package:rainclash/widgets/provider_image.dart';
 
 /// The days a full ring stands for, a month's plan.
 const _ringDays = 30;

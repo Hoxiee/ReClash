@@ -20,7 +20,7 @@ watch:
   - core/cmd/tgrelay/**
   - core/telegram_proxy.go
   - core/telegram_proxy_test.go
-  - android/service/src/main/java/com/reclash/service/TelegramProxyService.kt
+  - android/service/src/main/java/com/rainclash/service/TelegramProxyService.kt
   - lib/views/telegram_proxy.dart
   - lib/models/config.dart
   - lib/models/core.dart

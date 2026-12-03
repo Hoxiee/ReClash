@@ -2,12 +2,12 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/features/doctor/kernel.dart';
-import 'package:reclash/features/doctor/sensors/sensors.dart';
-import 'package:reclash/features/doctor/snapshot.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/providers.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/features/doctor/kernel.dart';
+import 'package:rainclash/features/doctor/sensors/sensors.dart';
+import 'package:rainclash/features/doctor/snapshot.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/providers.dart';
 
 class _BatteryStatus extends BatteryOptimizationIgnored {
   _BatteryStatus(this.updates);

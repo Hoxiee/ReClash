@@ -1,17 +1,17 @@
 import 'dart:convert';
 
 import 'package:cryptography/cryptography.dart';
-import 'package:reclash/features/doctor/fixlink/link.dart';
-import 'package:reclash/features/doctor/fixlink/nonces.dart';
-import 'package:reclash/features/doctor/fixlink/verifier.dart';
-import 'package:reclash/features/doctor/remedies/remedy.dart';
-import 'package:reclash/features/doctor/report/sources.dart';
+import 'package:rainclash/features/doctor/fixlink/link.dart';
+import 'package:rainclash/features/doctor/fixlink/nonces.dart';
+import 'package:rainclash/features/doctor/fixlink/verifier.dart';
+import 'package:rainclash/features/doctor/remedies/remedy.dart';
+import 'package:rainclash/features/doctor/report/sources.dart';
 
-/// The link `core/cmd/reclash-fix` signs with a seed of 32 zero bytes.
+/// The link `core/cmd/rainclash-fix` signs with a seed of 32 zero bytes.
 const vectorHeader = 'ed25519:O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik';
 const vectorKeyId = 'E545QOZLVJE';
 const vectorLink =
-    'reclash://fix?p=eyJ2IjoxLCJraWQiOiJFNTQ1UU9aTFZKRSIsInJpZCI6IlJDLTdLM0YtOTJRRCIsImV4cCI6MTc2NzIyNTYwMCwibm9uY2UiOiJBQUVDQXdRRkJnY0lDUW9MIiwiZml4IjpbeyJpZCI6InByb2ZpbGUudXBkYXRlIn0seyJpZCI6InByb3h5LnNlbGVjdCIsImdyb3VwIjoiQXV0byIsIm5vZGUiOiJOTC0xIn1dfQ&s=XEdYg90ecSzT7cV1dRxH9cCVLpw01KXGiWC1Lz4iUD0kYga2zSoZwr1VQnkXVkVlyx5D3L3fGx_ursuvQvmBDQ';
+    'rainclash://fix?p=eyJ2IjoxLCJraWQiOiJFNTQ1UU9aTFZKRSIsInJpZCI6IlJDLTdLM0YtOTJRRCIsImV4cCI6MTc2NzIyNTYwMCwibm9uY2UiOiJBQUVDQXdRRkJnY0lDUW9MIiwiZml4IjpbeyJpZCI6InByb2ZpbGUudXBkYXRlIn0seyJpZCI6InByb3h5LnNlbGVjdCIsImdyb3VwIjoiQXV0byIsIm5vZGUiOiJOTC0xIn1dfQ&s=XEdYg90ecSzT7cV1dRxH9cCVLpw01KXGiWC1Lz4iUD0kYga2zSoZwr1VQnkXVkVlyx5D3L3fGx_ursuvQvmBDQ';
 const vectorReport = 'RC-7K3F-92QD';
 
 /// Two days before the vector expires.
@@ -53,7 +53,7 @@ Future<String> signLink(
     bytes,
     keyPair: keys ?? await seededKeys(),
   );
-  return 'reclash://fix?p=${encodeBase64Url(bytes)}'
+  return 'rainclash://fix?p=${encodeBase64Url(bytes)}'
       '&s=${encodeBase64Url(signature.bytes)}';
 }
 

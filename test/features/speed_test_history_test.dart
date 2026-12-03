@@ -2,8 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/features/speed_test/history.dart';
-import 'package:reclash/features/speed_test/types.dart';
+import 'package:rainclash/features/speed_test/history.dart';
+import 'package:rainclash/features/speed_test/types.dart';
 
 import 'speed_test_fakes.dart';
 

@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/features/doctor/environment/domains.dart';
-import 'package:reclash/features/doctor/environment/facts.dart';
-import 'package:reclash/features/doctor/environment/hosts.dart';
+import 'package:rainclash/features/doctor/environment/domains.dart';
+import 'package:rainclash/features/doctor/environment/facts.dart';
+import 'package:rainclash/features/doctor/environment/hosts.dart';
 
 const _domains = RelevantDomains(
   subscription: {'sub.example.net'},

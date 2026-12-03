@@ -4,9 +4,9 @@ import 'dart:io';
 import 'dart:isolate';
 
 import 'package:ffi/ffi.dart';
-import 'package:reclash/common/path.dart';
-import 'package:reclash/common/print.dart';
-import 'package:reclash/enum/enum.dart';
+import 'package:rainclash/common/path.dart';
+import 'package:rainclash/common/print.dart';
+import 'package:rainclash/enum/enum.dart';
 import 'package:win32/win32.dart' as win32;
 
 import 'helper_client.dart';

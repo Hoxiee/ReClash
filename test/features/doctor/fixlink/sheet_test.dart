@@ -1,15 +1,15 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/features/doctor/fixlink/apply.dart';
-import 'package:reclash/features/doctor/fixlink/providers.dart';
-import 'package:reclash/features/doctor/fixlink/sheet.dart';
-import 'package:reclash/features/doctor/fixlink/verifier.dart';
-import 'package:reclash/features/doctor/remedies/remedy.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/subscriptions/metadata/metadata.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/features/doctor/fixlink/apply.dart';
+import 'package:rainclash/features/doctor/fixlink/providers.dart';
+import 'package:rainclash/features/doctor/fixlink/sheet.dart';
+import 'package:rainclash/features/doctor/fixlink/verifier.dart';
+import 'package:rainclash/features/doctor/remedies/remedy.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/subscriptions/metadata/metadata.dart';
 
 import '../../../helpers/preferences.dart';
 import '../../../helpers/test_app.dart';

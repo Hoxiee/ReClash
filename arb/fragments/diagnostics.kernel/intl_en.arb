@@ -148,11 +148,11 @@
   "doctorWhy": "Why?",
   "doctorExplainTitle": "What went wrong",
   "doctorCauseHostsOverride": "The system hosts file sends this address elsewhere",
-  "doctorCausePortTaken": "Another program holds a port ReClash needs",
+  "doctorCausePortTaken": "Another program holds a port RainClash needs",
   "doctorCauseSystemProxyBroken": "The system proxy points to an address that does not answer",
   "doctorCauseCoreBlocked": "The system or an antivirus blocked the Core",
   "doctorHostsServerTitle": "The hosts file redirects your subscription",
-  "doctorHostsServerDetail": "The system hosts file overrides {domain} (entries: {count}), so ReClash may not reach your subscription. Tools that unblock sites often add such entries.",
+  "doctorHostsServerDetail": "The system hosts file overrides {domain} (entries: {count}), so RainClash may not reach your subscription. Tools that unblock sites often add such entries.",
   "@doctorHostsServerDetail": {
     "placeholders": {
       "domain": {
@@ -185,7 +185,7 @@
     }
   },
   "doctorInterceptorTitle": "Another program intercepts traffic",
-  "doctorInterceptorDetail": "{name} is running and alters network traffic. Together with ReClash it can break connections, so close it while ReClash is on.",
+  "doctorInterceptorDetail": "{name} is running and alters network traffic. Together with RainClash it can break connections, so close it while RainClash is on.",
   "@doctorInterceptorDetail": {
     "placeholders": {
       "name": {
@@ -193,9 +193,9 @@
       }
     }
   },
-  "doctorInterceptorUnknownDetail": "A traffic interception driver is loaded. Programs that bypass blocking use one, and together with ReClash it can break connections.",
+  "doctorInterceptorUnknownDetail": "A traffic interception driver is loaded. Programs that bypass blocking use one, and together with RainClash it can break connections.",
   "doctorForeignTunnelTitle": "Another VPN has taken the traffic",
-  "doctorForeignTunnelDetail": "{name} holds the system route, so traffic does not reach the ReClash TUN. Turn the other VPN off, then restart TUN.",
+  "doctorForeignTunnelDetail": "{name} holds the system route, so traffic does not reach the RainClash TUN. Turn the other VPN off, then restart TUN.",
   "@doctorForeignTunnelDetail": {
     "placeholders": {
       "name": {
@@ -204,7 +204,7 @@
     }
   },
   "doctorTunnelNameTitle": "The TUN adapter name is taken",
-  "doctorTunnelNameDetail": "Another adapter is already called {name}. ReClash can use a different name.",
+  "doctorTunnelNameDetail": "Another adapter is already called {name}. RainClash can use a different name.",
   "@doctorTunnelNameDetail": {
     "placeholders": {
       "name": {
@@ -222,7 +222,7 @@
     }
   },
   "doctorProxyTakenTitle": "Another program replaced the system proxy",
-  "doctorProxyTakenDetail": "The system proxy now points to {address} instead of ReClash, so apps go around ReClash.",
+  "doctorProxyTakenDetail": "The system proxy now points to {address} instead of RainClash, so apps go around RainClash.",
   "@doctorProxyTakenDetail": {
     "placeholders": {
       "address": {
@@ -238,7 +238,7 @@
       }
     }
   },
-  "doctorPortTakenDetail": "{owner} already uses this port, so the Core cannot open its proxy. ReClash can switch to a free port.",
+  "doctorPortTakenDetail": "{owner} already uses this port, so the Core cannot open its proxy. RainClash can switch to a free port.",
   "@doctorPortTakenDetail": {
     "placeholders": {
       "owner": {
@@ -246,7 +246,7 @@
       }
     }
   },
-  "doctorPortReservedDetail": "Windows has reserved port {port}. ReClash can switch to a free port.",
+  "doctorPortReservedDetail": "Windows has reserved port {port}. RainClash can switch to a free port.",
   "@doctorPortReservedDetail": {
     "placeholders": {
       "port": {
@@ -268,8 +268,8 @@
     }
   },
   "doctorAutoHeal": "Fix problems automatically",
-  "doctorAutoHealDescription": "Changes only ReClash's own settings; other programs' settings wait for your confirmation.",
-  "doctorProxyOffDetail": "The ReClash system proxy was turned off outside the app, so apps go around ReClash.",
+  "doctorAutoHealDescription": "Changes only RainClash's own settings; other programs' settings wait for your confirmation.",
+  "doctorProxyOffDetail": "The RainClash system proxy was turned off outside the app, so apps go around RainClash.",
   "doctorFixConfirm": "Fix…",
   "@doctorFixConfirm": {
     "description": "Button for a fix that changes another program's settings; the ellipsis signals that a confirmation follows."

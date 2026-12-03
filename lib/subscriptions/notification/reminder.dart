@@ -1,7 +1,7 @@
-import 'package:reclash/common/common.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/subscriptions/metadata/metadata.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/subscriptions/metadata/metadata.dart';
 import 'notice.dart';
 import 'record.dart';
 

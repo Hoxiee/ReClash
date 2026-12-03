@@ -1,6 +1,6 @@
 # Subscription import / share-link / validation attack report
 
-Scope: ReClash product import (`convertSubscriptionImport`) and the Core's
+Scope: RainClash product import (`convertSubscriptionImport`) and the Core's
 second link route (`core/share_link.go` → `common/convert` → mihomo), plus the
 Core validator (`core/validate.go`).
 
@@ -14,7 +14,7 @@ from it.)
 
 ```bash
 # Dart importer over the corpus (writes /tmp/fmtlab/state/out/<id>.yaml + summary.json)
-cd /home/hoshi/Projects/_NEW_NEW_NEW_/dev/_reclash/ReClash
+cd /home/hoshi/Projects/_NEW_NEW_NEW_/dev/_rainclash/RainClash
 RAIN_LAB_DIR=/tmp/fmtlab/state flutter test tool/rain_lab/convert_test.dart -r failures-only
 
 # Core link route: one file per link, body is the link text

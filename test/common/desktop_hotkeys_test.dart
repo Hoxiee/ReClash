@@ -4,11 +4,11 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/common/desktop/hotkey_export.dart';
-import 'package:reclash/common/desktop/hotkeys.dart';
-import 'package:reclash/common/keyboard.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/common.dart';
+import 'package:rainclash/common/desktop/hotkey_export.dart';
+import 'package:rainclash/common/desktop/hotkeys.dart';
+import 'package:rainclash/common/keyboard.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/common.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -40,13 +40,17 @@ void main() {
         'quit',
       });
       expect(
-        HotAction.start.desktopCommand('com.reclash.dev'),
-        'gapplication action com.reclash.dev toggle',
+        HotAction.start.desktopCommand('com.rainclash.dev'),
+        'gapplication action com.rainclash.dev toggle',
       );
     });
 
     test('application IDs cannot add shell syntax', () {
-      for (final id in ['com.reclash;quit', 'com.reclash\nquit', r'$(quit)']) {
+      for (final id in [
+        'com.rainclash;quit',
+        'com.rainclash\nquit',
+        r'$(quit)',
+      ]) {
         expect(() => HotAction.start.desktopCommand(id), throwsArgumentError);
       }
     });
@@ -62,7 +66,7 @@ void main() {
 
     HotkeyExport export(HotkeyExportFormat format) => exportHotkeys(
       format: format,
-      applicationId: 'com.reclash',
+      applicationId: 'com.rainclash',
       bindings: [binding],
       keyNames: names,
     );
@@ -71,14 +75,14 @@ void main() {
       expect(
         export(HotkeyExportFormat.sway).text,
         'bindsym --no-repeat Ctrl+Mod1+s exec '
-        'gapplication action com.reclash toggle\n',
+        'gapplication action com.rainclash toggle\n',
       );
     });
 
     test('Hyprland uses ordinary non-repeating binds', () {
       expect(
         export(HotkeyExportFormat.hyprland).text,
-        'bind = CTRL ALT, s, exec, gapplication action com.reclash toggle\n',
+        'bind = CTRL ALT, s, exec, gapplication action com.rainclash toggle\n',
       );
     });
 
@@ -87,7 +91,7 @@ void main() {
         export(HotkeyExportFormat.niri).text,
         'binds {\n'
         '    Ctrl+Alt+s repeat=false { spawn "gapplication" "action" '
-        '"com.reclash" "toggle"; }\n'
+        '"com.rainclash" "toggle"; }\n'
         '}\n',
       );
     });
@@ -95,7 +99,7 @@ void main() {
     test('unsupported keys and modifiers are reported', () {
       final result = exportHotkeys(
         format: HotkeyExportFormat.sway,
-        applicationId: 'com.reclash',
+        applicationId: 'com.rainclash',
         bindings: [
           binding.copyWith(modifiers: {KeyboardModifier.fn}),
           binding.copyWith(action: HotAction.view, key: 0xdead),
@@ -121,7 +125,7 @@ void main() {
 
     test('writes only owned files and skips unchanged content', () async {
       final directory = await Directory.systemTemp.createTemp(
-        'reclash-hotkeys-',
+        'rainclash-hotkeys-',
       );
       addTearDown(() => directory.delete(recursive: true));
       final unrelated = File('${directory.path}/user.conf');
@@ -140,7 +144,7 @@ void main() {
       await writeHotkeyExports(directory, {
         HotkeyExportFormat.niri: exportHotkeys(
           format: HotkeyExportFormat.niri,
-          applicationId: 'com.reclash',
+          applicationId: 'com.rainclash',
           bindings: const [],
           keyNames: const {},
         ),
@@ -150,7 +154,7 @@ void main() {
   });
 
   group('Linux method channel', () {
-    const channel = MethodChannel('com.reclash/hotkeys-test');
+    const channel = MethodChannel('com.rainclash/hotkeys-test');
     const codec = StandardMethodCodec();
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
@@ -174,7 +178,7 @@ void main() {
         calls.add(call);
         return switch (call.method) {
           'initialize' => {
-            'applicationId': 'com.reclash.test',
+            'applicationId': 'com.rainclash.test',
             'systemSupported': false,
           },
           'keyNames' => ['s', null],
@@ -193,7 +197,7 @@ void main() {
       () async {
         final state = await bridge.initialize();
         expect(state.systemSupported, false);
-        expect(state.applicationId, 'com.reclash.test');
+        expect(state.applicationId, 'com.rainclash.test');
         expect(calls.first.arguments, [
           for (final action in HotAction.values) action.desktopAction,
         ]);
@@ -214,7 +218,10 @@ void main() {
       await tester.pump();
       await tester.runAsync(() => bridge.dispose());
       await rejected;
-      reply.complete({'applicationId': 'com.reclash', 'systemSupported': true});
+      reply.complete({
+        'applicationId': 'com.rainclash',
+        'systemSupported': true,
+      });
       await tester.pump();
       expect(invoked, isEmpty);
     });

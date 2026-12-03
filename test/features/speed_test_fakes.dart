@@ -1,10 +1,10 @@
 import 'dart:async';
 
-import 'package:reclash/common/network_cost.dart';
-import 'package:reclash/features/speed_test/client.dart';
-import 'package:reclash/features/speed_test/history.dart';
-import 'package:reclash/features/speed_test/types.dart';
-import 'package:reclash/models/speed_test.dart';
+import 'package:rainclash/common/network_cost.dart';
+import 'package:rainclash/features/speed_test/client.dart';
+import 'package:rainclash/features/speed_test/history.dart';
+import 'package:rainclash/features/speed_test/types.dart';
+import 'package:rainclash/models/speed_test.dart';
 
 class FakeSpeedNetwork implements NetworkCostMonitor {
   FakeSpeedNetwork({

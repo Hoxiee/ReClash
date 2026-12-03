@@ -1,14 +1,14 @@
-import 'package:reclash/core/controller.dart';
-import 'package:reclash/core/desktop/model.dart';
-import 'package:reclash/core/interface.dart';
-import 'package:reclash/core/method.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/views/dashboard/widgets/core_status_button.dart';
-import 'package:reclash/views/tools/core.dart';
-import 'package:reclash/widgets/widgets.dart';
+import 'package:rainclash/core/controller.dart';
+import 'package:rainclash/core/desktop/model.dart';
+import 'package:rainclash/core/interface.dart';
+import 'package:rainclash/core/method.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/views/dashboard/widgets/core_status_button.dart';
+import 'package:rainclash/views/tools/core.dart';
+import 'package:rainclash/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -48,8 +48,8 @@ class _CoreInfoHandler extends CoreHandlerInterface {
             'architecture': 'amd64',
             'buildTime': '2026-10-02T08:05:06.123Z',
             'tags': ['with_gvisor'],
-            'workingDirectory': '/home/reclash/.config',
-            'executablePath': '/usr/bin/ReClashCore',
+            'workingDirectory': '/home/rainclash/.config',
+            'executablePath': '/usr/bin/RainClashCore',
           }
           as T,
     _ => null,
@@ -76,7 +76,7 @@ class _IncompleteCoreInfoHandler extends _CoreInfoHandler {
             'buildTime': '2026-10-02T08:05:06.123Z',
             'tags': ['with_gvisor'],
             'workingDirectory': '',
-            'executablePath': '/usr/bin/ReClashCore',
+            'executablePath': '/usr/bin/RainClashCore',
           }
           as T;
     }
@@ -157,11 +157,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Could not read core information'), findsNothing);
     await tester.scrollUntilVisible(
-      find.text('/home/reclash/.config'),
+      find.text('/home/rainclash/.config'),
       200,
       scrollable: find.byType(Scrollable).last,
     );
-    expect(find.text('/home/reclash/.config'), findsOneWidget);
+    expect(find.text('/home/rainclash/.config'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -196,12 +196,12 @@ void main() {
     expect(find.text('Running'), findsOneWidget);
     expect(find.text('go1.27.0'), findsOneWidget);
     await tester.scrollUntilVisible(
-      find.text('/home/reclash/.config'),
+      find.text('/home/rainclash/.config'),
       200,
       scrollable: find.byType(Scrollable).last,
     );
-    expect(find.text('/home/reclash/.config'), findsOneWidget);
-    expect(find.text('/usr/bin/ReClashCore'), findsOneWidget);
+    expect(find.text('/home/rainclash/.config'), findsOneWidget);
+    expect(find.text('/usr/bin/RainClashCore'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

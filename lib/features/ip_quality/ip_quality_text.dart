@@ -1,7 +1,7 @@
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/config.dart';
-import 'package:reclash/providers/ip_quality.dart';
-import 'package:reclash/ui/ui.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/config.dart';
+import 'package:rainclash/providers/ip_quality.dart';
+import 'package:rainclash/ui/ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 

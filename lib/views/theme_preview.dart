@@ -1,17 +1,17 @@
 import 'dart:math' as math;
 import 'dart:ui' show ImageFilter;
 
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/wallpaper.dart';
-import 'package:reclash/providers/wallpaper.dart';
-import 'package:reclash/ui/wallpaper_image.dart';
-import 'package:reclash/widgets/wallpaper.dart';
-import 'package:reclash/providers/config.dart';
-import 'package:reclash/providers/state.dart';
-import 'package:reclash/widgets/widgets.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/wallpaper.dart';
+import 'package:rainclash/providers/wallpaper.dart';
+import 'package:rainclash/ui/wallpaper_image.dart';
+import 'package:rainclash/widgets/wallpaper.dart';
+import 'package:rainclash/providers/config.dart';
+import 'package:rainclash/providers/state.dart';
+import 'package:rainclash/widgets/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/views/dashboard/style.dart';
+import 'package:rainclash/views/dashboard/style.dart';
 
 class PreviewChoice<T> {
   const PreviewChoice({

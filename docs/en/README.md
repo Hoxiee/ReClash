@@ -1,6 +1,6 @@
-# ReClash documentation
+# RainClash documentation
 
-Technical reference for subscription providers integrating with ReClash and for RCX, the client's auto-routing language.
+Technical reference for subscription providers integrating with RainClash and for RCX, the client's auto-routing language.
 
 ## Machine-readable sources
 
@@ -13,4 +13,4 @@ Technical reference for subscription providers integrating with ReClash and for 
 ## Conventions
 
 - Header names are case-insensitive. A header name in `code` links to its entry in the header reference.
-- Every page is built from `docs/` in the ReClash repository; the source link on each page names the exact commit.
+- Every page is built from `docs/` in the RainClash repository; the source link on each page names the exact commit.

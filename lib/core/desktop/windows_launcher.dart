@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:reclash/common/path.dart';
+import 'package:rainclash/common/path.dart';
 import 'package:rust_api/rust_api.dart' as native;
 
 import 'core_manifest.dart';
@@ -65,7 +65,7 @@ final class NativeWindowsCorePort implements WindowsCorePort {
 }
 
 /// A GUI started as administrator runs its Core through the managed elevated
-/// launch; every other TUN session goes through the ReClash service.
+/// launch; every other TUN session goes through the RainClash service.
 final class WindowsGuiElevation {
   final WindowsCoreLauncher launcher;
 

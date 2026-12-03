@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/ui/page_transition.dart';
+import 'package:rainclash/ui/page_transition.dart';
 
 const _width = 400.0;
 

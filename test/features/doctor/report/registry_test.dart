@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/features/doctor/report/registry.dart';
-import 'package:reclash/features/doctor/report/sources.dart';
+import 'package:rainclash/features/doctor/report/registry.dart';
+import 'package:rainclash/features/doctor/report/sources.dart';
 
 ReportRecord _record(String id, DateTime at, {int? profile = 3}) =>
     ReportRecord(

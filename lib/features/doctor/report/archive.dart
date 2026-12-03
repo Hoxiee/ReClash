@@ -47,11 +47,11 @@ const serverColumns = [
   'lastDelayMs',
 ];
 
-/// `reclash-report-<yyyy-mm-dd-hhmm>-<id>.zip`, in the device's local time.
+/// `rainclash-report-<yyyy-mm-dd-hhmm>-<id>.zip`, in the device's local time.
 String reportArchiveName(DateTime createdAt, String id) {
   final t = createdAt.toLocal();
   String two(int n) => n.toString().padLeft(2, '0');
-  return 'reclash-report-${t.year}-${two(t.month)}-${two(t.day)}-'
+  return 'rainclash-report-${t.year}-${two(t.month)}-${two(t.day)}-'
       '${two(t.hour)}${two(t.minute)}-$id.zip';
 }
 

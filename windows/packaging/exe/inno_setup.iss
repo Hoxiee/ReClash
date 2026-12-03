@@ -15,7 +15,7 @@ OutputBaseFilename={{OUTPUT_BASE_FILENAME}}
 Compression=lzma
 SolidCompression=yes
 SetupIconFile={{SETUP_ICON_FILE}}
-SetupMutex=ReClashSetupMutex
+SetupMutex=RainClashSetupMutex
 RestartApplications=no
 WizardStyle=modern
 PrivilegesRequired={{PRIVILEGES_REQUIRED}}
@@ -92,7 +92,7 @@ var
   i: Integer;
 begin
   SetArrayLength(ShutdownHandles, 0);
-  ShutdownMessage := RegisterWindowMessage('ReClash.InstalledProductMaintenance');
+  ShutdownMessage := RegisterWindowMessage('RainClash.InstalledProductMaintenance');
   if ShutdownMessage = 0 then
   begin
     Result := False;
@@ -109,7 +109,7 @@ end;
 
 function RunServiceCommand(Command: String; var ResultCode: Integer): Boolean;
 begin
-  Result := Exec(ExpandConstant('{sys}\sc.exe'), Command + ' "ReClashHelperService"', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+  Result := Exec(ExpandConstant('{sys}\sc.exe'), Command + ' "RainClashHelperService"', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
 end;
 
 function UnregisterHelperService(): Boolean;
@@ -120,8 +120,8 @@ var
   Attempt: Integer;
 begin
   Result := True;
-  if not RegKeyExists(HKLM, 'SYSTEM\CurrentControlSet\Services\ReClashHelperService') then Exit;
-  if not RegQueryStringValue(HKLM, 'SYSTEM\CurrentControlSet\Services\ReClashHelperService', 'ImagePath', Value) then
+  if not RegKeyExists(HKLM, 'SYSTEM\CurrentControlSet\Services\RainClashHelperService') then Exit;
+  if not RegQueryStringValue(HKLM, 'SYSTEM\CurrentControlSet\Services\RainClashHelperService', 'ImagePath', Value) then
   begin
     Result := False;
     Exit;
@@ -143,7 +143,7 @@ begin
     Attempt := Pos(' --', Value);
     if Attempt > 0 then Value := Copy(Value, 1, Attempt - 1);
   end;
-  Expected := ExpandConstant('{app}\ReClashHelperService.exe');
+  Expected := ExpandConstant('{app}\RainClashHelperService.exe');
   if CompareText(Value, Expected) <> 0 then
   begin
     Log('Leaving the legacy service registered outside this install: ' + Value);
@@ -189,22 +189,22 @@ end;
 
 // A failed upgrade keeps the previous registration, whose bundle hashes the app
 // no longer accepts as ready, so it only needs logging.
-function RunReClashService(Command: String): Boolean;
+function RunRainClashService(Command: String): Boolean;
 var
   ServicePath: String;
   ResultCode: Integer;
 begin
   Result := True;
-  ServicePath := ExpandConstant('{app}\ReClashService.exe');
+  ServicePath := ExpandConstant('{app}\RainClashService.exe');
   if not FileExists(ServicePath) then Exit;
   if not Exec(ServicePath, Command, '', SW_HIDE, ewWaitUntilTerminated, ResultCode) then
   begin
-    Log(Format('ReClashService %s could not start: %s', [Command, SysErrorMessage(ResultCode)]));
+    Log(Format('RainClashService %s could not start: %s', [Command, SysErrorMessage(ResultCode)]));
     Result := False;
   end
   else if ResultCode <> 0 then
   begin
-    Log(Format('ReClashService %s exited with code %d', [Command, ResultCode]));
+    Log(Format('RainClashService %s exited with code %d', [Command, ResultCode]));
     Result := False;
   end;
 end;
@@ -239,24 +239,24 @@ begin
     RegDeleteValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run', '{{APP_NAME}}');
   end;
 
-  Schemes := ['clash', 'clashmeta', 'reclash', 'incy', 'happ', 'hysteria', 'hysteria2', 'hy2', 'hysteria2+realm', 'hy2+realm', 'tuic', 'trojan', 'vless', 'vmess', 'ss', 'ssr', 'socks', 'socks5', 'socks5h', 'anytls', 'mierus'];
+  Schemes := ['clash', 'clashmeta', 'rainclash', 'incy', 'happ', 'hysteria', 'hysteria2', 'hy2', 'hysteria2+realm', 'hy2+realm', 'tuic', 'trojan', 'vless', 'vmess', 'ss', 'ssr', 'socks', 'socks5', 'socks5h', 'anytls', 'mierus'];
   for i := 0 to GetArrayLength(Schemes)-1 do
   begin
     if RegQueryStringValue(HKCU, 'Software\Classes\' + Schemes[i] + '\shell\open\command', '', Value) and PointsIntoApp(Value) then
     begin
       RegDeleteKeyIncludingSubkeys(HKCU, 'Software\Classes\' + Schemes[i]);
     end;
-    if RegQueryStringValue(HKCU, 'Software\Classes\ReClash.Url.' + Schemes[i] + '\shell\open\command', '', Value) and PointsIntoApp(Value) then
+    if RegQueryStringValue(HKCU, 'Software\Classes\RainClash.Url.' + Schemes[i] + '\shell\open\command', '', Value) and PointsIntoApp(Value) then
     begin
-      RegDeleteValue(HKCU, 'Software\Classes\' + Schemes[i] + '\OpenWithProgids', 'ReClash.Url.' + Schemes[i]);
-      RegDeleteKeyIncludingSubkeys(HKCU, 'Software\Classes\ReClash.Url.' + Schemes[i]);
-      RegDeleteValue(HKCU, 'Software\ReClash\UrlHandler\URLAssociations', Schemes[i]);
+      RegDeleteValue(HKCU, 'Software\Classes\' + Schemes[i] + '\OpenWithProgids', 'RainClash.Url.' + Schemes[i]);
+      RegDeleteKeyIncludingSubkeys(HKCU, 'Software\Classes\RainClash.Url.' + Schemes[i]);
+      RegDeleteValue(HKCU, 'Software\RainClash\UrlHandler\URLAssociations', Schemes[i]);
     end;
   end;
-  if not RegKeyExists(HKCU, 'Software\Classes\ReClash.Url.reclash') then
+  if not RegKeyExists(HKCU, 'Software\Classes\RainClash.Url.rainclash') then
   begin
-    RegDeleteValue(HKCU, 'Software\RegisteredApplications', 'ReClash');
-    RegDeleteKeyIncludingSubkeys(HKCU, 'Software\ReClash\UrlHandler');
+    RegDeleteValue(HKCU, 'Software\RegisteredApplications', 'RainClash');
+    RegDeleteKeyIncludingSubkeys(HKCU, 'Software\RainClash\UrlHandler');
   end;
 end;
 
@@ -376,7 +376,7 @@ begin
   if CurStep = ssPostInstall then
   begin
     // Without elevation the app detects the stale service bundle and prompts when TUN next starts.
-    if IsAdmin then RunReClashService('upgrade');
+    if IsAdmin then RunRainClashService('upgrade');
     ClearStaleProxy;
   end;
 end;
@@ -400,19 +400,19 @@ end;
 // windows/runner/Runner.rc.
 procedure RemoveUserData;
 begin
-  DelTree(ExpandConstant('{userappdata}\Hoxiee\ReClash'), True, True, True);
-  DelTree(ExpandConstant('{localappdata}\Hoxiee\ReClash'), True, True, True);
+  DelTree(ExpandConstant('{userappdata}\Hoxiee\RainClash'), True, True, True);
+  DelTree(ExpandConstant('{localappdata}\Hoxiee\RainClash'), True, True, True);
   RemoveDir(ExpandConstant('{userappdata}\Hoxiee'));
   RemoveDir(ExpandConstant('{localappdata}\Hoxiee'));
 end;
 
-procedure RemoveReClashServiceElevated;
+procedure RemoveRainClashServiceElevated;
 var
   ErrorCode: Integer;
 begin
-  if not RegKeyExists(HKLM, 'SYSTEM\CurrentControlSet\Services\ReClashService') then Exit;
-  if not ShellExec('runas', ExpandConstant('{app}\ReClashService.exe'), 'uninstall', '', SW_HIDE, ewWaitUntilTerminated, ErrorCode) then
-    Log('Keeping the ReClash Service registered: ' + SysErrorMessage(ErrorCode));
+  if not RegKeyExists(HKLM, 'SYSTEM\CurrentControlSet\Services\RainClashService') then Exit;
+  if not ShellExec('runas', ExpandConstant('{app}\RainClashService.exe'), 'uninstall', '', SW_HIDE, ewWaitUntilTerminated, ErrorCode) then
+    Log('Keeping the RainClash Service registered: ' + SysErrorMessage(ErrorCode));
 end;
 
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
@@ -420,8 +420,8 @@ begin
   if CurUninstallStep = usUninstall then
   begin
     if not IsAdmin then
-      RemoveReClashServiceElevated
-    else if not RunReClashService('uninstall') then
+      RemoveRainClashServiceElevated
+    else if not RunRainClashService('uninstall') then
       SuppressibleMsgBox(FmtMessage(CustomMessage('ServiceRemovalFailed'), ['{{DISPLAY_NAME}}']), mbError, MB_OK, IDOK);
   end;
   if CurUninstallStep = usPostUninstall then
@@ -495,10 +495,10 @@ Source: "{{SOURCE_DIR}}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdir
 ; NOTE: Don't use "Flags: ignoreversion" on any shared system files
 
 [InstallDelete]
-Type: files; Name: "{app}\ReClashHelperService.exe"
+Type: files; Name: "{app}\RainClashHelperService.exe"
 
 [UninstallDelete]
-Type: files; Name: "{app}\ReClashHelperService.exe"
+Type: files; Name: "{app}\RainClashHelperService.exe"
 
 [Icons]
 Name: "{autoprograms}\{{DISPLAY_NAME}}"; Filename: "{app}\{{EXECUTABLE_NAME}}"

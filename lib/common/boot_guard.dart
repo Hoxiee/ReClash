@@ -1,10 +1,10 @@
 import 'dart:math';
 
-import 'package:reclash/common/boot_record.dart';
-import 'package:reclash/common/preferences.dart';
-import 'package:reclash/common/print.dart';
-import 'package:reclash/common/system.dart';
-import 'package:reclash/enum/enum.dart';
+import 'package:rainclash/common/boot_record.dart';
+import 'package:rainclash/common/preferences.dart';
+import 'package:rainclash/common/print.dart';
+import 'package:rainclash/common/system.dart';
+import 'package:rainclash/enum/enum.dart';
 
 class BootGuard {
   final bool _supported;

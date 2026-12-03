@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/features/traffic_forecast/forecast.dart';
+import 'package:rainclash/features/traffic_forecast/forecast.dart';
 
 const _gb = 1 << 30;
 

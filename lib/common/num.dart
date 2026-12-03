@@ -1,9 +1,9 @@
-import 'package:reclash/common/number_text.dart';
-import 'package:reclash/models/common.dart';
+import 'package:rainclash/common/number_text.dart';
+import 'package:rainclash/models/common.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
-export 'package:reclash/common/number_text.dart';
+export 'package:rainclash/common/number_text.dart';
 
 extension NumExt on num {
   TrafficShow get traffic {

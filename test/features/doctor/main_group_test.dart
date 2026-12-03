@@ -1,17 +1,17 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/features/doctor/account/fetch.dart';
-import 'package:reclash/features/doctor/kernel.dart';
-import 'package:reclash/features/doctor/path.dart';
-import 'package:reclash/features/doctor/probes/scheduler.dart';
-import 'package:reclash/features/doctor/probes/verify.dart';
-import 'package:reclash/features/doctor/remedies/best_node.dart';
-import 'package:reclash/features/proxy_chains/proxy_chains.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/subscriptions/transport/transport.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/features/doctor/account/fetch.dart';
+import 'package:rainclash/features/doctor/kernel.dart';
+import 'package:rainclash/features/doctor/path.dart';
+import 'package:rainclash/features/doctor/probes/scheduler.dart';
+import 'package:rainclash/features/doctor/probes/verify.dart';
+import 'package:rainclash/features/doctor/remedies/best_node.dart';
+import 'package:rainclash/features/proxy_chains/proxy_chains.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/subscriptions/transport/transport.dart';
 
 import '../../helpers/test_profiles.dart';
 

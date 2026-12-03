@@ -3,8 +3,8 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:archive/archive_io.dart';
-import 'package:reclash/common/backup.dart';
-import 'package:reclash/common/wallpaper_store.dart';
+import 'package:rainclash/common/backup.dart';
+import 'package:rainclash/common/wallpaper_store.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart';
 
@@ -17,7 +17,7 @@ void main() {
   late Directory home;
 
   setUp(() async {
-    root = await Directory.systemTemp.createTemp('reclash-wallpaper-backup-');
+    root = await Directory.systemTemp.createTemp('rainclash-wallpaper-backup-');
     home = Directory(join(root.path, 'home'))..createSync();
   });
 

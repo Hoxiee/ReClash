@@ -129,7 +129,7 @@ groups:
 
 服务商在其清单的 `routing` 部分提供一个配置和一个场景。在 **场景** 中选择 **Work** 即可运行。
 
-```yaml title="reclash.yaml"
+```yaml title="rainclash.yaml"
 routing:
   profiles:
     fast-de:

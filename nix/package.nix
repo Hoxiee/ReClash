@@ -10,7 +10,7 @@ let
       x86_64-linux = "amd64";
       aarch64-linux = "arm64";
     }
-    .${system} or (throw "reclash: unsupported system ${system}");
+    .${system} or (throw "rainclash: unsupported system ${system}");
 
   runtimeLibraries = with pkgs; [
     atk
@@ -40,13 +40,13 @@ let
   ];
 in
 pkgs.stdenv.mkDerivation {
-  pname = "reclash";
+  pname = "rainclash";
   inherit (release) version;
 
   src = pkgs.fetchurl {
-    url = "https://github.com/Hoxiee/ReClash/releases/download/v${release.version}/ReClash-${release.version}-linux-${packageArch}.deb";
+    url = "https://github.com/Hoxiee/RainClash/releases/download/v${release.version}/${release.assetPrefix}-${release.version}-linux-${packageArch}.deb";
     hash = release.hashes.${system};
-    name = "reclash.deb";
+    name = "rainclash.deb";
   };
 
   nativeBuildInputs = with pkgs; [
@@ -68,10 +68,10 @@ pkgs.stdenv.mkDerivation {
     dpkg-deb -x "$src" source
     cd source
     mkdir -p "$out/opt" "$out/bin" "$out/share"
-    cp -a opt/ReClash "$out/opt/ReClash"
-    ln -s ../opt/ReClash/ReClash "$out/bin/ReClash"
-    install -Dm644 usr/share/applications/ReClash.desktop \
-      "$out/share/applications/ReClash.desktop"
+    cp -a opt/RainClash "$out/opt/RainClash"
+    ln -s ../opt/RainClash/RainClash "$out/bin/RainClash"
+    install -Dm644 usr/share/applications/RainClash.desktop \
+      "$out/share/applications/RainClash.desktop"
     cp -a usr/share/icons "$out/share/icons"
     runHook postInstall
   '';
@@ -79,13 +79,13 @@ pkgs.stdenv.mkDerivation {
   postFixup = ''
     autoPatchelf -- "$out"
 
-    bundle="$out/opt/ReClash"
+    bundle="$out/opt/RainClash"
     manifest="$bundle/manifest.json"
-    coreSha=$(sha256sum "$bundle/ReClashCore" | cut -d' ' -f1)
-    helperSha=$(sha256sum "$bundle/ReClashHelperService" | cut -d' ' -f1)
+    coreSha=$(sha256sum "$bundle/RainClashCore" | cut -d' ' -f1)
+    helperSha=$(sha256sum "$bundle/RainClashHelperService" | cut -d' ' -f1)
     releasedCore=$(jq -r .coreSha256 "$manifest")
     if [ "$coreSha" != "$releasedCore" ]; then
-      echo "error: ReClashCore changed during patching ($coreSha != $releasedCore)" >&2
+      echo "error: RainClashCore changed during patching ($coreSha != $releasedCore)" >&2
       exit 1
     fi
     jq --arg helperSha "$helperSha" '.helperSha256 = $helperSha' \
@@ -95,10 +95,10 @@ pkgs.stdenv.mkDerivation {
   '';
 
   meta = with pkgs.lib; {
-    description = "ReClash proxy client";
-    homepage = "https://github.com/Hoxiee/ReClash";
+    description = "RainClash proxy client";
+    homepage = "https://github.com/Hoxiee/RainClash";
     license = licenses.gpl3Plus;
-    mainProgram = "ReClash";
+    mainProgram = "RainClash";
     platforms = builtins.attrNames release.hashes;
   };
 }

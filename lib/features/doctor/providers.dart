@@ -1,11 +1,11 @@
 import 'dart:async';
 
-import 'package:reclash/common/common.dart';
-import 'package:reclash/common/network_cost.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/plugins/doctor.dart';
-import 'package:reclash/providers/providers.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/common/network_cost.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/plugins/doctor.dart';
+import 'package:rainclash/providers/providers.dart';
 import 'package:riverpod/riverpod.dart';
 
 import 'account/guard.dart';

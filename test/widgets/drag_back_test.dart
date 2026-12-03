@@ -1,9 +1,9 @@
-import 'package:reclash/ui/inherited.dart';
-import 'package:reclash/ui/navigator.dart';
-import 'package:reclash/ui/open_container.dart';
-import 'package:reclash/ui/paged_sheet.dart';
-import 'package:reclash/ui/sheet.dart';
-import 'package:reclash/ui/side_sheet.dart';
+import 'package:rainclash/ui/inherited.dart';
+import 'package:rainclash/ui/navigator.dart';
+import 'package:rainclash/ui/open_container.dart';
+import 'package:rainclash/ui/paged_sheet.dart';
+import 'package:rainclash/ui/sheet.dart';
+import 'package:rainclash/ui/side_sheet.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';

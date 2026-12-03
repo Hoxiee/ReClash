@@ -7,7 +7,7 @@ class UrlSchemeAction extends _$UrlSchemeAction {
 
   Future<void> handleLink(
     String input, {
-    required Future<bool> Function(ReClashCommand action) confirmCommand,
+    required Future<bool> Function(RainClashCommand action) confirmCommand,
     required Future<ProfileLinkImport?> Function(
       ProfileLinkSource source,
       ProfileLinkCommit commit,
@@ -23,9 +23,9 @@ class UrlSchemeAction extends _$UrlSchemeAction {
     if (!current()) return;
     if (link != null &&
         !link.command.isProfile &&
-        link.command != ReClashCommand.routing &&
-        link.command != ReClashCommand.doctor &&
-        link.command != ReClashCommand.fix) {
+        link.command != RainClashCommand.routing &&
+        link.command != RainClashCommand.doctor &&
+        link.command != RainClashCommand.fix) {
       await execute(
         link.command,
         confirm: (action) async =>
@@ -36,15 +36,15 @@ class UrlSchemeAction extends _$UrlSchemeAction {
     await windowPort?.show();
     if (!current()) return;
     if (_holdLink(input)) return;
-    if (link?.command == ReClashCommand.doctor) {
+    if (link?.command == RainClashCommand.doctor) {
       await openDoctor?.call(link!.payload);
       return;
     }
-    if (link?.command == ReClashCommand.fix) {
+    if (link?.command == RainClashCommand.fix) {
       await openFix?.call(link!.payload!);
       return;
     }
-    if (link != null && link.command == ReClashCommand.routing) {
+    if (link != null && link.command == RainClashCommand.routing) {
       final (text, origin) = await _resolveRouting(link.payload!);
       if (!current()) return;
       await openRouting(text, origin);
@@ -117,34 +117,34 @@ class UrlSchemeAction extends _$UrlSchemeAction {
   bool get _awaitsConsent => ref.read(setupSessionProvider.notifier).holdsLinks;
 
   Future<void> execute(
-    ReClashCommand command, {
-    required Future<bool> Function(ReClashCommand action) confirm,
+    RainClashCommand command, {
+    required Future<bool> Function(RainClashCommand action) confirm,
   }) async {
     if (command.isProfile ||
-        command == ReClashCommand.routing ||
-        command == ReClashCommand.fix) {
+        command == RainClashCommand.routing ||
+        command == RainClashCommand.fix) {
       return;
     }
     await windowPort?.show();
     if (!ref.mounted) return;
-    if (command == ReClashCommand.open) return;
+    if (command == RainClashCommand.open) return;
     if (_awaitsConsent) {
       throw MessageException(currentAppLocalizations.urlSchemeSetupRequired);
     }
-    final action = command == ReClashCommand.toggle
+    final action = command == RainClashCommand.toggle
         ? ref.read(isStartProvider)
-              ? ReClashCommand.disconnect
-              : ReClashCommand.connect
+              ? RainClashCommand.disconnect
+              : RainClashCommand.connect
         : command;
     if (!await confirm(action) || !ref.mounted) return;
     if (_awaitsConsent) {
       throw MessageException(currentAppLocalizations.urlSchemeSetupRequired);
     }
-    if (action == ReClashCommand.close) {
+    if (action == RainClashCommand.close) {
       await ref.read(systemActionProvider.notifier).handleClose();
       return;
     }
-    final running = action == ReClashCommand.connect;
+    final running = action == RainClashCommand.connect;
     await ref.read(commonActionProvider.notifier).setRunning(running);
   }
 }

@@ -1,14 +1,14 @@
 import 'dart:async';
 
-import 'package:reclash/common/desktop/hotkeys.dart';
-import 'package:reclash/common/setup_check.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/manager/hotkey_manager.dart';
-import 'package:reclash/providers/action.dart';
-import 'package:reclash/providers/app.dart';
-import 'package:reclash/providers/config.dart';
-import 'package:reclash/providers/setup.dart';
-import 'package:reclash/models/common.dart';
+import 'package:rainclash/common/desktop/hotkeys.dart';
+import 'package:rainclash/common/setup_check.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/manager/hotkey_manager.dart';
+import 'package:rainclash/providers/action.dart';
+import 'package:rainclash/providers/app.dart';
+import 'package:rainclash/providers/config.dart';
+import 'package:rainclash/providers/setup.dart';
+import 'package:rainclash/models/common.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';

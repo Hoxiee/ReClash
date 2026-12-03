@@ -96,8 +96,8 @@ void main() {
       f.git.run(['update-ref', 'refs/heads/source-observed', next, first]);
       expect(f.git.ancestor(first, next), isFalse);
       f.service.prepare('fetch-next');
-      expect(f.git.oid('refs/reclash/upstream/fetch-next'), next);
-      expect(f.git.oid('refs/reclash/upstream/fetch-same'), first);
+      expect(f.git.oid('refs/rainclash/upstream/fetch-next'), next);
+      expect(f.git.oid('refs/rainclash/upstream/fetch-same'), first);
     },
   );
 
@@ -226,7 +226,9 @@ void main() {
     'clean Core source changes require review and vendor does not absorb our pin',
     () {
       final original = f.git.oid('HEAD');
-      final indexDir = Directory.systemTemp.createTempSync('reclash-gitlink-');
+      final indexDir = Directory.systemTemp.createTempSync(
+        'rainclash-gitlink-',
+      );
       addTearDown(() => indexDir.deleteSync(recursive: true));
       final environment = {'GIT_INDEX_FILE': p.join(indexDir.path, 'index')};
       String snapshot(String base, String pin, String modules) {
@@ -359,7 +361,7 @@ void main() {
         throwsA(isA<ForkException>()),
       );
       expect(
-        f.git.exists('refs/reclash/prepared/nonlinear-bootstrap'),
+        f.git.exists('refs/rainclash/prepared/nonlinear-bootstrap'),
         isFalse,
       );
     },
@@ -374,7 +376,7 @@ void main() {
       ),
       throwsA(isA<ForkException>()),
     );
-    expect(f.git.exists('refs/reclash/prepared/bad'), isFalse);
+    expect(f.git.exists('refs/rainclash/prepared/bad'), isFalse);
   });
   test('preparation and verification never modify dirty caller work', () {
     f.write('lib/code.dart', 'uncommitted user change');
@@ -407,7 +409,7 @@ void main() {
       );
       if (target.run(['ls-files', '-u']).isNotEmpty) {
         File(p.join(target.root, 'lib/code.dart')).writeAsStringSync(
-          "import 'package:reclash/a.dart';\nconst upstream = 2;\nconst downstream = true;\n",
+          "import 'package:rainclash/a.dart';\nconst upstream = 2;\nconst downstream = true;\n",
         );
       }
       f.finish('next');
@@ -466,7 +468,7 @@ void main() {
       () => f.service.prepare('nonlinear', source: f.rewritten(code: 'new\n')),
       throwsA(isA<ForkException>()),
     );
-    expect(f.git.exists('refs/reclash/prepared/nonlinear'), isFalse);
+    expect(f.git.exists('refs/rainclash/prepared/nonlinear'), isFalse);
   });
   test('normal sync requires an explicit accepted product base', () {
     f.bootstrap();
@@ -475,7 +477,10 @@ void main() {
       () => f.service.prepare('missing-product-base', source: f.rewritten()),
       throwsA(isA<ForkException>()),
     );
-    expect(f.git.exists('refs/reclash/prepared/missing-product-base'), isFalse);
+    expect(
+      f.git.exists('refs/rainclash/prepared/missing-product-base'),
+      isFalse,
+    );
   });
   test('history-only rewrite requires no rebase candidate', () {
     final vendor = f.bootstrap();
@@ -502,12 +507,12 @@ void main() {
       final file = File(p.join(target.root, 'pubspec.yaml'));
       if (target.run(['ls-files', '-u']).isNotEmpty) {
         file.writeAsStringSync(
-          'name: reclash\nversion: 2.0.0\ndependencies: {new_package: any}\n',
+          'name: rainclash\nversion: 2.0.0\ndependencies: {new_package: any}\n',
         );
       }
       f.finish('release');
       f.service.verify('release', reviews: ['unclassified']);
-      expect(target.read('HEAD', 'CHANGELOG.md'), '# ReClash\n');
+      expect(target.read('HEAD', 'CHANGELOG.md'), '# RainClash\n');
       expect(target.read('HEAD', 'pubspec.yaml'), contains('version: 2.0.0'));
       expect(target.read('HEAD', 'pubspec.yaml'), contains('new_package'));
     },
@@ -624,7 +629,7 @@ void main() {
   test('bundle restores declared objects into an empty repository', () {
     f.bootstrap();
     final restored = Directory.systemTemp.createTempSync(
-      'reclash-bundle-test-',
+      'rainclash-bundle-test-',
     );
     try {
       final other = ForkGit(restored.path);
@@ -634,13 +639,13 @@ void main() {
         'snapshot.bundle',
       );
       other.run(['fetch', archive, 'refs/*:refs/*']);
-      expect(other.oid('refs/reclash/upstream/initial'), f.raw);
+      expect(other.oid('refs/rainclash/upstream/initial'), f.raw);
       expect(
-        other.tree('refs/reclash/prepared/initial'),
+        other.tree('refs/rainclash/prepared/initial'),
         f.git.tree('vendor/flclash'),
       );
       expect(
-        other.tree('refs/reclash/product-base/prepared/initial'),
+        other.tree('refs/rainclash/product-base/prepared/initial'),
         f.git.tree('vendor/flclash'),
       );
     } finally {
@@ -652,7 +657,7 @@ void main() {
     () {
       f.bootstrap();
       f.git.run(['gc', '--prune=now']);
-      expect(f.git.oid('refs/reclash/upstream/initial'), f.raw);
+      expect(f.git.oid('refs/rainclash/upstream/initial'), f.raw);
       final parser = ChangelogParser();
       final git = Git(workingDirectory: f.directory.path);
       expect(
@@ -703,7 +708,7 @@ void main() {
       isTrue,
     );
     f.finish('fresh');
-    expect(candidate.read('HEAD', 'CHANGELOG.md'), '# ReClash\n');
+    expect(candidate.read('HEAD', 'CHANGELOG.md'), '# RainClash\n');
     expect(candidate.read('HEAD', 'pubspec.yaml'), contains('version: 2.0.0'));
     expect(
       candidate.run([
@@ -717,7 +722,7 @@ void main() {
   });
   test('fresh assembly applies a scaffold as one commit', () {
     f.bootstrap();
-    final manifest = Directory.systemTemp.createTempSync('reclash-scaffold-');
+    final manifest = Directory.systemTemp.createTempSync('rainclash-scaffold-');
     addTearDown(() => manifest.deleteSync(recursive: true));
     final file = File(p.join(manifest.path, 'scaffold.json'))
       ..writeAsStringSync('["lib/code.dart","CHANGELOG.md"]');
@@ -751,11 +756,11 @@ void main() {
       candidate.read('HEAD', 'lib/code.dart'),
       contains('downstream = true'),
     );
-    expect(candidate.read('HEAD', 'CHANGELOG.md'), '# ReClash\n');
+    expect(candidate.read('HEAD', 'CHANGELOG.md'), '# RainClash\n');
     f.service.verify('scaffold', reviews: ['unclassified']);
   });
   test('scaffold requires a fresh assembly and known paths', () {
-    final manifest = Directory.systemTemp.createTempSync('reclash-scaffold-');
+    final manifest = Directory.systemTemp.createTempSync('rainclash-scaffold-');
     addTearDown(() => manifest.deleteSync(recursive: true));
     final file = File(p.join(manifest.path, 'scaffold.json'))
       ..writeAsStringSync('["missing"]');
@@ -869,7 +874,7 @@ void main() {
     expect(receipt['fresh'], isTrue);
     expect((receipt['after'] as Map)['id'], 'recipe');
     expect(
-      f.git.oid('refs/reclash/predecessor/child'),
+      f.git.oid('refs/rainclash/predecessor/child'),
       f.candidate('recipe').oid('HEAD'),
     );
   });

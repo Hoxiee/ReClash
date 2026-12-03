@@ -21,9 +21,9 @@ class VendorSync {
   final Normalizer normalizer;
   String get devRef => 'refs/heads/${registry.config['development']}';
   String get vendorRef => 'refs/heads/${registry.config['vendor']}';
-  String get productBaseRef => 'refs/reclash/product-base/current';
+  String get productBaseRef => 'refs/rainclash/product-base/current';
   String productBaseObservationRef(String id) =>
-      'refs/reclash/product-base/prepared/$id';
+      'refs/rainclash/product-base/prepared/$id';
 
   File receiptFile(String id) {
     identifier(id);
@@ -300,10 +300,10 @@ class VendorSync {
     sourceIdentity();
     if (receiptFile(id).parent.existsSync() ||
         git.exists('refs/heads/sync/$id') ||
-        git.exists('refs/reclash/prepared/$id') ||
+        git.exists('refs/rainclash/prepared/$id') ||
         git.exists(productBaseObservationRef(id)) ||
         git.exists(chainObservationRef(id)) ||
-        git.exists('refs/reclash/upstream/$id')) {
+        git.exists('refs/rainclash/upstream/$id')) {
       reject('Observation ID exists; inspect it or choose another ID');
     }
     final dev = git.oid(devRef);
@@ -356,7 +356,7 @@ class VendorSync {
     } else {
       if (bootstrap) reject('Bootstrap requires an explicit local source OID');
       final configured = object(registry.config['source'], 'source');
-      final ref = 'refs/reclash/upstream/$id';
+      final ref = 'refs/rainclash/upstream/$id';
       git.run([
         'fetch',
         '--no-tags',
@@ -387,7 +387,7 @@ class VendorSync {
         .isNotEmpty) {
       reject('Development history after replay base must be linear');
     }
-    final rawRef = 'refs/reclash/upstream/$id';
+    final rawRef = 'refs/rainclash/upstream/$id';
     if (observedVendor != null) {
       final old = provenance(observedVendor);
       final changedRecipe = old['Normalizer'] != normalizer.fingerprint;
@@ -408,7 +408,7 @@ class VendorSync {
           !recipeMigration &&
           git.tree(old['Upstream-Commit']!) == git.tree(raw)) {
         if (!git.exists(rawRef)) git.createRef(rawRef, raw);
-        git.createRef('refs/reclash/prepared/$id', oldVendor!);
+        git.createRef('refs/rainclash/prepared/$id', oldVendor!);
         final dir = receiptFile(id).parent..createSync(recursive: true);
         final archive = p.join(dir.path, 'snapshot.bundle');
         git.run([
@@ -416,7 +416,7 @@ class VendorSync {
           'create',
           archive,
           rawRef,
-          'refs/reclash/prepared/$id',
+          'refs/rainclash/prepared/$id',
           if (git.exists(productBaseRef)) productBaseRef,
           devRef,
         ]);
@@ -451,7 +451,7 @@ class VendorSync {
       [?observedVendor],
       'chore(sync): observe upstream snapshot $id\n\nChangelog: skip\nUpstream-Commit: $raw\nUpstream-Tree: ${git.tree(raw)}\nNormalizer: ${normalizer.fingerprint}\nNormalized-Tree: $tree',
     );
-    git.createRef('refs/reclash/prepared/$id', vendor);
+    git.createRef('refs/rainclash/prepared/$id', vendor);
     final preparedBase = productBaseCommit(id, vendor);
     git.createRef(productBaseObservationRef(id), preparedBase);
     final checkout = p.join(git.root, '.claude', 'worktrees', 'fork-$id');
@@ -528,7 +528,7 @@ class VendorSync {
       'worktree',
       'lock',
       '--reason',
-      'ReClash vendor candidate $id',
+      'RainClash vendor candidate $id',
       checkout,
     ]);
     final target = ForkGit(checkout);
@@ -607,7 +607,7 @@ class VendorSync {
     };
   }
 
-  String chainObservationRef(String id) => 'refs/reclash/predecessor/$id';
+  String chainObservationRef(String id) => 'refs/rainclash/predecessor/$id';
 
   void assertPredecessor(
     Map<String, dynamic> captured, {
@@ -696,8 +696,8 @@ class VendorSync {
         if (line.contains(' '))
           line.substring(line.indexOf(' ') + 1): line.split(' ').first,
     };
-    if (heads['refs/reclash/upstream/$id'] != r['source'] ||
-        heads['refs/reclash/prepared/$id'] != r['prepared'] ||
+    if (heads['refs/rainclash/upstream/$id'] != r['source'] ||
+        heads['refs/rainclash/prepared/$id'] != r['prepared'] ||
         heads[productBaseObservationRef(id)] != r['preparedBase'] ||
         !heads.containsKey('refs/heads/sync/$id') ||
         (heads['refs/heads/sync/$id'] != r['dev'] &&
@@ -784,8 +784,8 @@ class VendorSync {
   void bundle(String id, Map<String, dynamic> r) {
     final dir = receiptFile(id).parent;
     final refs = [
-      'refs/reclash/upstream/$id',
-      'refs/reclash/prepared/$id',
+      'refs/rainclash/upstream/$id',
+      'refs/rainclash/prepared/$id',
       productBaseObservationRef(id),
       if (r['after'] != null) chainObservationRef(id),
       if (git.exists(productBaseRef)) productBaseRef,
@@ -1141,9 +1141,9 @@ class VendorSync {
     } else if (validateAccepted && productBase != oldProductBase) {
       reject('Product base moved; reconcile a new candidate');
     }
-    if (git.oid('refs/reclash/prepared/${r['id']}') != prepared ||
+    if (git.oid('refs/rainclash/prepared/${r['id']}') != prepared ||
         git.oid(productBaseObservationRef(r['id'] as String)) != preparedBase ||
-        git.oid('refs/reclash/upstream/${r['id']}') != r['source']) {
+        git.oid('refs/rainclash/upstream/${r['id']}') != r['source']) {
       reject('Protected observation refs changed');
     }
     provenance(prepared);

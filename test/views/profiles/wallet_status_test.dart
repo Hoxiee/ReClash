@@ -2,13 +2,13 @@ import 'dart:typed_data';
 import 'dart:ui' show Color;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/common/constant.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/subscriptions/branding/brand.dart';
-import 'package:reclash/subscriptions/branding/color.dart';
-import 'package:reclash/subscriptions/metadata/metadata.dart';
-import 'package:reclash/views/profiles/wallet/status.dart';
+import 'package:rainclash/common/constant.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/subscriptions/branding/brand.dart';
+import 'package:rainclash/subscriptions/branding/color.dart';
+import 'package:rainclash/subscriptions/metadata/metadata.dart';
+import 'package:rainclash/views/profiles/wallet/status.dart';
 
 final _now = DateTime.utc(2026, 11, 15, 12);
 

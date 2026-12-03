@@ -65,7 +65,7 @@ pub(super) struct NftKillSwitch {
 impl NftKillSwitch {
     pub(super) fn new(uid: u32, runner: Box<dyn NftRunner>, cgroup: Option<String>) -> Self {
         Self {
-            table: format!("reclash_killswitch_{uid}"),
+            table: format!("rainclash_killswitch_{uid}"),
             runner,
             cgroup,
         }
@@ -553,10 +553,10 @@ mod tests {
     use crate::service::site_lock::NftError;
     use serde_json::{json, Value};
 
-    const CGROUP: &str = "system.slice/reclash-helper-1000.service";
-    const TABLE: &str = "reclash_killswitch_1000";
+    const CGROUP: &str = "system.slice/rainclash-helper-1000.service";
+    const TABLE: &str = "rainclash_killswitch_1000";
     const DELETE: &str =
-        "add table inet reclash_killswitch_1000\ndelete table inet reclash_killswitch_1000\n";
+        "add table inet rainclash_killswitch_1000\ndelete table inet rainclash_killswitch_1000\n";
 
     #[derive(Default)]
     struct FakeNft {
@@ -617,8 +617,10 @@ mod tests {
 
     impl Fixture {
         fn new(name: &str) -> Self {
-            let directory = std::env::temp_dir()
-                .join(format!("reclash-killswitch-{name}-{}", std::process::id()));
+            let directory = std::env::temp_dir().join(format!(
+                "rainclash-killswitch-{name}-{}",
+                std::process::id()
+            ));
             let _ = fs::remove_dir_all(&directory);
             fs::create_dir_all(&directory).unwrap();
             let fake = Arc::new(FakeNft::default());
@@ -682,7 +684,7 @@ mod tests {
         for line in [
             "oifname \"lo\" accept",
             "oifname \"tun0\" accept",
-            "socket cgroupv2 level 2 \"system.slice/reclash-helper-1000.service\" accept",
+            "socket cgroupv2 level 2 \"system.slice/rainclash-helper-1000.service\" accept",
             "udp sport 68 udp dport 67 accept",
             "icmpv6 type { nd-router-solicit, nd-router-advert, nd-neighbor-solicit, nd-neighbor-advert } accept",
             "ip daddr { 169.254.0.0/16, 224.0.0.0/4, 255.255.255.255 } accept",

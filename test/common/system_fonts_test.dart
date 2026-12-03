@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:reclash/common/system_fonts.dart';
+import 'package:rainclash/common/system_fonts.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

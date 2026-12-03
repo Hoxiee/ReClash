@@ -9,7 +9,7 @@
 报告 ID（`RC-XXXX-XXXX`）出现在文件名、摘要和每个文件中。请先向用户索要它。
 
 ```text
-reclash-report-2026-11-04-1530-RC-7K3F-92QD.zip
+rainclash-report-2026-11-04-1530-RC-7K3F-92QD.zip
 ├── README.md            what this is and how to read it
 ├── report.html          open in a browser: everything below on one page
 ├── 01-summary.md        verdict, failed step, findings, the user's note
@@ -25,7 +25,7 @@ reclash-report-2026-11-04-1530-RC-7K3F-92QD.zip
 └── report.json          app, OS, device, locale, file list
 ```
 
-每个 JSON 文件都有 `schema` 字段（`reclash.report.*@1`），因此面板可以解析报告。
+每个 JSON 文件都有 `schema` 字段（`rainclash.report.*@1`），因此面板可以解析报告。
 
 - **先读：** `report.html` 或 `01-summary.md`。`04-servers.csv` 可以区分“服务器宕机”与“服务器在此网络上被封锁”。
 - **脱敏：** 密码、UUID、密钥和 URL 令牌会被遮蔽。启用“公开”脱敏时，主机和 IP 也会被哈希。仍会包含机密信息的报告不会被创建。
@@ -39,13 +39,13 @@ reclash-report-2026-11-04-1530-RC-7K3F-92QD.zip
 
 ```yaml
 support:
-  upload-url: https://support.example.com/reclash/reports
+  upload-url: https://support.example.com/rainclash/reports
 ```
 
 应用会询问用户一次（会指明你的域名），随后发送：
 
 ```http
-POST /reclash/reports HTTP/1.1
+POST /rainclash/reports HTTP/1.1
 Content-Type: multipart/form-data; boundary=…
 
 id=RC-7K3F-92QD
@@ -60,7 +60,7 @@ report=<the zip, application/zip>
 你用一个链接来回复；用户点击它，查看它将执行的操作并确认。
 
 ```text
-reclash://fix?p=<payload>&s=<signature>
+rainclash://fix?p=<payload>&s=<signature>
 ```
 
 陌生人无法伪造这样的链接：它用你的密钥签名，应用会用你清单中的密钥进行校验。
@@ -70,8 +70,8 @@ reclash://fix?p=<payload>&s=<signature>
 只需生成一次密钥，并把私钥保存在你的服务器上：
 
 ```sh
-go run ./core/cmd/reclash-fix keygen -out key.txt
-go run ./core/cmd/reclash-fix header -key key.txt
+go run ./core/cmd/rainclash-fix keygen -out key.txt
+go run ./core/cmd/rainclash-fix header -key key.txt
 ```
 
 `keygen` 会把私钥写入 `key.txt`（绝不会覆盖已有文件），并打印两行：
@@ -94,7 +94,7 @@ support:
 ### 为链接签名
 
 ```sh
-go run ./core/cmd/reclash-fix sign -key key.txt -report RC-7K3F-92QD -ttl 48h \
+go run ./core/cmd/rainclash-fix sign -key key.txt -report RC-7K3F-92QD -ttl 48h \
   profile.update proxy.select:group=Auto,node=NL-1
 ```
 

@@ -27,7 +27,7 @@ class NormalizedTree {
   }
 
   String write() {
-    final temp = Directory.systemTemp.createTempSync('reclash-normalize-');
+    final temp = Directory.systemTemp.createTempSync('rainclash-normalize-');
     try {
       final env = {'GIT_INDEX_FILE': p.join(temp.path, 'index')};
       git.run(['read-tree', '--empty'], environment: env);

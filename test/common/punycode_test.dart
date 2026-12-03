@@ -1,4 +1,4 @@
-import 'package:reclash/common/punycode.dart';
+import 'package:rainclash/common/punycode.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

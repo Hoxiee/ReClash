@@ -25,7 +25,7 @@ import (
 
 const windowsBootstrapTimeout = 10 * time.Second
 const windowsPipeAccess = windows.FILE_READ_DATA | windows.FILE_WRITE_DATA | windows.SYNCHRONIZE
-const windowsRPCPrefix = `\\.\pipe\ReClashCore_`
+const windowsRPCPrefix = `\\.\pipe\RainClashCore_`
 
 type windowsLaunch struct {
 	pipe, address, session, sid, home string
@@ -81,7 +81,7 @@ func parseWindowsLaunch(args []string) (windowsLaunch, error) {
 	if !windowsHex(args[7], 32) {
 		return launch, errors.New("windows_invalid_session")
 	}
-	if args[1] != fmt.Sprintf(`\\.\pipe\ReClash.bootstrap.%d.%s`, pid, args[7]) || !validWindowsRPCAddress(args[6]) {
+	if args[1] != fmt.Sprintf(`\\.\pipe\RainClash.bootstrap.%d.%s`, pid, args[7]) || !validWindowsRPCAddress(args[6]) {
 		return launch, errors.New("windows_invalid_pipe_namespace")
 	}
 	if !windowsLocalPath(args[8]) {
@@ -429,10 +429,10 @@ func prepareDesktopStartup(args []string) (string, func(), error) {
 		}
 	}()
 	executable, err := os.Executable()
-	if err != nil || !strings.EqualFold(filepath.Base(executable), "ReClashCore.exe") {
+	if err != nil || !strings.EqualFold(filepath.Base(executable), "RainClashCore.exe") {
 		return "", nil, errors.New("windows_core_image_mismatch")
 	}
-	app := filepath.Join(filepath.Dir(executable), "ReClash.exe")
+	app := filepath.Join(filepath.Dir(executable), "RainClash.exe")
 	for _, image := range []string{app, executable} {
 		locked, err := lockWindowsImage(image)
 		if err != nil {
@@ -551,5 +551,5 @@ func verifyWindowsRPCServer(connection net.Conn) error {
 		return err
 	}
 	return verifyWindowsParent(parent, windowsLaunch{parentPID: pid, parentCreated: created, terminalSession: terminal, sid: user.User.Sid.String()},
-		filepath.Join(filepath.Dir(executable), "ReClash.exe"))
+		filepath.Join(filepath.Dir(executable), "RainClash.exe"))
 }

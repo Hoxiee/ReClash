@@ -25,7 +25,7 @@ String renderReportHtml(ReportData data) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
-<title>ReClash report $id</title>
+<title>RainClash report $id</title>
 <style>
 :root{color-scheme:light dark;${_palette(dark: false)}}
 @media (prefers-color-scheme:dark){:root{${_palette(dark: true)}}}
@@ -178,7 +178,7 @@ const sec=(title,count,open,...body)=>$("details",{class:"sec",open},$("summary"
 const app=document.getElementById("app");
 
 app.append($("header",{},
-  $("div",{class:"brand"},"ReClash report"),
+  $("div",{class:"brand"},"RainClash report"),
   $("button",{class:"id",title:"Copy",on:{click:e=>{navigator.clipboard&&navigator.clipboard.writeText(M.id);e.currentTarget.classList.add("copied")}}},M.id),
   $("div",{class:"meta"},join(when(M.createdAt),S.app,S.os,S.device,S.profile,M.redaction==="public"?"public redaction":null))));
 

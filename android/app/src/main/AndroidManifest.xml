@@ -32,7 +32,7 @@
     <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
 
     <application
-        android:name=".ReClashApplication"
+        android:name=".RainClashApplication"
         android:allowBackup="false"
         android:banner="@mipmap/ic_banner"
         android:hardwareAccelerated="true"
@@ -73,7 +73,7 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="reclash" />
+                <data android:scheme="rainclash" />
                 <data android:host="install-config" />
                 <data android:host="connect" />
                 <data android:host="disconnect" />

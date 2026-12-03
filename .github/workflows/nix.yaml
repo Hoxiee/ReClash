@@ -62,6 +62,6 @@ jobs:
             flutter --version
             go version
             rustup --version
-            command -v cargo rustc clang cmake ninja pkg-config reclash-prepare
+            command -v cargo rustc clang cmake ninja pkg-config rainclash-prepare
             pkg-config --exists gtk+-3.0 ayatana-appindicator3-0.1 libsecret-1 x11
           '

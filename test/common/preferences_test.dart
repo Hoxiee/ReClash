@@ -1,10 +1,10 @@
 import 'dart:convert';
 
-import 'package:reclash/common/boot_record.dart';
-import 'package:reclash/common/constant.dart';
-import 'package:reclash/common/migration.dart';
-import 'package:reclash/common/preferences.dart';
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/common/boot_record.dart';
+import 'package:rainclash/common/constant.dart';
+import 'package:rainclash/common/migration.dart';
+import 'package:rainclash/common/preferences.dart';
+import 'package:rainclash/models/models.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';

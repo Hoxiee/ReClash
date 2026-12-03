@@ -1,5 +1,5 @@
-export 'package:reclash/models/proxy_chain.dart';
-export 'package:reclash/subscriptions/metadata/provider_chains.dart'
+export 'package:rainclash/models/proxy_chain.dart';
+export 'package:rainclash/subscriptions/metadata/provider_chains.dart'
     show isProviderChainId;
 
 export 'actions.dart';

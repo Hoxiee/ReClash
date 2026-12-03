@@ -1,5 +1,5 @@
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/providers.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/providers.dart';
 
 class TestScripts extends Scripts {
   final List<Script> initial;

@@ -1,8 +1,8 @@
 import 'dart:math';
 import 'dart:ui';
 
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/inherited.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/inherited.dart';
 import 'package:material_ui/material_ui.dart';
 
 class CommonExpandIcon extends StatefulWidget {

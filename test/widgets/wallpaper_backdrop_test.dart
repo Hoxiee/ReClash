@@ -5,9 +5,9 @@ import 'dart:typed_data';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:reclash/ui/wallpaper_image.dart';
-import 'package:reclash/models/wallpaper.dart';
-import 'package:reclash/widgets/wallpaper.dart';
+import 'package:rainclash/ui/wallpaper_image.dart';
+import 'package:rainclash/models/wallpaper.dart';
+import 'package:rainclash/widgets/wallpaper.dart';
 
 final _pixel = MemoryImage(
   base64Decode(

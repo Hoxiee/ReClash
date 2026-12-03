@@ -11,18 +11,18 @@ import 'windows_system_libraries.dart';
 
 const windowsMachineAmd64 = 0x8664;
 const windowsMachineArm64 = 0xaa64;
-const windowsServiceProtocolVersion = '10';
+const windowsServiceProtocolVersion = '11';
 const _signedImages = [
-  'reclash.exe',
-  'reclashcore.exe',
-  'reclashservice.exe',
+  'rainclash.exe',
+  'rainclashcore.exe',
+  'rainclashservice.exe',
   'rust_api.dll',
 ];
-const _installedServiceImages = ['reclashcore.exe', 'reclashservice.exe'];
+const _installedServiceImages = ['rainclashcore.exe', 'rainclashservice.exe'];
 const _nativeRoots = [
-  'reclash.exe',
-  'reclashcore.exe',
-  'reclashservice.exe',
+  'rainclash.exe',
+  'rainclashcore.exe',
+  'rainclashservice.exe',
   'flutter_windows.dll',
   'rust_api.dll',
   'sqlite3.dll',
@@ -130,7 +130,7 @@ final class WindowsBundle {
   }) {
     for (final path in files.keys) {
       final name = path.split('/').last;
-      if (name == 'reclashhelperservice.exe' ||
+      if (name == 'rainclashhelperservice.exe' ||
           name == 'flclashhelperservice.exe') {
         throw FormatException(
           'Unauthenticated Windows Helper must not be shipped: $path',
@@ -142,18 +142,18 @@ final class WindowsBundle {
     require('data/app.so');
     require('data/flutter_assets/AssetManifest.bin');
     final manifest = jsonDecode(utf8.decode(require('manifest.json')));
-    final actualHash = sha256.convert(require('reclashcore.exe')).toString();
+    final actualHash = sha256.convert(require('rainclashcore.exe')).toString();
     if (manifest is! Map || manifest['coreSha256'] != actualHash) {
       throw const FormatException(
         'Core manifest SHA256 does not match the packaged Core',
       );
     }
     final serviceHash = sha256
-        .convert(require('reclashservice.exe'))
+        .convert(require('rainclashservice.exe'))
         .toString();
     if (manifest['helperSha256'] != serviceHash) {
       throw const FormatException(
-        'Service manifest SHA256 does not match the packaged ReClashService',
+        'Service manifest SHA256 does not match the packaged RainClashService',
       );
     }
     if (manifest['helperProtocolVersion'] != windowsServiceProtocolVersion) {

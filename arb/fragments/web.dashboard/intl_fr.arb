@@ -11,7 +11,7 @@
   "webDashboardAccessTip": "L’accès est local et protégé par un secret. L’ouverture d’une interface ne modifie pas les réglages enregistrés du contrôleur externe.",
   "webDashboardNoAccess": "Aucune session d’interface",
   "webDashboardEmbeddedAccess": "L’accès se termine à la fermeture de l’interface",
-  "webDashboardBrowserAccess": "L’accès du navigateur reste actif jusqu’à son arrêt ou la fermeture de ReClash",
+  "webDashboardBrowserAccess": "L’accès du navigateur reste actif jusqu’à son arrêt ou la fermeture de RainClash",
   "webDashboardEndAccess": "Terminer l’accès à l’interface",
   "webDashboardAccessEnded": "Accès à l’interface terminé",
   "webDashboardDownloading": "Téléchargement de l’interface",

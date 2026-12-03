@@ -13,7 +13,7 @@ const urlSchemeMaxRoutingPayloadLength = 128 * 1024;
 final _invalidEscape = RegExp(r'%(?![0-9a-fA-F]{2})');
 final _controls = RegExp(r'[\x00-\x20\x7f]');
 
-enum ReClashCommand {
+enum RainClashCommand {
   connect('connect'),
   disconnect('disconnect'),
   toggle('toggle'),
@@ -26,7 +26,7 @@ enum ReClashCommand {
   doctor('doctor'),
   fix('fix');
 
-  const ReClashCommand(this.host);
+  const RainClashCommand(this.host);
 
   final String host;
 
@@ -40,7 +40,7 @@ enum ReClashCommand {
     _ => false,
   };
 
-  static ReClashCommand? fromHost(String host) =>
+  static RainClashCommand? fromHost(String host) =>
       values.where((command) => command.host == host).firstOrNull;
 }
 
@@ -69,7 +69,7 @@ class UrlSchemeException implements Exception {
 class UrlSchemeLink {
   const UrlSchemeLink({required this.command, this.payload, this.name});
 
-  final ReClashCommand command;
+  final RainClashCommand command;
   final String? payload;
   final String? name;
 }
@@ -127,17 +127,17 @@ UrlSchemeLink? parseUrlSchemeLink(String input) {
   }
   final uri = checkedLinkUri(input.trim());
   if (!configProtocolSchemes.contains(uri.scheme)) return null;
-  final command = ReClashCommand.fromHost(uri.host);
+  final command = RainClashCommand.fromHost(uri.host);
   if (command == null ||
-      uri.scheme != 'reclash' && command != ReClashCommand.installConfig) {
+      uri.scheme != 'rainclash' && command != RainClashCommand.installConfig) {
     throw const UrlSchemeException(UrlSchemeIssue.unknownCommand);
   }
   if (uri.userInfo.isNotEmpty || uri.hasPort) {
     throw const UrlSchemeException(UrlSchemeIssue.invalidLink);
   }
-  if (command == ReClashCommand.routing) return _parseRoutingLink(uri);
-  if (command == ReClashCommand.doctor) return _parseDoctorLink(uri);
-  if (command == ReClashCommand.fix) return _parseFixLink(uri, input.trim());
+  if (command == RainClashCommand.routing) return _parseRoutingLink(uri);
+  if (command == RainClashCommand.doctor) return _parseDoctorLink(uri);
+  if (command == RainClashCommand.fix) return _parseFixLink(uri, input.trim());
   if (!command.isProfile) {
     if (uri.path.isNotEmpty && uri.path != '/' ||
         uri.hasQuery ||
@@ -149,12 +149,12 @@ UrlSchemeLink? parseUrlSchemeLink(String input) {
 
   final path = uri.path.isEmpty ? '' : uri.path.substring(1);
   final rawUrl =
-      command == ReClashCommand.add &&
+      command == RainClashCommand.add &&
       (path.startsWith('https://') || path.startsWith('http://'));
   final parameters = rawUrl
       ? <String, List<String>>{}
       : checkedLinkParameters(uri);
-  final payloadKey = command == ReClashCommand.importProfile ? 'data' : 'url';
+  final payloadKey = command == RainClashCommand.importProfile ? 'data' : 'url';
   if (parameters.entries.any(
     (entry) =>
         !{payloadKey, 'name'}.contains(entry.key) || entry.value.length != 1,
@@ -162,7 +162,7 @@ UrlSchemeLink? parseUrlSchemeLink(String input) {
     throw const UrlSchemeException(UrlSchemeIssue.invalidLink);
   }
   if (uri.hasFragment && !rawUrl ||
-      command == ReClashCommand.installConfig && path.isNotEmpty ||
+      command == RainClashCommand.installConfig && path.isNotEmpty ||
       path.isNotEmpty && parameters.containsKey(payloadKey)) {
     throw const UrlSchemeException(UrlSchemeIssue.invalidLink);
   }
@@ -181,7 +181,8 @@ UrlSchemeLink? parseUrlSchemeLink(String input) {
   if (payload == null || payload.isEmpty) {
     throw const UrlSchemeException(UrlSchemeIssue.missingPayload);
   }
-  if (command != ReClashCommand.importProfile && !isSubscriptionUrl(payload)) {
+  if (command != RainClashCommand.importProfile &&
+      !isSubscriptionUrl(payload)) {
     throw const UrlSchemeException(UrlSchemeIssue.invalidUrl);
   }
   return UrlSchemeLink(
@@ -211,12 +212,12 @@ UrlSchemeLink _parseRoutingLink(Uri uri) {
   } else if (value.length > urlSchemeMaxRoutingPayloadLength) {
     throw const UrlSchemeException(UrlSchemeIssue.tooLarge);
   }
-  return UrlSchemeLink(command: ReClashCommand.routing, payload: value);
+  return UrlSchemeLink(command: RainClashCommand.routing, payload: value);
 }
 
 final _findingId = RegExp(r'^[A-Za-z][A-Za-z0-9.]{0,63}$');
 
-/// `reclash://doctor[?check=<finding id>]`.
+/// `rainclash://doctor[?check=<finding id>]`.
 UrlSchemeLink _parseDoctorLink(Uri uri) {
   final parameters = checkedLinkParameters(uri);
   final check = parameters['check'];
@@ -227,17 +228,20 @@ UrlSchemeLink _parseDoctorLink(Uri uri) {
           (check.length != 1 || !_findingId.hasMatch(check.single))) {
     throw const UrlSchemeException(UrlSchemeIssue.invalidLink);
   }
-  return UrlSchemeLink(command: ReClashCommand.doctor, payload: check?.single);
+  return UrlSchemeLink(
+    command: RainClashCommand.doctor,
+    payload: check?.single,
+  );
 }
 
-/// `reclash://fix?p=…&s=…`, whose signature and payload only the
+/// `rainclash://fix?p=…&s=…`, whose signature and payload only the
 /// confirmation sheet checks, so a refused link still says why.
 UrlSchemeLink _parseFixLink(Uri uri, String input) {
   final parameters = checkedLinkParameters(uri);
   if (!parameters.containsKey('p') || !parameters.containsKey('s')) {
     throw const UrlSchemeException(UrlSchemeIssue.missingPayload);
   }
-  return UrlSchemeLink(command: ReClashCommand.fix, payload: input);
+  return UrlSchemeLink(command: RainClashCommand.fix, payload: input);
 }
 
 bool isProfileLinkInput(String input) {
@@ -297,11 +301,11 @@ Future<Uint8List> decodeUrlSchemeConfig(String payload) => Isolate.run(() {
 });
 
 Future<String> buildUrlSchemeLink(
-  ReClashCommand command, {
+  RainClashCommand command, {
   String payload = '',
   String name = '',
 }) => Isolate.run(() {
-  if (command == ReClashCommand.fix) {
+  if (command == RainClashCommand.fix) {
     throw const UrlSchemeException(UrlSchemeIssue.invalidLink);
   }
   final label = checkedLinkName(name);
@@ -311,7 +315,7 @@ Future<String> buildUrlSchemeLink(
     if (value.isEmpty) {
       throw const UrlSchemeException(UrlSchemeIssue.missingPayload);
     }
-    if (command == ReClashCommand.importProfile) {
+    if (command == RainClashCommand.importProfile) {
       final bytes = utf8.encode(payload);
       if (bytes.length > urlSchemeMaxContentBytes) {
         throw const UrlSchemeException(UrlSchemeIssue.tooLarge);
@@ -323,7 +327,7 @@ Future<String> buildUrlSchemeLink(
       }
       data = value;
     }
-  } else if (command == ReClashCommand.routing) {
+  } else if (command == RainClashCommand.routing) {
     final value = payload.trim();
     if (value.isEmpty) {
       throw const UrlSchemeException(UrlSchemeIssue.missingPayload);
@@ -336,13 +340,13 @@ Future<String> buildUrlSchemeLink(
     throw const UrlSchemeException(UrlSchemeIssue.invalidLink);
   }
   final uri = Uri(
-    scheme: 'reclash',
+    scheme: 'rainclash',
     host: command.host,
-    queryParameters: command == ReClashCommand.routing
+    queryParameters: command == RainClashCommand.routing
         ? {data!.startsWith('https://') ? 'url' : 'p': data}
         : command.isProfile
         ? {
-            command == ReClashCommand.importProfile ? 'data' : 'url': data!,
+            command == RainClashCommand.importProfile ? 'data' : 'url': data!,
             'name': ?label,
           }
         : null,

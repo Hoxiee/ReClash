@@ -70,7 +70,7 @@ void main() {
     }
     expect(
       ReleaseVersion.fromPubspec(
-        'name: reclash\nversion: 0.1.0-pre.1+2026091501\n',
+        'name: rainclash\nversion: 0.1.0-pre.1+2026091501\n',
       ).name,
       version.name,
     );
@@ -79,19 +79,19 @@ void main() {
   test('normalizes pinned packager metadata and preserves other fields', () {
     expect(
       normalizePackageMetadata(
-        'Package: reclash\nVersion: 0.1.0-pre.1+2026091501\nArchitecture: arm64\n',
+        'Package: rainclash\nVersion: 0.1.0-pre.1+2026091501\nArchitecture: arm64\n',
         version,
         rpm: false,
       ),
-      'Package: reclash\nVersion: 1:0.1.0~pre.1-2026091501\nArchitecture: arm64\n',
+      'Package: rainclash\nVersion: 1:0.1.0~pre.1-2026091501\nArchitecture: arm64\n',
     );
     expect(
       normalizePackageMetadata(
-        'Name: ReClash\nVersion: 0.1.0-pre.1+2026091501\nRelease: 2026091501%{?dist}\n',
+        'Name: RainClash\nVersion: 0.1.0-pre.1+2026091501\nRelease: 2026091501%{?dist}\n',
         version,
         rpm: true,
       ),
-      'Name: ReClash\nEpoch: 1\nVersion: 0.1.0~pre.1\nRelease: 2026091501%{?dist}\n',
+      'Name: RainClash\nEpoch: 1\nVersion: 0.1.0~pre.1\nRelease: 2026091501%{?dist}\n',
     );
     expect(
       () => normalizePackageMetadata(
@@ -128,13 +128,13 @@ void main() {
     () async {
       if (!Platform.isLinux || !await _hasCommand('dpkg-deb')) return;
       final temp = await Directory.systemTemp.createTemp(
-        'reclash-version-deb-',
+        'rainclash-version-deb-',
       );
       addTearDown(() => temp.delete(recursive: true));
       final control = File('${temp.path}/package/DEBIAN/control');
       await control.create(recursive: true);
       await control.writeAsString(
-        'Package: reclash\nVersion: 0.1.0-pre.1+2026091501\n'
+        'Package: rainclash\nVersion: 0.1.0-pre.1+2026091501\n'
         'Architecture: all\nMaintainer: Test <test@example.com>\n'
         'Description: Version test\n',
       );
@@ -180,7 +180,7 @@ void main() {
       expect(contentExtract.exitCode, 0);
       expect(
         await File(
-          '${contentDirectory.path}/opt/ReClash/reclash-package',
+          '${contentDirectory.path}/opt/RainClash/rainclash-package',
         ).readAsString(),
         'deb\n',
       );
@@ -191,11 +191,11 @@ void main() {
     'rewrites pacman metadata into a libalpm-parseable, upgradable form',
     () {
       const raw =
-          'pkgname=reclash\npkgver=0.1.0-pre.1+2026091501\n'
+          'pkgname=rainclash\npkgver=0.1.0-pre.1+2026091501\n'
           'license=(Other)\ngroups=(default)\narch=(x86_64)\n'
           'depends=(gtk3, libsecret)\nsize=6604\n';
       const expected =
-          'pkgname = reclash\npkgver = 1:0.1.0pre1-2026091501\n'
+          'pkgname = rainclash\npkgver = 1:0.1.0pre1-2026091501\n'
           'license = Other\ngroup = default\narch = x86_64\n'
           'depend = gtk3\ndepend = libsecret\nsize = 918273\n';
       expect(
@@ -211,7 +211,7 @@ void main() {
         throwsFormatException,
       );
       expect(
-        () => normalizePacmanPkgInfo('pkgname=reclash\ngarbage\n', version),
+        () => normalizePacmanPkgInfo('pkgname=rainclash\ngarbage\n', version),
         throwsFormatException,
       );
     },
@@ -222,19 +222,19 @@ void main() {
     () async {
       if (!Platform.isLinux || !await _hasCommand('bsdtar')) return;
       final temp = await Directory.systemTemp.createTemp(
-        'reclash-version-pacman-',
+        'rainclash-version-pacman-',
       );
       addTearDown(() => temp.delete(recursive: true));
       final pkg = Directory('${temp.path}/package');
-      await Directory('${pkg.path}/opt/reclash').create(recursive: true);
+      await Directory('${pkg.path}/opt/rainclash').create(recursive: true);
       await File(
-        '${pkg.path}/opt/reclash/reclash',
+        '${pkg.path}/opt/rainclash/rainclash',
       ).writeAsString('#!/bin/sh\n');
       await File(
         '${pkg.path}/.INSTALL',
       ).writeAsString('post_install() {\n\t:\n}\n');
       await File('${pkg.path}/.PKGINFO').writeAsString(
-        'pkgname=reclash\npkgver=0.1.0-pre.1+2026091501\n'
+        'pkgname=rainclash\npkgver=0.1.0-pre.1+2026091501\n'
         'pkgdesc=Version test\narch=(x86_64)\ndepends=(gtk3, libsecret)\n',
       );
       final which = await Process.run('which', ['bsdtar']);
@@ -294,7 +294,7 @@ void main() {
       if (await _hasCommand('pacman')) {
         final query = await Process.run('pacman', ['-Qp', output]);
         expect(query.exitCode, 0, reason: '${query.stdout}\n${query.stderr}');
-        expect((query.stdout as String).trim(), 'reclash $expected');
+        expect((query.stdout as String).trim(), 'rainclash $expected');
       } else {
         final info = await Process.run('bsdtar', ['-xOf', output, '.PKGINFO']);
         expect(info.stdout, contains('pkgver = $expected'));

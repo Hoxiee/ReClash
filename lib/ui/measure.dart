@@ -1,7 +1,7 @@
 import 'dart:math';
 
-import 'package:reclash/ui/metrics.dart';
-import 'package:reclash/ui/typography.dart';
+import 'package:rainclash/ui/metrics.dart';
+import 'package:rainclash/ui/typography.dart';
 import 'package:material_ui/material_ui.dart';
 
 typedef _TextMeasureKey = (String?, TextStyle?, int?, TextDirection?, double?);

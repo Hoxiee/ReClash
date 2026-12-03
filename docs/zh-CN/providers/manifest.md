@@ -1,10 +1,10 @@
 # 提供商清单
 
-提供商清单是一个静态 YAML 文件，由提供商为所有用户统一托管一份，并通过 `reclash-config` 响应头指向它。它承载 ReClash 在标准响应头之外展示或应用的全部内容：提供商面板、提醒、设置、策略、Android 应用、传输、支持、外观、卡片和路由。订阅正文仍是纯 mihomo 配置。
+提供商清单是一个静态 YAML 文件，由提供商为所有用户统一托管一份，并通过 `rainclash-config` 响应头指向它。它承载 RainClash 在标准响应头之外展示或应用的全部内容：提供商面板、提醒、设置、策略、Android 应用、传输、支持、外观、卡片和路由。订阅正文仍是纯 mihomo 配置。
 
 ## 快速开始
 
-**1. 编写 `reclash.yaml`。**
+**1. 编写 `rainclash.yaml`。**
 
 ```yaml
 version: 1
@@ -20,10 +20,10 @@ reminders:
 **2. 托管并指向它。** 把文件放到任意静态 HTTPS 主机上，并在订阅响应中添加一个响应头：
 
 ```http
-reclash-config: https://example.net/reclash.yaml
+rainclash-config: https://example.net/rainclash.yaml
 ```
 
-**3. 检查。** 在 ReClash 中更新配置，然后打开 配置 → 配置菜单 → 订阅检查器（[订阅检查器](rollout.md#subscription-inspector)）。检查器没有警告时，清单即已生效。
+**3. 检查。** 在 RainClash 中更新配置，然后打开 配置 → 配置菜单 → 订阅检查器（[订阅检查器](rollout.md#subscription-inspector)）。检查器没有警告时，清单即已生效。
 
 所有部分都是可选的。按需添加；下面的完整示例用到了全部部分。
 
@@ -63,7 +63,7 @@ transport:
   new-domain: new.example.net
 support:
   keys: ["ed25519:O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik"]
-  upload-url: https://support.example.net/reclash/reports
+  upload-url: https://support.example.net/rainclash/reports
 view:
   app:
     color: "#336699"
@@ -125,7 +125,7 @@ cards:
         url: https://t.me/example
       - icon: share
         label: Invite
-        share: "Try ReClash: https://example.net/invite"
+        share: "Try RainClash: https://example.net/invite"
 power-labels:
   "off": Tap to connect
   connecting: Connecting
@@ -163,26 +163,26 @@ chains:
 该 schema 随文档一同发布。在第一行加入下面的注释，带有 YAML 语言服务器的编辑器就会校验并补全该文件：
 
 ```yaml
-# yaml-language-server: $schema=https://reclash.pages.dev/schemas/provider-config.schema.json
+# yaml-language-server: $schema=https://rainclash.pages.dev/schemas/provider-config.schema.json
 version: 1
 ```
 
 在 CI 中：
 
 ```sh
-uvx check-jsonschema --schemafile https://reclash.pages.dev/schemas/provider-config.schema.json reclash.yaml
+uvx check-jsonschema --schemafile https://rainclash.pages.dev/schemas/provider-config.schema.json rainclash.yaml
 ```
 
 schema 比应用更严格：应用遇到未知键会给出警告并忽略，schema 则直接拒绝。源文件为 [`provider-config.schema.json`](../../../provider-config.schema.json)。
 
 ## 分发
 
-- `reclash-config: <https url>` 仅在 `https` 响应中有效。重定向必须落在 `https` URL 上。
+- `rainclash-config: <https url>` 仅在 `https` 响应中有效。重定向必须落在 `https` URL 上。
 - 文件最大 512 KiB。其中的单个配置或场景最大 64 KiB。支持 `ETag` 和 `304 Not Modified`。
 - 它随订阅更新一同拉取，限时 8 秒（更新剩余时间不足时更短）。
 - 位于订阅同源的清单会收到订阅请求头。其他来源只收到 `User-Agent`、`Accept` 和 `Accept-Language`；设备 ID 绝不会离开订阅来源。
 - 已存储的副本在完整校验后整体替换。拉取失败或内容无效时保留上一份有效副本，且绝不会导致更新失败。
-- 省略 `reclash-config` 会删除已存储的副本。新的有效副本中缺失的部分会被撤回（[归属](#ownership)）。
+- 省略 `rainclash-config` 会删除已存储的副本。新的有效副本中缺失的部分会被撤回（[归属](#ownership)）。
 - 副本与配置存放在一起，Core 从中读取 `routing`。备份不包含它：恢复后，这些部分在下次更新前都不存在。
 - 拉取和校验警告会显示在[订阅检查器](rollout.md#subscription-inspector)中。
 
@@ -260,7 +260,7 @@ provider:
 
 ### Reminders
 
-`reminders` 设置 ReClash 何时通知到期和流量情况。
+`reminders` 设置 RainClash 何时通知到期和流量情况。
 
 | 键 | 值 | 效果 |
 | --- | --- | --- |
@@ -300,7 +300,7 @@ settings:
 
 ### 应用更新
 
-可选布尔值 `updates.prefer-mirror` 让 ReClash 在官方发布源之前检查[`reclash-update` 指定的提供商镜像](headers.md#update-mirror)。
+可选布尔值 `updates.prefer-mirror` 让 RainClash 在官方发布源之前检查[`rainclash-update` 指定的提供商镜像](headers.md#update-mirror)。
 
 ```yaml
 version: 1
@@ -308,7 +308,7 @@ updates:
   prefer-mirror: true
 ```
 
-订阅响应提供镜像地址。如果省略该设置或将其设为 `false`，ReClash 会先检查官方发布源，只有在这些来源均不可用时才尝试提供商镜像。
+订阅响应提供镜像地址。如果省略该设置或将其设为 `false`，RainClash 会先检查官方发布源，只有在这些来源均不可用时才尝试提供商镜像。
 
 ### Policy
 
@@ -386,7 +386,7 @@ transport:
 ```yaml
 support:
   keys: ["ed25519:O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik"]
-  upload-url: https://support.example.net/reclash/reports
+  upload-url: https://support.example.net/rainclash/reports
 ```
 
 ### View
@@ -678,7 +678,7 @@ power-labels:
 | --- | --- |
 | `profiles` | 配置名称到配置的映射。 |
 | `scenarios` | 场景名称到场景的映射。 |
-| `scenario` | 提供商声明的默认场景名称。ReClash 在用户选择后启动场景。 |
+| `scenario` | 提供商声明的默认场景名称。RainClash 在用户选择后启动场景。 |
 | `bindings` | 代理组名称到下文绑定的映射。 |
 
 配置以 `provider/<name>` 寻址。`extends` 可以指定 `builtin/<name>` 或另一个提供商配置。
@@ -723,14 +723,14 @@ routing:
 #### Validation
 
 ```sh
-dart run tool/rcx.dart lint reclash.yaml
+dart run tool/rcx.dart lint rainclash.yaml
 ```
 
 该 linter 接受配置、场景、含有 `profiles` 或 `scenarios` 的文档，或含有 `routing` 的清单。在应用中，Core 会在组或场景状态中报告无效或缺失的提供商配置。
 
 ### 脚本组
 
-`routing.strategies` 将现有代理组名称映射到选择策略。订阅正文应保留同名的标准代理组。ReClash 自动应用有效的提供商策略。用户可以使用自己的策略或恢复标准行为。不支持策略的客户端仍可使用订阅正文中的代理组。每个策略最多 64 KiB，每份清单最多 128 个策略。
+`routing.strategies` 将现有代理组名称映射到选择策略。订阅正文应保留同名的标准代理组。RainClash 自动应用有效的提供商策略。用户可以使用自己的策略或恢复标准行为。不支持策略的客户端仍可使用订阅正文中的代理组。每个策略最多 64 KiB，每份清单最多 128 个策略。
 
 ```yaml
 version: 1

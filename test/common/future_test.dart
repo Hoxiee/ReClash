@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:reclash/common/future.dart';
+import 'package:rainclash/common/future.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 int _identity(int value) => value;

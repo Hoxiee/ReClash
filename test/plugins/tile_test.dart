@@ -1,5 +1,5 @@
-import 'package:reclash/common/constant.dart';
-import 'package:reclash/plugins/tile.dart';
+import 'package:rainclash/common/constant.dart';
+import 'package:rainclash/plugins/tile.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 

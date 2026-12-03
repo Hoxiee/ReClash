@@ -9,7 +9,7 @@ void main() {
   late String script;
 
   setUp(() {
-    root = Directory.systemTemp.createTempSync('reclash-release-version-');
+    root = Directory.systemTemp.createTempSync('rainclash-release-version-');
     script = File('tool/check_release_version.dart').absolute.path;
   });
 
@@ -79,7 +79,7 @@ void main() {
   test('accepts quoted YAML versions and inline comments', () async {
     expectSuccess(
       await run(
-        pubspec: 'name: reclash\nversion: "0.1.0+2026102301" # release\n',
+        pubspec: 'name: rainclash\nversion: "0.1.0+2026102301" # release\n',
         args: ['v0.1.0'],
       ),
       '0.1.0',
@@ -149,7 +149,7 @@ void main() {
   }
 
   for (final pubspec in [
-    'name: reclash\n',
+    'name: rainclash\n',
     'version:\n',
     'version: 123\n',
     'version: [0, 1, 0]\n',

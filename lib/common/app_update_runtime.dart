@@ -4,10 +4,10 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:dio/dio.dart';
 import 'package:path/path.dart';
-import 'package:reclash/plugins/app.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/enum/enum.dart';
+import 'package:rainclash/plugins/app.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/enum/enum.dart';
 
 import 'common.dart';
 import 'desktop_update.dart';

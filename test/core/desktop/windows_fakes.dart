@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:reclash/core/desktop/windows_launcher.dart';
+import 'package:rainclash/core/desktop/windows_launcher.dart';
 
 final class FakeWindowsCorePort implements WindowsCorePort {
   final events = StreamController<List<String>>.broadcast();
@@ -83,6 +83,6 @@ WindowsCoreLauncher windowsLauncher(FakeWindowsCorePort port) {
   return WindowsCoreLauncher(
     port: port,
     readCoreSha256: () async => 'a' * 64,
-    homeDirectory: () async => r'C:\Users\original\ReClash',
+    homeDirectory: () async => r'C:\Users\original\RainClash',
   );
 }

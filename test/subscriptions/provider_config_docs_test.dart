@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/subscriptions/metadata/provider_config.dart';
+import 'package:rainclash/subscriptions/metadata/provider_config.dart';
 
 void main() {
   final fence = RegExp(r'```yaml\n(.*?)```', dotAll: true);

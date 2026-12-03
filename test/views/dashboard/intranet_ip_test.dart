@@ -1,8 +1,8 @@
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/views/dashboard/layout.dart';
-import 'package:reclash/views/dashboard/widgets/card.dart';
-import 'package:reclash/views/dashboard/widgets/intranet_ip.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/views/dashboard/layout.dart';
+import 'package:rainclash/views/dashboard/widgets/card.dart';
+import 'package:rainclash/views/dashboard/widgets/intranet_ip.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

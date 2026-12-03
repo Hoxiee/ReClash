@@ -12,7 +12,7 @@
   "urlSchemeToggle": "Alternar conexión",
   "urlSchemeToggleDesc": "Conectar si está detenido; desconectar si está activo.",
   "urlSchemeOpen": "Mostrar aplicación",
-  "urlSchemeOpenDesc": "Traer ReClash al primer plano.",
+  "urlSchemeOpenDesc": "Traer RainClash al primer plano.",
   "urlSchemeClose": "Cerrar aplicación",
   "urlSchemeCloseDesc": "Usar el comportamiento de cierre configurado.",
   "urlSchemeAdd": "Añadir suscripción",
@@ -58,7 +58,7 @@
   },
   "urlSchemeConversionWarning": "La conversión omite parte del contenido. Revisa y aprueba los cambios durante la importación.",
   "urlSchemeConfirmTitle": "Comando externo de aplicación",
-  "urlSchemeConfirmMessage": "Este enlace solicita «{action}». ¿Permitir que ReClash realice esta acción?",
+  "urlSchemeConfirmMessage": "Este enlace solicita «{action}». ¿Permitir que RainClash realice esta acción?",
   "@urlSchemeConfirmMessage": {
     "placeholders": {
       "action": {
@@ -102,7 +102,6 @@
   "profileImportEncrypted": "La suscripción está cifrada; se te pedirá la clave al añadirla.",
   "profileImportFormat": "Formato de la suscripción",
   "profileImportFormatClient": "Tal como la recibe la app {client}",
-  "profileImportFormatReclash": "El mejor formato para ReClash, elegido automáticamente",
   "profileImportServerCount": "{count, plural, one{1 servidor} other{{count} servidores}}",
   "profileImportAlreadyAdded": "Ya añadida como «{name}»",
   "profileImportLosses": "Algunas partes no son compatibles; las revisarás antes de añadirla.",
@@ -116,5 +115,6 @@
   "profileImportTryOtherFormat": "No se añadió nada. Puedes elegir otro formato e intentarlo de nuevo.",
   "profilePasteFromClipboard": "Pegar desde el portapapeles",
   "urlSchemeDoctorDesc": "Abre el diagnóstico; con ?check= abre un solo problema.",
-  "urlSchemeFixDesc": "Pide aplicar una corrección firmada por el soporte de tu proveedor; nada cambia hasta que confirmes."
+  "urlSchemeFixDesc": "Pide aplicar una corrección firmada por el soporte de tu proveedor; nada cambia hasta que confirmes.",
+  "profileImportFormatRainClash": "El mejor formato para RainClash, elegido automáticamente"
 }

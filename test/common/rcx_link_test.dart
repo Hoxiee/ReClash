@@ -2,14 +2,14 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/common/rcx_link.dart';
+import 'package:rainclash/common/rcx_link.dart';
 
 void main() {
   test('round trips text including non-ASCII', () {
     const yaml = 'rcx: 1\nprofiles:\n  - name: "Домашний маршрут ✓"\n';
     final link = encodeRcxLink(yaml);
 
-    expect(link, startsWith('reclash://routing?p='));
+    expect(link, startsWith('rainclash://routing?p='));
     expect(link.split('p=').last, isNot(contains('=')));
     expect(decodeRcxPayload(Uri.parse(link).queryParameters['p']!), yaml);
   });

@@ -1,8 +1,8 @@
 import 'package:collection/collection.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/common/regional/country_profile.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/ui/color.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/common/regional/country_profile.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/ui/color.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';

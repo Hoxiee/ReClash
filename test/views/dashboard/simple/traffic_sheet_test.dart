@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/features/traffic_forecast/forecast.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/subscriptions/metadata/metadata.dart';
-import 'package:reclash/views/dashboard/simple/traffic_sheet.dart';
+import 'package:rainclash/features/traffic_forecast/forecast.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/subscriptions/metadata/metadata.dart';
+import 'package:rainclash/views/dashboard/simple/traffic_sheet.dart';
 
 import '../../../helpers/test_app.dart';
 

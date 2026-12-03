@@ -6,9 +6,9 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 
-import 'package:reclash/common/constant.dart';
-import 'package:reclash/common/package.dart';
-import 'package:reclash/enum/enum.dart';
+import 'package:rainclash/common/constant.dart';
+import 'package:rainclash/common/package.dart';
+import 'package:rainclash/enum/enum.dart';
 
 import 'update_manifest.dart';
 import 'update_summary.dart';

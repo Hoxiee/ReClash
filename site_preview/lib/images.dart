@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:reclash/widgets/provider_image.dart';
+import 'package:rainclash/widgets/provider_image.dart';
 
 class PreviewImages implements ProviderImages {
   const PreviewImages(this.base);

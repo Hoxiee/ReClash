@@ -1,7 +1,6 @@
 {
   "subscriptionClientRequestAs": "Solicitar como",
   "subscriptionClientAuto": "Automáticamente",
-  "subscriptionClientReclash": "ReClash",
   "subscriptionClientClashMeta": "Clash Meta",
   "subscriptionClientClash": "Clash",
   "subscriptionClientHapp": "Happ",
@@ -82,7 +81,7 @@
   "subscriptionImportShowAll": "Mostrar todos ({count})",
   "subscriptionImportLeftOutTitle": "Se omite",
   "subscriptionImportOtherLosses": "Algunas opciones de los servidores no son compatibles y se omiten",
-  "subscriptionImportLeftOutHint": "ReClash aplica su propia configuración en lugar de estas partes del origen.",
+  "subscriptionImportLeftOutHint": "RainClash aplica su propia configuración en lugar de estas partes del origen.",
   "subscriptionImportAdd": "{count, plural, one{Añadir 1 servidor} other{Añadir {count} servidores}}",
   "walletActive": "Activo",
   "walletLeft": "Restante",
@@ -117,5 +116,6 @@
   "walletCurrent": "En uso",
   "profileInvalid": "Configuración no válida",
   "profileInvalidTip": "Guardado como borrador: el núcleo aún no puede aplicarlo. Se reintentará en la próxima actualización.",
-  "profileDraft": "Borrador"
+  "profileDraft": "Borrador",
+  "subscriptionClientRainClash": "RainClash"
 }

@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
-import 'package:reclash/ui/color.dart';
-import 'package:reclash/ui/context.dart';
-import 'package:reclash/ui/shape.dart';
+import 'package:rainclash/ui/color.dart';
+import 'package:rainclash/ui/context.dart';
+import 'package:rainclash/ui/shape.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';

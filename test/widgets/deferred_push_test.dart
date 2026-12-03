@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:reclash/ui/navigator.dart';
+import 'package:rainclash/ui/navigator.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 

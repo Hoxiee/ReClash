@@ -540,7 +540,7 @@ func rcxNode(proxy constant.Proxy) rcx.Node {
 
 // rcxReadSubscription reads the routing a provider's manifest declares. The
 // subscription body carries none: mihomo ignores unknown keys, and other
-// clients must not have to carry ReClash's.
+// clients must not have to carry RainClash's.
 func rcxReadSubscription(path string) rcx.SubscriptionLayer {
 	return rcxReadBundle(rcxBundlePath(path))
 }

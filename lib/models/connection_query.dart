@@ -1,6 +1,6 @@
-import 'package:reclash/common/app_localizations.dart';
-import 'package:reclash/common/l10n_labels.dart';
-import 'package:reclash/common/search.dart';
+import 'package:rainclash/common/app_localizations.dart';
+import 'package:rainclash/common/l10n_labels.dart';
+import 'package:rainclash/common/search.dart';
 import 'package:flutter/foundation.dart';
 
 import 'common.dart';

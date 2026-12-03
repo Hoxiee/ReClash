@@ -1,6 +1,6 @@
-import 'package:reclash/common/constant.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/ui/color.dart';
+import 'package:rainclash/common/constant.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/ui/color.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

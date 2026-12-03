@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:reclash/providers/app.dart';
-import 'package:reclash/ui/navigator.dart';
-import 'package:reclash/ui/surface.dart';
+import 'package:rainclash/providers/app.dart';
+import 'package:rainclash/ui/navigator.dart';
+import 'package:rainclash/ui/surface.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

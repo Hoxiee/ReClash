@@ -1,8 +1,8 @@
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/core/desktop/helper_client.dart';
-import 'package:reclash/core/desktop/kill_switch_policy.dart';
-import 'package:reclash/enum/enum.dart';
+import 'package:rainclash/core/desktop/helper_client.dart';
+import 'package:rainclash/core/desktop/kill_switch_policy.dart';
+import 'package:rainclash/enum/enum.dart';
 
 const _tick = Duration(seconds: 15);
 const _standard = (mode: KillSwitchMode.standard, tun: 'tun0', allowLan: true);

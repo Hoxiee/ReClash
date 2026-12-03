@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/features/doctor/finding.dart';
-import 'package:reclash/views/dashboard/widgets/card.dart';
-import 'package:reclash/views/doctor/health.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/features/doctor/finding.dart';
+import 'package:rainclash/views/dashboard/widgets/card.dart';
+import 'package:rainclash/views/doctor/health.dart';
 
 import '../../helpers/preferences.dart';
 import '../../helpers/test_app.dart';

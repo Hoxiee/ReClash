@@ -4,11 +4,11 @@ import 'dart:io';
 import 'package:ffi/ffi.dart';
 
 import 'package:device_info_plus/device_info_plus.dart';
-import 'package:reclash/common/boot_record.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/common/system_dns.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/plugins/app.dart';
+import 'package:rainclash/common/boot_record.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/common/system_dns.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/plugins/app.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter/services.dart';
 

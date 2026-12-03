@@ -37,7 +37,7 @@ pub fn main() -> Result<()> {
     if let Err(error) = maintenance {
         let (exit_code, code) = failure_exit(&error);
         eprintln!("{error:#}");
-        eprintln!("reclash-service-error: {code}");
+        eprintln!("rainclash-service-error: {code}");
         std::process::exit(exit_code);
     }
     Ok(())

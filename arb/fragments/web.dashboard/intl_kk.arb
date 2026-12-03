@@ -11,7 +11,7 @@
   "webDashboardAccessTip": "Қолжетімділік жергілікті және құпия кілтпен қорғалған. Панельді ашу сақталған сыртқы контроллер параметрлерін өзгертпейді.",
   "webDashboardNoAccess": "Белсенді панель сеансы жоқ",
   "webDashboardEmbeddedAccess": "Панель жабылғанда қолжетімділік тоқтайды",
-  "webDashboardBrowserAccess": "Браузердің қолжетімділігі тоқтатылғанға немесе ReClash жабылғанға дейін сақталады",
+  "webDashboardBrowserAccess": "Браузердің қолжетімділігі тоқтатылғанға немесе RainClash жабылғанға дейін сақталады",
   "webDashboardEndAccess": "Панельге қолжетімділікті тоқтату",
   "webDashboardAccessEnded": "Панельге қолжетімділік тоқтатылды",
   "webDashboardDownloading": "Панель жүктелуде",

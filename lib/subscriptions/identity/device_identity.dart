@@ -7,8 +7,8 @@ import 'package:crypto/crypto.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
-import 'package:reclash/common/path.dart';
-import 'package:reclash/common/constant.dart';
+import 'package:rainclash/common/path.dart';
+import 'package:rainclash/common/constant.dart';
 import 'package:win32_registry/win32_registry.dart';
 
 const _appChannel = MethodChannel('$packageName/app');
@@ -292,7 +292,7 @@ class DeviceIdentityStore {
 
   DeviceIdentity _derive(DeviceIdentityMaterial material) {
     final native = sha256.convert(
-      utf8.encode('ReClash/HWID/v1\u0000${material.value}'),
+      utf8.encode('RainClash/HWID/v1\u0000${material.value}'),
     );
     return DeviceIdentity(
       hwid: native.toString().substring(0, 32),

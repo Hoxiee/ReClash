@@ -3,13 +3,13 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/common/path.dart';
-import 'package:reclash/subscriptions/compatibility/clients.dart';
-import 'package:reclash/subscriptions/compatibility/policy.dart';
-import 'package:reclash/subscriptions/imports/import.dart';
-import 'package:reclash/subscriptions/metadata/preferences.dart';
-import 'package:reclash/subscriptions/transport/transport.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/common/path.dart';
+import 'package:rainclash/subscriptions/compatibility/clients.dart';
+import 'package:rainclash/subscriptions/compatibility/policy.dart';
+import 'package:rainclash/subscriptions/imports/import.dart';
+import 'package:rainclash/subscriptions/metadata/preferences.dart';
+import 'package:rainclash/subscriptions/transport/transport.dart';
 
 import '../helpers/app_paths.dart';
 
@@ -79,7 +79,7 @@ void main() {
       var validations = 0;
 
       final prepared = await profile.prepareUpdate(
-        defaultUserAgent: 'ReClash/test',
+        defaultUserAgent: 'RainClash/test',
         transport: transport,
         validate: (path, _) async {
           validations++;
@@ -89,12 +89,12 @@ void main() {
       );
 
       expect(transport.requests, hasLength(2));
-      expect(transport.requests.first['user-agent'], 'ReClash/test');
+      expect(transport.requests.first['user-agent'], 'RainClash/test');
       expect(
         transport.requests.last['user-agent'],
         subscriptionClientRequestHeaders(
           SubscriptionClientPreset.flClashX,
-          defaultUserAgent: 'ReClash/test',
+          defaultUserAgent: 'RainClash/test',
         )['User-Agent'],
       );
       expect(prepared.client, SubscriptionClientPreset.flClashX);
@@ -118,7 +118,7 @@ void main() {
 
     await expectLater(
       profile.prepareUpdate(
-        defaultUserAgent: 'ReClash/test',
+        defaultUserAgent: 'RainClash/test',
         transport: transport,
       ),
       throwsA(
@@ -140,7 +140,7 @@ void main() {
 
     await expectLater(
       profile.prepareUpdate(
-        defaultUserAgent: 'ReClash/test',
+        defaultUserAgent: 'RainClash/test',
         transport: transport,
       ),
       throwsA(
@@ -220,7 +220,7 @@ void main() {
 
       await expectLater(
         profile.prepareUpdate(
-          defaultUserAgent: 'ReClash/test',
+          defaultUserAgent: 'RainClash/test',
           transport: transport,
         ),
         throwsA(
@@ -245,7 +245,7 @@ void main() {
 
       await expectLater(
         profile.prepareUpdate(
-          defaultUserAgent: 'ReClash/test',
+          defaultUserAgent: 'RainClash/test',
           transport: transport,
         ),
         throwsA(

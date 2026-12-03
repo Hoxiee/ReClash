@@ -1,21 +1,21 @@
-import 'package:reclash/common/common.dart';
-import 'package:reclash/common/ip_quality.dart';
-import 'package:reclash/common/service_probe.dart'
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/common/ip_quality.dart';
+import 'package:rainclash/common/service_probe.dart'
     show directOutbound, routedOutbound;
-import 'package:reclash/core/controller.dart';
-import 'package:reclash/core/interface.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/ip_quality.dart';
-import 'package:reclash/providers/outbound_ip.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/providers/routed_probe.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/views/dashboard/layout.dart';
-import 'package:reclash/views/dashboard/widgets/card.dart';
-import 'package:reclash/views/dashboard/widgets/current_outbound.dart';
-import 'package:reclash/widgets/widgets.dart';
+import 'package:rainclash/core/controller.dart';
+import 'package:rainclash/core/interface.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/ip_quality.dart';
+import 'package:rainclash/providers/outbound_ip.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/providers/routed_probe.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/views/dashboard/layout.dart';
+import 'package:rainclash/views/dashboard/widgets/card.dart';
+import 'package:rainclash/views/dashboard/widgets/current_outbound.dart';
+import 'package:rainclash/widgets/widgets.dart';
 
 import 'dart:async';
 import 'dart:math' as math;

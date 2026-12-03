@@ -1,11 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:reclash/common/network_cost.dart';
-import 'package:reclash/features/speed_test/client.dart';
-import 'package:reclash/features/speed_test/history.dart';
-import 'package:reclash/features/speed_test/types.dart';
-import 'package:reclash/models/speed_test.dart';
+import 'package:rainclash/common/network_cost.dart';
+import 'package:rainclash/features/speed_test/client.dart';
+import 'package:rainclash/features/speed_test/history.dart';
+import 'package:rainclash/features/speed_test/types.dart';
+import 'package:rainclash/models/speed_test.dart';
 
 import 'app.dart';
 import 'config.dart';
@@ -14,7 +14,7 @@ import 'route_state.dart';
 import 'routing.dart';
 import 'state.dart';
 
-export 'package:reclash/features/speed_test/types.dart';
+export 'package:rainclash/features/speed_test/types.dart';
 
 final speedTestClientProvider = Provider<SpeedTestClient>(
   (ref) => CoreSpeedTestClient(ref.watch(coreHandlerProvider)),

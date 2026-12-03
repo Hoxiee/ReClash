@@ -5,13 +5,13 @@ import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
-import 'package:reclash/common/constant.dart';
-import 'package:reclash/common/app_update.dart';
-import 'package:reclash/common/request.dart';
-import 'package:reclash/common/update.dart';
-import 'package:reclash/common/update_manifest.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/state.dart';
+import 'package:rainclash/common/constant.dart';
+import 'package:rainclash/common/app_update.dart';
+import 'package:rainclash/common/request.dart';
+import 'package:rainclash/common/update.dart';
+import 'package:rainclash/common/update_manifest.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/state.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -223,8 +223,8 @@ void main() {
   group('checkForUpdate', () {
     setUp(() {
       globalState.packageInfo = PackageInfo(
-        appName: 'ReClash',
-        packageName: 'com.reclash',
+        appName: 'RainClash',
+        packageName: 'com.rainclash',
         version: '0.1.0',
         buildNumber: '1',
       );
@@ -294,8 +294,8 @@ void main() {
 
     setUp(() {
       globalState.packageInfo = PackageInfo(
-        appName: 'ReClash',
-        packageName: 'com.reclash',
+        appName: 'RainClash',
+        packageName: 'com.rainclash',
         version: '0.1.0',
         buildNumber: '1',
       );
@@ -466,7 +466,7 @@ void main() {
     test('the signed catalog offers updates without querying GitHub', () async {
       const mirror = 'https://cdn.example/update/';
       const tag = 'v0.2.0';
-      const name = 'ReClash-0.2.0-android-arm64-v8a.apk';
+      const name = 'RainClash-0.2.0-android-arm64-v8a.apk';
       const notes = 'Release notes';
       final seed = List<int>.filled(32, 1);
       final digest = _updateDigest('package');
@@ -566,7 +566,7 @@ void main() {
 
     setUp(() async {
       directory = await Directory.systemTemp.createTemp(
-        'reclash-update-download-',
+        'rainclash-update-download-',
       );
     });
 

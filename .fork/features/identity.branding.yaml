@@ -3,8 +3,12 @@ kind: identity
 state: active
 risk: critical
 must:
-  android: Android namespace and applicationId remain com.reclash.
-  windows: Windows uses ReClash.exe and the Alpha AppId E642C6C1-B712-41C2-969E-3C2049CA883F, distinct from FlClash.
+  android: Android namespace and applicationId are com.rainclash, installed beside the legacy com.reclash package.
+  windows: Windows uses RainClash.exe and the clean-cut AppId 5E7A1C93-2B4D-4F68-9A31-7C0D5B8E4A26, distinct from FlClash and the legacy app's AppId.
+  macos: The app bundle is com.rainclash and the privileged Helper is com.rainclash.helper; the legacy com.reclash.helper is never accepted.
+  linux: The package and GIO application id are rainclash and com.rainclash; the legacy reclash package and helper units are never adopted.
+  protocol: Helper discovery uses x-rainclash-helper-protocol version 11 on renamed sockets, pipes, units and services.
+  legacy-cleanup: RainClash ships no remove-old-app control; the old installation is removed manually after the user restores a backup.
 watch: ['android/**', 'linux/**', 'windows/**', 'macos/**', pubspec.yaml, distribute_options.yaml, 'plugins/**/README.md', 'plugins/**/LICENSE', services/helper/src/service/linux.rs, test/common/protocol_test.dart]
 checks:
-  identity: [android, windows]
+  identity: [android, windows, macos, linux, protocol]

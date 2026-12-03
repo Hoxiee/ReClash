@@ -288,7 +288,7 @@ Map<String, Object?> _summary({
       },
     if (trimmedNote != null && trimmedNote.isNotEmpty) 'note': trimmedNote,
     'app':
-        '${app['name'] ?? 'ReClash'} ${app['version'] ?? '?'} '
+        '${app['name'] ?? 'RainClash'} ${app['version'] ?? '?'} '
         '(${app['build'] ?? '?'}, ${app['flavor'] ?? '?'})',
     'os': device['os'] ?? device['platform'] ?? '?',
     'device': device['device'] ?? '?',

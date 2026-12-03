@@ -1,13 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_new_shapes/material_new_shapes.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/subscriptions/metadata/hints.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/ui.dart';
-import 'package:reclash/views/dashboard/simple/egg.dart';
-import 'package:reclash/views/dashboard/simple/power_button.dart';
-import 'package:reclash/views/dashboard/widgets/card.dart';
-import 'package:reclash/widgets/icon.dart';
+import 'package:rainclash/subscriptions/metadata/hints.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/ui.dart';
+import 'package:rainclash/views/dashboard/simple/egg.dart';
+import 'package:rainclash/views/dashboard/simple/power_button.dart';
+import 'package:rainclash/views/dashboard/widgets/card.dart';
+import 'package:rainclash/widgets/icon.dart';
 
 import '../../helpers/test_app.dart';
 

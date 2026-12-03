@@ -2,7 +2,7 @@ import 'dart:ffi';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/common/desktop_update.dart';
+import 'package:rainclash/common/desktop_update.dart';
 
 const String _digest =
     'sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
@@ -25,7 +25,7 @@ Future<bool> _eventually(bool Function() condition) async {
 
 void main() {
   group('detectDesktopUpdater', () {
-    const winExe = r'C:\Users\a\AppData\Local\Programs\ReClash\ReClash.exe';
+    const winExe = r'C:\Users\a\AppData\Local\Programs\RainClash\RainClash.exe';
     bool winFiles(String path) => path.endsWith('unins000.exe');
 
     test('windows installer install is updatable', () {
@@ -39,10 +39,10 @@ void main() {
       expect(updater, isNotNull);
       expect(updater!.fileSuffix, '-setup.exe');
       final asset = updater.selectAsset([
-        _asset('ReClash-1.2.3-windows-amd64-setup.exe'),
-        _asset('ReClash-1.2.3-windows-arm64-setup.exe'),
+        _asset('RainClash-1.2.3-windows-amd64-setup.exe'),
+        _asset('RainClash-1.2.3-windows-arm64-setup.exe'),
       ], 'v1.2.3');
-      expect(asset?.name, 'ReClash-1.2.3-windows-arm64-setup.exe');
+      expect(asset?.name, 'RainClash-1.2.3-windows-arm64-setup.exe');
     });
 
     test('windows portable, unwritable and wrong abi give null', () {
@@ -70,7 +70,7 @@ void main() {
         Abi abi = Abi.linuxX64,
       }) => detectDesktopUpdater(
         operatingSystem: 'linux',
-        executable: '/tmp/.mount_x/usr/bin/reclash',
+        executable: '/tmp/.mount_x/usr/bin/rainclash',
         environment: env,
         abi: abi,
         fileExists: (_) => exists,
@@ -89,7 +89,7 @@ void main() {
 
     test('macos needs a writable bundle path', () {
       DesktopUpdater? detect({
-        String exe = '/Applications/ReClash.app/Contents/MacOS/ReClash',
+        String exe = '/Applications/RainClash.app/Contents/MacOS/RainClash',
         Abi abi = Abi.macosArm64,
         bool Function(String)? writable,
       }) => detectDesktopUpdater(
@@ -101,17 +101,17 @@ void main() {
       final updater = detect();
       expect(
         updater!.selectAsset([
-          _asset('ReClash-1.0.0-macos-arm64.dmg'),
+          _asset('RainClash-1.0.0-macos-arm64.dmg'),
         ], '1.0.0')?.name,
-        'ReClash-1.0.0-macos-arm64.dmg',
+        'RainClash-1.0.0-macos-arm64.dmg',
       );
       expect(
         detect(
           abi: Abi.macosX64,
-        )!.selectAsset([_asset('ReClash-1.0.0-macos-amd64.dmg')], 'v1.0.0'),
+        )!.selectAsset([_asset('RainClash-1.0.0-macos-amd64.dmg')], 'v1.0.0'),
         isNotNull,
       );
-      expect(detect(exe: '/usr/local/bin/reclash'), isNull);
+      expect(detect(exe: '/usr/local/bin/rainclash'), isNull);
       expect(detect(writable: (path) => path != '/Applications'), isNull);
       expect(detect(writable: (path) => path == '/Applications'), isNull);
       expect(detect(abi: Abi.linuxX64), isNull);
@@ -125,7 +125,7 @@ void main() {
   group('selectAsset', () {
     final updater = detectDesktopUpdater(
       operatingSystem: 'windows',
-      executable: r'C:\R\ReClash.exe',
+      executable: r'C:\R\RainClash.exe',
       abi: Abi.windowsX64,
       fileExists: (_) => true,
       writable: (_) => true,
@@ -133,14 +133,14 @@ void main() {
 
     test('derives the version from the tag and ignores case', () {
       final asset = updater.selectAsset([
-        _asset('reclash-0.1.0-pre.5-WINDOWS-amd64-setup.exe'),
+        _asset('rainclash-0.1.0-pre.5-WINDOWS-amd64-setup.exe'),
       ], 'v0.1.0-pre.5');
       expect(asset, isNotNull);
       expect(asset!.size, 42);
       expect(asset.sha256, _digest.substring(7));
       expect(
         updater.selectAsset([
-          _asset('ReClash-0.1.0-pre.5-windows-amd64-setup.exe'),
+          _asset('RainClash-0.1.0-pre.5-windows-amd64-setup.exe'),
         ], '0.1.0-pre.5'),
         isNotNull,
       );
@@ -149,25 +149,28 @@ void main() {
     test('rejects missing digest, wrong arch, wrong version, bad input', () {
       expect(
         updater.selectAsset([
-          _asset('ReClash-1.0.0-windows-amd64-setup.exe', digest: null),
+          _asset('RainClash-1.0.0-windows-amd64-setup.exe', digest: null),
         ], 'v1.0.0'),
         isNull,
       );
       expect(
         updater.selectAsset([
-          _asset('ReClash-1.0.0-windows-amd64-setup.exe', digest: 'sha256:zz'),
+          _asset(
+            'RainClash-1.0.0-windows-amd64-setup.exe',
+            digest: 'sha256:zz',
+          ),
         ], 'v1.0.0'),
         isNull,
       );
       expect(
         updater.selectAsset([
-          _asset('ReClash-1.0.0-windows-arm64-setup.exe'),
+          _asset('RainClash-1.0.0-windows-arm64-setup.exe'),
         ], 'v1.0.0'),
         isNull,
       );
       expect(
         updater.selectAsset([
-          _asset('ReClash-1.0.0-windows-amd64-setup.exe'),
+          _asset('RainClash-1.0.0-windows-amd64-setup.exe'),
         ], 'v1.0.1'),
         isNull,
       );
@@ -182,7 +185,7 @@ void main() {
       late List<String> args;
       final updater = detectDesktopUpdater(
         operatingSystem: 'windows',
-        executable: r'C:\R\ReClash.exe',
+        executable: r'C:\R\RainClash.exe',
         abi: Abi.windowsX64,
         fileExists: (_) => true,
         writable: (_) => true,
@@ -238,8 +241,8 @@ void main() {
     late String marker;
 
     setUp(() {
-      dir = Directory.systemTemp.createTempSync('reclash-update-test');
-      target = '${dir.path}/ReClash.AppImage';
+      dir = Directory.systemTemp.createTempSync('rainclash-update-test');
+      target = '${dir.path}/RainClash.AppImage';
       marker = '${dir.path}/marker';
       File(target).writeAsStringSync('#!/bin/sh\necho old > "$marker"\n');
       Process.runSync('chmod', ['755', target]);
@@ -251,7 +254,7 @@ void main() {
         Process.start('/bin/sh', [
           '-c',
           linuxUpdateScript,
-          'reclash-update',
+          'rainclash-update',
           '${pidHolder.pid}',
           newPath,
           target,

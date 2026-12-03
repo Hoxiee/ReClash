@@ -3,9 +3,9 @@ import 'dart:io';
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/features/doctor/recorder/recorder.dart';
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/features/doctor/recorder/recorder.dart';
+import 'package:rainclash/models/models.dart';
 
 Log _log(String payload, [LogLevel level = LogLevel.info]) =>
     Log(payload: payload, logLevel: level, dateTime: '');

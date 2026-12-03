@@ -1,25 +1,25 @@
 import 'package:material_ui/material_ui.dart' show ThemeMode;
-import 'package:reclash/enum/enum.dart' show NavigationLayout;
-import 'package:reclash/views/resources.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/common/tools_search.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/models/tools.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/views/application_setting.dart';
-import 'package:reclash/views/config/advanced.dart';
-import 'package:reclash/views/config/custom_resources.dart';
-import 'package:reclash/views/config/dns.dart';
-import 'package:reclash/views/config/general.dart';
-import 'package:reclash/views/config/network.dart';
-import 'package:reclash/views/config/on_demand.dart';
-import 'package:reclash/views/config/user_agents.dart';
-import 'package:reclash/views/theme.dart';
-import 'package:reclash/views/hotkey.dart';
-import 'package:reclash/views/access.dart';
-import 'package:reclash/views/backup_and_restore.dart';
-import 'package:reclash/views/developer.dart';
-import 'package:reclash/widgets/settings/setting_spec.dart';
+import 'package:rainclash/enum/enum.dart' show NavigationLayout;
+import 'package:rainclash/views/resources.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/common/tools_search.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/models/tools.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/views/application_setting.dart';
+import 'package:rainclash/views/config/advanced.dart';
+import 'package:rainclash/views/config/custom_resources.dart';
+import 'package:rainclash/views/config/dns.dart';
+import 'package:rainclash/views/config/general.dart';
+import 'package:rainclash/views/config/network.dart';
+import 'package:rainclash/views/config/on_demand.dart';
+import 'package:rainclash/views/config/user_agents.dart';
+import 'package:rainclash/views/theme.dart';
+import 'package:rainclash/views/hotkey.dart';
+import 'package:rainclash/views/access.dart';
+import 'package:rainclash/views/backup_and_restore.dart';
+import 'package:rainclash/views/developer.dart';
+import 'package:rainclash/widgets/settings/setting_spec.dart';
 
 enum ToolCategory { observation, configuration, application, information }
 

@@ -40,6 +40,6 @@
   "fixLinkActionFreePort": "사용 가능한 포트로 변경",
   "fixLinkActionFreeDeviceName": "TUN 장치에 사용 가능한 이름 지정",
   "fixLinkActionTunnelRestart": "터널 재시작",
-  "fixLinkActionClearOwnProxy": "ReClash가 남긴 시스템 프록시 제거",
+  "fixLinkActionClearOwnProxy": "RainClash가 남긴 시스템 프록시 제거",
   "fixLinkActionOther": "수정 '{id}' 실행"
 }

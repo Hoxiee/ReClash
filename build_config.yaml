@@ -2,7 +2,7 @@ tags: with_gvisor
 go_ldflags: "-w -s"
 core_version: v1.19.34
 core_dir: core
-core_name: ReClashCore
+core_name: RainClashCore
 output_dir: libclash
 helper_dir: services/helper
-helper_name: ReClashHelperService
+helper_name: RainClashHelperService

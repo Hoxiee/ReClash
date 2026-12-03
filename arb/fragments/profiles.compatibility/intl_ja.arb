@@ -1,7 +1,6 @@
 {
   "subscriptionClientRequestAs": "クライアントとして要求",
   "subscriptionClientAuto": "自動",
-  "subscriptionClientReclash": "ReClash",
   "subscriptionClientClashMeta": "Clash Meta",
   "subscriptionClientClash": "Clash",
   "subscriptionClientHapp": "Happ",
@@ -82,7 +81,7 @@
   "subscriptionImportShowAll": "すべて表示（{count}）",
   "subscriptionImportLeftOutTitle": "引き継がれない項目",
   "subscriptionImportOtherLosses": "一部のサーバー設定は非対応のため省略されます",
-  "subscriptionImportLeftOutHint": "これらの部分の代わりに ReClash 独自の設定が適用されます。",
+  "subscriptionImportLeftOutHint": "これらの部分の代わりに RainClash 独自の設定が適用されます。",
   "subscriptionImportAdd": "{count}台を追加",
   "walletActive": "使用中",
   "walletLeft": "残り",
@@ -117,5 +116,6 @@
   "walletCurrent": "使用中",
   "profileInvalid": "無効な設定",
   "profileInvalidTip": "下書きとして保存されました。コアはまだ適用できません。次回の更新で再試行します。",
-  "profileDraft": "下書き"
+  "profileDraft": "下書き",
+  "subscriptionClientRainClash": "RainClash"
 }

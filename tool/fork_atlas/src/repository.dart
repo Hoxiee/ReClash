@@ -46,7 +46,7 @@ class AtlasRepository {
       'head': _oid('HEAD'),
       'development': _oid(registry.config['development'] as String),
       'vendor': _oid(registry.config['vendor'] as String),
-      'productBase': _oid('refs/reclash/product-base/current'),
+      'productBase': _oid('refs/rainclash/product-base/current'),
       'registry': registry.fingerprint,
       'normalizer': VendorSync(registry).normalizer.fingerprint,
       'indexChanges': git.run([
@@ -61,7 +61,7 @@ class AtlasRepository {
       'observationRefs': git.run([
         'for-each-ref',
         '--format=%(refname) %(objectname)',
-        'refs/reclash',
+        'refs/rainclash',
         'refs/heads/sync',
       ]),
       'status': status,
@@ -215,7 +215,7 @@ class AtlasRepository {
           'for-each-ref',
           '--format=%(refname)',
           'refs/heads',
-          'refs/reclash',
+          'refs/rainclash',
         ])
         .trim()
         .split('\n')

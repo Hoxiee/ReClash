@@ -10,13 +10,13 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 
-REPOSITORY = 'Hoxiee/ReClash'
+REPOSITORY = 'Hoxiee/RainClash'
 TAG_PATTERN = re.compile(r'v\d+\.\d+\.\d+(?:-pre\.[1-9]\d*)?')
 
 
 CAPTION_LIMIT = 1024
 ISSUES_URL = f'https://github.com/{REPOSITORY}/issues/new/choose'
-DOWNLOAD_PAGE_URL = 'https://reclash.pages.dev/en/download'
+DOWNLOAD_PAGE_URL = 'https://rainclash.pages.dev/en/download'
 ASSET_SUFFIXES = [
     'android-arm64-v8a.apk',
     'windows-amd64-setup.exe',
@@ -39,7 +39,7 @@ def build_post(tag, notes, dist, card, chat_id):
     release_url = f'https://github.com/{REPOSITORY}/releases/tag/{tag}'
     download_url = f'https://github.com/{REPOSITORY}/releases/download/{tag}'
     for suffix in ASSET_SUFFIXES:
-        name = f'ReClash-{version}-{suffix}'
+        name = f'RainClash-{version}-{suffix}'
         file = dist / name
         if not file.is_file() or file.stat().st_size == 0:
             raise ValueError(f'Missing or empty release asset: {name}')
@@ -56,7 +56,7 @@ def build_post(tag, notes, dist, card, chat_id):
         action = {'text': 'Download', 'url': DOWNLOAD_PAGE_URL, 'style': 'success'}
     keyboard = [[{'text': 'All files', 'url': release_url}, action]]
     status = '🧪 Pre-release' if prerelease else '✨ Stable release'
-    heading = f'<b>ReClash</b> <code>{html.escape(version)}</code>'
+    heading = f'<b>RainClash</b> <code>{html.escape(version)}</code>'
     if prerelease:
         heading += f'\n\n<blockquote><b>{status}</b>\nTesting build — may contain bugs.</blockquote>'
     else:
@@ -135,7 +135,7 @@ def main():
             args.notes.read_text(encoding='utf-8'),
             args.dist,
             args.card,
-            os.getenv('TELEGRAM_CHAT_ID', '@ReClashApp'),
+            os.getenv('TELEGRAM_CHAT_ID', '@RainClashApp'),
         )
         if args.dry_run:
             print(json.dumps(post, ensure_ascii=False, indent=2))

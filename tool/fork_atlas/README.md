@@ -1,6 +1,6 @@
 # Fork Atlas
 
-A local, read-only maintenance workspace for ReClash, using its own static assets and the existing Dart fork registry.
+A local, read-only maintenance workspace for RainClash, using its own static assets and the existing Dart fork registry.
 
 ## Run
 
@@ -10,7 +10,7 @@ From the repository root, with the root Flutter dependencies already resolved:
 dart run tool/fork_atlas/server.dart
 ```
 
-Open `http://127.0.0.1:8788/fork/`. Use `--port 8789` for another port, or `--root /path/to/ReClash` to inspect another checkout. Stop the server with Ctrl+C.
+Open `http://127.0.0.1:8788/fork/`. Use `--port 8789` for another port, or `--root /path/to/RainClash` to inspect another checkout. Stop the server with Ctrl+C.
 
 Opening the Atlas HTML through a static server cannot read Git: the local Dart server supplies a session token and the read-only API. No repository snapshots or receipts are embedded in browser source or written into static assets.
 
@@ -47,7 +47,7 @@ The Dart tests use disposable Git repositories, not the live maintenance baselin
 node tool/fork_atlas/test/browser.mjs \
   --url http://127.0.0.1:8788/fork/ \
   --playwright /path/to/playwright/index.mjs \
-  --out /tmp/reclash-atlas-browser
+  --out /tmp/rainclash-atlas-browser
 ```
 
 Omit `--playwright` if Node can already resolve the package. Keep `--out` outside the repository: screenshots contain local checkout data. The smoke test reads real contracts, comparisons and existing receipts; stale/error presentation uses intercepted responses without editing the checkout. Missing historical receipts are reported as skipped, never fabricated.

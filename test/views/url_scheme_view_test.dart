@@ -2,18 +2,18 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/features/form/form.dart';
-import 'package:reclash/features/url_scheme/form.dart';
-import 'package:reclash/features/url_scheme/inspect.dart';
-import 'package:reclash/providers/app.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/ui/ui.dart';
-import 'package:reclash/ui/code_label.dart';
-import 'package:reclash/widgets/url_scheme_supported_links.dart';
-import 'package:reclash/views/url_scheme.dart';
-import 'package:reclash/widgets/url_scheme_preview.dart';
-import 'package:reclash/widgets/widgets.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/features/form/form.dart';
+import 'package:rainclash/features/url_scheme/form.dart';
+import 'package:rainclash/features/url_scheme/inspect.dart';
+import 'package:rainclash/providers/app.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/ui/ui.dart';
+import 'package:rainclash/ui/code_label.dart';
+import 'package:rainclash/widgets/url_scheme_supported_links.dart';
+import 'package:rainclash/views/url_scheme.dart';
+import 'package:rainclash/widgets/url_scheme_preview.dart';
+import 'package:rainclash/widgets/widgets.dart';
 
 import '../helpers/test_app.dart';
 
@@ -117,12 +117,13 @@ void main() {
     expect(find.text(l.urlSchemeConnection), findsOneWidget);
     expect(find.text(l.urlSchemeProfiles), findsOneWidget);
     expect(find.text(l.urlSchemeSupportedLinks), findsOneWidget);
-    for (final action in ReClashCommand.values) {
-      if (action == ReClashCommand.routing || action == ReClashCommand.fix) {
+    for (final action in RainClashCommand.values) {
+      if (action == RainClashCommand.routing ||
+          action == RainClashCommand.fix) {
         continue;
       }
       expect(
-        find.widgetWithText(CodeLabel, 'reclash://${action.host}'),
+        find.widgetWithText(CodeLabel, 'rainclash://${action.host}'),
         findsOneWidget,
       );
     }
@@ -139,7 +140,7 @@ void main() {
     final l = currentAppLocalizations;
     await tester.tap(find.text(l.urlSchemeConnect));
     await tester.pumpAndSettle();
-    expect(copied, ['reclash://connect']);
+    expect(copied, ['rainclash://connect']);
     expect(find.text(l.copySuccess), findsOneWidget);
     copyFails = true;
     await tester.tap(find.text(l.urlSchemeConnect));
@@ -154,7 +155,7 @@ void main() {
     await pump(tester);
     final l = currentAppLocalizations;
     final families = <String, List<String>>{
-      'Clash, ClashMeta, ReClash': [
+      'Clash, ClashMeta, RainClash': [
         for (final scheme in configProtocolSchemes)
           '$scheme://install-config?url={url}',
       ],
@@ -243,7 +244,7 @@ void main() {
       expect(find.byType(UrlSchemeForm), findsOneWidget);
       expect(
         tester.widget<UrlSchemeForm>(find.byType(UrlSchemeForm)).command,
-        ReClashCommand.installConfig,
+        RainClashCommand.installConfig,
       );
       expect(find.byType(FormRow), findsNWidgets(2));
       expect(copied, isEmpty);

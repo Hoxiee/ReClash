@@ -12,7 +12,7 @@
   "urlSchemeToggle": "接続を切り替える",
   "urlSchemeToggleDesc": "停止中なら接続し、接続中なら切断します。",
   "urlSchemeOpen": "アプリを表示する",
-  "urlSchemeOpenDesc": "ReClashを前面に表示します。",
+  "urlSchemeOpenDesc": "RainClashを前面に表示します。",
   "urlSchemeClose": "アプリを閉じる",
   "urlSchemeCloseDesc": "設定した終了時の動作を使います。",
   "urlSchemeAdd": "サブスクリプションを追加する",
@@ -58,7 +58,7 @@
   },
   "urlSchemeConversionWarning": "変換では一部の内容が省略されます。インポート時に変更を確認して承認してください。",
   "urlSchemeConfirmTitle": "外部からのアプリコマンド",
-  "urlSchemeConfirmMessage": "このリンクは「{action}」を要求しています。ReClashで実行しますか？",
+  "urlSchemeConfirmMessage": "このリンクは「{action}」を要求しています。RainClashで実行しますか？",
   "@urlSchemeConfirmMessage": {
     "placeholders": {
       "action": {
@@ -102,7 +102,6 @@
   "profileImportEncrypted": "サブスクリプションは暗号化されています。追加時にキーを入力してください。",
   "profileImportFormat": "サブスクリプションの形式",
   "profileImportFormatClient": "{client} アプリが受け取る形式",
-  "profileImportFormatReclash": "ReClash に最適な形式を自動で選択",
   "profileImportServerCount": "{count, plural, other{{count} 台のサーバー}}",
   "profileImportAlreadyAdded": "「{name}」として追加済みです",
   "profileImportLosses": "一部の項目は非対応です。追加前に確認できます。",
@@ -116,5 +115,6 @@
   "profileImportTryOtherFormat": "何も追加されていません。別の形式を選んで再試行できます。",
   "profilePasteFromClipboard": "クリップボードから貼り付け",
   "urlSchemeDoctorDesc": "診断を開きます。?check= を付けると、1 件の問題だけを開きます。",
-  "urlSchemeFixDesc": "プロバイダーのサポートが署名した修正の適用を求めます。確認するまで何も変更されません。"
+  "urlSchemeFixDesc": "プロバイダーのサポートが署名した修正の適用を求めます。確認するまで何も変更されません。",
+  "profileImportFormatRainClash": "RainClash に最適な形式を自動で選択"
 }

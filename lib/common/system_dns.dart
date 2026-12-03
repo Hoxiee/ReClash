@@ -1,10 +1,10 @@
 import 'dart:async';
 
-import 'package:reclash/common/constant.dart';
-import 'package:reclash/common/preferences.dart';
-import 'package:reclash/common/print.dart';
-import 'package:reclash/common/system.dart';
-import 'package:reclash/enum/enum.dart';
+import 'package:rainclash/common/constant.dart';
+import 'package:rainclash/common/preferences.dart';
+import 'package:rainclash/common/print.dart';
+import 'package:rainclash/common/system.dart';
+import 'package:rainclash/enum/enum.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 
 class SystemDnsRecord {

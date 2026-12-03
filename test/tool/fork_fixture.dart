@@ -10,7 +10,7 @@ import '../../tool/src/fork/sync.dart';
 
 class ForkFixture {
   ForkFixture() {
-    directory = Directory.systemTemp.createTempSync('reclash-vendor-test-');
+    directory = Directory.systemTemp.createTempSync('rainclash-vendor-test-');
     git = ForkGit(directory.path);
     git.run(['init', '-q', '--initial-branch=dev']);
     git.run(['config', 'user.name', 'Vendor test']);
@@ -54,8 +54,8 @@ class ForkFixture {
         {
           'paths': ['**/*.dart', 'pubspec.yaml'],
           'replace': {
-            'package:fl_clash/': 'package:reclash/',
-            'name: fl_clash': 'name: reclash',
+            'package:fl_clash/': 'package:rainclash/',
+            'name: fl_clash': 'name: rainclash',
           },
         },
       ],
@@ -74,10 +74,13 @@ class ForkFixture {
     metadata();
     write(
       'lib/code.dart',
-      "import 'package:reclash/a.dart';\nconst upstream = 1;\nconst downstream = true;\n",
+      "import 'package:rainclash/a.dart';\nconst upstream = 1;\nconst downstream = true;\n",
     );
-    write('pubspec.yaml', 'name: reclash\nversion: 2.0.0\ndependencies: {}\n');
-    write('CHANGELOG.md', '# ReClash\n');
+    write(
+      'pubspec.yaml',
+      'name: rainclash\nversion: 2.0.0\ndependencies: {}\n',
+    );
+    write('CHANGELOG.md', '# RainClash\n');
     commit('feat: downstream behavior');
   }
   late final Directory directory;
@@ -121,7 +124,9 @@ class ForkFixture {
     String? changelog,
     Map<String, String> files = const {},
   }) {
-    final temp = Directory.systemTemp.createTempSync('reclash-upstream-test-');
+    final temp = Directory.systemTemp.createTempSync(
+      'rainclash-upstream-test-',
+    );
     try {
       final index = {'GIT_INDEX_FILE': p.join(temp.path, 'index')};
       git.run(['read-tree', raw], environment: index);

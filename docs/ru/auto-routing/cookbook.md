@@ -130,7 +130,7 @@ groups:
 
 Провайдер раздаёт профиль и сценарий в секции `routing` своего манифеста. Чтобы запустить сценарий, выберите **Work** в разделе **Сценарии**.
 
-```yaml title="reclash.yaml"
+```yaml title="rainclash.yaml"
 routing:
   profiles:
     fast-de:

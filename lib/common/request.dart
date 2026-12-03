@@ -8,10 +8,10 @@ import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:dio/dio.dart';
 import 'package:dio/io.dart';
 import 'package:path/path.dart' show normalize;
-import 'package:reclash/common/common.dart';
-import 'package:reclash/common/update.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/state.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/common/update.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/state.dart';
 
 const _updateDownloadTimeout = Duration(minutes: 10);
 const _mirrorDownloadTimeout = Duration(seconds: 25);
@@ -77,7 +77,7 @@ class Request {
             if (read == null) {
               return 'DIRECT';
             }
-            return ReClashHttpOverrides.findProxyForReader(read, uri);
+            return RainClashHttpOverrides.findProxyForReader(read, uri);
           };
           return client;
         },

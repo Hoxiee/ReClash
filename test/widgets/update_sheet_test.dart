@@ -5,20 +5,20 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:reclash/common/app_localizations.dart';
-import 'package:reclash/common/app_update.dart';
-import 'package:reclash/common/app_update_state.dart';
-import 'package:reclash/common/update.dart';
-import 'package:reclash/common/update_summary.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/subscriptions/metadata/hints.dart';
-import 'package:reclash/ui/ui.dart';
-import 'package:reclash/views/dashboard/widgets/update_card.dart';
-import 'package:reclash/widgets/update_content.dart';
-import 'package:reclash/widgets/update_preferences.dart';
-import 'package:reclash/widgets/update_sheet.dart';
+import 'package:rainclash/common/app_localizations.dart';
+import 'package:rainclash/common/app_update.dart';
+import 'package:rainclash/common/app_update_state.dart';
+import 'package:rainclash/common/update.dart';
+import 'package:rainclash/common/update_summary.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/subscriptions/metadata/hints.dart';
+import 'package:rainclash/ui/ui.dart';
+import 'package:rainclash/views/dashboard/widgets/update_card.dart';
+import 'package:rainclash/widgets/update_content.dart';
+import 'package:rainclash/widgets/update_preferences.dart';
+import 'package:rainclash/widgets/update_sheet.dart';
 
 import '../helpers/test_app.dart';
 import '../helpers/test_update_runtime.dart';
@@ -42,12 +42,14 @@ void main() {
     previousEnv = globalState.appEnv;
     globalState.appEnv = 'stable';
     globalState.packageInfo = PackageInfo(
-      appName: 'ReClash',
-      packageName: 'com.reclash',
+      appName: 'RainClash',
+      packageName: 'com.rainclash',
       version: '0.8.95',
       buildNumber: '1',
     );
-    directory = await Directory.systemTemp.createTemp('reclash-update-sheet-');
+    directory = await Directory.systemTemp.createTemp(
+      'rainclash-update-sheet-',
+    );
     runtime = TestUpdateRuntime(directory);
     container = ProviderContainer(
       overrides: [
@@ -174,9 +176,9 @@ void main() {
         data: {
           ...base.data,
           'body':
-              '<!-- reclash:changelog:begin -->\n'
+              '<!-- rainclash:changelog:begin -->\n'
               '- Markdown release details.\n'
-              '<!-- reclash:changelog:end -->\n'
+              '<!-- rainclash:changelog:end -->\n'
               '${renderReleaseSummary(base.summary!)}'
               '## Downloads\n- Download boilerplate.\n',
         },

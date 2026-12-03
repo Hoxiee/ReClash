@@ -1,9 +1,9 @@
-import 'package:reclash/common/app_localizations.dart';
-import 'package:reclash/l10n/l10n.dart';
-import 'package:reclash/providers/app.dart';
-import 'package:reclash/ui/null_status.dart';
-import 'package:reclash/ui/paged_sheet.dart';
-import 'package:reclash/ui/sheet.dart';
+import 'package:rainclash/common/app_localizations.dart';
+import 'package:rainclash/l10n/l10n.dart';
+import 'package:rainclash/providers/app.dart';
+import 'package:rainclash/ui/null_status.dart';
+import 'package:rainclash/ui/paged_sheet.dart';
+import 'package:rainclash/ui/sheet.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 

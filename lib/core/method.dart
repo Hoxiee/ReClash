@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:reclash/enum/enum.dart';
+import 'package:rainclash/enum/enum.dart';
 
 enum CoreMethod {
   message,

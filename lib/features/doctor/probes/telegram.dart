@@ -1,4 +1,4 @@
-import 'package:reclash/core/core.dart';
+import 'package:rainclash/core/core.dart';
 
 import '../snapshot.dart';
 import 'scheduler.dart';

@@ -40,9 +40,9 @@ func windowsTestIdentity(t *testing.T) windowsLaunch {
 func TestWindowsLaunchArguments(t *testing.T) {
 	identity := windowsTestIdentity(t)
 	session := "0123456789abcdef0123456789abcdef"
-	args := []string{"--managed-windows", fmt.Sprintf(`\\.\pipe\ReClash.bootstrap.%d.%s`, identity.parentPID, session),
+	args := []string{"--managed-windows", fmt.Sprintf(`\\.\pipe\RainClash.bootstrap.%d.%s`, identity.parentPID, session),
 		strconv.FormatUint(uint64(identity.parentPID), 10), strconv.FormatUint(identity.parentCreated, 10), identity.sid,
-		strconv.FormatUint(uint64(identity.terminalSession), 10), `\\.\pipe\ReClashCore_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa`, session, t.TempDir()}
+		strconv.FormatUint(uint64(identity.terminalSession), 10), `\\.\pipe\RainClashCore_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa`, session, t.TempDir()}
 	if _, err := parseWindowsLaunch(args); err != nil {
 		t.Fatal(err)
 	}
@@ -51,7 +51,7 @@ func TestWindowsLaunchArguments(t *testing.T) {
 		value string
 	}{
 		{0, "--other"}, {1, `\\.\pipe\other`}, {2, "0"}, {2, "4294967296"}, {3, "0"}, {4, "invalid"},
-		{5, "-1"}, {6, `\\remote\pipe\ReClashCore_test`}, {6, "\\\\.\\pipe\\ReClashCore_\x00"},
+		{5, "-1"}, {6, `\\remote\pipe\RainClashCore_test`}, {6, "\\\\.\\pipe\\RainClashCore_\x00"},
 		{7, strings.Repeat("A", 32)}, {7, "short"}, {8, "relative"}, {8, `\\server\share\home`}, {8, `C:\`},
 	} {
 		bad := append([]string(nil), args...)
@@ -94,7 +94,7 @@ func TestWindowsParentIdentity(t *testing.T) {
 			t.Fatal("accepted mismatched identity")
 		}
 	}
-	other := filepath.Join(t.TempDir(), "ReClash.exe")
+	other := filepath.Join(t.TempDir(), "RainClash.exe")
 	if err := os.WriteFile(other, []byte("other image"), 0600); err != nil {
 		t.Fatal(err)
 	}
@@ -143,7 +143,7 @@ func TestWindowsHomeRejectsJunction(t *testing.T) {
 
 func TestWindowsRPCServerUsesKernelIdentity(t *testing.T) {
 	identity := windowsTestIdentity(t)
-	path := fmt.Sprintf(`\\.\pipe\ReClash.test.%d`, os.Getpid())
+	path := fmt.Sprintf(`\\.\pipe\RainClash.test.%d`, os.Getpid())
 	listener, err := winio.ListenPipe(path, &winio.PipeConfig{SecurityDescriptor: "D:P(A;;GA;;;" + identity.sid + ")"})
 	if err != nil {
 		t.Fatal(err)
@@ -216,11 +216,11 @@ func TestWindowsJobRejectsUnownedAndWrongObjects(t *testing.T) {
 }
 
 func TestWindowsJobChild(t *testing.T) {
-	if os.Getenv("RECLASH_GO_JOB_CHILD") == "" {
+	if os.Getenv("RAINCLASH_GO_JOB_CHILD") == "" {
 		return
 	}
-	pid, _ := strconv.ParseUint(os.Getenv("RECLASH_GO_JOB_PARENT"), 10, 32)
-	source, _ := strconv.ParseUint(os.Getenv("RECLASH_GO_JOB_SOURCE"), 10, 64)
+	pid, _ := strconv.ParseUint(os.Getenv("RAINCLASH_GO_JOB_PARENT"), 10, 32)
+	source, _ := strconv.ParseUint(os.Getenv("RAINCLASH_GO_JOB_SOURCE"), 10, 64)
 	parent, err := windows.OpenProcess(windows.PROCESS_DUP_HANDLE, false, uint32(pid))
 	if err != nil {
 		t.Fatal(err)
@@ -243,7 +243,7 @@ func TestWindowsJobDuplicateDoesNotKeepOrphanAlive(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 	child := exec.CommandContext(ctx, os.Args[0], "-test.run=^TestWindowsJobChild$")
-	child.Env = append(os.Environ(), "RECLASH_GO_JOB_CHILD=1", fmt.Sprintf("RECLASH_GO_JOB_PARENT=%d", os.Getpid()), fmt.Sprintf("RECLASH_GO_JOB_SOURCE=%d", job))
+	child.Env = append(os.Environ(), "RAINCLASH_GO_JOB_CHILD=1", fmt.Sprintf("RAINCLASH_GO_JOB_PARENT=%d", os.Getpid()), fmt.Sprintf("RAINCLASH_GO_JOB_SOURCE=%d", job))
 	out, err := child.StdoutPipe()
 	if err != nil {
 		t.Fatal(err)

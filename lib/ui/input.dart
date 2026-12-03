@@ -1,9 +1,9 @@
-import 'package:reclash/ui/context.dart';
-import 'package:reclash/ui/dialog.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/l10n.dart';
-import 'package:reclash/ui/shape.dart';
-import 'package:reclash/ui/surface.dart';
+import 'package:rainclash/ui/context.dart';
+import 'package:rainclash/ui/dialog.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/l10n.dart';
+import 'package:rainclash/ui/shape.dart';
+import 'package:rainclash/ui/surface.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 

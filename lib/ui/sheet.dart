@@ -1,10 +1,10 @@
 import 'dart:async';
 
-import 'package:reclash/ui/color.dart';
-import 'package:reclash/ui/context.dart';
-import 'package:reclash/ui/inherited.dart';
-import 'package:reclash/ui/navigator.dart';
-import 'package:reclash/ui/view_scope.dart';
+import 'package:rainclash/ui/color.dart';
+import 'package:rainclash/ui/context.dart';
+import 'package:rainclash/ui/inherited.dart';
+import 'package:rainclash/ui/navigator.dart';
+import 'package:rainclash/ui/view_scope.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'form_sheet.dart';

@@ -1,5 +1,5 @@
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/ui/ui.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/ui/ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 

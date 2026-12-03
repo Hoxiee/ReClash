@@ -1,11 +1,11 @@
 import 'package:drift/native.dart';
-import 'package:reclash/database/database.dart' hide IconSets;
-import 'package:reclash/models/models.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/views/profiles/custom/icon.dart';
-import 'package:reclash/widgets/widgets.dart';
+import 'package:rainclash/database/database.dart' hide IconSets;
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/views/profiles/custom/icon.dart';
+import 'package:rainclash/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

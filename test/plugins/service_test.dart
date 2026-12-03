@@ -1,12 +1,12 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:reclash/common/constant.dart';
-import 'package:reclash/core/method.dart';
-import 'package:reclash/core/spill.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/models/models.dart';
-import 'package:reclash/plugins/service.dart';
+import 'package:rainclash/common/constant.dart';
+import 'package:rainclash/core/method.dart';
+import 'package:rainclash/core/spill.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/models/models.dart';
+import 'package:rainclash/plugins/service.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart';

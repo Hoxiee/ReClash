@@ -3,13 +3,13 @@ import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/features/speed_test/sheet.dart';
-import 'package:reclash/providers/speed_test.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/views/dashboard/style.dart';
-import 'package:reclash/views/dashboard/widgets/card.dart';
-import 'package:reclash/widgets/widgets.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/features/speed_test/sheet.dart';
+import 'package:rainclash/providers/speed_test.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/views/dashboard/style.dart';
+import 'package:rainclash/views/dashboard/widgets/card.dart';
+import 'package:rainclash/widgets/widgets.dart';
 
 /// Mbit/s each step of the meter needs: messaging, HD, 4K, everything.
 const _steps = [1.0, 5.0, 25.0, 100.0];

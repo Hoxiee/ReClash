@@ -1,14 +1,14 @@
 import 'dart:math' as math;
 
-import 'package:reclash/ui/color.dart';
-import 'package:reclash/ui/context.dart';
-import 'package:reclash/ui/input.dart';
-import 'package:reclash/ui/liquid_glass.dart';
-import 'package:reclash/ui/motion.dart';
-import 'package:reclash/ui/navigation_dock.dart';
-import 'package:reclash/ui/shape.dart';
-import 'package:reclash/ui/surface.dart';
-import 'package:reclash/ui/typography.dart';
+import 'package:rainclash/ui/color.dart';
+import 'package:rainclash/ui/context.dart';
+import 'package:rainclash/ui/input.dart';
+import 'package:rainclash/ui/liquid_glass.dart';
+import 'package:rainclash/ui/motion.dart';
+import 'package:rainclash/ui/navigation_dock.dart';
+import 'package:rainclash/ui/shape.dart';
+import 'package:rainclash/ui/surface.dart';
+import 'package:rainclash/ui/typography.dart';
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';

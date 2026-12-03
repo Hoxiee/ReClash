@@ -136,7 +136,7 @@ void writeCoreManifest({
     throw BuildException('Invalid Helper SHA256: $helperSha256');
   }
   if (helperProtocolVersion != null &&
-      !const {'9', '10'}.contains(helperProtocolVersion)) {
+      !const {'9', '10', '11'}.contains(helperProtocolVersion)) {
     throw BuildException('Invalid Helper protocol: $helperProtocolVersion');
   }
   final manifest = File(path);

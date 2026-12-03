@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/subscriptions/imports/subscription/subscription_links.dart';
+import 'package:rainclash/subscriptions/imports/subscription/subscription_links.dart';
 import 'package:yaml/yaml.dart';
 
 const _uuid = '11111111-1111-4111-8111-111111111111';

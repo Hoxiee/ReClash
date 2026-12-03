@@ -9,7 +9,7 @@ The user taps "Report a problem". The app checks the connection, tests every ser
 The report id (`RC-XXXX-XXXX`) is in the file name, the summary and every file. Ask for it first.
 
 ```text
-reclash-report-2026-11-04-1530-RC-7K3F-92QD.zip
+rainclash-report-2026-11-04-1530-RC-7K3F-92QD.zip
 ├── README.md            what this is and how to read it
 ├── report.html          open in a browser: everything below on one page
 ├── 01-summary.md        verdict, failed step, findings, the user's note
@@ -25,7 +25,7 @@ reclash-report-2026-11-04-1530-RC-7K3F-92QD.zip
 └── report.json          app, OS, device, locale, file list
 ```
 
-Every JSON file has a `schema` field (`reclash.report.*@1`), so a panel can parse reports.
+Every JSON file has a `schema` field (`rainclash.report.*@1`), so a panel can parse reports.
 
 - **Read first:** `report.html` or `01-summary.md`. `04-servers.csv` tells "the server is down" from "the server is blocked on this network".
 - **Redaction:** passwords, UUIDs, keys and URL tokens are masked. With "public" redaction, hosts and IPs are hashed too. A report that would still contain a secret is not created.
@@ -39,13 +39,13 @@ To receive reports directly, set an upload URL in the [manifest](manifest.md#sup
 
 ```yaml
 support:
-  upload-url: https://support.example.com/reclash/reports
+  upload-url: https://support.example.com/rainclash/reports
 ```
 
 The app asks the user once, naming your domain, and then sends:
 
 ```http
-POST /reclash/reports HTTP/1.1
+POST /rainclash/reports HTTP/1.1
 Content-Type: multipart/form-data; boundary=…
 
 id=RC-7K3F-92QD
@@ -60,7 +60,7 @@ A `2xx` response is a success. Optional JSON body: `{"ticket": "4211", "message"
 You answer with a link; the user taps it, sees what it will do and confirms.
 
 ```text
-reclash://fix?p=<payload>&s=<signature>
+rainclash://fix?p=<payload>&s=<signature>
 ```
 
 A stranger cannot make such a link: it is signed with your key, and the app checks it against the key from your manifest.
@@ -70,8 +70,8 @@ A stranger cannot make such a link: it is signed with your key, and the app chec
 Generate a key once and keep the private part on your server:
 
 ```sh
-go run ./core/cmd/reclash-fix keygen -out key.txt
-go run ./core/cmd/reclash-fix header -key key.txt
+go run ./core/cmd/rainclash-fix keygen -out key.txt
+go run ./core/cmd/rainclash-fix header -key key.txt
 ```
 
 `keygen` writes the private key to `key.txt` (it never overwrites an existing file) and prints two lines:
@@ -94,7 +94,7 @@ support:
 ### Signing a link
 
 ```sh
-go run ./core/cmd/reclash-fix sign -key key.txt -report RC-7K3F-92QD -ttl 48h \
+go run ./core/cmd/rainclash-fix sign -key key.txt -report RC-7K3F-92QD -ttl 48h \
   profile.update proxy.select:group=Auto,node=NL-1
 ```
 

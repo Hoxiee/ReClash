@@ -1,6 +1,6 @@
 import 'package:code_forge/code_forge.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/features/editor/editor.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/features/editor/editor.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 CodeForgeCompletion? _complete(

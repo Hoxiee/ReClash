@@ -1,7 +1,7 @@
 import 'package:prism_ui/theme.dart' as prism;
-import 'package:reclash/ui/color.dart';
-import 'package:reclash/ui/metrics.dart';
-import 'package:reclash/ui/typography.dart';
+import 'package:rainclash/ui/color.dart';
+import 'package:rainclash/ui/metrics.dart';
+import 'package:rainclash/ui/typography.dart';
 import 'package:material_ui/material_ui.dart';
 
 class CommonMinFilledButtonTheme extends StatelessWidget {

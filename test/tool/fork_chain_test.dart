@@ -126,7 +126,7 @@ void main() {
         ),
         throwsA(isA<ForkException>()),
       );
-      expect(f.git.exists('refs/reclash/prepared/bad$options'), isFalse);
+      expect(f.git.exists('refs/rainclash/prepared/bad$options'), isFalse);
     }
   });
 
@@ -141,7 +141,7 @@ void main() {
     );
     expect(target.oid('HEAD'), tip);
     expect(file.readAsStringSync(), 'keep\n');
-    expect(f.git.exists('refs/reclash/prepared/dirty'), isFalse);
+    expect(f.git.exists('refs/rainclash/prepared/dirty'), isFalse);
   });
 
   test('clean in-progress predecessor is rejected', () {
@@ -156,7 +156,7 @@ void main() {
   test(
     'moved accepted inputs and protected observations reject preparation',
     () {
-      f.git.run(['update-ref', 'refs/reclash/prepared/recipe', f.raw]);
+      f.git.run(['update-ref', 'refs/rainclash/prepared/recipe', f.raw]);
       expect(
         () => f.service.prepare('moved', source: nextSource(), after: 'recipe'),
         throwsA(isA<ForkException>()),
@@ -227,22 +227,22 @@ void main() {
     File(archive).deleteSync();
     f.git.run([
       'update-ref',
-      'refs/reclash/upstream/recipe',
+      'refs/rainclash/upstream/recipe',
       r['prepared'] as String,
     ]);
     f.git.run([
       'bundle',
       'create',
       archive,
-      'refs/reclash/upstream/recipe',
-      'refs/reclash/prepared/recipe',
+      'refs/rainclash/upstream/recipe',
+      'refs/rainclash/prepared/recipe',
       service.productBaseObservationRef('recipe'),
       service.productBaseRef,
       'refs/heads/sync/recipe',
     ]);
     f.git.run([
       'update-ref',
-      'refs/reclash/upstream/recipe',
+      'refs/rainclash/upstream/recipe',
       r['source'] as String,
     ]);
     expect(
@@ -256,7 +256,7 @@ void main() {
     f.service.prepare('recovery', source: nextSource(), after: 'recipe');
     final r = f.service.receipt('recovery');
     final recovery = Directory.systemTemp.createTempSync(
-      'reclash-chain-recovery-',
+      'rainclash-chain-recovery-',
     );
     try {
       final init = Process.runSync('git', ['init', '--bare', recovery.path]);
@@ -495,7 +495,7 @@ void main() {
     f.service.save('recipe', r);
     f.git.run([
       'update-ref',
-      'refs/reclash/upstream/recipe',
+      'refs/rainclash/upstream/recipe',
       r['source'] as String,
     ]);
     expect(
@@ -506,6 +506,6 @@ void main() {
       ),
       throwsA(isA<ForkException>()),
     );
-    expect(f.git.exists('refs/reclash/prepared/forged-source'), isFalse);
+    expect(f.git.exists('refs/rainclash/prepared/forged-source'), isFalse);
   });
 }

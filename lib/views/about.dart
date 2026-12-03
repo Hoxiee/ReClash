@@ -1,13 +1,13 @@
 import 'dart:async';
 
-import 'package:reclash/common/app_update_state.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/state.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/ui/ui.dart';
-import 'package:reclash/views/donate.dart';
+import 'package:rainclash/common/app_update_state.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/state.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/ui.dart';
+import 'package:rainclash/views/donate.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -194,8 +194,8 @@ class AboutView extends ConsumerWidget {
               _buildLinkItem(
                 glyph: AppGlyphs.send,
                 title: 'Telegram',
-                url: 'https://t.me/ReClashApp',
-                label: 't.me/ReClashApp',
+                url: 'https://t.me/RainClashApp',
+                label: 't.me/RainClashApp',
               ),
               ListItem(
                 leading: const _LinkBadge(glyph: AppGlyphs.gavel),

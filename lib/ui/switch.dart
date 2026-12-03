@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:reclash/ui/context.dart';
-import 'package:reclash/ui/liquid_glass.dart';
-import 'package:reclash/ui/shape.dart';
-import 'package:reclash/ui/surface.dart';
+import 'package:rainclash/ui/context.dart';
+import 'package:rainclash/ui/liquid_glass.dart';
+import 'package:rainclash/ui/shape.dart';
+import 'package:rainclash/ui/surface.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The M3 switch's track and thumb, drawn here so no ripple or overlay rings

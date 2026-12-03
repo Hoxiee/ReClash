@@ -4,9 +4,9 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:path/path.dart' as p;
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/features/doctor/report/sources.dart';
-import 'package:reclash/models/models.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/features/doctor/report/sources.dart';
+import 'package:rainclash/models/models.dart';
 
 const _segmentBytes = 1024 * 1024;
 const _flushInterval = Duration(seconds: 30);

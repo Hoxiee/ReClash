@@ -1,4 +1,4 @@
-import 'package:reclash/common/update_summary.dart';
+import 'package:rainclash/common/update_summary.dart';
 import 'package:test/test.dart';
 
 import '../../tool/src/changelog/card.dart';

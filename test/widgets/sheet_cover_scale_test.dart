@@ -1,9 +1,9 @@
 import 'dart:async';
 
-import 'package:reclash/providers/app.dart';
-import 'package:reclash/ui/paged_sheet.dart';
-import 'package:reclash/ui/scaffold.dart';
-import 'package:reclash/ui/sheet.dart';
+import 'package:rainclash/providers/app.dart';
+import 'package:rainclash/ui/paged_sheet.dart';
+import 'package:rainclash/ui/scaffold.dart';
+import 'package:rainclash/ui/sheet.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 

@@ -40,6 +40,6 @@
   "fixLinkActionFreePort": "Перейти на свободный порт",
   "fixLinkActionFreeDeviceName": "Дать TUN-устройству свободное имя",
   "fixLinkActionTunnelRestart": "Перезапустить туннель",
-  "fixLinkActionClearOwnProxy": "Убрать системный прокси, оставленный ReClash",
+  "fixLinkActionClearOwnProxy": "Убрать системный прокси, оставленный RainClash",
   "fixLinkActionOther": "Выполнить исправление «{id}»"
 }

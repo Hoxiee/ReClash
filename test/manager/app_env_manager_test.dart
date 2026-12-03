@@ -1,7 +1,7 @@
-import 'package:reclash/manager/app_manager.dart';
-import 'package:reclash/providers/app.dart';
-import 'package:reclash/providers/state.dart';
-import 'package:reclash/state.dart';
+import 'package:rainclash/manager/app_manager.dart';
+import 'package:rainclash/providers/app.dart';
+import 'package:rainclash/providers/state.dart';
+import 'package:rainclash/state.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

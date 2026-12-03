@@ -1,10 +1,10 @@
-import 'package:reclash/widgets/settings/setting_target.dart';
-import 'package:reclash/models/tool_route.dart';
-import 'package:reclash/widgets/settings/setting_spec.dart';
-import 'package:reclash/common/common.dart';
-import 'package:reclash/providers/providers.dart';
-import 'package:reclash/ui/icons/icons.dart';
-import 'package:reclash/widgets/widgets.dart';
+import 'package:rainclash/widgets/settings/setting_target.dart';
+import 'package:rainclash/models/tool_route.dart';
+import 'package:rainclash/widgets/settings/setting_spec.dart';
+import 'package:rainclash/common/common.dart';
+import 'package:rainclash/providers/providers.dart';
+import 'package:rainclash/ui/icons/icons.dart';
+import 'package:rainclash/widgets/widgets.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

@@ -1,4 +1,4 @@
-import 'package:reclash/ui/icons/icons.dart';
+import 'package:rainclash/ui/icons/icons.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 extension GlyphFinders on CommonFinders {

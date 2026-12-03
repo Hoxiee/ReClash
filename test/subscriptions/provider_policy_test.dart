@@ -2,10 +2,10 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reclash/subscriptions/imports/import.dart';
-import 'package:reclash/subscriptions/metadata/hints.dart';
-import 'package:reclash/subscriptions/metadata/metadata.dart';
-import 'package:reclash/subscriptions/metadata/provider_policy.dart';
+import 'package:rainclash/subscriptions/imports/import.dart';
+import 'package:rainclash/subscriptions/metadata/hints.dart';
+import 'package:rainclash/subscriptions/metadata/metadata.dart';
+import 'package:rainclash/subscriptions/metadata/provider_policy.dart';
 
 import '../helpers/provider_presentation.dart';
 
@@ -168,7 +168,7 @@ $_proxies''';
 
   test('legacy policy keys in the body are ignored, not rejected', () {
     const body = '''
-reclash-policy: {version: 9, nonsense: true}
+rainclash-policy: {version: 9, nonsense: true}
 rcx: 1
 $_proxies''';
     final result = _import(body);

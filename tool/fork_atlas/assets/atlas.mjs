@@ -547,14 +547,14 @@ function renderRun() {
   for (const [name, detail, oid] of [
     ['Исходник FlClash', 'Raw ancestry — provenance. Сам исходник не становится родителем продуктовой истории.', run.source],
     ['Нормализованный vendor', 'Append-only цепочка наблюдений; механические правила меняют имена и пути.', run.prepared],
-    ['Продуктовая база', run.legacy ? 'Не записана в этом receipt. Нельзя выводить её из vendor ancestry.' : 'Отдельный коммит без родителей с тем же деревом, что vendor. Сверху replay ReClash.', run.preparedBase],
+    ['Продуктовая база', run.legacy ? 'Не записана в этом receipt. Нельзя выводить её из vendor ancestry.' : 'Отдельный коммит без родителей с тем же деревом, что vendor. Сверху replay RainClash.', run.preparedBase],
   ]) {
     const item = node('section', 'flow-step'); item.append(node('h3', '', name), node('p', '', detail), node('code', '', shortOid(oid))); flow.append(item);
   }
   target.append(flow);
   const comparisons = section('Посмотреть изменения');
   const controls = node('div', 'detail-actions');
-  for (const comparison of run.comparisons) controls.append(button({ raw: 'Raw upstream', normalized: 'После нормализации', product: 'Результат ReClash' }[comparison.lens], async () => { state.selection = { mode: 'sync', id: run.id, lens: comparison.lens }; location.hash = 'changes'; await loadImpact(state.selection); }, 'action-button'));
+  for (const comparison of run.comparisons) controls.append(button({ raw: 'Raw upstream', normalized: 'После нормализации', product: 'Результат RainClash' }[comparison.lens], async () => { state.selection = { mode: 'sync', id: run.id, lens: comparison.lens }; location.hash = 'changes'; await loadImpact(state.selection); }, 'action-button'));
   if (!run.comparisons.length) controls.append(node('p', 'small-muted', 'Нет доступных endpoint-объектов для сравнения.'));
   comparisons.append(controls); target.append(comparisons);
   const review = section('Зафиксированные review / waivers');
@@ -686,11 +686,11 @@ async function switchView() {
 }
 
 function setupTheme() {
-  try { const saved = localStorage.getItem('reclash.atlas.theme'); if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved; } catch {}
+  try { const saved = localStorage.getItem('rainclash.atlas.theme'); if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved; } catch {}
   $('theme-toggle').addEventListener('click', () => {
     const dark = document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
     document.documentElement.dataset.theme = dark ? 'light' : 'dark';
-    try { localStorage.setItem('reclash.atlas.theme', dark ? 'light' : 'dark'); } catch {}
+    try { localStorage.setItem('rainclash.atlas.theme', dark ? 'light' : 'dark'); } catch {}
   });
 }
 

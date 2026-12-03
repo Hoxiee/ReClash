@@ -19,13 +19,13 @@ class TelegramReleaseTest(unittest.TestCase):
         self.dist = Path(self.temp.name)
         self.tag = 'v0.1.0-pre.1'
         for suffix in telegram.ASSET_SUFFIXES:
-            (self.dist / f'ReClash-{self.tag[1:]}-{suffix}').write_text('package')
+            (self.dist / f'RainClash-{self.tag[1:]}-{suffix}').write_text('package')
         (self.dist / 'SHA256SUMS').write_text('checksums')
         self.card = self.dist / 'card.png'
         self.card.write_bytes(b'\x89PNG card')
 
     def use_stable(self):
-        for file in self.dist.glob('ReClash-*'):
+        for file in self.dist.glob('RainClash-*'):
             file.rename(file.with_name(file.name.replace('-pre.1', '')))
         self.tag = 'v0.1.0'
 
@@ -52,11 +52,11 @@ class TelegramReleaseTest(unittest.TestCase):
         action = self.post()['reply_markup']['inline_keyboard'][0][1]
         self.assertEqual(action['text'], 'Download')
         self.assertEqual(action['style'], 'success')
-        self.assertEqual(action['url'], 'https://reclash.pages.dev/en/download')
+        self.assertEqual(action['url'], 'https://rainclash.pages.dev/en/download')
 
     def test_prerelease_warning_is_a_quote_and_version_is_monospace(self):
         text = self.post()['caption']
-        self.assertIn('<b>ReClash</b> <code>0.1.0-pre.1</code>', text)
+        self.assertIn('<b>RainClash</b> <code>0.1.0-pre.1</code>', text)
         self.assertIn(
             '<blockquote><b>🧪 Pre-release</b>\nTesting build — may contain bugs.</blockquote>',
             text,

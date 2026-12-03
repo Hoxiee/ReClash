@@ -1,7 +1,6 @@
 {
   "subscriptionClientRequestAs": "请求客户端",
   "subscriptionClientAuto": "自动",
-  "subscriptionClientReclash": "ReClash",
   "subscriptionClientClashMeta": "Clash Meta",
   "subscriptionClientClash": "Clash",
   "subscriptionClientHapp": "Happ",
@@ -82,7 +81,7 @@
   "subscriptionImportShowAll": "显示全部（{count}）",
   "subscriptionImportLeftOutTitle": "不会保留",
   "subscriptionImportOtherLosses": "部分服务器选项不受支持，将被忽略",
-  "subscriptionImportLeftOutHint": "ReClash 会以自身设置代替来源中的这些部分。",
+  "subscriptionImportLeftOutHint": "RainClash 会以自身设置代替来源中的这些部分。",
   "subscriptionImportAdd": "添加 {count} 台服务器",
   "walletActive": "使用中",
   "walletLeft": "剩余",
@@ -117,5 +116,6 @@
   "walletCurrent": "使用中",
   "profileInvalid": "配置无效",
   "profileInvalidTip": "已保存为草稿：内核暂时无法应用。下次更新时会重试。",
-  "profileDraft": "草稿"
+  "profileDraft": "草稿",
+  "subscriptionClientRainClash": "RainClash"
 }

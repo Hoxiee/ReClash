@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'dart:js_interop';
 
-import 'package:reclash/subscriptions/metadata/provider_config.dart';
+import 'package:rainclash/subscriptions/metadata/provider_config.dart';
 
-@JS('reclashKernel')
+@JS('rainclashKernel')
 external set _kernel(JSObject value);
 
 extension type _Kernel._(JSObject _) implements JSObject {

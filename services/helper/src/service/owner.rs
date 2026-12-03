@@ -252,10 +252,10 @@ mod tests {
     fn reads_the_owner_from_the_registered_command_line() {
         for command_line in [
             format!(
-                r#""C:\Program Files\ReClash Service\a-b\ReClashService.exe" --owner-sid {SID}"#
+                r#""C:\Program Files\RainClash Service\a-b\RainClashService.exe" --owner-sid {SID}"#
             ),
-            format!(r"C:\ReClash\ReClashService.exe --owner-sid {SID}"),
-            format!(r#"  "C:\x y\ReClashService.exe"   --owner-sid   {SID}  "#),
+            format!(r"C:\RainClash\RainClashService.exe --owner-sid {SID}"),
+            format!(r#"  "C:\x y\RainClashService.exe"   --owner-sid   {SID}  "#),
         ] {
             assert_eq!(
                 configured_owner_sid(&command_line).as_deref(),
@@ -269,12 +269,12 @@ mod tests {
     fn a_command_line_without_exactly_one_valid_owner_has_none() {
         for command_line in [
             String::new(),
-            r#""C:\Program Files\ReClashService.exe""#.to_string(),
-            r"C:\ReClash\ReClashService.exe".to_string(),
-            format!(r#""C:\Program Files\ReClashService.exe --owner-sid {SID}"#),
-            format!(r#""C:\x\ReClashService.exe" --owner-sid {SID} extra"#),
-            r#""C:\x\ReClashService.exe" --owner-sid alice"#.to_string(),
-            format!(r#""C:\x\ReClashService.exe" --owner-pid {SID}"#),
+            r#""C:\Program Files\RainClashService.exe""#.to_string(),
+            r"C:\RainClash\RainClashService.exe".to_string(),
+            format!(r#""C:\Program Files\RainClashService.exe --owner-sid {SID}"#),
+            format!(r#""C:\x\RainClashService.exe" --owner-sid {SID} extra"#),
+            r#""C:\x\RainClashService.exe" --owner-sid alice"#.to_string(),
+            format!(r#""C:\x\RainClashService.exe" --owner-pid {SID}"#),
         ] {
             assert_eq!(configured_owner_sid(&command_line), None, "{command_line}");
         }
@@ -283,9 +283,9 @@ mod tests {
     #[test]
     fn accepts_only_absolute_local_drive_homes() {
         for home in [
-            r"C:\Users\alice\AppData\Roaming\com.follow\reclash",
-            r"d:\ReClash Data\home",
-            r"\\?\C:\Users\alice\reclash",
+            r"C:\Users\alice\AppData\Roaming\com.follow\rainclash",
+            r"d:\RainClash Data\home",
+            r"\\?\C:\Users\alice\rainclash",
         ] {
             assert!(is_local_home(home), "{home}");
         }
@@ -329,9 +329,9 @@ mod tests {
         };
 
         let arguments = managed_core_arguments(
-            r"\\.\pipe\ReClashCore_0123456789abcdef0123456789abcdef",
+            r"\\.\pipe\RainClashCore_0123456789abcdef0123456789abcdef",
             "0123456789abcdef0123456789abcdef",
-            r"C:\Users\alice\Ro ming\reclash",
+            r"C:\Users\alice\Ro ming\rainclash",
             &host,
         );
 
@@ -339,9 +339,9 @@ mod tests {
             arguments,
             os(&[
                 "--managed-service",
-                r"\\.\pipe\ReClashCore_0123456789abcdef0123456789abcdef",
+                r"\\.\pipe\RainClashCore_0123456789abcdef0123456789abcdef",
                 "0123456789abcdef0123456789abcdef",
-                r"C:\Users\alice\Ro ming\reclash",
+                r"C:\Users\alice\Ro ming\rainclash",
                 "4242",
                 "133456789012345678",
                 SID,

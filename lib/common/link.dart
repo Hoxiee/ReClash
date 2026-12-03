@@ -14,7 +14,8 @@ String? profileUrlFromQrCodes(Iterable<String?> values) {
     if (text == null || !isProfileLinkInput(text)) continue;
     try {
       final link = parseUrlSchemeLink(text);
-      if (link?.command == ReClashCommand.installConfig && link?.name == null) {
+      if (link?.command == RainClashCommand.installConfig &&
+          link?.name == null) {
         return link!.payload;
       }
     } on UrlSchemeException {

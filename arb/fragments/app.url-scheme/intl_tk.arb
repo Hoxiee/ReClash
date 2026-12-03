@@ -12,7 +12,7 @@
   "urlSchemeToggle": "Birikmäni çalyş",
   "urlSchemeToggleDesc": "Duran bolsa birikmek, işleýän bolsa aýyrmak.",
   "urlSchemeOpen": "Programmany görkez",
-  "urlSchemeOpenDesc": "ReClash-y öňe çykarmak.",
+  "urlSchemeOpenDesc": "RainClash-y öňe çykarmak.",
   "urlSchemeClose": "Programmany ýap",
   "urlSchemeCloseDesc": "Sazlanan ýapmak hereketini ulanmak.",
   "urlSchemeAdd": "Abunalyk goş",
@@ -58,7 +58,7 @@
   },
   "urlSchemeConversionWarning": "Öwürme käbir mazmuny aýyrýar. Import wagtynda üýtgeşmeleri gözden geçiriň we tassyklaň.",
   "urlSchemeConfirmTitle": "Daşarky programma buýrugy",
-  "urlSchemeConfirmMessage": "Bu salgylanma «{action}» hereketini soraýar. ReClash-a ony ýerine ýetirmäge rugsat berilsinmi?",
+  "urlSchemeConfirmMessage": "Bu salgylanma «{action}» hereketini soraýar. RainClash-a ony ýerine ýetirmäge rugsat berilsinmi?",
   "@urlSchemeConfirmMessage": {
     "placeholders": {
       "action": {
@@ -102,7 +102,6 @@
   "profileImportEncrypted": "Abunalyk şifrlenen; açar goşulanda soralar.",
   "profileImportFormat": "Abunalygyň formaty",
   "profileImportFormatClient": "{client} programmasy alşy ýaly",
-  "profileImportFormatReclash": "ReClash üçin iň gowy format, awtomatik saýlanýar",
   "profileImportServerCount": "{count, plural, other{{count} serwer}}",
   "profileImportAlreadyAdded": "Eýýäm «{name}» hökmünde goşuldy",
   "profileImportLosses": "Käbir bölekler goldanmaýar; goşmazdan öň olary görkezeris.",
@@ -116,5 +115,6 @@
   "profileImportTryOtherFormat": "Hiç zat goşulmady. Başga format saýlap, täzeden synanyşyp bilersiňiz.",
   "profilePasteFromClipboard": "Alyş-çalyş buferinden goý",
   "urlSchemeDoctorDesc": "Diagnostikany açmak; ?check= bilen diňe bir meseläni açmak.",
-  "urlSchemeFixDesc": "Üpjünçiňiziň goldawy tarapyndan gol çekilen düzedişi ulanmagy teklip edýär; tassyklaýançaňyz hiç zat üýtgemeýär."
+  "urlSchemeFixDesc": "Üpjünçiňiziň goldawy tarapyndan gol çekilen düzedişi ulanmagy teklip edýär; tassyklaýançaňyz hiç zat üýtgemeýär.",
+  "profileImportFormatRainClash": "RainClash üçin iň gowy format, awtomatik saýlanýar"
 }

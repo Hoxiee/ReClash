@@ -1,5 +1,5 @@
-import 'package:reclash/enum/enum.dart';
-import 'package:reclash/ui/color.dart';
+import 'package:rainclash/enum/enum.dart';
+import 'package:rainclash/ui/color.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
