@@ -12,6 +12,7 @@ import 'package:rainclash/views/site_lock.dart';
 
 import '../helpers/preferences.dart';
 import '../helpers/test_app.dart';
+import '../helpers/test_profiles.dart';
 
 // Stands in for the Core: refresh() would otherwise query a running core.
 class _FixedSiteLockReport extends SiteLockReportState {
@@ -106,6 +107,66 @@ void main() {
 
   Finder subtitleOf(String title, String text) =>
       find.descendant(of: rowOf(title), matching: find.text(text));
+
+  testWidgets('the groups row opens a page inside the same sheet', (
+    tester,
+  ) async {
+    const profile = Profile(id: 1, autoUpdateDuration: Duration.zero);
+    final container = ProviderContainer(
+      overrides: [
+        profilesProvider.overrideWith(() => TestProfiles(const [profile])),
+        currentProfileIdProvider.overrideWithBuild((_, _) => profile.id),
+        siteLocksProvider.overrideWithBuild((_, _) => const <SiteLock>[]),
+        siteLockReportStateProvider.overrideWith(
+          () => _FixedSiteLockReport(null),
+        ),
+        patchClashConfigProvider.overrideWithBuild(
+          (_, _) => const PatchClashConfig(tun: Tun(enable: false)),
+        ),
+        rcxStatusStateProvider.overrideWithBuild(
+          (_, _) => const RcxStatus(lockedGroups: []),
+        ),
+        groupsProvider.overrideWithBuild(
+          (_, _) => const [Group(name: 'GLOBAL', type: GroupType.Selector)],
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
+    container.read(viewSizeProvider.notifier).value = const Size(400, 800);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: TestApp(
+          child: Builder(
+            builder: (context) => TextButton(
+              onPressed: () => showSheet<void>(
+                context: context,
+                props: nestedPagedSheetProps,
+                builder: (_) => NestedPagedSheet(
+                  builder: (_) =>
+                      const SiteLockView(profileId: 1, hostFirewall: false),
+                ),
+              ),
+              child: const Text('open'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    final l = AppLocalizations.of(tester.element(find.byType(SiteLockView)));
+
+    await tester.tap(find.text(l.siteLockGroups));
+    await tester.pumpAndSettle();
+    final groups = tester.element(find.byType(SiteLockGroupsView));
+    expect(ModalRoute.of(groups), isA<PagedSheetRoute<void>>());
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.byType(SiteLockGroupsView), findsNothing);
+    expect(find.byType(SiteLockView), findsOneWidget);
+  });
 
   testWidgets(
     'group protection follows core confirmation and reports a failed change',

@@ -347,10 +347,17 @@ class _SiteLockViewState extends ConsumerState<SiteLockView> {
                 if (showGroups)
                   generateSection(
                     items: [
-                      ListItem.open(
+                      ListItem(
                         title: Text(l.siteLockGroups),
                         leading: const GlyphIcon(AppGlyphs.layers),
-                        widget: SiteLockGroupsView(profileId: widget.profileId),
+                        trailing: const GlyphIcon(AppGlyphs.chevronForward),
+                        onTap: () => unawaited(
+                          showInSheet<void>(
+                            context,
+                            builder: (_) =>
+                                SiteLockGroupsView(profileId: widget.profileId),
+                          ),
+                        ),
                       ),
                     ],
                     footer: l.siteLockGroupsHint,
@@ -448,32 +455,32 @@ class _SiteLockGroupsState extends ConsumerState<SiteLockGroupsView> {
               label: l.rcxHubNeedsCore,
               illustration: NullStatusIllustration.proxies,
             )
-          : ListView.builder(
-              padding: EdgeInsets.fromLTRB(
-                16,
-                context.sectionsTopPadding,
-                16,
-                context.bottomInset + 24,
+          : SettingsPageScroll(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                ).copyWith(top: context.sectionsTopPadding, bottom: 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    ErrorBanner(message: _error),
+                    generateSection(
+                      items: [
+                        for (final name in names)
+                          ListItem.toggle(
+                            title: EmojiText(name),
+                            value: applied.contains(name),
+                            onChanged: _saving
+                                ? null
+                                : (enabled) =>
+                                      unawaited(_toggle(name, enabled)),
+                          ),
+                      ],
+                      footer: l.siteLockGroupsHint,
+                    ),
+                  ],
+                ),
               ),
-              itemCount: names.length + 1,
-              itemBuilder: (context, index) {
-                if (index == 0) {
-                  return Column(
-                    children: [
-                      ErrorBanner(message: _error),
-                      ListFooter(text: l.siteLockGroupsHint),
-                    ],
-                  );
-                }
-                final name = names[index - 1];
-                return ListItem.toggle(
-                  title: EmojiText(name),
-                  value: applied.contains(name),
-                  onChanged: _saving
-                      ? null
-                      : (enabled) => unawaited(_toggle(name, enabled)),
-                );
-              },
             ),
     );
   }
