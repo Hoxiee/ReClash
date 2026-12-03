@@ -93,7 +93,11 @@ that differs. Never make the Core dynamic with patching.
 
 The release pin lives in `nix/release.nix`: one asset prefix, one version and
 one SRI hash per system, generated, never edited for a bump. The prefix keeps
-the existing pre-rename pin buildable; generated pins use `RainClash`. The
+the existing pre-rename pin buildable; generated pins use `RainClash`. The package
+exports the pinned bundle name, and the module derives executable names, Helper
+paths, unit names and owner environment variables from that identity. A pinned
+ReClash release keeps its original binary identity until a RainClash artifact is
+published; the module option stays `services.rainclash`. The
 `nix-pin` job in `build.yaml`
 runs after a tag release is published, hashes the built `.deb` artifacts with
 `tool/nix_release.dart bump --version <tag> --dist dist`, builds the x86_64

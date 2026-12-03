@@ -8,11 +8,14 @@
 let
   cfg = config.services.rainclash;
   package = cfg.package;
+  bundleName = package.bundleName or "RainClash";
+  servicePrefix = lib.toLower bundleName;
+  environmentPrefix = lib.toUpper bundleName;
   jq = lib.getExe pkgs.jq;
-  helper = "${package}/opt/RainClash/RainClashHelperService";
-  core = "${package}/opt/RainClash/RainClashCore";
-  manifest = "${package}/opt/RainClash/manifest.json";
-  root = uid: "/var/lib/rainclash-helper-${toString uid}";
+  helper = "${package}/opt/${bundleName}/${bundleName}HelperService";
+  core = "${package}/opt/${bundleName}/${bundleName}Core";
+  manifest = "${package}/opt/${bundleName}/manifest.json";
+  root = uid: "/var/lib/${servicePrefix}-helper-${toString uid}";
   state = uid: "${root uid}/state";
   current = uid: "${root uid}/bundles/current";
 
@@ -22,7 +25,7 @@ let
       uid = spec.uid;
       gid = spec.gid;
     in
-    lib.nameValuePair "rainclash-helper-${toString uid}" {
+    lib.nameValuePair "${servicePrefix}-helper-${toString uid}" {
       description = "RainClash network Helper for ${user}";
       wantedBy = [ "multi-user.target" ];
       wants = [ "network-pre.target" ];
@@ -45,10 +48,10 @@ let
         NotifyAccess = "main";
         User = user;
         Group = toString gid;
-        ExecStart = "${current uid}/RainClashHelperService";
+        ExecStart = "${current uid}/${bundleName}HelperService";
         Environment = [
-          "RAINCLASH_HELPER_OWNER_UID=${toString uid}"
-          "RAINCLASH_HELPER_OWNER_GID=${toString gid}"
+          "${environmentPrefix}_HELPER_OWNER_UID=${toString uid}"
+          "${environmentPrefix}_HELPER_OWNER_GID=${toString gid}"
           "STATE_DIRECTORY=${state uid}"
         ];
         AmbientCapabilities = [
@@ -73,7 +76,7 @@ let
           "AF_NETLINK"
           "AF_PACKET"
         ];
-        RuntimeDirectory = "rainclash-helper-${toString uid}";
+        RuntimeDirectory = "${servicePrefix}-helper-${toString uid}";
         RuntimeDirectoryMode = "0700";
         UMask = "0077";
         KillMode = "control-group";
@@ -101,8 +104,8 @@ let
           || { echo "RainClash bundle manifest is invalid" >&2; exit 1; }
         bundle="${bundles}/$id"
         install -d -m 0755 -o root -g root "$bundle"
-        install -m 0555 -o root -g root ${helper} "$bundle/RainClashHelperService"
-        install -m 0555 -o root -g root ${core} "$bundle/RainClashCore"
+        install -m 0555 -o root -g root ${helper} "$bundle/${bundleName}HelperService"
+        install -m 0555 -o root -g root ${core} "$bundle/${bundleName}Core"
         install -m 0444 -o root -g root ${manifest} "$bundle/manifest.json"
         chmod 0555 "$bundle"
         ln -sfn "$id" ${bundles}/current
@@ -152,7 +155,7 @@ in
         Users that get a declarative RainClash Helper service. The UID and GID
         must match the NixOS account: the Helper runs as that user, listens on
         the owner socket under /run and checks its installed bundle under
-        /var/lib/rainclash-helper-<uid>. A non-root UID and GID are required.
+        /var/lib/${servicePrefix}-helper-<uid>. A non-root UID and GID are required.
       '';
     };
   };

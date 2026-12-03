@@ -5,6 +5,7 @@
 
 let
   release = import ./release.nix;
+  bundleName = release.assetPrefix;
   packageArch =
     {
       x86_64-linux = "amd64";
@@ -42,6 +43,7 @@ in
 pkgs.stdenv.mkDerivation {
   pname = "rainclash";
   inherit (release) version;
+  passthru.bundleName = bundleName;
 
   src = pkgs.fetchurl {
     url = "https://github.com/Hoxiee/RainClash/releases/download/v${release.version}/${release.assetPrefix}-${release.version}-linux-${packageArch}.deb";
@@ -68,10 +70,10 @@ pkgs.stdenv.mkDerivation {
     dpkg-deb -x "$src" source
     cd source
     mkdir -p "$out/opt" "$out/bin" "$out/share"
-    cp -a opt/RainClash "$out/opt/RainClash"
-    ln -s ../opt/RainClash/RainClash "$out/bin/RainClash"
-    install -Dm644 usr/share/applications/RainClash.desktop \
-      "$out/share/applications/RainClash.desktop"
+    cp -a opt/${bundleName} "$out/opt/${bundleName}"
+    ln -s ../opt/${bundleName}/${bundleName} "$out/bin/${bundleName}"
+    install -Dm644 usr/share/applications/${bundleName}.desktop \
+      "$out/share/applications/${bundleName}.desktop"
     cp -a usr/share/icons "$out/share/icons"
     runHook postInstall
   '';
@@ -79,13 +81,13 @@ pkgs.stdenv.mkDerivation {
   postFixup = ''
     autoPatchelf -- "$out"
 
-    bundle="$out/opt/RainClash"
+    bundle="$out/opt/${bundleName}"
     manifest="$bundle/manifest.json"
-    coreSha=$(sha256sum "$bundle/RainClashCore" | cut -d' ' -f1)
-    helperSha=$(sha256sum "$bundle/RainClashHelperService" | cut -d' ' -f1)
+    coreSha=$(sha256sum "$bundle/${bundleName}Core" | cut -d' ' -f1)
+    helperSha=$(sha256sum "$bundle/${bundleName}HelperService" | cut -d' ' -f1)
     releasedCore=$(jq -r .coreSha256 "$manifest")
     if [ "$coreSha" != "$releasedCore" ]; then
-      echo "error: RainClashCore changed during patching ($coreSha != $releasedCore)" >&2
+      echo "error: ${bundleName}Core changed during patching ($coreSha != $releasedCore)" >&2
       exit 1
     fi
     jq --arg helperSha "$helperSha" '.helperSha256 = $helperSha' \
@@ -98,7 +100,7 @@ pkgs.stdenv.mkDerivation {
     description = "RainClash proxy client";
     homepage = "https://github.com/Hoxiee/RainClash";
     license = licenses.gpl3Plus;
-    mainProgram = "RainClash";
+    mainProgram = bundleName;
     platforms = builtins.attrNames release.hashes;
   };
 }
