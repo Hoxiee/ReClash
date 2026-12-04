@@ -118,7 +118,7 @@ jobs:
       # tool/release.sh tag runs the same suite on the tagged commit first.
       - name: Run tests
         if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
-        timeout-minutes: 15
+        timeout-minutes: 20
         run: dart run tool/test.dart -- --reporter expanded --coverage
 
       - name: Check coverage

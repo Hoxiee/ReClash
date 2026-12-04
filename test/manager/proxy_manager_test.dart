@@ -1,3 +1,4 @@
+import 'package:rainclash/common/proxy.dart';
 import 'package:rainclash/manager/proxy_manager.dart';
 import 'package:rainclash/models/models.dart';
 import 'package:rainclash/providers/app.dart';
@@ -7,15 +8,38 @@ import 'package:rainclash/state.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:proxy/proxy.dart' as proxy_plugin;
 
 import '../helpers/test_app.dart';
+
+class _RecordingProxy implements proxy_plugin.Proxy {
+  final calls = <String>[];
+
+  @override
+  Future<bool> startProxy(
+    int port, [
+    List<String> bypassDomain = const [],
+  ]) async {
+    calls.add('start $port');
+    return false;
+  }
+
+  @override
+  Future<bool> stopProxy() async {
+    calls.add('stop');
+    return false;
+  }
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   late ProviderContainer container;
+  late _RecordingProxy proxy;
+  late SystemProxyQueue queue;
 
   setUp(() {
+    proxy = _RecordingProxy();
     container = ProviderContainer();
     globalState.container = container;
   });
@@ -23,11 +47,15 @@ void main() {
   tearDown(() => container.dispose());
 
   Future<void> pumpProxyManager(WidgetTester tester) async {
+    queue = SystemProxyQueue(proxy);
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container,
-        child: const TestApp(
-          child: ProxyManager(child: SizedBox(key: Key('child'))),
+        child: TestApp(
+          child: ProxyManager(
+            proxyQueue: queue,
+            child: const SizedBox(key: Key('child')),
+          ),
         ),
       ),
     );
@@ -59,6 +87,7 @@ void main() {
     enableSystemProxy(running: true);
     await tester.pumpAndSettle();
 
+    expect(proxy.calls, ['start 7890']);
     expect(tester.takeException(), null);
 
     await tester.pumpWidget(const SizedBox.shrink());
@@ -76,6 +105,7 @@ void main() {
     container.read(runTimeProvider.notifier).value = null;
     await tester.pumpAndSettle();
 
+    expect(proxy.calls, ['start 7890', 'start 7891', 'stop']);
     expect(container.read(proxyStateProvider).isStart, isFalse);
     expect(tester.takeException(), null);
 

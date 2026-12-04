@@ -498,10 +498,9 @@ void main() {
 
   test('the tapped install opens the Android prompt once by itself', () async {
     final binding = TestWidgetsFlutterBinding.instance;
+    final previous = binding.lifecycleState ?? AppLifecycleState.resumed;
     binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
-    addTearDown(
-      () => binding.handleAppLifecycleStateChanged(AppLifecycleState.detached),
-    );
+    addTearDown(() => binding.handleAppLifecycleStateChanged(previous));
     runtime.nativeStatus = ApkInstallStatus.awaitingConfirmation;
     await action.offer(testUpdateRelease());
     await action.download(install: true);
@@ -515,6 +514,10 @@ void main() {
   test(
     'native confirmation in the background waits and repeated taps are coalesced',
     () async {
+      final binding = TestWidgetsFlutterBinding.instance;
+      final previous = binding.lifecycleState ?? AppLifecycleState.resumed;
+      binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+      addTearDown(() => binding.handleAppLifecycleStateChanged(previous));
       runtime.nativeStatus = ApkInstallStatus.awaitingConfirmation;
       await action.offer(testUpdateRelease());
       await action.download();
