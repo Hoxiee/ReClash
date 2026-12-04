@@ -10,7 +10,33 @@
         "description": "The new application identity cannot update in place. Back up first, install RainClash, then restore.",
         "kind": "update"
       },
-      "highlights": [],
+      "highlights": [
+        {
+          "title": "Dashboard in one thumb",
+          "description": "Big-button pages that swipe for everyday controls, with a quota forecast and data usage charts.",
+          "kind": "dashboard"
+        },
+        {
+          "title": "Find the broken step",
+          "description": "Diagnostics walk the connection path, check Android system settings and fix conflicts with other software.",
+          "kind": "shield"
+        },
+        {
+          "title": "Pin sites to exits",
+          "description": "Site lock keeps chosen sites and groups on your exits and blocks them outside the tunnel.",
+          "kind": "shield"
+        },
+        {
+          "title": "Speed test on the route",
+          "description": "Measure latency, download and upload through the route you pick, with history and details.",
+          "kind": "speed"
+        },
+        {
+          "title": "Telegram without a VPN",
+          "description": "A local relay carries Telegram over WebSocket through secure and fallback routes, independent of the profile.",
+          "kind": "link"
+        }
+      ],
       "warnings": [
         {
           "title": "Clean install required",
@@ -25,7 +51,33 @@
         "description": "Новая identity приложения не обновляется на месте. Сделайте backup, установите RainClash и восстановите данные.",
         "kind": "update"
       },
-      "highlights": [],
+      "highlights": [
+        {
+          "title": "Дашборд под большой палец",
+          "description": "Крупные кнопки со свайпами для повседневных действий, прогноз остатка трафика и графики расхода.",
+          "kind": "dashboard"
+        },
+        {
+          "title": "Найти сломанный шаг",
+          "description": "Диагностика проходит путь соединения, проверяет настройки Android и исправляет конфликты с другим софтом.",
+          "kind": "shield"
+        },
+        {
+          "title": "Сайты на своих выходах",
+          "description": "Site lock держит выбранные сайты и группы на ваших выходах и блокирует их вне туннеля.",
+          "kind": "shield"
+        },
+        {
+          "title": "Тест скорости маршрута",
+          "description": "Латентность, загрузка и отдача через выбранный маршрут, с историей и деталями.",
+          "kind": "speed"
+        },
+        {
+          "title": "Telegram без VPN",
+          "description": "Локальный релей ведёт Telegram по WebSocket через основные и запасные маршруты, независимо от профиля.",
+          "kind": "link"
+        }
+      ],
       "warnings": [
         {
           "title": "Нужна чистая установка",
