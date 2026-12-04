@@ -48,6 +48,8 @@ A preset changes only request headers, never the device ID.
 
 ## Response formats
 
+Adding or refreshing a profile waits for the Core to initialize, starting it when needed. This also works after first-run setup was completed without a profile. Importing alone does not enable VPN or the system proxy; a Core startup failure leaves the stored profile unchanged and can be retried.
+
 RainClash detects the body format locally. Native Clash YAML is kept as-is; share-link lists, Xray JSON (one configuration or an array), sing-box JSON, WireGuard and supported Amnezia containers are converted to Clash YAML before Core validation.
 
 Share-link lists accept plain text, Base64 and Base64url. Supported schemes include `mierus`, `tt` (TrustTunnel), `socks5h`, `hysteria2+realm` and `hy2+realm`; Mieru links can define several port/protocol pairs. A TrustTunnel link that sets anti-DPI, a client random prefix or several addresses imports with a loss warning, because the Core cannot express those fields. Unrecognized or malformed node links in a recognized list are reported as skipped.

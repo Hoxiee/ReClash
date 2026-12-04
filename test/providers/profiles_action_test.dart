@@ -7,6 +7,7 @@ import 'package:cross_file/cross_file.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:rainclash/common/common.dart';
 import 'package:rainclash/core/controller.dart';
+import 'package:rainclash/core/desktop/model.dart';
 import 'package:rainclash/core/interface.dart';
 import 'package:rainclash/subscriptions/compatibility/clients.dart';
 import 'package:rainclash/subscriptions/compatibility/import_review.dart';
@@ -23,6 +24,7 @@ import 'package:rainclash/providers/core.dart';
 import 'package:rainclash/providers/config.dart';
 import 'package:rainclash/providers/database.dart';
 import 'package:rainclash/providers/profile_brand.dart';
+import 'package:rainclash/providers/state.dart';
 import 'package:rainclash/state.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -36,6 +38,23 @@ import '../helpers/test_app.dart';
 import '../helpers/test_profiles.dart';
 
 class _MockCoreHandlerInterface extends Mock implements CoreHandlerInterface {}
+
+class _ImportCoreAction extends CoreAction {
+  final started = Completer<void>();
+  final launch = Completer<CoreLifecycleResult>();
+  bool initialized = false;
+
+  @override
+  Future<CoreLifecycleResult> startLifecycle() {
+    started.complete();
+    return launch.future;
+  }
+
+  @override
+  Future<void> initCore() async {
+    initialized = true;
+  }
+}
 
 final class _PickedProfileFile extends PlatformFile {
   _PickedProfileFile(this.file);
@@ -135,6 +154,7 @@ void main() {
       ],
     );
     addTearDown(container.dispose);
+    container.read(coreStatusProvider.notifier).value = CoreStatus.connected;
     globalState.container = container;
   });
 
@@ -195,6 +215,153 @@ void main() {
     final config = loadYaml(await (await profile.file).readAsString()) as Map;
     return [for (final proxy in config['proxies'] as List) proxy as Map];
   }
+
+  group('imports while Core is stopped', () {
+    late _ImportCoreAction startup;
+
+    setUp(() {
+      startup = _ImportCoreAction();
+      container.dispose();
+      container = ProviderContainer(
+        overrides: [
+          appSettingProvider.overrideWithBuild(
+            (_, _) => const AppSettingProps(
+              acceptedDisclaimerVersion: disclaimerVersion,
+            ),
+          ),
+          profilesProvider.overrideWith(TestProfiles.new),
+          coreHandlerProvider.overrideWithValue(CoreController.scoped(core)),
+          coreActionProvider.overrideWith(() => startup),
+        ],
+      );
+      addTearDown(container.dispose);
+      globalState.container = container;
+    });
+
+    void completeStartup() => startup.launch.complete(
+      const CoreLifecycleResult(
+        revision: 1,
+        outcome: CoreLifecycleOutcome.applied,
+      ),
+    );
+
+    test('subscription starts Core before download and validation', () async {
+      final previousOverrides = HttpOverrides.current;
+      HttpOverrides.global = null;
+      final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+      var downloads = 0;
+      server.listen((request) async {
+        downloads++;
+        request.response.write(
+          'proxies:\n  - name: Cold\n    type: ss\n'
+          '    server: example.com\n    port: 443\n'
+          '    cipher: aes-128-gcm\n    password: pass\n',
+        );
+        await request.response.close();
+      });
+      try {
+        when(() => core.validateConfig(any())).thenAnswer((_) async {
+          expect(startup.initialized, isTrue);
+          return '';
+        });
+        final imported = container
+            .read(profilesActionProvider.notifier)
+            .importProfileFromLink(
+              'http://127.0.0.1:${server.port}/profile.yaml',
+              ageSecretKey: '',
+            );
+        await startup.started.future;
+        expect(downloads, 0);
+        verifyNever(() => core.validateConfig(any()));
+        completeStartup();
+        final profile = await imported;
+
+        expect(downloads, 1);
+        expect(profile.validationError, isEmpty);
+        expect(container.read(profilesProvider).single, profile);
+        expect(container.read(currentProfileIdProvider), profile.id);
+        expect(container.read(isStartProvider), isFalse);
+      } finally {
+        await server.close(force: true);
+        HttpOverrides.global = previousOverrides;
+      }
+    });
+
+    test(
+      'share link waits for initialization and selects its saved profile',
+      () async {
+        const link = 'ss://YWVzLTEyOC1nY206cGFzcw@example.com:443#Cold';
+        decodesTo(link, [
+          {
+            'name': 'Cold',
+            'type': 'ss',
+            'server': 'example.com',
+            'port': 443,
+            'cipher': 'aes-128-gcm',
+            'password': 'pass',
+          },
+        ]);
+        when(() => core.validateConfig(any())).thenAnswer((_) async {
+          expect(startup.initialized, isTrue);
+          return '';
+        });
+
+        final imported = container
+            .read(profilesActionProvider.notifier)
+            .importProfileFromLink(link, ageSecretKey: '');
+        await startup.started.future;
+        expect(container.read(profilesProvider), isEmpty);
+        verifyNever(() => core.decodeShareLinks(any()));
+        completeStartup();
+        final profile = await imported;
+
+        expect(profile.validationError, isEmpty);
+        expect(container.read(currentProfileIdProvider), profile.id);
+        expect((await savedProxies(profile)).single['name'], 'Cold');
+        expect(container.read(isStartProvider), isFalse);
+      },
+    );
+
+    test('startup failure leaves no imported files or profile', () async {
+      final before = storedFiles();
+      final imported = container
+          .read(profilesActionProvider.notifier)
+          .importProfileData(utf8.encode('proxies: []'), name: 'Cold');
+      final failed = expectLater(imported, throwsStateError);
+      await startup.started.future;
+      startup.launch.completeError(StateError('Core launch failed'));
+      await failed;
+
+      expect(container.read(profilesProvider), isEmpty);
+      expect(storedFiles(), before);
+      verifyNever(() => core.validateConfig(any()));
+    });
+
+    test('cancelling during startup prevents conversion and saving', () async {
+      final before = storedFiles();
+      final cancellation = SubscriptionCancellation();
+      final imported = container
+          .read(profilesActionProvider.notifier)
+          .importProfileFromLink(
+            'ss://YWVzLTEyOC1nY206cGFzcw@example.com:443#Cold',
+            ageSecretKey: '',
+            cancellation: cancellation,
+          );
+      final cancelled = expectLater(
+        imported,
+        throwsA(isA<SubscriptionUpdateCancelled>()),
+      );
+      await startup.started.future;
+      cancellation.cancel();
+      completeStartup();
+      await cancelled;
+
+      expect(container.read(profilesProvider), isEmpty);
+      expect(storedFiles(), before);
+      verifyNever(() => core.decodeShareLinks(any()));
+      verifyNever(() => core.validateConfig(any()));
+    });
+  });
 
   group('addProfileFromLink with a share link', () {
     test('saves a file profile named after the proxy it holds', () async {
@@ -830,6 +997,7 @@ void main() {
         ],
       );
       final actionContainer = container;
+      container.read(coreStatusProvider.notifier).value = CoreStatus.connected;
       globalState.container = actionContainer;
       addTearDown(() async {
         actionContainer.dispose();
@@ -1088,6 +1256,7 @@ void main() {
         await tester.runAsync(() => brokenDatabase.close());
       });
       globalState.container = container;
+      container.read(coreStatusProvider.notifier).value = CoreStatus.connected;
       final selection = container.listen<int?>(
         currentProfileIdProvider,
         (_, _) {},

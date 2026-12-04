@@ -10,6 +10,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:rainclash/core/controller.dart';
 import 'package:rainclash/core/interface.dart';
 import 'package:rainclash/database/database.dart' as db;
+import 'package:rainclash/enum/enum.dart';
 import 'package:rainclash/common/common.dart';
 import 'package:rainclash/l10n/l10n.dart';
 import 'package:rainclash/models/models.dart';
@@ -302,6 +303,7 @@ void main() {
       container = ProviderContainer(
         overrides: [
           setupActionProvider.overrideWith(_NoopSetupAction.new),
+          coreStatusProvider.overrideWithBuild((_, _) => CoreStatus.connected),
           coreHandlerProvider.overrideWithValue(CoreController.scoped(core)),
         ],
       );

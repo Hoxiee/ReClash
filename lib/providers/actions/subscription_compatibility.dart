@@ -53,6 +53,10 @@ extension _SubscriptionProfilePreparation on ProfilesAction {
     if (cancellation?.cancelled ?? false) {
       throw const SubscriptionUpdateCancelled();
     }
+    await _ensureCoreReady();
+    if (cancellation?.cancelled ?? false) {
+      throw const SubscriptionUpdateCancelled();
+    }
     final inputs = request ?? await _subscriptionRequestInputs(candidate);
     if (cancellation?.cancelled ?? false) {
       throw const SubscriptionUpdateCancelled();

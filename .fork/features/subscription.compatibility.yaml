@@ -9,11 +9,12 @@ must:
   safe-retries: Automatic negotiation retries only response-format incompatibility and stops on transport, authorization, consent, timeout, and rate-limit failures.
   lossy-preview: Imports with omitted sections or skipped nodes are staged and cannot commit without explicit acceptance.
   preserve-old-profile: Failed, cancelled, or rejected updates leave the stored config and metadata unchanged.
+  core-readiness: Profile imports and subscription preparation await an initialized Core, sharing an in-flight start or restart without starting a connection; cancellation or startup failure cannot save a profile or masquerade as invalid configuration.
   defaults: Existing profiles retain the RainClash request identity while newly added URL profiles default to Auto.
   explicit-auto: Happ and INCY hints seed the client choice but never override an explicit Auto selection.
   unknown-format: Unknown payloads are not treated as valid empty Clash configurations or silently imported.
   regional-hwid: An unset global HWID choice follows the region, on for Russia, and turning it off there asks first.
-watch: [lib/subscriptions/**, lib/models/profile.dart, lib/database/profiles.dart, lib/database/database.dart, lib/database/generated/database.g.dart, lib/models/generated/profile.freezed.dart, lib/models/generated/profile.g.dart, lib/providers/actions/profiles.dart, lib/views/profiles/add.dart, lib/views/profiles/edit.dart, lib/views/dashboard/widgets/profile_detail.dart, 'arb/fragments/profiles.compatibility/**', test/subscriptions/**, test/models/profile_test.dart, test/database/**, test/providers/profiles_action_test.dart]
+watch: [lib/subscriptions/**, lib/models/profile.dart, lib/database/profiles.dart, lib/database/database.dart, lib/database/generated/database.g.dart, lib/models/generated/profile.freezed.dart, lib/models/generated/profile.g.dart, lib/providers/actions/profiles.dart, lib/providers/actions/subscription_compatibility.dart, lib/views/profiles/add.dart, lib/views/profiles/edit.dart, lib/views/dashboard/widgets/profile_detail.dart, 'arb/fragments/profiles.compatibility/**', test/subscriptions/**, test/models/profile_test.dart, test/database/**, test/providers/profiles_action_test.dart]
 checks:
-  subscription-compatibility: [bounded, no-device-identity, client-adapters, safe-retries, lossy-preview, preserve-old-profile, defaults, explicit-auto, unknown-format, regional-hwid]
+  subscription-compatibility: [bounded, no-device-identity, client-adapters, safe-retries, lossy-preview, preserve-old-profile, core-readiness, defaults, explicit-auto, unknown-format, regional-hwid]
 drop: The FlClash base preserves profile request, import, and confirmation behavior without identity leakage.

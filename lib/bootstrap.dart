@@ -213,20 +213,17 @@ class Bootstrap {
     unawaited(_container.read(systemActionProvider.notifier).updateTray());
     await _syncAutoLaunch();
     // Auto-run applies to the next launch; only Connect now starts a tunnel.
-    if (_container.read(profilesProvider).isNotEmpty &&
-        _container.read(coreStatusProvider) != CoreStatus.connecting) {
-      final coreAction = _container.read(coreActionProvider.notifier);
-      if (!await coreAction.startCore() && system.isAndroid) {
-        await Future<void>.delayed(const Duration(seconds: 2));
-        await coreAction.startCore();
-      }
-      if (!_bootDecision.isDegraded) {
-        await _container
-            .read(setupActionProvider.notifier)
-            .initStatus(autoRun: false);
-      }
-      _container.read(initProvider.notifier).value = true;
+    final coreAction = _container.read(coreActionProvider.notifier);
+    if (!await coreAction.ensureCoreReady(silence: false) && system.isAndroid) {
+      await Future<void>.delayed(const Duration(seconds: 2));
+      await coreAction.startCore();
     }
+    if (!_bootDecision.isDegraded) {
+      await _container
+          .read(setupActionProvider.notifier)
+          .initStatus(autoRun: false);
+    }
+    _container.read(initProvider.notifier).value = true;
     unawaited(
       _container.read(profilesActionProvider.notifier).autoUpdateProfiles(),
     );

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:rainclash/common/constant.dart';
 import 'package:rainclash/core/controller.dart';
 import 'package:rainclash/core/desktop/privilege.dart';
 import 'package:rainclash/core/desktop/model.dart';
@@ -325,6 +326,141 @@ void main() {
   });
 
   group('CoreAction', () {
+    test(
+      'readiness shares startup and initializes without a connection',
+      () async {
+        final container = ProviderContainer(
+          overrides: [
+            profilesProvider.overrideWith(TestProfiles.new),
+            coreHandlerProvider.overrideWithValue(
+              CoreController.scoped(_MockCoreHandlerInterface()),
+            ),
+            coreActionProvider.overrideWith(_TestCoreAction.new),
+          ],
+        );
+        addTearDown(container.dispose);
+        final action =
+            container.read(coreActionProvider.notifier) as _TestCoreAction;
+        final started = Completer<CoreLifecycleResult>();
+        action.startCompleter = started;
+
+        final first = action.startCore(silence: true);
+        final second = action.ensureCoreReady();
+        expect(action.lifecycleStartCount, 1);
+        expect(action.initCoreCount, 0);
+        started.complete(_restartResult);
+
+        expect(await first, isTrue);
+        expect(await second, isTrue);
+        expect(await action.ensureCoreReady(), isTrue);
+        expect(action.lifecycleStartCount, 1);
+        expect(action.initCoreCount, 1);
+        expect(container.read(coreStatusProvider), CoreStatus.connected);
+        expect(container.read(isStartProvider), isFalse);
+      },
+    );
+
+    test('readiness waits for a restart without issuing a start', () async {
+      final container = ProviderContainer(
+        overrides: [
+          profilesProvider.overrideWith(TestProfiles.new),
+          coreHandlerProvider.overrideWithValue(
+            CoreController.scoped(_MockCoreHandlerInterface()),
+          ),
+          coreActionProvider.overrideWith(_TestCoreAction.new),
+          setupActionProvider.overrideWith(_TestSetupAction.new),
+        ],
+      );
+      addTearDown(container.dispose);
+      final action =
+          container.read(coreActionProvider.notifier) as _TestCoreAction;
+      final restarted = Completer<CoreLifecycleResult>();
+      action.restartCompleter = restarted;
+
+      final restart = action.restartCore();
+      final ready = action.ensureCoreReady();
+      expect(action.lifecycleStartCount, 0);
+      restarted.complete(_restartResult);
+
+      expect(await restart, isTrue);
+      expect(await ready, isTrue);
+      expect(action.initCoreCount, 1);
+      expect(action.lifecycleStartCount, 0);
+    });
+
+    test('readiness does not restart a cancelled launch', () async {
+      final core = _MockCoreHandlerInterface();
+      when(core.stop).thenAnswer((_) async => _restartResult);
+      final container = ProviderContainer(
+        overrides: [
+          profilesProvider.overrideWith(TestProfiles.new),
+          appSettingProvider.overrideWithBuild(
+            (_, _) => const AppSettingProps(
+              acceptedDisclaimerVersion: disclaimerVersion,
+            ),
+          ),
+          coreHandlerProvider.overrideWithValue(CoreController.scoped(core)),
+          coreActionProvider.overrideWith(_TestCoreAction.new),
+        ],
+      );
+      addTearDown(container.dispose);
+      final action =
+          container.read(coreActionProvider.notifier) as _TestCoreAction;
+      final launched = Completer<CoreLifecycleResult>();
+      action.startCompleter = launched;
+
+      final ready = action.ensureCoreReady();
+      await action.cancelCoreStart();
+      launched.complete(_restartResult);
+
+      expect(await ready, isFalse);
+      expect(action.lifecycleStartCount, 1);
+      expect(action.initCoreCount, 0);
+      expect(container.read(coreStatusProvider), CoreStatus.disconnected);
+    });
+
+    test('readiness can retry after a failed launch', () async {
+      final container = ProviderContainer(
+        overrides: [
+          profilesProvider.overrideWith(TestProfiles.new),
+          appSettingProvider.overrideWithBuild(
+            (_, _) => const AppSettingProps(
+              acceptedDisclaimerVersion: disclaimerVersion,
+            ),
+          ),
+          coreHandlerProvider.overrideWithValue(
+            CoreController.scoped(_MockCoreHandlerInterface()),
+          ),
+          coreActionProvider.overrideWith(_TestCoreAction.new),
+        ],
+      );
+      addTearDown(container.dispose);
+      final action =
+          container.read(coreActionProvider.notifier) as _TestCoreAction;
+      action.startError = StateError('launch failed');
+      await expectLater(action.ensureCoreReady(), throwsStateError);
+
+      action.startError = null;
+      expect(await action.ensureCoreReady(), isTrue);
+      expect(action.lifecycleStartCount, 2);
+      expect(action.initCoreCount, 1);
+      expect(container.read(isStartProvider), isFalse);
+    });
+
+    test('readiness cannot start Core before consent', () async {
+      final container = ProviderContainer(
+        overrides: [coreActionProvider.overrideWith(_TestCoreAction.new)],
+      );
+      addTearDown(container.dispose);
+      final action =
+          container.read(coreActionProvider.notifier) as _TestCoreAction;
+
+      expect(await action.ensureCoreReady(), isFalse);
+      expect(action.lifecycleStartCount, 0);
+      expect(action.initCoreCount, 0);
+      expect(container.read(coreStatusProvider), CoreStatus.disconnected);
+    });
+
     test(
       'clears the DNS cache on a network change only while connected',
       () async {
@@ -1088,6 +1224,7 @@ void main() {
 }
 
 class _TestCoreAction extends CoreAction {
+  int lifecycleStartCount = 0;
   int lifecycleRestartCount = 0;
   int initCoreCount = 0;
   Completer<CoreLifecycleResult>? restartCompleter;
@@ -1102,6 +1239,7 @@ class _TestCoreAction extends CoreAction {
 
   @override
   Future<CoreLifecycleResult> startLifecycle() {
+    lifecycleStartCount++;
     final error = startError;
     if (error != null) throw error;
     return startCompleter?.future ?? Future.value(startResult);

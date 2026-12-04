@@ -15,7 +15,7 @@ must:
   journey: Having profiles never skips a step; every installation walks profile, coverage, region and summary, and continuing without a profile is an explicit choice.
   ownership: Starting goes through the existing connection owners; an already running connection is re-applied rather than restarted, and finishing without connecting leaves the run state alone.
   finish: The summary lists every choice and reopens its step; finishing commits the draft, optionally connects, and enables autostart only with a profile outside safe mode; failed persistence keeps setup incomplete.
-  skip: Skipping replaces exit once consent is given; it confirms, keeps the current configuration, selects a draft profile if one exists, and completes setup.
+  skip: Skipping replaces exit once consent is given; it confirms, keeps the current configuration, selects a draft profile if one exists, and completes setup. Completing setup without profiles still initializes the idle Core so the first later import and profile selection work without starting a connection.
   errors: Import, startup and profile-apply failures stay inside the wizard without global notifiers or unrelated navigation.
   shortcuts: Active setup permits only window visibility and exit actions; network-changing native events and local shortcuts remain blocked until setup completes.
   direct-routes: A region with a preset recommends its direct rules, added once to the global rules on commit; on Android VPN local apps are searched only on an explicit request, the found apps bypass the VPN through access control, and declining or a neutral region adds neither.

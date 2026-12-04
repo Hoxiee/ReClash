@@ -6,6 +6,7 @@ class CoreAction extends _$CoreAction {
 
   int _requestedRestartRevision = 0;
   Future<bool>? _restartOperation;
+  Future<bool>? _startOperation;
   bool _restartSilence = false;
   int _launchRevision = 0;
   Object? _privilegeFailure;
@@ -94,9 +95,28 @@ class CoreAction extends _$CoreAction {
     }
   }
 
-  Future<bool> startCore({
-    bool silence = false,
-    bool allowPrompt = false,
+  Future<bool> ensureCoreReady({bool silence = true}) async {
+    final operation = _restartOperation ?? _startOperation;
+    if (operation != null) return operation;
+    if (ref.read(coreStatusProvider) == CoreStatus.connected) return true;
+    if (ref.read(appSettingProvider).acceptedDisclaimerVersion <
+        disclaimerVersion) {
+      return false;
+    }
+    return startCore(silence: silence);
+  }
+
+  Future<bool> startCore({bool silence = false, bool allowPrompt = false}) {
+    final operation = _startCore(silence: silence, allowPrompt: allowPrompt);
+    _startOperation = operation;
+    return operation.whenComplete(() {
+      if (identical(_startOperation, operation)) _startOperation = null;
+    });
+  }
+
+  Future<bool> _startCore({
+    required bool silence,
+    required bool allowPrompt,
   }) async {
     final revision = ++_launchRevision;
     _configureLaunch(allowPrompt: allowPrompt);

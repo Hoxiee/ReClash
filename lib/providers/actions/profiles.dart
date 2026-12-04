@@ -11,6 +11,12 @@ class ProfilesAction extends _$ProfilesAction {
   @override
   void build() {}
 
+  Future<void> _ensureCoreReady() async {
+    if (!await ref.read(coreActionProvider.notifier).ensureCoreReady()) {
+      throw MessageException(currentAppLocalizations.setupUnknownError);
+    }
+  }
+
   Future<PreparedSubscriptionUpdate> prepareProfileCompatibility(
     Profile candidate, {
     SubscriptionCancellation? cancellation,
@@ -128,6 +134,7 @@ class ProfilesAction extends _$ProfilesAction {
   }
 
   Future<String> validateConfigWithData(List<int> data) async {
+    await _ensureCoreReady();
     return _core.validateConfigWithData(data);
   }
 
@@ -547,6 +554,8 @@ class ProfilesAction extends _$ProfilesAction {
         }
       }
 
+      ensureCurrent();
+      await _ensureCoreReady();
       ensureCurrent();
       final content = await _core.decryptProfilePayload(
         bytes,
@@ -1226,6 +1235,10 @@ class ProfilesAction extends _$ProfilesAction {
       throw const SubscriptionUpdateCancelled();
     }
     final appLocalizations = currentAppLocalizations;
+    await _ensureCoreReady();
+    if (cancellation?.cancelled == true) {
+      throw const SubscriptionUpdateCancelled();
+    }
     final decoded = await _core.decodeShareLinks(links);
     if (cancellation?.cancelled == true) {
       throw const SubscriptionUpdateCancelled();
