@@ -11,6 +11,7 @@ add_executable(${BINARY_NAME}
   "my_application.cc"
   "application_actions.cc"
   "hotkey_channel.cc"
+  "wayland_subsurface.cc"
   "${FLUTTER_MANAGED_DIR}/generated_plugin_registrant.cc"
 )
 
@@ -25,5 +26,11 @@ add_definitions(-DAPPLICATION_ID="${APPLICATION_ID}")
 target_link_libraries(${BINARY_NAME} PRIVATE flutter)
 target_link_libraries(${BINARY_NAME} PRIVATE PkgConfig::GTK)
 target_link_libraries(${BINARY_NAME} PRIVATE PkgConfig::X11)
+target_link_libraries(${BINARY_NAME} PRIVATE PkgConfig::WAYLAND)
+
+# Export the executable's wl_proxy_marshal_array_flags so libwayland-client's
+# internal call is interposed (see wayland_subsurface.cc).
+target_link_options(${BINARY_NAME} PRIVATE "-rdynamic")
+target_link_libraries(${BINARY_NAME} PRIVATE ${CMAKE_DL_LIBS})
 
 target_include_directories(${BINARY_NAME} PRIVATE "${CMAKE_SOURCE_DIR}")

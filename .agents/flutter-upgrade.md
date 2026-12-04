@@ -156,6 +156,26 @@ be checked against the new SDK with a plain `diff` of that file between the two 
   GNOME Wayland session without the workaround: close the window to the tray, show it from the tray at the same
   size; it must draw.
 
+## Linux Wayland subsurface deadlock
+
+- **Bug:** [flutter/flutter#196529](https://github.com/flutter/flutter/issues/196529), fixed on `master` by
+  [flutter/flutter#196945](https://github.com/flutter/flutter/pull/196945) (commit `7a76e165`, 2026-11-24) and not
+  in 3.50.1. The Linux engine's `FlViewRendererSubsurface` creates its Wayland subsurface with `wl_subsurface_set_sync`
+  and presents a frame while holding `frame_mutex`. A synchronized subsurface only reaches the compositor with a parent
+  surface commit, the EGL Wayland driver blocks in `eglSwapBuffers` until that happens, and the GTK thread is already
+  blocked in `size_allocate` on that same `frame_mutex` waiting for the frame. Any resize, such as niri's
+  `toggle-column-tabbed-display` (Super+W), freezes the window; the engine's 100 ms wait timeout is never reached
+  because it sits behind the mutex. Seen on NVIDIA and on Mesa V3D.
+- **Workaround:** `linux/runner/wayland_subsurface.cc` defines `wl_proxy_marshal_array_flags` in the runner and
+  `-rdynamic` exports it, so libwayland-client's internal call is interposed; the one `wl_subsurface.set_sync` request
+  is forwarded as `set_desync`, and every other request passes through unchanged. A desynchronized subsurface presents
+  without the parent commit, so the present returns and GTK is released.
+- **Side effect:** during a resize the subsurface is not latched to the toplevel commit, so its content can lag the
+  window edge by a frame. Upstream's fix instead keeps the resize synchronized and moves the present out of the mutex.
+- **Remove when:** the pinned SDK's `fl_view_renderer_subsurface.cc` contains `presented_width` (the #196945 fix).
+  Delete the runner source and the `-rdynamic`/`${CMAKE_DL_LIBS}` lines with it, then on NVIDIA Wayland toggle a
+  tabbed column repeatedly; the window must keep drawing.
+
 ## Liquid glass saves around the transform of a blurring layer
 
 - **Bug:** not filed upstream. From 3.47 Impeller scales a `saveLayer`'s image filter by a transform set inside the
