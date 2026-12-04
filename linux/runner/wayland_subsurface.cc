@@ -1,6 +1,7 @@
 #include <dlfcn.h>
 
 #include <cstdint>
+#include <cstring>
 
 // flutter/flutter#196529: the 3.50 Linux engine's synchronized FlView
 // subsurface deadlocks a blocking EGL Wayland present against the GTK resize
@@ -13,7 +14,7 @@ union wl_argument;
 
 extern const struct wl_interface wl_subsurface_interface;
 
-const struct wl_interface* wl_proxy_get_interface(struct wl_proxy* proxy);
+const char* wl_proxy_get_class(struct wl_proxy* proxy);
 }
 
 namespace {
@@ -39,7 +40,7 @@ bool isSetSubsurfaceSync(struct wl_proxy* proxy,
     return interface == &wl_subsurface_interface;
   }
   return proxy != nullptr &&
-         wl_proxy_get_interface(proxy) == &wl_subsurface_interface;
+         std::strcmp(wl_proxy_get_class(proxy), "wl_subsurface") == 0;
 }
 
 }  // namespace
