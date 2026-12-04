@@ -37,46 +37,6 @@ New releases land in the channel first. Questions, setups and ideas go to the ch
 > [!NOTE]
 > RainClash 0.1.0 is the first release under the new application identity. ReClash installs do not auto-update; install RainClash manually and restore a backup.
 
-## Xray compatibility, with evidence
-
-RainClash ships [rain-core](https://github.com/Hoxiee/rain-core), a reviewable patch series on mihomo.
-It adds client-side Xray features including REALITY with ML-DSA-65 verification, XHTTP,
-VLESS Mux.Cool and XUDP, ECH, finalmask and fragmentation. Imported Xray and sing-box configurations
-are converted to rain-core's configuration; support is bounded by the fields and transports the importer preserves.
-
-The [rain-core laboratory](tool/rain_lab/README.md) checks the full path: **import → Core parse/apply → TCP and UDP**
-against stock Xray and sing-box servers. A latency response alone does not pass: each live node must return the
-expected HTTP body and UDP echo. The [recorded run of December 1, 2026](tool/rain_lab/RESULTS.md) covers
-26 live nodes, 5 rejected adversarial links and format assertions. Separate peer audits cover additional surfaces.
-The results are dated and scoped to the peer versions and configurations in the report.
-
-- [Compatibility and limits](docs/en/compatibility/README.md): supported families, import behavior and test scope.
-- [Reproduce the lab](tool/rain_lab/README.md) and [inspect the results](tool/rain_lab/RESULTS.md).
-- This is a mihomo-based client with Xray compatibility. It does not embed the full Xray engine or support every Xray setting.
-
-## TLS fingerprints and versions
-
-The bundled rain-core is based on mihomo v1.19.34 and pins metacubex/utls v1.9.0-alpha.1. These are TLS ClientHello templates selected by `client-fingerprint`, not HTTP User-Agent strings or installed browser versions.
-
-| Configuration name | ClientHello template |
-| --- | --- |
-| `chrome` / `chrome155` | Chrome 155 |
-| `firefox` / `firefox160` | Firefox 160 |
-| `firefox156` | Firefox 156 |
-| `chrome133` | Chrome 133 |
-| `firefox148` | Firefox 148 |
-| `chrome120` / `firefox120` | Chrome 120 / Firefox 120 |
-| `safari` | Safari 26.3 |
-| `safari16` | Safari 16.0 |
-| `ios` | iOS 14 |
-| `android` | Android 11 OkHttp |
-| `edge` | Edge 85 |
-| `360` / `qq` | 360 7.5 / QQ 11.1 |
-
-`firefox156` and `firefox160` use the same ClientHello layout in this series. Xray-style aliases include `hellochrome_155`, `hellofirefox_160` and their `_auto` names. `random` chooses Chrome, Safari or Firefox once per Core process; `randomized` generates a template without a fixed browser version. REALITY can adapt key shares according to its ML-KEM policy. These names do not promise a constant JA3/JA4 value or identical behavior to a browser.
-
-Sources: the [browser default patch](rain-core/patches/xray/0044-default-browser-fingerprints.patch), [Firefox templates](rain-core/patches/xray/0043-tls-firefox160.patch) and the [pinned uTLS profile map](https://github.com/MetaCubeX/utls/blob/v1.9.0-alpha.1/u_common.go).
-
 ## What it does for you
 
 - **Choose the exit servers for important sites.** [Site lock](docs/en/site-lock/README.md) routes matching traffic through
@@ -91,6 +51,26 @@ Sources: the [browser default patch](rain-core/patches/xray/0044-default-browser
   test, diagnostics, connections and service checks.
 - **Direct at home, proxied on the go.** The proxy pauses on networks you trust and resumes everywhere else.
 - **No ads, no paywalls.** Free and open source, with no account or registration.
+
+## Xray compatibility, with evidence
+
+RainClash ships [rain-core](https://github.com/Hoxiee/rain-core), a reviewable patch series on mihomo.
+It adds client-side Xray features including REALITY with ML-DSA-65 verification, XHTTP,
+VLESS Mux.Cool and XUDP, ECH, finalmask and fragmentation. Imported Xray and sing-box configurations
+are converted to rain-core's configuration; support is bounded by the fields and transports the importer preserves.
+rain-core also ships current browser TLS ClientHello templates — Chrome 155, Firefox 160 and Safari 26.3 among
+them — selected with `client-fingerprint` and available under Xray alias names; the
+[full table and caveats](docs/en/compatibility/README.md#tls-fingerprints-and-versions) are in the compatibility reference.
+
+The [rain-core laboratory](tool/rain_lab/README.md) checks the full path: **import → Core parse/apply → TCP and UDP**
+against stock Xray and sing-box servers. A latency response alone does not pass: each live node must return the
+expected HTTP body and UDP echo. The [recorded run of December 1, 2026](tool/rain_lab/RESULTS.md) covers
+26 live nodes, 5 rejected adversarial links and format assertions. Separate peer audits cover additional surfaces.
+The results are dated and scoped to the peer versions and configurations in the report.
+
+- [Compatibility and limits](docs/en/compatibility/README.md): supported families, import behavior and test scope.
+- [Reproduce the lab](tool/rain_lab/README.md) and [inspect the results](tool/rain_lab/RESULTS.md).
+- This is a mihomo-based client with Xray compatibility. It does not embed the full Xray engine or support every Xray setting.
 
 ## For providers
 
