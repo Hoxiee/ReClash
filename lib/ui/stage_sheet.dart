@@ -19,10 +19,7 @@ const _spinTurn = Duration(milliseconds: 1000);
 const _spinArc = 0.25;
 
 /// One detent, so the layout's height stays put while the sheet is open.
-const stageSheetProps = SheetProps(
-  backgroundColor: Colors.transparent,
-  detents: [0.9],
-);
+const stageSheetProps = SheetProps(detents: [0.9]);
 
 /// One step of a sheet that walks through a process. The badge centre rests at
 /// a fixed share of the height and the foot keeps both slots even when empty,
