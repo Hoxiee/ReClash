@@ -4,8 +4,9 @@
 
 ## v0.1.0
 
-RainClash replaces ReClash as a clean-cut application. The old app cannot auto-update across the new identity, so
-install RainClash manually and restore a backup if you need the old profiles.
+**Clean install required.** The update will not install over ReClash: Android rejects the RainClash package
+(different application id and signature), and the desktop updater has no ReClash asset to install. Back up
+ReClash, install RainClash manually, then restore.
 
 ### Breaking changes
 

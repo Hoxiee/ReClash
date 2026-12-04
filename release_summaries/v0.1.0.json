@@ -7,14 +7,14 @@
       "headline": "RainClash replaces ReClash",
       "spotlight": {
         "title": "Install RainClash manually",
-        "description": "The new application identity cannot auto-update from ReClash. Back up first, install RainClash, then restore.",
+        "description": "The new application identity cannot update in place. Back up first, install RainClash, then restore.",
         "kind": "update"
       },
       "highlights": [],
       "warnings": [
         {
-          "title": "Breaking migration",
-          "description": "RainClash installs beside ReClash. Remove the old app, Helper or service after restoring your backup."
+          "title": "Clean install required",
+          "description": "The update will not install over ReClash. Back up, install RainClash manually, then restore; remove the old app, Helper or service afterwards."
         }
       ]
     },
@@ -22,14 +22,14 @@
       "headline": "RainClash заменяет ReClash",
       "spotlight": {
         "title": "Установите RainClash вручную",
-        "description": "Новая identity приложения не обновляется с ReClash автоматически. Сделайте backup, установите RainClash и восстановите данные.",
+        "description": "Новая identity приложения не обновляется на месте. Сделайте backup, установите RainClash и восстановите данные.",
         "kind": "update"
       },
       "highlights": [],
       "warnings": [
         {
-          "title": "Ломающая миграция",
-          "description": "RainClash ставится рядом с ReClash. Удалите старую программу, Helper или службу после восстановления backup."
+          "title": "Нужна чистая установка",
+          "description": "Обновление не установится поверх ReClash. Сделайте backup, установите RainClash вручную и восстановите данные; старую программу, Helper или службу удалите после."
         }
       ]
     }
