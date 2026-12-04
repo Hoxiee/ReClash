@@ -672,10 +672,8 @@ class _GroupSliverState extends ConsumerState<_GroupSliver>
   }
 
   /// Rounds the header and lifts it as its own rows scroll under it, and lets
-  /// the shadow go before the end of the group pushes it out. The backdrop
-  /// behind its upper half hides the rows that went under it, which would
-  /// otherwise show around its top corners and above it. Every header is laid
-  /// out on every pass, so one beyond the cache area builds nothing.
+  /// the shadow go before the end of the group pushes it out. Every header is
+  /// laid out on every pass, so one beyond the cache area builds nothing.
   Widget _buildPinnedHeader(
     bool isExpand,
     Widget Function({double floating, double lift}) buildHeader,
@@ -686,7 +684,7 @@ class _GroupSliverState extends ConsumerState<_GroupSliver>
         (_controller.isDismissed
             ? 0.0
             : _layoutOf(getRowExtent(widget.cardType)).extent);
-    (double, double, double)? headerState;
+    (double, double)? headerState;
     Widget? header;
     return SliverLayoutBuilder(
       builder: (context, constraints) {
@@ -704,7 +702,6 @@ class _GroupSliverState extends ConsumerState<_GroupSliver>
                   0.0,
                   1.0,
                 ),
-                isExpand ? constraints.overlap : 0.0,
               );
         if (header != null && state == headerState) {
           return header!;
@@ -715,22 +712,10 @@ class _GroupSliverState extends ConsumerState<_GroupSliver>
             child: SizedBox(height: listHeaderHeight),
           );
         }
-        final (floating, lift, cover) = state;
+        final (floating, lift) = state;
         return header = PinnedHeaderSliver(
           child: RepaintBoundary(
-            child: Stack(
-              clipBehavior: Clip.none,
-              children: [
-                Positioned(
-                  top: -cover,
-                  left: 0,
-                  right: 0,
-                  height: cover + listHeaderHeight / 2,
-                  child: const PageBackdrop(),
-                ),
-                buildHeader(floating: floating, lift: lift),
-              ],
-            ),
+            child: buildHeader(floating: floating, lift: lift),
           ),
         );
       },
@@ -853,43 +838,47 @@ class ListHeader extends ConsumerWidget {
       enterAnimated: enterAnimated,
       key: key,
       radius: radius - _headerButtonInset,
-      fill: const Color(0x00000000),
-      padding: const EdgeInsets.all(_headerInset - _headerButtonInset),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Flexible(
-            child: Row(
-              children: [
-                _GroupIcon(src: group.icon, name: groupName),
-                Flexible(child: _GroupSummary(groupName: groupName)),
-              ],
-            ),
+      child: Padding(
+        padding: const EdgeInsets.all(_headerInset - _headerButtonInset),
+        child: SurfaceScope(
+          level: level,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Flexible(
+                child: Row(
+                  children: [
+                    _GroupIcon(src: group.icon, name: groupName),
+                    Flexible(child: _GroupSummary(groupName: groupName)),
+                  ],
+                ),
+              ),
+              _GroupActions(
+                isExpand: isExpand,
+                unfold: unfold,
+                isDelayTesting: isDelayTesting,
+                groupType: profile == null
+                    ? group.type.name
+                    : rcxProfileTitle(context, ref, profile),
+                onRouting: onRouting,
+                routingTooltip: behaviour
+                    ? context.appLocalizations.rcxBehaviour
+                    : null,
+                onScrollToSelected: () {
+                  onScrollToSelected(groupName);
+                },
+                onDelayTest: () {
+                  ref
+                      .read(proxiesActionProvider.notifier)
+                      .delayTestPageGroup(groupName);
+                },
+                onToggle: () {
+                  onChange(groupName);
+                },
+              ),
+            ],
           ),
-          _GroupActions(
-            isExpand: isExpand,
-            unfold: unfold,
-            isDelayTesting: isDelayTesting,
-            groupType: profile == null
-                ? group.type.name
-                : rcxProfileTitle(context, ref, profile),
-            onRouting: onRouting,
-            routingTooltip: behaviour
-                ? context.appLocalizations.rcxBehaviour
-                : null,
-            onScrollToSelected: () {
-              onScrollToSelected(groupName);
-            },
-            onDelayTest: () {
-              ref
-                  .read(proxiesActionProvider.notifier)
-                  .delayTestPageGroup(groupName);
-            },
-            onToggle: () {
-              onChange(groupName);
-            },
-          ),
-        ],
+        ),
       ),
       onPressed: () {
         onChange(groupName);

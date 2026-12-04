@@ -62,6 +62,7 @@ void main() {
     Set<String> favoriteSet = const {},
     ValueListenable<Brightness>? brightness,
     Color? backgroundColor,
+    bool patternedBackground = false,
     GlobalKey? repaintKey,
   }) async {
     tester.view.physicalSize = const Size(900, 700);
@@ -102,7 +103,29 @@ void main() {
                   data: MediaQuery.of(
                     context,
                   ).copyWith(padding: const EdgeInsets.only(top: 64)),
-                  child: child,
+                  child: backgroundColor == null
+                      ? child
+                      : PageBackgroundRegistration(
+                          builder: (_, baseColor, child) => DecoratedBox(
+                            decoration: BoxDecoration(
+                              gradient: patternedBackground
+                                  ? LinearGradient(
+                                      begin: Alignment.topCenter,
+                                      end: Alignment.bottomCenter,
+                                      colors: [backgroundColor, Colors.blue],
+                                    )
+                                  : null,
+                              color: patternedBackground
+                                  ? null
+                                  : backgroundColor,
+                            ),
+                            child: child,
+                          ),
+                          child: PageBackground(
+                            baseColor: backgroundColor,
+                            child: child,
+                          ),
+                        ),
                 ),
               ),
             ),
@@ -342,6 +365,7 @@ void main() {
       tester,
       brightness: brightness,
       backgroundColor: wallpaper,
+      patternedBackground: true,
       repaintKey: repaintKey,
     );
     final position = tester.state<ScrollableState>(scrollable()).position;
@@ -370,24 +394,42 @@ void main() {
             );
           }
 
+          void expectColorAt(Offset point, Color expected) {
+            final actual = colorAt(point);
+            for (final (value, reference) in [
+              (actual.r, expected.r),
+              (actual.g, expected.g),
+              (actual.b, expected.b),
+              (actual.a, expected.a),
+            ]) {
+              expect(
+                value,
+                closeTo(reference, 2 / 255),
+                reason: 'Stationary wallpaper at $point',
+              );
+            }
+          }
+
           for (final point in [
             Offset(header.center.dx, header.top - 8),
             header.topLeft + const Offset(1, 1),
           ]) {
-            expect(colorAt(point), wallpaper, reason: 'Wallpaper at $point');
+            expectColorAt(point, colorAt(Offset(8, point.dy)));
           }
-          final backing = hasRows
-              ? colorAt(header.bottomLeft + const Offset(1, 2))
-              : wallpaper;
+          final backingPoint = header.bottomLeft + const Offset(1, 2);
+          final backing = colorAt(backingPoint);
           if (hasRows) {
-            expect(backing, isNot(wallpaper));
+            expect(backing, isNot(colorAt(Offset(8, backingPoint.dy))));
           }
           // The rounded corners sit on the same fill as the rows below.
           for (final point in [
             header.bottomLeft + const Offset(1, -2),
             header.bottomRight + const Offset(-2, -2),
           ]) {
-            expect(colorAt(point), backing, reason: 'Group backing at $point');
+            expectColorAt(
+              point,
+              hasRows ? backing : colorAt(Offset(8, point.dy)),
+            );
           }
         } finally {
           image.dispose();
@@ -396,7 +438,20 @@ void main() {
     }
 
     await expectHeaderBacking();
-    expect(find.byKey(const ValueKey('G0.G0-0')).hitTestable(), findsNothing);
+    final header = tester.getRect(headerOf('G0'));
+    final covered = find
+        .byWidgetPredicate(
+          (widget) => widget is ProxyCard && widget.groupName == 'G0',
+        )
+        .evaluate()
+        .where((element) {
+          final center = tester.getCenter(find.byWidget(element.widget));
+          return center.dy > header.top && center.dy < header.bottom;
+        });
+    expect(covered, isNotEmpty);
+    for (final element in covered) {
+      expect(find.byWidget(element.widget).hitTestable(), findsNothing);
+    }
 
     brightness.value = Brightness.dark;
     await tester.pumpAndSettle();
