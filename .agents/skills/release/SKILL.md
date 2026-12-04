@@ -39,8 +39,10 @@ Run this on `dev` with a clean tree, as a task of its own, never inside a featur
 
 ## Notes
 
-Range: a prerelease covers the commits since the previous tag; a stable release covers everything since the previous
-stable and restates it from the cycle's prerelease notes, which `digest` prints first.
+Range: a prerelease covers the commits since the previous tag. A stable release rests on its own prerelease cycle: the
+range starts at the last `vX.Y.Z-pre.*` tag of that version and `digest` prints those notes first to restate. Only a
+version that never had prereleases falls back to the newest earlier stable tag. A RainClash release never uses a
+ReClash tag (`v0.9.x` and older) as its baseline.
 
 - Describe the net change across the range. A feature added and removed inside the range never existed; a fix for a
   bug the same range introduced is not a fix; a feature reworked three times is one entry in its final shape.
