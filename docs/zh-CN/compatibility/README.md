@@ -6,7 +6,7 @@ RainClash 是适用于 Android、Windows、macOS 和 Linux 的免费开源代理
 
 应用在固定版本的 mihomo 上应用编号补丁，构建 [rain-core](https://github.com/Hoxiee/rain-core)。内核保留 Clash 规则、代理组、DNS 与 TUN，同时增加 Xray 客户端功能。支持的 Xray JSON 和 sing-box JSON 字段会转换为内核配置；应用不运行这两个引擎，也不保证支持其完整配置语言。
 
-服务器或订阅由你自行提供。RainClash 是客户端，不是订阅服务。[下载应用](https://rainclash.pages.dev/zh-CN/download/)后可阅读网站的快速开始。
+服务器或订阅由你自行提供。RainClash 是客户端，不是订阅服务。[下载应用](https://rainclash.app/zh-CN/download/)后可阅读网站的快速开始。
 
 ## 按功能划分的兼容范围
 

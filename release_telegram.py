@@ -16,7 +16,7 @@ TAG_PATTERN = re.compile(r'v\d+\.\d+\.\d+(?:-pre\.[1-9]\d*)?')
 
 CAPTION_LIMIT = 1024
 ISSUES_URL = f'https://github.com/{REPOSITORY}/issues/new/choose'
-DOWNLOAD_PAGE_URL = 'https://rainclash.pages.dev/en/download'
+DOWNLOAD_PAGE_URL = 'https://rainclash.app/en/download'
 ASSET_SUFFIXES = [
     'android-arm64-v8a.apk',
     'windows-amd64-setup.exe',

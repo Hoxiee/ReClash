@@ -17,7 +17,7 @@ No ads, account or registration. Bring your own server or subscription.
 [![Downloads](https://img.shields.io/github/downloads/Hoxiee/RainClash/total?style=flat-square&logo=github)](https://github.com/Hoxiee/RainClash/releases)
 [![License](https://img.shields.io/github/license/Hoxiee/RainClash?style=flat-square)](LICENSE)
 
-[Website](https://rainclash.pages.dev) · [Download](#download) · [Documentation](#documentation) · [Compatibility](docs/en/compatibility/README.md) · [Changelog](CHANGELOG.md) ·
+[Website](https://rainclash.app) · [Download](#download) · [Documentation](#documentation) · [Compatibility](docs/en/compatibility/README.md) · [Changelog](CHANGELOG.md) ·
 [Build from source](#build-from-source)
 
 <a href="https://t.me/RainClashApp"><img alt="Telegram channel" src="https://img.shields.io/badge/Channel-releases_%26_news-26A5E4?style=for-the-badge&logo=telegram&logoColor=white"></a>
@@ -77,7 +77,7 @@ The results are dated and scoped to the peer versions and configurations in the 
 Your logo, your announcements, your users — in touch, not in tickets. One `rainclash-config` header in the subscription
 response points to a manifest, and the client shows your logo, colors, wallpaper and connect button, your announcements
 and maintenance notices, support and renewal links, and settings the user approves. No SDK and no app of your own.
-Build the manifest on the [website](https://rainclash.pages.dev) and read the
+Build the manifest on the [website](https://rainclash.app) and read the
 [provider integration guide](docs/en/providers/README.md).
 
 ## More
@@ -136,7 +136,7 @@ The subscriptions, servers and addresses in the screenshots are made up.
 ## Download
 
 Get the latest build from [GitHub Releases](https://github.com/Hoxiee/RainClash/releases) or the
-[website](https://rainclash.pages.dev). Every release lists a `SHA256SUMS` file to check the download against.
+[website](https://rainclash.app). Every release lists a `SHA256SUMS` file to check the download against.
 
 | Platform | Packages | Notes |
 | --- | --- | --- |
@@ -166,7 +166,7 @@ as a container, set `FLCLASH_ACCEPT_DISCLAIMER=1` in the app's environment to ac
 
 **Import a subscription from a link.** Opening a link in this form imports the subscription. The `clash://` and
 `clashmeta://` schemes work the same way, and so do INCY and Happ import links and plain proxy URIs such as `vless://`
-or `hysteria2://`. The [website](https://rainclash.pages.dev) builds such a link from a subscription URL.
+or `hysteria2://`. The [website](https://rainclash.app) builds such a link from a subscription URL.
 
 ```text
 rainclash://install-config?url=<URL-encoded subscription link>
@@ -192,7 +192,7 @@ adb shell am start -a com.rainclash.action.TOGGLE
 
 ## Documentation
 
-The [website](https://rainclash.pages.dev) publishes the documentation in English and Russian; its source lives in
+The [website](https://rainclash.app) publishes the documentation in English and Russian; its source lives in
 [`docs/`](docs/en/README.md).
 
 - [Auto routing](docs/en/auto-routing/README.md): the mental model, profiles, scenarios, conditions and a cookbook.

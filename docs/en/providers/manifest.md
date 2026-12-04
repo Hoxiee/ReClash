@@ -163,14 +163,14 @@ chains:
 The schema is published with the documentation. Put this comment on the first line and editors with the YAML language server validate and complete the file:
 
 ```yaml
-# yaml-language-server: $schema=https://rainclash.pages.dev/schemas/provider-config.schema.json
+# yaml-language-server: $schema=https://rainclash.app/schemas/provider-config.schema.json
 version: 1
 ```
 
 In CI:
 
 ```sh
-uvx check-jsonschema --schemafile https://rainclash.pages.dev/schemas/provider-config.schema.json rainclash.yaml
+uvx check-jsonschema --schemafile https://rainclash.app/schemas/provider-config.schema.json rainclash.yaml
 ```
 
 The schema is stricter than the app: the app ignores an unknown key with a warning, the schema rejects it. The source is [`provider-config.schema.json`](../../../provider-config.schema.json).

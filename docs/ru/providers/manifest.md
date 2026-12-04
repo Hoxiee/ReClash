@@ -163,14 +163,14 @@ chains:
 Схема публикуется вместе с документацией. Поставьте этот комментарий первой строкой, и редакторы с языковым сервером YAML будут проверять файл и подсказывать ключи:
 
 ```yaml
-# yaml-language-server: $schema=https://rainclash.pages.dev/schemas/provider-config.schema.json
+# yaml-language-server: $schema=https://rainclash.app/schemas/provider-config.schema.json
 version: 1
 ```
 
 В CI:
 
 ```sh
-uvx check-jsonschema --schemafile https://rainclash.pages.dev/schemas/provider-config.schema.json rainclash.yaml
+uvx check-jsonschema --schemafile https://rainclash.app/schemas/provider-config.schema.json rainclash.yaml
 ```
 
 Схема строже приложения: приложение игнорирует неизвестный ключ с предупреждением, схема его отклоняет. Исходник — [`provider-config.schema.json`](../../../provider-config.schema.json).

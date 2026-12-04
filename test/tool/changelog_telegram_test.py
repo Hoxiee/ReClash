@@ -52,7 +52,7 @@ class TelegramReleaseTest(unittest.TestCase):
         action = self.post()['reply_markup']['inline_keyboard'][0][1]
         self.assertEqual(action['text'], 'Download')
         self.assertEqual(action['style'], 'success')
-        self.assertEqual(action['url'], 'https://rainclash.pages.dev/en/download')
+        self.assertEqual(action['url'], 'https://rainclash.app/en/download')
 
     def test_prerelease_warning_is_a_quote_and_version_is_monospace(self):
         text = self.post()['caption']

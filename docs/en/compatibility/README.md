@@ -6,7 +6,7 @@ RainClash is a free, open-source proxy client for Android, Windows, macOS and Li
 
 The application builds [rain-core](https://github.com/Hoxiee/rain-core) from a numbered patch series on a pinned mihomo base. The core keeps Clash rules, proxy groups, DNS and TUN while adding Xray-compatible client features. RainClash imports supported Xray JSON and sing-box JSON fields into the core's configuration; it does not run those engines or promise their complete configuration languages.
 
-You supply a server or subscription. RainClash is the client, not a subscription service. [Download the application](https://rainclash.pages.dev/en/download/) and follow the quick start on the website.
+You supply a server or subscription. RainClash is the client, not a subscription service. [Download the application](https://rainclash.app/en/download/) and follow the quick start on the website.
 
 ## Compatibility by feature
 

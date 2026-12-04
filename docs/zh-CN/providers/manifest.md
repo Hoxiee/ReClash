@@ -163,14 +163,14 @@ chains:
 该 schema 随文档一同发布。在第一行加入下面的注释，带有 YAML 语言服务器的编辑器就会校验并补全该文件：
 
 ```yaml
-# yaml-language-server: $schema=https://rainclash.pages.dev/schemas/provider-config.schema.json
+# yaml-language-server: $schema=https://rainclash.app/schemas/provider-config.schema.json
 version: 1
 ```
 
 在 CI 中：
 
 ```sh
-uvx check-jsonschema --schemafile https://rainclash.pages.dev/schemas/provider-config.schema.json rainclash.yaml
+uvx check-jsonschema --schemafile https://rainclash.app/schemas/provider-config.schema.json rainclash.yaml
 ```
 
 schema 比应用更严格：应用遇到未知键会给出警告并忽略，schema 则直接拒绝。源文件为 [`provider-config.schema.json`](../../../provider-config.schema.json)。

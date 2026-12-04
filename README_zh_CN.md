@@ -17,7 +17,7 @@ Xray JSON 与 sing-box JSON 导入、规则路由和服务商集成。
 [![Downloads](https://img.shields.io/github/downloads/Hoxiee/RainClash/total?style=flat-square&logo=github)](https://github.com/Hoxiee/RainClash/releases)
 [![License](https://img.shields.io/github/license/Hoxiee/RainClash?style=flat-square)](LICENSE)
 
-[网站](https://rainclash.pages.dev) · [下载](#下载) · [文档](#文档) · [兼容性](docs/zh-CN/compatibility/README.md) · [更新日志](CHANGELOG.md) · [从源码构建](#从源码构建)
+[网站](https://rainclash.app) · [下载](#下载) · [文档](#文档) · [兼容性](docs/zh-CN/compatibility/README.md) · [更新日志](CHANGELOG.md) · [从源码构建](#从源码构建)
 
 <a href="https://t.me/RainClashApp"><img alt="Telegram 频道" src="https://img.shields.io/badge/%E9%A2%91%E9%81%93-%E7%89%88%E6%9C%AC%E4%B8%8E%E6%96%B0%E9%97%BB-26A5E4?style=for-the-badge&logo=telegram&logoColor=white"></a>
 <a href="https://t.me/+YcBp-q29GIU5ODcy"><img alt="Telegram 群组" src="https://img.shields.io/badge/%E7%BE%A4%E7%BB%84-%E6%8F%90%E9%97%AE%E4%B8%8E%E4%BA%A4%E6%B5%81-26A5E4?style=for-the-badge&logo=telegram&logoColor=white"></a>
@@ -69,7 +69,7 @@ rain-core 还内置最新的浏览器 TLS ClientHello 模板：Chrome 155、Fire
 
 你的标志、你的公告、你的用户——保持联系，而不是堆在工单里。订阅响应中的一个 `rainclash-config` 头指向一份清单，
 客户端就会显示你的标志、主题色、壁纸和连接按钮，你的公告与维护通知、客服与续费链接，以及经用户同意的设置。
-不需要 SDK，也不需要自己开发应用。清单可以在[网站](https://rainclash.pages.dev)上生成，详见
+不需要 SDK，也不需要自己开发应用。清单可以在[网站](https://rainclash.app)上生成，详见
 [服务商接入指南](docs/en/providers/README.md)（英文）。
 
 ## 更多
@@ -126,7 +126,7 @@ rain-core 还内置最新的浏览器 TLS ClientHello 模板：Chrome 155、Fire
 
 ## 下载
 
-在 [GitHub Releases](https://github.com/Hoxiee/RainClash/releases) 或[网站](https://rainclash.pages.dev)获取最新版本。
+在 [GitHub Releases](https://github.com/Hoxiee/RainClash/releases) 或[网站](https://rainclash.app)获取最新版本。
 每个版本都附带 `SHA256SUMS` 文件，可用来校验下载的文件。
 
 | 平台 | 安装包 | 说明 |
@@ -156,7 +156,7 @@ sudo dnf install libayatana-appindicator-gtk3     # Fedora
 ## 使用
 
 **通过链接导入订阅。** 打开下面格式的链接，即可导入订阅。`clash://` 和 `clashmeta://` 开头的链接同样可用，
-INCY、Happ 的导入链接以及 `vless://`、`hysteria2://` 等普通代理 URI 也都支持。[网站](https://rainclash.pages.dev)
+INCY、Happ 的导入链接以及 `vless://`、`hysteria2://` 等普通代理 URI 也都支持。[网站](https://rainclash.app)
 可以根据订阅地址生成这种链接。
 
 ```text
@@ -182,7 +182,7 @@ adb shell am start -a com.rainclash.action.TOGGLE
 
 ## 文档
 
-[网站](https://rainclash.pages.dev)以英文和俄文发布文档；源文件位于 [`docs/`](docs/en/README.md)。
+[网站](https://rainclash.app)以英文和俄文发布文档；源文件位于 [`docs/`](docs/en/README.md)。
 
 - [自动路由](docs/zh-CN/auto-routing/README.md)：基本概念、配置、场景、条件与实用示例。
 - [站点锁定](docs/en/site-lock/README.md)（英文）：把网站绑定到指定出口服务器，以及各平台能保证到什么程度。

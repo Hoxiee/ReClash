@@ -17,7 +17,7 @@ RainClash — бесплатный прокси-клиент с открытым
 [![Downloads](https://img.shields.io/github/downloads/Hoxiee/RainClash/total?style=flat-square&logo=github)](https://github.com/Hoxiee/RainClash/releases)
 [![License](https://img.shields.io/github/license/Hoxiee/RainClash?style=flat-square)](LICENSE)
 
-[Сайт](https://rainclash.pages.dev) · [Скачать](#скачать) · [Документация](#документация) · [Совместимость](docs/ru/compatibility/README.md) · [Список изменений](CHANGELOG.md) ·
+[Сайт](https://rainclash.app) · [Скачать](#скачать) · [Документация](#документация) · [Совместимость](docs/ru/compatibility/README.md) · [Список изменений](CHANGELOG.md) ·
 [Сборка из исходников](#сборка-из-исходников)
 
 <a href="https://t.me/RainClashApp"><img alt="Telegram-канал" src="https://img.shields.io/badge/%D0%9A%D0%B0%D0%BD%D0%B0%D0%BB-%D1%80%D0%B5%D0%BB%D0%B8%D0%B7%D1%8B_%D0%B8_%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D0%B8-26A5E4?style=for-the-badge&logo=telegram&logoColor=white"></a>
@@ -77,7 +77,7 @@ Firefox 160 и Safari 26.3 — выбираемые через `client-fingerpri
 Ваш логотип, ваши объявления, ваши пользователи — на связи, а не в тикетах. Один заголовок `rainclash-config` в ответе
 подписки указывает на манифест, и клиент показывает ваш логотип, цвета, фон и кнопку подключения, объявления и
 уведомления о работах, ссылки на поддержку и продление, а также настройки, которые одобрит пользователь. Ни SDK, ни
-своего приложения. Манифест собирается на [сайте](https://rainclash.pages.dev), подробности — в
+своего приложения. Манифест собирается на [сайте](https://rainclash.app), подробности — в
 [руководстве для провайдеров](docs/ru/providers/README.md).
 
 ## Ещё
@@ -137,7 +137,7 @@ Firefox 160 и Safari 26.3 — выбираемые через `client-fingerpri
 ## Скачать
 
 Последняя сборка — на [GitHub Releases](https://github.com/Hoxiee/RainClash/releases) и на
-[сайте](https://rainclash.pages.dev). В каждом релизе есть файл `SHA256SUMS` для проверки загрузки.
+[сайте](https://rainclash.app). В каждом релизе есть файл `SHA256SUMS` для проверки загрузки.
 
 | Платформа | Пакеты | Примечания |
 | --- | --- | --- |
@@ -167,7 +167,7 @@ sudo dnf install libayatana-appindicator-gtk3     # Fedora
 
 **Импорт подписки по ссылке.** Ссылка такого вида импортирует подписку. Так же работают схемы `clash://` и
 `clashmeta://`, ссылки импорта INCY и Happ и обычные URI прокси вроде `vless://` или `hysteria2://`.
-[Сайт](https://rainclash.pages.dev) собирает такую ссылку из адреса подписки.
+[Сайт](https://rainclash.app) собирает такую ссылку из адреса подписки.
 
 ```text
 rainclash://install-config?url=<URL-encoded ссылка на подписку>
@@ -193,7 +193,7 @@ adb shell am start -a com.rainclash.action.TOGGLE
 
 ## Документация
 
-[Сайт](https://rainclash.pages.dev) публикует документацию на русском и английском; её исходники лежат в
+[Сайт](https://rainclash.app) публикует документацию на русском и английском; её исходники лежат в
 [`docs/`](docs/ru/README.md).
 
 - [Автомаршрутизация](docs/ru/auto-routing/README.md): модель, профили, сценарии, условия и сборник рецептов.
