@@ -6,6 +6,13 @@ peers, converts a subscription corpus through the Dart importer, then drives
 every resulting proxy through the Core's own parse/apply/listener path against
 an HTTP origin and a UDP echo.
 
+The goal is to make compatibility claims reproducible and expose failures that
+matter to users. Auditing the lab found an AnyTLS import bug that let UDP bypass
+the proxy while TCP used it. It also corrected four rows that had tested a
+different node. The importer and tests were fixed; the [report](RESULTS.md)
+records the evidence, corrections and limits. Every live row now includes a
+blocked-peer control to detect traffic that bypasses the selected proxy.
+
 ## What it proves
 
 - A share link, an Xray JSON config and a sing-box JSON config survive the Dart

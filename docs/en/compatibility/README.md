@@ -31,9 +31,11 @@ A live case passes only when both checks succeed:
 
 Each live row also has a negative control: changing only the selected node’s peer to a closed loopback port must break both TCP and UDP. The runner requires exact response bodies, a successful harness exit and freshly converted inputs.
 
-The December 1, 2026 [historical report](https://github.com/Hoxiee/RainClash/blob/dev/tool/rain_lab/RESULTS.md) overstated four multi-node rows: the harness had not selected the named node. The corrected laboratory explicitly selects each node; the report records the new run separately. The matrix is a short loopback interoperability check, not evidence of TUN, DNS, certificate validation (most TLS cases allow self-signed certificates), sustained throughput or ECH being used on the wire. External peer audits are historical observations whose temporary fixtures are not part of the automated suite.
+We test compatibility claims against stock servers and publish the results and their limits. Auditing the laboratory itself exposed a real application bug: AnyTLS imported from sing-box JSON could send UDP directly while TCP used the proxy. The importer now keeps UDP enabled.
 
-sing-box JSON imports now keep AnyTLS UDP enabled; previously UDP could fall through to DIRECT even when TCP used the proxy.
+The [December 5, 2026 run](https://github.com/Hoxiee/RainClash/blob/dev/tool/rain_lab/RESULTS.md) passed 26 live cases and 26 blocked-peer controls, five rejected-link assertions and three import-format counts. The audit also corrected four multi-node rows in the December 1 report: the old harness had tested the first node instead of the named one.
+
+The matrix checks short loopback exchanges. It does not establish TUN, DNS, certificate validation (most TLS cases allow self-signed certificates), sustained throughput or ECH negotiation. External peer audits remain historical observations whose temporary fixtures are not part of the automated suite.
 
 ## TLS fingerprints and versions
 

@@ -86,11 +86,15 @@ rain-core also ships current browser TLS ClientHello templates — Chrome 155, F
 them — selected with `client-fingerprint` and available under Xray alias names; the
 [full table and caveats](docs/en/compatibility/README.md#tls-fingerprints-and-versions) are in the compatibility reference.
 
-The [rain-core laboratory](tool/rain_lab/README.md) checks the full path: **import → Core parse/apply → TCP and UDP**
-against stock Xray and sing-box servers. A latency response alone does not pass: each live node must return the
-expected HTTP body and UDP echo. The [recorded run of December 1, 2026](tool/rain_lab/RESULTS.md) covers
-26 live nodes, 5 rejected adversarial links and format assertions. Separate peer audits cover additional surfaces.
-The results are dated and scoped to the peer versions and configurations in the report.
+We test compatibility claims against stock Xray and sing-box servers and publish the cases, results and limits.
+The [rain-core laboratory](tool/rain_lab/README.md) exercises **import → Core parse/apply → TCP and UDP**.
+Each selected node must return the exact HTTP body and UDP echo. Changing only that node's peer to a closed
+loopback port must then stop both transports; traffic that bypasses the proxy fails the check.
+
+Auditing the tests found a real application bug: AnyTLS imported from sing-box JSON could send UDP directly
+while TCP used the proxy. We fixed the importer and corrected four multi-node rows that had tested the first
+node instead of the named one. The [December 5, 2026 run](tool/rain_lab/RESULTS.md) passed 26 live cases and
+26 blocked-peer controls. These short loopback checks have a defined scope; the report separates historical external audits from reproducible coverage.
 
 - [Compatibility and limits](docs/en/compatibility/README.md): supported families, import behavior and test scope.
 - [Reproduce the lab](tool/rain_lab/README.md) and [inspect the results](tool/rain_lab/RESULTS.md).

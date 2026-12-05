@@ -72,10 +72,15 @@ Xray 与 sing-box 配置会转换为 rain-core 配置，兼容范围取决于导
 rain-core 还内置最新的浏览器 TLS ClientHello 模板：Chrome 155、Firefox 160 和 Safari 26.3 等，
 通过 `client-fingerprint` 选择，并支持 Xray 别名；[完整表格与说明](docs/zh-CN/compatibility/README.md#tls-指纹与版本)见兼容性参考。
 
-[rain-core 实验室](tool/rain_lab/README.md)使用真实的 Xray 和 sing-box 服务器，验证完整的
-**导入 → Core 解析与应用 → TCP 和 UDP** 路径。仅延迟测试成功不算通过：每个在线节点必须返回指定 HTTP 响应体与 UDP 回显。
-[2026 年 12 月 1 日的记录](tool/rain_lab/RESULTS.md)涵盖 26 个在线节点、5 条被拒绝的恶意链接与格式断言；
-独立服务器审计覆盖其他功能。这是已记录的测试结果，并非本次文档修改重新运行的结果。
+我们使用原版 Xray 和 sing-box 服务器验证兼容性声明，并公开用例、结果和限制。
+[rain-core 实验室](tool/rain_lab/README.md)验证 **导入 → Core 解析与应用 → TCP 和 UDP** 路径。
+每个所选节点必须返回精确的 HTTP 响应体和 UDP 回显。随后仅将该节点的服务器改为关闭的本地端口，
+两个传输都必须失败；绕过代理的数据传输会使测试失败。
+
+对测试本身的审计发现了应用中的真实错误：从 sing-box JSON 导入的 AnyTLS 可能让 UDP 直连，而 TCP 仍使用代理。
+我们修复了导入器，并更正了四个实际测试首个节点而非指定节点的报告项。
+[2026 年 12 月 5 日的记录](tool/rain_lab/RESULTS.md)中的 26 个在线用例和 26 个阻断对照全部通过。这些是范围明确的本地回环短交换检查；
+报告将历史外部审计与可复现的自动化覆盖分开记录。
 
 - [兼容性与限制](docs/zh-CN/compatibility/README.md)：协议、导入行为及验证范围。
 - [复现实验](tool/rain_lab/README.md)与[测试结果](tool/rain_lab/RESULTS.md)。
