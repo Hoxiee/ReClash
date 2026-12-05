@@ -4,12 +4,15 @@
 
 # RainClash
 
-**Xray compatibility. Clash routing. Tested with real servers.**
+**mihomo for everyone. Xray compatibility. Your subscriptions, converted in the app.**
 
-RainClash is a free, open-source proxy client for Android, Windows, macOS and Linux,
-powered by **rain-core**, its patched mihomo (Clash Meta) engine. VLESS REALITY, XHTTP,
-Xray JSON and sing-box JSON import, rule routing and provider integration in one app.
-No ads, account or registration. Bring your own server or subscription.
+RainClash is a free, open-source **mihomo (Clash Meta) proxy client** for Android, Windows, macOS and Linux —
+for beginners who want to paste a subscription and connect, and experienced users who need routing control.
+Its **rain-core** engine adds client-side Xray compatibility, including VLESS REALITY, Vision and XHTTP.
+Built-in subscription conversion accepts supported Xray JSON, sing-box JSON and server links without a separate
+converter service. No ads, account or registration. Bring your own server or subscription.
+
+RainClash was formerly ReClash, a prerelease project.
 
 **English** · [Русский](README_ru.md) · [简体中文](README_zh_CN.md)
 
@@ -51,6 +54,27 @@ New releases land in the channel first. Questions, setups and ideas go to the ch
   test, diagnostics, connections and service checks.
 - **Direct at home, proxied on the go.** The proxy pauses on networks you trust and resumes everywhere else.
 - **No ads, no paywalls.** Free and open source, with no account or registration.
+
+## Bring your subscription from another client
+
+Already use **Happ, v2rayNG, v2rayN, Hiddify, INCY, Clash Verge Rev or FlClash**? Start with the same provider
+subscription URL. RainClash recognizes supported Clash YAML, Xray JSON, sing-box JSON and plain or Base64 server-link
+lists, then converts them on your device. Conversion does not require sending your subscription to a third-party
+converter; fetching the subscription still contacts its source.
+
+1. Install RainClash and add your URL or configuration file in **Profiles**.
+2. If your provider serves different formats to different apps, choose a matching compatibility preset.
+3. Review skipped nodes and conversion losses, disconnect the previous client, select a server and connect.
+
+Compatibility depends on the server options and provider restrictions. Client backups, app preferences and arbitrary
+routing settings do not automatically transfer. Start with the [migration guides](https://rainclash.app/en/migrate/):
+[Happ](https://rainclash.app/en/from-happ/) · [v2rayNG](https://rainclash.app/en/from-v2rayng/) ·
+[v2rayN](https://rainclash.app/en/from-v2rayn/) · [Hiddify](https://rainclash.app/en/from-hiddify/) ·
+[Clash / FlClash](https://rainclash.app/en/from-clash/) · [INCY](https://rainclash.app/en/from-incy/).
+
+For a first connection, use the [quick start](https://rainclash.app/en/start/).
+Learn about [mihomo for everyone](https://rainclash.app/en/mihomo/) and
+[Xray compatibility](https://rainclash.app/en/xray/).
 
 ## Xray compatibility, with evidence
 

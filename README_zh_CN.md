@@ -4,12 +4,14 @@
 
 # RainClash
 
-**Xray 兼容性，Clash 路由，真实服务器验证。**
+**人人都能用的 mihomo。兼容 Xray。应用内转换订阅。**
 
-RainClash 是适用于 Android、Windows、macOS 和 Linux 的免费开源代理客户端，
-搭载 **rain-core**，即项目维护的 mihomo（Clash Meta）补丁内核。支持 VLESS REALITY、XHTTP、
-Xray JSON 与 sing-box JSON 导入、规则路由和服务商集成。
-无广告，无需账号或注册。服务器或订阅由你自行提供。
+RainClash 是适用于 Android、Windows、macOS 和 Linux 的免费开源 **mihomo（Clash Meta）代理客户端**。
+新手可以粘贴订阅后直接连接，进阶用户也能精细控制路由。项目维护的 **rain-core** 内核提供客户端侧的
+Xray 兼容能力，包括 VLESS REALITY、Vision 和 XHTTP。内置转换器可导入受支持的 Xray JSON、sing-box JSON
+及服务器分享链接，无需单独的订阅转换服务。无广告，无需账号或注册，服务器或订阅由你自行提供。
+
+项目预发布阶段曾名为 ReClash。
 
 [English](README.md) · [Русский](README_ru.md) · **简体中文**
 
@@ -47,6 +49,20 @@ Xray JSON 与 sing-box JSON 导入、规则路由和服务商集成。
   流量、出口 IP 及其质量、流量预测、测速、诊断、连接和服务检测。
 - **在家直连，出门走代理。** 在信任的网络中代理自动暂停，在其他网络中自动恢复。
 - **没有广告，没有付费功能。** 免费开源，无需账号或注册。
+
+## 从常用客户端迁移订阅
+
+如果你已使用 **Happ、v2rayNG、v2rayN、Hiddify、INCY、Clash Verge Rev 或 FlClash**，可以先尝试原有的服务商订阅 URL。
+RainClash 可识别受支持的 Clash YAML、Xray JSON、sing-box JSON，以及明文或 Base64 服务器链接列表，并在设备上转换。
+无需向第三方转换器提交订阅；下载订阅时仍会联系订阅源。
+
+1. 安装 RainClash，在配置页面添加订阅 URL 或配置文件。
+2. 如果服务商按客户端返回不同格式，选择相应的兼容预设。
+3. 检查跳过的节点和转换损失，断开旧客户端，选择服务器并连接。
+
+兼容性取决于服务器参数和服务商限制。其他客户端的备份、应用偏好和任意路由设置不会自动迁移。
+参阅[迁移指南（英文）](https://rainclash.app/en/migrate/)、[快速开始](https://rainclash.app/zh-CN/start/)
+和[兼容性参考](docs/zh-CN/compatibility/README.md)。
 
 ## 有测试证据的 Xray 兼容性
 
