@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-const _profile = 'reclash';
+const _profile = 'rainclash';
 const _caBundle = 'component/ca/ca-certificates.crt';
 const _assetCa = 'assets/ca/ca-certificates.crt';
 const _usage = '''
@@ -10,7 +10,7 @@ Prepares the patched mihomo source used by the Go Core.
 Usage: dart tool/mihomo.dart <apply|revert|status|verify>
 
   apply   Clone the pinned upstream source into core/mihomo and apply the
-          rain-core patch profile (the pinned submodule still calls it reclash). Safe to repeat; the generated tree is reset.
+          rain-core patch profile. Safe to repeat; the generated tree is reset.
   revert  Reset the generated tree to the pinned upstream commit.
   status  Print the pinned commit and the current generated-tree state.
   verify  Apply the profile and check that it changed the generated tree.
