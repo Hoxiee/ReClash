@@ -63,6 +63,28 @@ List<String> _rules(Map<String, Object?> yaml) => [
 ];
 
 void main() {
+  test('keeps AnyTLS UDP enabled so rules cannot fall through to DIRECT', () {
+    final yaml = _convert(
+      _config(
+        outbounds: [
+          {
+            'type': 'anytls',
+            'tag': 'anytls',
+            'server': 'edge.example',
+            'server_port': 443,
+            'password': 'secret',
+            'tls': {'enabled': true, 'server_name': 'edge.example'},
+          },
+        ],
+      ),
+    );
+    final proxy = (yaml['proxies']! as YamlList).single as YamlMap;
+    expect(proxy['type'], 'anytls');
+    expect(proxy['udp'], isTrue);
+    expect(_group(yaml, 'PROXY')['proxies'], ['anytls', 'DIRECT']);
+    expect(_rules(yaml), ['MATCH,PROXY']);
+  });
+
   test('maps shadowsocks udp_over_tcp instead of dropping it', () {
     final result = tryConvertSingboxConfigValue({
       'outbounds': [

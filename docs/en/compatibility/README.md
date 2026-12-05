@@ -29,7 +29,11 @@ A live case passes only when both checks succeed:
 1. TCP returns HTTP 200 with the expected RAIN-ORIGIN-OK response body.
 2. UDP returns the expected UDP-ECHO datagram payload.
 
-This checks data transfer beyond a successful handshake or header-only latency probe. The [recorded results](https://github.com/Hoxiee/RainClash/blob/dev/tool/rain_lab/RESULTS.md) are dated December 1, 2026 on Linux: 26 live nodes against stock Xray 26.11.9 and sing-box 1.13, five rejected adversarial links and format assertions. Additional peer audits are identified separately in the report, including checks against Xray 24.12.31. Historical results describe those versions and configurations, not every future release or network.
+Each live row also has a negative control: changing only the selected node’s peer to a closed loopback port must break both TCP and UDP. The runner requires exact response bodies, a successful harness exit and freshly converted inputs.
+
+The December 1, 2026 [historical report](https://github.com/Hoxiee/RainClash/blob/dev/tool/rain_lab/RESULTS.md) overstated four multi-node rows: the harness had not selected the named node. The corrected laboratory explicitly selects each node; the report records the new run separately. The matrix is a short loopback interoperability check, not evidence of TUN, DNS, certificate validation (most TLS cases allow self-signed certificates), sustained throughput or ECH being used on the wire. External peer audits are historical observations whose temporary fixtures are not part of the automated suite.
+
+sing-box JSON imports now keep AnyTLS UDP enabled; previously UDP could fall through to DIRECT even when TCP used the proxy.
 
 ## TLS fingerprints and versions
 

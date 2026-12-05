@@ -2,7 +2,7 @@
 """Generate the rain-core laboratory state: certificates, peer configs and cases.
 
 Everything lands in tool/rain_lab/state and is disposable. The peer binaries are
-pinned by run.py; the keys are generated here so the committed files never carry
+selected by XRAY_BIN / SINGBOX_BIN; the keys are generated here so the committed files never carry
 private material. Run from the repository root:
 
     python3 tool/rain_lab/prepare.py

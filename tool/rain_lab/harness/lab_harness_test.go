@@ -18,6 +18,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/metacubex/mihomo/adapter"
 	"github.com/metacubex/mihomo/config"
 	"github.com/metacubex/mihomo/hub"
 	"github.com/metacubex/mihomo/listener"
@@ -27,6 +28,7 @@ import (
 type labResult struct {
 	Config  string            `json:"config"`
 	Proxy   string            `json:"proxy"`
+	Blocked bool              `json:"blocked_control,omitempty"`
 	Applied bool              `json:"applied"`
 	Error   string            `json:"error,omitempty"`
 	HTTP    string            `json:"http,omitempty"`
@@ -56,7 +58,7 @@ func testConfigPath(t *testing.T) (string, *labResult) {
 	return path, r
 }
 
-func dialTarget(t *testing.T, port int) (string, int) {
+func dialTarget(t *testing.T) (string, int) {
 	t.Helper()
 	target := os.Getenv("LAB_TARGET")
 	if target == "" {
@@ -91,6 +93,7 @@ func waitPort(t *testing.T, addr string) {
 // TestLabProfile applies one profile and probes it. The whole lab matrix runs
 // as separate processes so one crash cannot hide a later case.
 func TestLabProfile(t *testing.T) {
+	withValidationHome(t)
 	path, r := testConfigPath(t)
 	buf, err := os.ReadFile(path)
 	if err != nil {
@@ -111,6 +114,14 @@ func TestLabProfile(t *testing.T) {
 		raw.ExternalControllerUnix = ""
 		raw.ExternalControllerPipe = ""
 		raw.Secret = ""
+	}
+	if os.Getenv("LAB_BLOCK_PROXY") == "1" {
+		for _, node := range raw.Proxy {
+			if node["name"] == os.Getenv("LAB_PROXY") {
+				node["server"] = "127.0.0.1"
+				node["port"] = 1
+			}
+		}
 	}
 	cfg, err := config.ParseRawConfig(raw)
 	if err != nil {
@@ -146,14 +157,40 @@ func TestLabProfile(t *testing.T) {
 		t.Fatalf("%s", r.Error)
 	}
 	r.Extra["proxy_type"] = proxy.Type().String()
+	group, ok := proxies["PROXY"].(*adapter.Proxy)
+	if !ok {
+		t.Fatal("missing PROXY selector")
+	}
+	selector, ok := group.ProxyAdapter.(interface {
+		Set(string) error
+		Now() string
+	})
+	if !ok {
+		t.Fatal("PROXY is not a selector")
+	}
+	selectMu.Lock()
+	err = selector.Set(proxyName)
+	selected := selector.Now()
+	selectMu.Unlock()
+	if err != nil {
+		t.Fatalf("select %q: %v", proxyName, err)
+	}
+	if selected != proxyName {
+		t.Fatalf("selected %q, want %q", selected, proxyName)
+	}
+	r.Extra["selected"] = selected
 
 	if mixed := os.Getenv("LAB_MIXED"); mixed != "" {
 		waitPort(t, "127.0.0.1:"+mixed)
-		host, port := dialTarget(t, 0)
+		host, port := dialTarget(t)
 		requestURL := fmt.Sprintf("http://%s:%d/lab", host, port)
 		proxyURL, _ := url.Parse("http://127.0.0.1:" + mixed)
+		httpTimeout := 12 * time.Second
+		if os.Getenv("LAB_BLOCK_PROXY") == "1" {
+			httpTimeout = 3 * time.Second
+		}
 		client := &http.Client{
-			Timeout: 12 * time.Second,
+			Timeout: httpTimeout,
 			Transport: &http.Transport{
 				Proxy:             http.ProxyURL(proxyURL),
 				DisableKeepAlives: true,
@@ -164,11 +201,11 @@ func TestLabProfile(t *testing.T) {
 		if err != nil {
 			r.HTTPErr = err.Error()
 		} else {
-			body, _ := io.ReadAll(io.LimitReader(resp.Body, 256))
+			body, readErr := io.ReadAll(io.LimitReader(resp.Body, 257))
 			_ = resp.Body.Close()
 			r.HTTP = fmt.Sprintf("%d %s", resp.StatusCode, strings.TrimSpace(string(body)))
-			if resp.StatusCode != 200 {
-				r.HTTPErr = "unexpected status"
+			if readErr != nil || resp.StatusCode != 200 || string(body) != "RAIN-ORIGIN-OK /lab\n" {
+				r.HTTPErr = fmt.Sprintf("unexpected HTTP response: status=%d body=%q read=%v", resp.StatusCode, body, readErr)
 			}
 		}
 	}
@@ -180,11 +217,21 @@ func TestLabProfile(t *testing.T) {
 		if err != nil {
 			r.UDPErr = err.Error()
 		} else {
-			r.UDP = strings.TrimSpace(string(reply))
+			r.UDP = string(reply)
+			if r.UDP != "UDP-ECHO:rain-lab-udp" {
+				r.UDPErr = "unexpected UDP payload"
+			}
 		}
 	}
 
-	if r.HTTPErr != "" || r.UDPErr != "" || r.Error != "" {
+	if os.Getenv("LAB_BLOCK_PROXY") == "1" {
+		if r.HTTPErr == "" || r.UDPErr == "" || r.HTTP == "200 RAIN-ORIGIN-OK /lab" || r.UDP == "UDP-ECHO:rain-lab-udp" {
+			t.Fatalf("blocked proxy still carried traffic: http=%q udp=%q", r.HTTP, r.UDP)
+		}
+		r.Blocked = true
+		return
+	}
+	if r.HTTP == "" || r.UDP == "" || r.HTTPErr != "" || r.UDPErr != "" || r.Error != "" {
 		t.Fatalf("http=%q err=%q udp=%q err=%q config=%q", r.HTTP, r.HTTPErr, r.UDP, r.UDPErr, r.Error)
 	}
 }
@@ -203,14 +250,14 @@ func socksUDPProbe(proxyAddr, targetHost string, targetPort int, payload []byte)
 		return nil, err
 	}
 	greeting := make([]byte, 2)
-	if _, err := io.ReadFull(conn, greeting); err != nil || greeting[1] != 0 {
+	if _, err := io.ReadFull(conn, greeting); err != nil || greeting[0] != 5 || greeting[1] != 0 {
 		return nil, fmt.Errorf("socks greeting: %v %v", greeting, err)
 	}
 	if _, err := conn.Write([]byte{5, 3, 0, 1, 0, 0, 0, 0, 0, 0}); err != nil {
 		return nil, err
 	}
 	reply := make([]byte, 10)
-	if _, err := io.ReadFull(conn, reply); err != nil || reply[1] != 0 {
+	if _, err := io.ReadFull(conn, reply); err != nil || reply[0] != 5 || reply[1] != 0 || reply[2] != 0 || reply[3] != 1 {
 		return nil, fmt.Errorf("socks associate: %v %v", reply, err)
 	}
 	bind := &net.UDPAddr{IP: net.IP(reply[4:8]), Port: int(binary.BigEndian.Uint16(reply[8:10]))}
@@ -222,7 +269,11 @@ func socksUDPProbe(proxyAddr, targetHost string, targetPort int, payload []byte)
 		return nil, err
 	}
 	defer udp.Close()
-	_ = udp.SetDeadline(time.Now().Add(6 * time.Second))
+	udpTimeout := 6 * time.Second
+	if os.Getenv("LAB_BLOCK_PROXY") == "1" {
+		udpTimeout = 2 * time.Second
+	}
+	_ = udp.SetDeadline(time.Now().Add(udpTimeout))
 	target := net.ParseIP(targetHost).To4()
 	var packet []byte
 	if target == nil {
@@ -240,8 +291,8 @@ func socksUDPProbe(proxyAddr, targetHost string, targetPort int, payload []byte)
 	if err != nil {
 		return nil, err
 	}
-	if n < 10 {
-		return nil, fmt.Errorf("short socks udp reply: %d", n)
+	if n < 10 || buf[0] != 0 || buf[1] != 0 || buf[2] != 0 || buf[3] != 1 || !net.IP(buf[4:8]).Equal(target) || int(binary.BigEndian.Uint16(buf[8:10])) != targetPort {
+		return nil, fmt.Errorf("invalid socks udp reply: %d", n)
 	}
 	return buf[10:n], nil
 }

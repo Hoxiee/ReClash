@@ -636,6 +636,7 @@ Map<String, Object?>? _convertOutbound(Map<String, Object?> outbound) {
       _set(proxy, 'udp-relay-mode', outbound['udp_relay_mode']);
     case 'anytls':
       proxy['type'] = 'anytls';
+      proxy['udp'] = true;
       _set(proxy, 'password', outbound['password']);
     case 'wireguard':
       return _convertWireguard(outbound, name, server, port);

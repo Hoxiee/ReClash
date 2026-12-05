@@ -29,7 +29,11 @@ RainClash 是适用于 Android、Windows、macOS 和 Linux 的免费开源代理
 1. TCP 返回 HTTP 200 和预期的 RAIN-ORIGIN-OK 响应体。
 2. UDP 返回预期的 UDP-ECHO 数据报内容。
 
-这验证的是握手后的数据传输，而不仅是延迟探测。[已记录结果](https://github.com/Hoxiee/RainClash/blob/dev/tool/rain_lab/RESULTS.md)来自 2026 年 12 月 1 日的 Linux 测试：使用原版 Xray 26.11.9 和 sing-box 1.13，覆盖 26 个在线节点、五条被拒绝的恶意链接及格式断言。报告单独标明其他服务器审计，包括 Xray 24.12.31。历史结果仅针对这些版本和配置，不代表未来每个版本或网络。
+每个在线节点还有负向对照：仅将所选节点的服务器改为关闭的本地端口后，TCP 和 UDP 都必须失败。运行器要求精确的响应内容、成功的测试退出状态和最新的导入结果。
+
+2026 年 12 月 1 日的[历史报告](https://github.com/Hoxiee/RainClash/blob/dev/tool/rain_lab/RESULTS.md)高估了四个多节点测试项：测试程序并未选择指定节点。修正后的实验室明确选择每个节点，并在报告中单独记录新结果。矩阵仅验证本地回环上的短数据交换，不证明 TUN、DNS、证书验证（大多数 TLS 场景允许自签名证书）、持续吞吐量或实际发送 ECH。外部服务器审计属于历史观察，其临时配置不包含在自动化套件中。
+
+sing-box JSON 导入现在为 AnyTLS 保留 UDP；此前即使 TCP 使用代理，UDP 也可能落入 DIRECT。
 
 ## TLS 指纹与版本
 

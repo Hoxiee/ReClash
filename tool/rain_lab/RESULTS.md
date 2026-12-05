@@ -1,11 +1,12 @@
 # rain-core verification results
 
-Last run: 2026-12-01, on the Linux lab host. The automated part is
+Historical run: 2026-12-01, on the Linux lab host. See the correction below
+before using the multi-node rows as evidence. The automated part is
 `python3 tool/rain_lab/run.py all`; the rows marked “external” were run by a
 separate peer harness against stock Xray 26.11.9 / 24.12.31 and are recorded
 with their configs under `/tmp/xraylab` at the time of the audit.
 
-## Live matrix (automated, 26 nodes)
+## Historical live matrix (automated, 26 claimed nodes)
 
 Each row passed HTTP `200 RAIN-ORIGIN-OK /lab` and UDP `UDP-ECHO:rain-lab-udp`
 through the Core's mixed listener.
@@ -73,3 +74,57 @@ through the Core's mixed listener.
 - Clash passthrough with duplicate proxy names is accepted by the importer and
   rejected by the Core validator. Renaming would rewrite a user's whole
   document; the save path already surfaces the Core error.
+
+## Correction from the 2026-12-05 audit
+
+The original harness looked up `LAB_PROXY` but never selected it in `PROXY`.
+The four non-first rows (`x-xhttp`, `x-trojan`, `sb-tuic`, `sb-anytls`) therefore
+proved only that the first node in their profile worked. Reproduction: set
+`x-trojan`'s port to 1 in the converted Xray profile and run the old harness
+with `LAB_PROXY=x-trojan`. It still returns HTTP 200 and the UDP echo, with
+`proxy_type: Trojan`, while routing through `x-reality`.
+
+The old runner also accepted any HTTP 200 and UDP-ECHO prefix, ignored process
+exit status and could reuse stale result/profile files. The corrected runner
+requires exact payloads, successful exits, matching conversion hashes and all
+required case IDs. It retains failure logs and runs a blocked-peer control for
+every selected node. Startup now rejects occupied ports and cleans up partial
+starts; persisted PID ownership is checked before signalling.
+
+Historical external rows above remain observations, not automated regression
+coverage. Their `/tmp` fixtures were not retained. In particular, the automated
+ECH row alone cannot establish ECH negotiation, and the WireGuard format count
+cannot establish a usable WireGuard tunnel. See README for the full limits.
+
+The first corrected run exposed a product bug in sing-box JSON import:
+`sb-anytls` lacked `udp: true`. Its TCP used AnyTLS, but mihomo skipped the
+UDP-ineligible MATCH target and fell through to DIRECT. With the AnyTLS peer
+changed to port 1, TCP failed while the UDP echo still succeeded; the log
+explicitly reported `doesn't match any rule using DIRECT`. The converter now
+preserves AnyTLS UDP support, with a regression in
+`test/subscriptions/singbox_conversion_test.dart`. The AnyTLS share-link path
+already enabled UDP and did not have this defect.
+
+## Corrected live run: 2026-12-05
+
+Linux, stock Xray 26.11.9 (`676eaf6`), sing-box 1.13.0 (`6da7e538`),
+rain-core `05388e305dc0b35ec460ba72d01905e7a421cc00`, application base
+`0f606e8753f6c7207690afdb104110da53d5be7b` plus the audit fixes in this change.
+
+- All 26 selected nodes passed exact TCP and UDP payload checks.
+- All 26 blocked-peer controls stopped both transports, including `sb-anytls`.
+- A deliberate `MATCH,DIRECT` mutation was rejected by the negative control.
+- Five rejected-link assertions and three import-format counts passed.
+- The final harness used a temporary mihomo home instead of the user cache.
+- Eleven runner regression tests passed; the importer file passed 21 tests.
+- The changed-test selector passed 4,139 tests across 281 selected files after
+  automatically rerunning `provider_profile_ui_test.dart` alone. Its initial
+  failure was temporary-directory cleanup (`Directory not empty`).
+- Flutter analysis passed with one existing informational lint in `egg.dart`.
+
+The final matrix, peer versions and binary hashes remain in ignored
+`state/results.json`; each probe has JSON and a log under `state/out/` and
+`state/logs/`. All laboratory peers were stopped; `state/pids.json` is empty.
+The website's canonical compatibility documents were corrected in all three
+source languages. Website snapshots are synchronized separately after the
+application source commit; unrelated website changes are outside this audit.

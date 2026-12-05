@@ -23,6 +23,8 @@ void main() {
     final results = <String, Object?>{};
     for (final entry in cases) {
       final id = entry['id'] as String;
+      final output = File('$root/out/$id.yaml');
+      if (output.existsSync()) output.deleteSync();
       final body = switch (entry['body_b64']) {
         final String encoded => base64Decode(encoded),
         _ => utf8.encode(entry['body'] as String),
@@ -32,7 +34,7 @@ void main() {
           Uint8List.fromList(body),
           encrypted: entry['encrypted'] == true,
         );
-        File('$root/out/$id.yaml').writeAsBytesSync(result.bytes);
+        output.writeAsBytesSync(result.bytes);
         results[id] = {
           'format': result.format.name,
           'summary': {
